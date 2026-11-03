@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Dialects: LQ and AI Interleaved | LQ Programming Language</title>
+<meta name="keywords" content="programming, coding, ai, claude, dataflow, languages, visual-programming, future-of-code, programming-languages, howto, LLM, dialects, natural-language">
+<meta name="description" content="Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in plain language and let the compiler handle the rest?
+That&rsquo;s what dialects do.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="http://localhost:1313/blog/dialects/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.67f688410aaec10fa7185cf97a2cdbf26b1cd35cffc042a39b8c88cc67bc6817.css" integrity="sha256-Z/aIQQquwQ&#43;nGFz5eizb8msc01z/wEKjm4yIzGe8aBc=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/blog/dialects/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Dialects: LQ and AI Interleaved
+    </h1>
+    <div class="post-meta"><span title='2026-11-03 11:07:00 -0400 AST'>November 3, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in <em>plain language</em> and let the compiler handle the rest?</p>
+<p>That&rsquo;s what dialects do.</p>
+<h2 id="what-is-a-dialect">What Is a Dialect?<a hidden class="anchor" aria-hidden="true" href="#what-is-a-dialect">#</a></h2>
+<p>A <strong>dialect</strong> is a way to introduce a different syntax into an LQ graph. The default dialect is LQ itself — nodes with typed terminals, connections, closures, the visual dataflow model covered throughout this series. But a dialect can be anything the compiler knows how to translate into LQ.</p>
+<p>The first dialect is <strong>natural language</strong>.</p>
+<p>A natural language node looks like any other node in the graph — a rounded rectangle with a label. The difference is that the label is a sentence in English (or any language an AI model understands) rather than a method name. The LQ compiler sends that sentence to an AI model, which generates the equivalent LQ code. The generated code is compiled to IR, optimized, and emitted as native code through LLVM — exactly the same pipeline as hand-built LQ nodes.</p>
+<p>The natural language and the LQ nodes coexist in the same graph. They share connections. They share typed terminals. The compiler handles the translation transparently. The programmer chooses the dialect per node — LQ where precision matters, natural language where intent is clearer than implementation.</p>
+<h2 id="a-worked-example">A Worked Example<a hidden class="anchor" aria-hidden="true" href="#a-worked-example">#</a></h2>
+<p>Here&rsquo;s a complete program that creates an in-memory SQLite database, populates it with people, queries them in order, and prints the results — written in natural language:</p>
+<figure style="text-align: center;">
+    <img alt="SQLite database manipulation using English natural language dialect nodes interleaved with LQ nodes" width="100%" src="/blog/images/tutorial9.1.png">
+    <figcaption>SQLite database manipulation — English natural language nodes interleaved with regular LQ</figcaption>
+</figure>
+<p>Read the graph top to bottom:</p>
+<ol>
+<li>
+<p><strong>&ldquo;open a database in memory&rdquo;</strong> — a natural language node. The compiler translates this into the LQ calls that initialize an in-memory SQLite database. The database handle flows out through the output terminal.</p>
+</li>
+<li>
+<p><strong>&ldquo;create a people table with an integer id and a text name&rdquo;</strong> — another natural language node. The database handle flows in from above. The AI generates the SQL <code>CREATE TABLE</code> statement and the LQ code to execute it. The sentence <em>is</em> the specification.</p>
+</li>
+<li>
+<p><strong>A table node</strong> — standard LQ. Four rows of data: Carol/3, Alice/1, Dave/4, Bob/2. The table node produces an array of records with typed columns (<code>name: String</code>, <code>id: i64</code>). No AI involved here. The data is explicit, structured, and statically typed.</p>
+</li>
+<li>
+<p><strong>&ldquo;add each person to the people table&rdquo;</strong> — natural language again. The array of records flows in from the table. The database handle flows in from above. The AI generates the <code>INSERT</code> logic. The phrasing &ldquo;each person&rdquo; implies iteration — the compiler infers the forEach pattern from the natural language and the input types.</p>
+</li>
+<li>
+<p><strong>&ldquo;fetch the names of everyone in the people table, in id order&rdquo;</strong> — a natural language query. The AI generates the <code>SELECT</code> statement with an <code>ORDER BY</code> clause. The result flows out as an array of names.</p>
+</li>
+<li>
+<p><strong>&ldquo;print each person&rdquo;</strong> — natural language. The array flows in. The AI generates the iteration and output. Done.</p>
+</li>
+</ol>
+<p>Six nodes. Three are natural language. One is a table literal. The dialect is per-node, not per-program. Natural language nodes and LQ nodes share the same connections, the same type system, the same compilation pipeline.</p>
+<h2 id="ou-en-français">Ou en Français<a hidden class="anchor" aria-hidden="true" href="#ou-en-français">#</a></h2>
+<p>The natural language dialect isn&rsquo;t English-specific. Here&rsquo;s the same program in French:</p>
+<figure style="text-align: center;">
+    <img alt="SQLite database manipulation using French natural language dialect" width="100%" src="/blog/images/tutorial9.2.png">
+    <figcaption>the same program — in French</figcaption>
+</figure>
+<p>&ldquo;Ouvrir une base de données en mémoire.&rdquo; &ldquo;Créer une table des personnes avec un identifiant entier et un nom en texte.&rdquo; &ldquo;Ajouter chaque personne à la table des personnes.&rdquo; The AI model understands French just as well as English. The table node even uses <code>nom</code> instead of <code>name</code>. The compiler doesn&rsquo;t care what human language the sentences are written in — the AI translates to the same LQ code either way. Same graph structure. Same compiled output.</p>
+<p>A programmer in Paris and a programmer in Toronto can write the same program, each in their own language, and the compiler produces identical native code from both.</p>
+<h2 id="the-equivalent-lq">The Equivalent LQ<a hidden class="anchor" aria-hidden="true" href="#the-equivalent-lq">#</a></h2>
+<p>For comparison, here&rsquo;s what the compiler generates — the same program expressed entirely in explicit LQ nodes:</p>
+<figure style="text-align: center;">
+    <img alt="Equivalent LQ code for the SQLite database program" width="100%" src="/blog/images/tutorial9.3.png">
+    <figcaption>the equivalent LQ — what the natural language compiles to</figcaption>
+</figure>
+<p><code>dbOpen(where)</code> with <code>&quot;:memory:&quot;</code>. A <code>CREATE TABLE</code> SQL string fed to <code>dbExecute(db, make)</code>. An <code>INSERT INTO</code> statement with <code>?</code> placeholders fed to <code>dbInsert(db, add, row)</code>. A <code>SELECT</code> query fed to <code>dbQuery(db, ask)</code>. The table node produces <code>[person.id, person.name]</code> pairs that fill the placeholders.</p>
+<p>This is the code the AI generates from the natural language — and the code the compiler would produce from hand-written LQ nodes. Three representations of the same program: English sentences, French sentences, explicit LQ. All three compile to the same native binary.</p>
+<h2 id="how-the-compiler-handles-it">How the Compiler Handles It<a hidden class="anchor" aria-hidden="true" href="#how-the-compiler-handles-it">#</a></h2>
+<p>The compilation process for a natural language node is straightforward:</p>
+<ol>
+<li>The compiler encounters a node tagged as a dialect node.</li>
+<li>The node&rsquo;s label text, along with the <strong>types flowing into its terminals</strong> and the <strong>available methods in scope</strong>, are sent to an AI model as context.</li>
+<li>The AI generates equivalent LQ code — regular nodes, connections, and closures.</li>
+<li>The generated LQ is inserted into the graph in place of the dialect node.</li>
+<li>Compilation proceeds normally — type checking, IR generation, LLVM optimization, native code emission.</li>
+</ol>
+<p>The context is what makes this work. &ldquo;Add each person to the people table&rdquo; is unambiguous because the compiler tells the AI that one input is an array of <code>{name: String, id: i64}</code> records and the other is a SQLite database handle. The natural language is interpreted <em>in context</em>, not in a vacuum.</p>
+<p>After translation, the dialect node is gone. The compiled binary contains no trace of natural language — just the same native code that hand-written LQ would produce. The dialect is a compile-time concept that dissolves before the first instruction executes.</p>
+<h2 id="why-this-matters">Why This Matters<a hidden class="anchor" aria-hidden="true" href="#why-this-matters">#</a></h2>
+<p><strong>Intent over implementation.</strong> &ldquo;Create a people table with an integer id and a text name&rdquo; is a specification, not code. The programmer states what should happen. The AI decides how. If the underlying SQLite API changes, the natural language stays the same — the AI generates updated code. The intent is stable even when the implementation shifts.</p>
+<p><strong>Gradual precision.</strong> A program can start as entirely natural language — sketching the logic in sentences — then have individual nodes replaced with explicit LQ as precision becomes important. The graph doesn&rsquo;t care. Each node is independently dialect-tagged. Natural language for database setup, explicit LQ for business logic, natural language for output formatting. The mix is whatever the problem demands.</p>
+<p><strong>Context-aware translation.</strong> The AI doesn&rsquo;t translate each node in isolation. The compiler provides the type context — what data flows in, what methods are available, what the surrounding graph looks like. That context eliminates ambiguity that would plague a standalone natural language prompt.</p>
+<p><strong>Zero runtime cost.</strong> Natural language nodes compile to the same LLVM IR as hand-written LQ. No interpreter. No runtime overhead. No &ldquo;AI mode&rdquo; versus &ldquo;native mode.&rdquo; The dialect disappears at compile time.</p>
+<h2 id="dialects-beyond-natural-language">Dialects Beyond Natural Language<a hidden class="anchor" aria-hidden="true" href="#dialects-beyond-natural-language">#</a></h2>
+<p>Natural language is the first dialect, but the mechanism is general. A dialect is any syntax the compiler can translate into LQ — given the right translator.</p>
+<p>Future dialects could include SQL (translated directly, without the AI intermediary), regular expressions (compiled to matching nodes), domain-specific notations (music, chemistry, mathematics), or even fragments of other programming languages (embed a Python expression in an LQ graph and let a translator convert it). Each dialect plugs into the same compiler pipeline. Each dialect&rsquo;s output is LQ IR. The execution is always native.</p>
+<p>The dialect system turns LQ from a single visual language into a <strong>polyglot graph</strong> — a program where each node speaks whatever language best expresses its intent, and the compiler assembles the whole thing into a single native binary.</p>
+<h2 id="full-circle">Full Circle<a hidden class="anchor" aria-hidden="true" href="#full-circle">#</a></h2>
+<p>The first post in this series — <a href="/blog/spock-does-not-code-in-ascii">Spock Does NOT Code in ASCII</a> — argued that text-based programming forces a translation from how people think to how machines execute. <a href="/blog/robots-dream-in-dataflow">Robots Dream in Dataflow</a> argued that AI thinks in graphs. <a href="/blog/coders-dream-in-dataflow-too">Coders Dream in Dataflow Too</a> argued that humans do the same.</p>
+<p>Dialects close the loop. The human writes in natural language. The AI translates to dataflow. The compiler emits native code. Nobody had to write a text program. Nobody had to flatten a graph into sequential instructions.</p>
+<p>The programmer says what should happen. The graph shows how. The machine runs it.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/programming/">Programming</a></li>
+      <li><a href="http://localhost:1313/tags/coding/">Coding</a></li>
+      <li><a href="http://localhost:1313/tags/ai/">Ai</a></li>
+      <li><a href="http://localhost:1313/tags/claude/">Claude</a></li>
+      <li><a href="http://localhost:1313/tags/dataflow/">Dataflow</a></li>
+      <li><a href="http://localhost:1313/tags/languages/">Languages</a></li>
+      <li><a href="http://localhost:1313/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="http://localhost:1313/tags/future-of-code/">Future-of-Code</a></li>
+      <li><a href="http://localhost:1313/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="http://localhost:1313/tags/howto/">Howto</a></li>
+      <li><a href="http://localhost:1313/tags/llm/">LLM</a></li>
+      <li><a href="http://localhost:1313/tags/dialects/">Dialects</a></li>
+      <li><a href="http://localhost:1313/tags/natural-language/">Natural-Language</a></li>
+    </ul>
+  </footer>
+</article>
+<aside class="author-aside">
+  <h3>About the Author</h3>
+  <div class="author-name">
+    <a href="http://localhost:1313/authors/jimlaskey/">Jim Laskey</a>
+  </div>
+  <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
+</div>
+  <div class="author-links">
+    <a href="mailto:diagrammatic.programming@gmail.com">diagrammatic.programming@gmail.com</a>
+  </div>
+</aside>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

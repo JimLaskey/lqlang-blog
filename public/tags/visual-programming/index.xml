@@ -6,8 +6,16 @@
     <description>Recent content in Visual-Programming on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Sep 2026 13:22:35 -0300</lastBuildDate>
+    <lastBuildDate>Tue, 03 Nov 2026 11:07:00 -0400</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/visual-programming/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Dialects: LQ and AI Interleaved</title>
+      <link>http://localhost:1313/blog/dialects/</link>
+      <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
+      <guid>http://localhost:1313/blog/dialects/</guid>
+      <description>&lt;p&gt;Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&amp;rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in &lt;em&gt;plain language&lt;/em&gt; and let the compiler handle the rest?&lt;/p&gt;
+&lt;p&gt;That&amp;rsquo;s what dialects do.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Color Wheel</title>
       <link>http://localhost:1313/blog/color-wheel/</link>
