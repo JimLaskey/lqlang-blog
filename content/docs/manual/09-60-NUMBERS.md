@@ -565,7 +565,7 @@ likely (Lemire's unbiased method); unconnected, the bounds are 0 and 100.
 Unseeded, the stream's key comes from the operating system, so every run
 gets different numbers, and a test checks a property of the result:
 
-![random checked to be in [0, 1); randomInt(1, 6) checked to be from 1 to 6](diagrams/60-randomness.svg)
+![random checked to be in \[0, 1); randomInt(1, 6) checked to be from 1 to 6](diagrams/60-randomness.svg)
 
 ```
 true

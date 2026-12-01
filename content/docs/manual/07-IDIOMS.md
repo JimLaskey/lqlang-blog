@@ -273,7 +273,7 @@ for i, name in enumerate(names):
 
 There is no index variable to ask for.  When the position matters, iterate
 a range of the right length beside the array: two each inputs on one node
-run in step (see [Two lists together](#two-lists-together)).
+run in step (see [Two lists together](#two-lists-together-zip)).
 
 The text-language habit of writing `for i in 0 ..< length(xs)` and reading
 `xs[i]` inside the loop has an LQ spelling — an each over the range and an

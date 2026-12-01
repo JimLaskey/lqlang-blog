@@ -100,7 +100,7 @@ waits.  So a `try` around the call that awaits catches it like any other
 ![taskFailure: try badTask and print its result; the catch closure prints the exception](diagrams/67-task-failure.svg)
 
 ```
-caught outOfRange: at([i64], 5) — index out of range (length 3)
+caught outOfRange: index 5 out of range of [i64] (length 3)
 ```
 
 An exception nobody catches ends the program at the `await`, as it would

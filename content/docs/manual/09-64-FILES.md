@@ -365,7 +365,7 @@ not be JSON.  The first output is then as much as it could read: an array that i
 never closed ends where the text ends, a value that is missing is `null`, and
 text that is not JSON at all is `null`:
 
-![readJSON of "[1, 2", of {"x": 1, "y": } and of "hello", each written back with writeJSON, then the flags](diagrams/64-loose-json.svg)
+![readJSON of "\[1, 2", of {"x": 1, "y": } and of "hello", each written back with writeJSON, then the flags](diagrams/64-loose-json.svg)
 
 ```
 [1, 2]

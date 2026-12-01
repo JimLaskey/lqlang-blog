@@ -278,7 +278,7 @@ The message names the element type, the position and the length:
 ![at position 3 inside a try, with the exception printed by the catch closure](diagrams/59-out-of-range.svg)
 
 ```
-outOfRange: at([i64], 3) — index out of range (length 3)
+outOfRange: index 3 out of range of [i64] (length 3)
 ```
 
 To visit every element, use an each input (Chapter 14), not `at` over a

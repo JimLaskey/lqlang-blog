@@ -1836,7 +1836,7 @@ the handler, runs with the exception as its input:
 ![try above a body that reads element 5 of a two-element array, and a handler that prints the exception's category and message](diagrams/18-catching.svg)
 
 ```
-caught outOfRange: at([i64], 5) — index out of range (length 2)
+caught outOfRange: index 5 out of range of [i64] (length 2)
 ```
 
 If the body finishes without throwing, the handler does not run.
