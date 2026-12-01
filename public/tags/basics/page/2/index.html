@@ -175,7 +175,7 @@
   <div class="entry-content">
     <p>In a text language you might write:
 lo = min(xs) hi = max(xs) In LQ:
-min and max take two values, so the smallest of an array is a fold seeded with its first element. One seed can feed both folds; each fold keeps its own running value.
+min and max take two values, so the smallest of an array is a fold seeded with its first element. xs[0] reads that element: indexing counts from 0, and an index outside the array throws outOfRange. One seed can feed both folds; each fold keeps its own running value.
 Output:
 min 2, max 9 </p>
   </div>

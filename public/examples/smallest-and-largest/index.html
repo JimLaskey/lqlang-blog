@@ -114,8 +114,8 @@
   "keywords": [
     "examples", "basics"
   ],
-  "articleBody": "In a text language you might write:\nlo = min(xs) hi = max(xs) In LQ:\nmin and max take two values, so the smallest of an array is a fold seeded with its first element. One seed can feed both folds; each fold keeps its own running value.\nOutput:\nmin 2, max 9 ",
-  "wordCount" : "53",
+  "articleBody": "In a text language you might write:\nlo = min(xs) hi = max(xs) In LQ:\nmin and max take two values, so the smallest of an array is a fold seeded with its first element. xs[0] reads that element: indexing counts from 0, and an index outside the array throws outOfRange. One seed can feed both folds; each fold keeps its own running value.\nOutput:\nmin 2, max 9 ",
+  "wordCount" : "69",
   "inLanguage": "en",
   "datePublished": "0001-01-01T00:00:00Z",
   "dateModified": "0001-01-01T00:00:00Z",
@@ -239,8 +239,9 @@
 </span></span></code></pre></div><p>In LQ:</p>
 <div class="lq-example-diagram"><img src="/images/examples/smallest-and-largest.svg" width="405" height="565" alt="LQ diagram: Smallest and Largest"></div>
 <p><code>min</code> and <code>max</code> take two values, so the smallest of an array is a fold
-seeded with its first element.  One seed can feed both folds; each fold
-keeps its own running value.</p>
+seeded with its first element.  <code>xs[0]</code> reads that element: indexing
+counts from 0, and an index outside the array throws <code>outOfRange</code>.  One
+seed can feed both folds; each fold keeps its own running value.</p>
 <p>Output:</p>
 <pre tabindex="0"><code>min 2, max 9
 </code></pre>
