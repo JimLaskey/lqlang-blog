@@ -164,15 +164,18 @@
 
 /* Corner graph: a faint LQ dataflow diagram in the upper left of every page.
    Drawn on its own layer: the theme's `background` shorthand on list pages
-   would otherwise reset (and, in dark mode, tile) a body background image. */
+   would otherwise reset (and, in dark mode, tile) a body background image.
+   It is sized to the empty margin left of the content column, so the notice
+   and page text never cover it and cut its fade off.  Too narrow a margin,
+   and it is not drawn at all. */
 
 body::before {
     content: "";
     position: absolute;
     top: 56px;
     left: 8px;
-    width: 256px;
-    height: 196px;
+    width: min(256px, calc((100vw - var(--main-width) - var(--gap) * 2) / 2 - 16px));
+    aspect-ratio: 256 / 196;
     background: url("/images/corner-graph.svg") no-repeat left top / contain;
     pointer-events: none;
     z-index: -1;
@@ -182,16 +185,7 @@ body::before {
     background-image: url("/images/corner-graph-dark.svg");
 }
 
-@media (max-width: 900px) {
-    body::before {
-        top: 60px;
-        left: 4px;
-        width: 150px;
-        height: 125px;
-    }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
     body::before {
         display: none;
     }
