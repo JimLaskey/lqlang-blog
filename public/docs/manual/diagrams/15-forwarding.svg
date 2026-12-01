@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="157" viewBox="0 0 112 157">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 68 102 C 68 122, 68 114, 68 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="68,32 61,46 75,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="68" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="78" width="71" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="68" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">addOne</text>
+  <circle cx="68" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="68" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="68,148 61,134 75,134" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="68" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

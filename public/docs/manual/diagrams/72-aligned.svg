@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="321" viewBox="0 0 598 321">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 115 98 C 115 118, 87 110, 87 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 87 154 C 87 183.04, 87.33 212.96, 87.33 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 143 210 C 143 230, 142.67 222, 142.67 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 115 266 C 115 286, 115 278, 115 298" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="179" y="32.50" width="410" height="37" fill="#FFFFFF" stroke="none"/>
+  <text x="183" y="49.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">A&#160;row&#160;aligned&#160;at&#160;the&#160;top&#160;(0),&#160;the&#160;centre&#160;(1)&#160;and&#160;the&#160;bottom&#160;(2),&#160;each</text>
+  <text x="183" y="62.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">on&#160;a&#160;grey&#160;background&#160;that&#160;shows&#160;the&#160;row's&#160;box.</text>
+    </g>
+    <g>
+  <rect x="75" y="32" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="75" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="77" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0</text>
+  <rect x="75" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="77" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1</text>
+  <rect x="75" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="77" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">2</text>
+  <circle cx="115" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="41" y="130" width="92" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="87" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">alignedRow</text>
+  <polygon points="81,130 93,127 93,133 81,133" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="81,151 93,151 93,157 81,154" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="113" y="186" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 113 210 L 173 210" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="143" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">24</text>
+  <circle cx="143" cy="210" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="242" width="166" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="115" y="258" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneHStack(rows, gap)</text>
+  <circle cx="87.33" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142.67" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="115" cy="266" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="115,312 108,298 122,298" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="115" cy="298" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

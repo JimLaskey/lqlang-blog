@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="321" viewBox="0 0 390 321">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 186 46 C 186 88.90, 185.67 133.10, 185.67 176" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 252 144 C 252 164, 222.33 156, 222.33 176" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 204 200 C 204 241.94, 81 190.06, 81 232" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 204 200 C 204 220, 205 212, 205 232" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 204 200 C 204 242.90, 330 189.10, 330 232" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 81 256 C 81 276, 81 268, 81 288" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 205 256 C 205 276, 205 268, 205 288" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 330 256 C 330 276, 330 268, 330 288" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="186,32 179,46 193,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="186" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="198" y="78" width="108" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="198" y="78" width="108" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="200" y="93.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;notes/todo.txt&quot;</text>
+  <rect x="198" y="100" width="108" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="200" y="115.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;notes&quot;</text>
+  <rect x="198" y="122" width="108" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="200" y="137.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;gone.txt&quot;</text>
+  <circle cx="252" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="149" y="176" width="110" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="204" y="192" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">pathJoin(dir, n)</text>
+  <circle cx="185.67" cy="176" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="216.33,176 228.33,173 228.33,179 216.33,179" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="198,197 210,197 210,203 198,200" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="44" y="232" width="74" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="81" y="248" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">exists(p)</text>
+  <polygon points="75,232 87,229 87,235 75,235" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="75,253 87,253 87,259 75,256" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="169.50" y="232" width="71" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="205" y="248" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">isFile(p)</text>
+  <polygon points="199,232 211,229 211,235 199,235" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="199,253 211,253 211,259 199,256" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="279" y="232" width="102" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="330" y="248" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">isDirectory(p)</text>
+  <polygon points="324,232 336,229 336,235 324,235" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="324,253 336,253 336,259 324,256" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="288" width="98" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="81" y="304" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(there)</text>
+  <circle cx="81" cy="288" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="162.50" y="288" width="85" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="205" y="304" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(file)</text>
+  <circle cx="205" cy="288" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="279.50" y="288" width="101" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="330" y="304" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(folder)</text>
+  <circle cx="330" cy="288" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

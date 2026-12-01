@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="233" viewBox="0 0 305 233">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 121 56 C 121 76, 121 68, 121 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 121 112 C 121 132, 84 124, 84 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 121 112 C 121 150.12, 232 105.88, 232 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 232 168 C 232 188, 232 180, 232 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="74.50" y="32" width="93" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 74.50 56 L 167.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="121" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;q=a b&amp;c/d&quot;</text>
+  <circle cx="121" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="59" y="88" width="124" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="121" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">urlEncode(query)</text>
+  <circle cx="121" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="121" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="144" width="104" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="84" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(coded)</text>
+  <circle cx="84" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="168" y="144" width="128" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="232" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">urlDecode(coded)</text>
+  <circle cx="232" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="232" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="184" y="200" width="96" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="232" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(back)</text>
+  <circle cx="232" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

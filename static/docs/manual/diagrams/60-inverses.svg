@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="529" height="345" viewBox="0 0 529 345">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 201 56 C 201 88.46, 108 55.54, 108 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 108 112 C 108 132, 108 124, 108 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 201 56 C 201 98.25, 294 101.75, 294 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 294 168 C 294 197.04, 294 226.96, 294 256" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 442 224 C 442 244, 442 236, 442 256" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 442 280 C 442 300, 442 292, 442 312" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="171" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 171 56 L 231 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="201" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0.5</text>
+  <circle cx="201" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="412" y="200" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 412 224 L 472 224" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="442" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">1.0</text>
+  <circle cx="442" cy="224" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="88" width="152" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="108" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">asin(half) * 180.0 / pi()</text>
+  <circle cx="108" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="108" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="70" y="144" width="76" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="108" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(a)</text>
+  <circle cx="108" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="216" y="144" width="156" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="294" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">acos(half) * 180.0 / pi()</text>
+  <circle cx="294" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="294" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="256" y="256" width="76" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="294" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(b)</text>
+  <circle cx="294" cy="256" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="364.50" y="256" width="155" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="442" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">atan(one) * 180.0 / pi()</text>
+  <circle cx="442" cy="256" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="442" cy="280" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="404.50" y="312" width="75" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="442" y="328" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(c)</text>
+  <circle cx="442" cy="312" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

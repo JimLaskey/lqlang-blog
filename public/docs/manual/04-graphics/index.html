@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Part IV: Graphics and Applications | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Programs with windows: opening one and keeping it on screen, drawing,
+taking input, the view layer that builds interfaces out of widgets, menus,
+vector output, and a tour of the example applications.  Parts I–III are
+assumed.  Every method is listed in the
+LQ-UI-REFERENCE.
+A windowed example&rsquo;s output is a picture.  The screenshots here are made
+from the fixture programs, the same way as the diagrams, so they show what
+the program draws today.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/04-graphics/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/04-graphics/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/04-graphics/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Part IV: Graphics and Applications">
+  <meta property="og:description" content="Programs with windows: opening one and keeping it on screen, drawing, taking input, the view layer that builds interfaces out of widgets, menus, vector output, and a tour of the example applications. Parts I–III are assumed. Every method is listed in the LQ-UI-REFERENCE.
+A windowed example’s output is a picture. The screenshots here are made from the fixture programs, the same way as the diagrams, so they show what the program draws today.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Part IV: Graphics and Applications">
+<meta name="twitter:description" content="Programs with windows: opening one and keeping it on screen, drawing,
+taking input, the view layer that builds interfaces out of widgets, menus,
+vector output, and a tour of the example applications.  Parts I–III are
+assumed.  Every method is listed in the
+LQ-UI-REFERENCE.
+A windowed example&rsquo;s output is a picture.  The screenshots here are made
+from the fixture programs, the same way as the diagrams, so they show what
+the program draws today.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Part IV: Graphics and Applications",
+      "item": "https://lqlang.org/docs/manual/04-graphics/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Part IV: Graphics and Applications",
+  "name": "Part IV: Graphics and Applications",
+  "description": "Programs with windows: opening one and keeping it on screen, drawing, taking input, the view layer that builds interfaces out of widgets, menus, vector output, and a tour of the example applications. Parts I–III are assumed. Every method is listed in the LQ-UI-REFERENCE.\nA windowed example\u0026rsquo;s output is a picture. The screenshots here are made from the fixture programs, the same way as the diagrams, so they show what the program draws today.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Programs with windows: opening one and keeping it on screen, drawing, taking input, the view layer that builds interfaces out of widgets, menus, vector output, and a tour of the example applications. Parts I–III are assumed. Every method is listed in the LQ-UI-REFERENCE.\nA windowed example’s output is a picture. The screenshots here are made from the fixture programs, the same way as the diagrams, so they show what the program draws today.\nContents of the manual\nPart IV is complete: Chapters 29–35.\n29. Windows and the Frame Loop A window and its view runReactiveApp(title, size) opens a window and keeps it on screen until it is closed. It is a header above a closure (Chapter 11): the closure is the window’s view, and it draws the window’s contents each time they need drawing. Here the view calls a method, drawScene, that does the drawing:\ncurrentWindow() answers the window being drawn, for the calls that need one; windowFill without a window fills the current one. Chapter 30 covers the drawing calls themselves.\nrunReactiveApp returns when its window closes — by the close button, or by a call to windowRequestClose(window) from the program — and the program carries on after it.\nWhen the view runs The view runs when the window needs a new picture: when it first opens, after input — a click, a key, the pointer moving — when it is resized, and when something asks for a frame. At all other times the program is waiting, and uses no processor time.\nA picture that changes by itself, such as an animation, asks for the next frame. requestFrame() asks for one straight away, so an animation runs at the display’s rate; windowTicks() gives the milliseconds since the program started, to position things by time:\nrequestFrameEvery(ms) asks for frames at a slower, steady pace — a clock needs one a second, not sixty — and stopFrameTimer() ends it. A timer (Chapter 26) also redraws the window each time it fires.\nThe frame loop: runApp runApp is the other loop. It runs its closure for every frame, whether or not anything changed, and threads a value from one frame to the next: the closure’s first input is the value the previous frame returned, starting from initialState, and its newState output is the value for the next frame. The other inputs are the window and the pointer’s position:\nBecause it draws sixty times a second forever, runApp keeps a processor busy even while the picture is still. Use runReactiveApp unless the program really does change every frame, or needs a value threaded through each frame in exactly this way; state in a reactive program lives in globals (Chapter 17) or cells (Chapter 32).\nMore than one window openReactiveWindow(title, size, view) opens another window from inside a running program, with its own view closure. One loop drives every window. Here the first window’s view opens the second on its first frame; a cell (Chapter 32) remembers that it already did:\nEach window’s view draws that window: currentWindow() answers the one being drawn, and input goes to the window it happened in. Closing a second window closes only that window; closing the first ends runReactiveApp. openWindowCount() says how many are open.\nFixtures: ManualWindow, ManualAnimation, ManualFrameLoop, ManualWindows.\n30. Drawing A view draws with calls that take the window, a shape and a paint. This chapter goes through them: shapes and outlines, paths, colour, transforms, text, images and recorded pictures, and the scene graph, which builds a picture out of parts that lay themselves out.\nShapes and paints The shapes are values — Rect, RoundRect, Circle, Ellipse, Line — made from Points and Sizes (Chapter 15), and each has a draw call: windowDrawRect, windowDrawRoundRect, windowDrawCircle, windowDrawEllipse, windowDrawLine. A Paint says how: fill(color) fills the shape, and stroke(color(c), width) draws its outline with a pen of that width:\nCoordinates are in points from the window’s top-left corner, with y growing downwards. A value written as a constructor, such as Rect(Point(30.0, 30.0), Size(110.0, 80.0)), reads as the shape it makes.\nPaths Any other outline is a path. The simplest way to give one is SVG path text — M moves, L draws a line, Q and C draw curves, Z closes the shape — and windowFillPath fills it while windowDrawPath draws along it:\npathNew and the path… methods build a path piece by piece instead — pathMoveTo, pathLineTo, pathQuadTo, pathCubicTo, pathClose — and can ask it for its bounds or whether it contains a point.\nColour A Color holds red, green and blue from 0 to 255, and alpha. The palette has names for common ones — RED, AMBER, TEAL, INK, MIDNIGHT and the rest. hsl(hue, saturation, lightness) makes a colour by hue, in degrees around the colour wheel, with saturation and lightness from 0 to 1; here one method draws a dot per hue, through an each input:\nA colour’s alpha runs from 0 (invisible) to 255 (solid), and a paint made from a translucent colour draws translucent: fill(Color(0, 0, 255, 128)) draws half-transparent blue. To make a whole group of drawing translucent at once, draw it inside a transparency layer: windowPushLayerAlpha(window, alpha) starts one and windowPop ends it:\nA layer is different from a translucent paint where shapes overlap: two translucent shapes show through each other, while a layer flattens what is drawn inside it first and makes the result translucent as one. Scene nodes made from a paint honour its alpha too, for their own drawing: a translucent sceneBackground leaves the node it holds opaque. For a whole scene subtree at once, sceneOpacity is the scene’s layer.\nwindowFillRectLinear fills a rectangle with a Gradient, which blends between two colours along a line:\nTransforms windowPushTranslate, windowPushRotate and windowPushScale move, turn or scale everything drawn until the matching windowPop. A rotation turns about a pivot, by an angle in radians:\nEvery push needs its pop, in the reverse order; a group (Chapter 11) keeps the three in order and together.\nText windowDrawText(window, position, text, size, paint) draws one line of text; the position is the text’s top-left corner. windowTextWidth(text, size) measures a line before drawing it, which is how to centre or right-align:\nFor more than one line, build a paragraph: paragraphBuild lays the text out once into lines that fit a width, and windowParagraphDraw draws it. A paragraph can then be asked its height, how many lines it has, and which character lies under a point — what a text editor needs:\nImages and pictures imageNew(path) loads an image file — PNG, JPEG and the other common formats — and windowDrawImageHS draws it scaled into a rectangle (windowDrawImageH draws it at its own size):\nA picture records drawing to replay later. Between pictureBegin and pictureEnd, draw calls are recorded instead of drawn; windowDrawPicture then draws the recording wherever it is wanted, as often as wanted:\nThe scene graph Drawing call by call means working out every coordinate. A scene is the other way: a tree of nodes that lay themselves out. sceneTextSized and sceneFilled make leaves; sceneHStack and sceneVStack lay children out in a row or a column with a spacing; scenePadded adds space around a node; sceneBackgroundRounded puts a rounded background behind it; and windowPaintScene draws the finished tree. The nodes stay until they are released, so a view, which builds its scene again every time it draws, ends with sceneReleaseAll (Chapter 72). The swatches here are made by an each input, one scene per colour:\nScene nodes can also be given frames, opacity, rotation, shadows and tap actions; the view layer (Chapter 32) is built on the same idea, with widgets that keep their own state.\nFixtures: ManualShapes, ManualColor, ManualText, ManualImages, ManualScene.\n31. Input and Events A view learns about input in two ways. It can ask, as it draws — where the pointer is, whether a key is down. Or it can register a region with a closure to run when something happens there: a click, the pointer entering or leaving, a drag, a key while the region has focus, a scroll. Registering is usually better: the handler runs once, when the event happens, and the view only has to say where the region is.\nRegions and handlers A view registers its regions as it draws them, every time it draws: windowHitTestRegister(x, y, w, h, handler) runs handler when the region is clicked. Every event handler is a closure (Chapter 12), and it can capture values from the view that registered it.\nwindowHoverTestRegister takes two closures, one for the pointer entering the region and one for it leaving:\nA handler runs between frames, and the window is redrawn after it, so the view shows what the handler changed. The changes here are kept in cells — small numbered pieces of state that outlive a single drawing (Chapter 32).\nTyping Text the user types arrives as text, not as keys: windowTextBuffer(window) answers what was typed since the last frame — letters with their case, accented characters, anything an input method produced. Collect it into a text buffer (Chapter 20) to keep it:\nAfter two clicks on the button, the pointer resting on the second box, and “hello” typed:\nFor individual keys — arrows, Escape, a letter as a command — keyHit(window, KEY_SPACE()) is true on the frame the key goes down, and windowKeyDown(window, key) while it is held. Keys are named KEY_A, KEY_LEFT, KEY_ESCAPE and so on; windowKeyMods(window) says which of Shift, Control, Option and Command are held. windowFocusRegister gives a region the keyboard focus, with a closure to run for each key while it has it.\nDragging windowDragTestRegister(x, y, w, h, start, move, end) takes three closures: one when a drag begins in the region, one each time the pointer moves while it continues, and one when it ends. Where the pointer is, each closure asks with windowMouseX and windowMouseY. Here the box’s position lives in cells 1 and 2; grab remembers where in the box the drag began, and follow moves the box so that point stays under the pointer:\nnoClosure() fills a handler slot that has nothing to do.\nScrolling windowScrollTestRegister(x, y, w, h, onScroll) runs its closure when the wheel or trackpad scrolls over the region; windowScrollDelta(window) says by how much.\nShortcuts, the clipboard, dialogs and dropped files Shortcuts. windowBindShortcut(key, modifiers, action) binds a key combination to a number, and windowPollShortcut() answers the next one pressed, or 0. Menus (Chapter 33) bind their own. The clipboard. windowClipboardSet(text) puts text on the clipboard, and windowClipboardGet() reads it. File dialogs. windowOpenFileDialog(window, path) and windowSaveFileDialog(window, path) show the system’s dialog and return at once. The view then checks windowDialogStatus() each frame — 1 while the dialog is open, 2 once the user has chosen or cancelled — and reads the chosen path with windowDialogResult(), which is empty after a cancel. Dropped files. When files are dragged onto the window, windowDroppedFileCount() says how many and windowDroppedFile() answers each path in turn. Fixtures: ManualInput, ManualDrag.\n32. The View Layer Chapters 30 and 31 drew and handled input call by call. The view layer does both from a description: a view is a value that says what to show, and paintView(view, window, bounds) lays it out in the bounds, draws it, and registers its handlers. Views are built from constructors (Chapter 15) and combined like any other values.\nViews are values The leaves are TextV(text, size, paint) and RectV(paint). The containers take other views: VList(spacing, children) and HList arrange an array of views in a column or a row, VStack, HStack and ZStack arrange two, Padded(child, insets) adds space around one and Background(child, paint) fills behind it. Tappable(child, action), Hoverable and Draggable wrap a view with the handlers of Chapter 31, and ButtonRaw(label, action) is a ready-made button.\nThe widgets are views too. Here a view method builds a heading, a TextField, a SelectList, a Palette and a status line, and stacks them in a VList:\nState by key A widget does not hold its state; it names where the state lives, with a key — a number the program chooses. A TextField keeps its text in the text buffer with its key (Chapter 20); a SelectList and a Palette keep the chosen index in the cell with theirs. A cell is a single i64 kept by number: cellGet(key) reads it (0 until written) and cellSet(key, value) writes it. So anything that knows the key can read the widget’s state, and the view is rebuilt from scratch every time without losing it:\nAfter clicking the field and typing “Ada”, choosing “Both” and picking “green”:\nWidgets that take a closure run it when their state changes — onSubmit for Return in a text field, onPick after a list or palette selection — so a program can react to a choice without checking on every frame.\nThe other widgets Widget What it is Its state TextEditor(key, size) multi-line text with a cursor and selection the text buffer key Tabs(titles, children, key) a tab bar over switching content the cell key: the open tab Table(headers, cells, rowH, sel, scroll, onPick) rows and columns, one row selectable the cells sel and scroll Form(labels, baseKey, …) labelled text fields text buffers baseKey, baseKey + 1, … HSplit(left, right, key, initW, onResize) two panes and a draggable divider the cell key: the left width CommandLine(key, histKey, size, onRun) an input line with history; Return runs onRun the text buffer key; the history under histKey Layout VList and HList divide their bounds among their children equally — a VList of five children gives each a fifth of its height, which is why the text field above is tall. VFit and HFit take the same arguments and give each child its natural size instead: measure(view) of it, the height in a VFit and the width in an HFit. The children stack from the top (or the left), spacing apart, and what they do not use is left empty. Every view can be measured — text by its size, padding by what it adds, a stack or list by its children — so a fitted container can hold anything a list can, including another container.\nIdentity and motion Keyed(key, child) gives a view an identity, like a record’s id. When a keyed view’s bounds change from one frame to the next — a card moved to another column, a row sorted to a new place — it slides from its old position to its new one instead of jumping, and its handlers follow it. The key must belong to the thing shown, never to its position in a list. KanbanApp (Chapter 35) draws every card inside a Keyed.\nAccessibility windowSetA11yRole, windowSetA11yLabel and windowSetA11yValue set the description a window keeps for assistive technology such as a screen reader, and windowAnnounceA11y queues a spoken announcement. Today the runtime only stores them — it does not yet pass them to the operating system, so no screen reader hears them (Chapter 73).\nFixture: ManualViews.\n33. Menus and Application Chrome Menus A menu is a title and a list of items. MenuItem(label, key, modifiers, action) describes one item: its text, its keyboard equivalent — a key such as KEY_R and modifiers such as CMD, SHIFT, OPT and CTRL, added together for more than one — and the closure to run when it is chosen. applyMenu(title, items) adds the menu:\nChoosing an item — from the menu bar, or with its key equivalent — runs its action. The action is an ordinary closure value, so it can also be called directly; here the program installs the menu, counts its entries, and runs the first item’s action by hand to show what choosing it does:\n2 1 windowMenuClear() starts the menus over, windowMenuAddSeparator(title) adds a dividing line, and a fifth argument to MenuItem — a closure answering a boolean — says whether the item is enabled; the menu asks it each time it is shown and each time the key equivalent is pressed. windowMenuApply() puts the menus built so far into the menu bar, so call it once the window is open — from the view is fine, since applying a menu that has not changed costs nothing. On macOS the menus appear in the menu bar at the top of the screen. Linux and Windows show no menu bar, but each item’s key works there all the same, with Ctrl where the Mac has ⌘: CMD is whichever key the system makes its shortcuts with (Chapter 74).\nThe window itself windowSetTitle, windowSetSize and windowSetPosition change the window; windowMinimize, windowMaximize, windowRestore and windowRaise change its state; and windowGetTitle, windowWidth, windowHeight, windowGetX and windowGetY read it back. A view reads the window’s size on each frame, so a picture laid out from windowWidth(window) follows the window when the user resizes it.\nFixture: ManualMenus.\n34. Vector Output: SVG and PDF Drawing an SVG document svgNew(path) reads an SVG file and svgParse(text) reads SVG text; both answer an Svg, and svgValid says whether it parsed. windowDrawSvg(window, svg, x, y, w, h) draws the document fitted into that rectangle, its text shaped with the window’s own fonts, and svgRelease frees it. svgWidth and svgHeight answer its own size.\nA paint method is also an exporter Between svgRecordBegin(window, path, w, h) and svgRecordEnd(window), every draw call on the window writes an SVG element to the file instead of painting. So the method that paints a picture also exports it: call it once while recording, and the file holds the same picture.\nHere scene paints two shapes. On the first frame, record runs it while recording to a file; on every frame, frame paints the scene on the left and draws the recorded file on the right:\nThe file it writes:\n\u003c?xml version=\"1.0\" encoding=\"utf-8\" ?\u003e PDF pdfRecordBegin(window, path, w, h), pdfRecordPage(window) and pdfRecordEnd(window) do the same for PDF: between begin and end, drawing goes onto pages of w by h points, and pdfRecordPage ends one page and starts the next. A program’s print command is its paint method run while recording — the Editor’s Print to PDF works this way.\nFixture: ManualVector.\n35. A Tour of the Example Applications Five complete programs in tests/projects/ show the pieces of this part working together. Each runs with lqc run tests/projects/, and each has a gate in the test suite that replays a session and checks what it did. They are worth reading in the IDE for how their spaces and methods are divided, as much as for what they do.\nCheckersApp Checkers against the computer. The board is held as bitboards — one i64 per side, and one for the kings, each bit a square — so a move is a few bit operations (Chapter 22). The computer’s move comes from a search that looks several moves ahead; the status bar’s button picks how far. The rules live in four spaces — Board, Moves, Rules, Search — shared by symbolic link with CheckersEngine, a headless program that checks the rules on hand-built positions as text. Splitting the engine from the window this way is what makes the rules testable.\nSketchApp A vector drawing: add rectangles and circles, select, drag, resize, delete, undo, save and load as JSON, export to SVG. The document is an immutable array of shapes, and every edit returns a new array (Chapter 21), so the undo history is simply the old arrays. A shape is a Box | Disc (Chapter 8’s unions): how big it is, whether a press is inside it, how it resizes and how it paints are each an overload per member, so a circle stays round because its own resized says so. Its toolbar is the view layer — a Palette for the tool and buttons whose actions are closures (Chapter 32). The SVG button is Chapter 34’s recording in use.\nKanbanApp Cards in three columns. Every card is drawn inside a Keyed whose key is the card’s id, so moving a card makes it slide to its new place (Chapter 32). One array holds the whole board: each card records its column, and its position in the array is its position in the column. Each edit is a value — an AddCard, MoveCard, NudgeCard or RemoveCard — and one commit takes the union of the four, applying and reporting it by the overloads for the one it holds. The Board space is shared with KanbanBoard, a headless twin that checks the rules as text, by folding a list of edits over a board.\nSvgEditor An SVG file on screen, edited in place — select, move, resize, add, recolour, reorder, undo, save. It reads SVG itself, including every path command, and converts arcs and curves for drawing. What makes it an editor is its save: an element nobody touched is written back exactly as it was read, so saving changes only the lines that were edited.\nEditor A text editor built on a text buffer (Chapter 20): typing, selection, undo, find and replace, menus with key equivalents (Chapter 33), open and save dialogs (Chapter 31), and Print to PDF — its paint method run while recording (Chapter 34). It uses runApp (Chapter 29), threading the buffer’s key from frame to frame.\nThe screenshots above were made by running each program with a short input script, as this part’s other pictures were.\n",
+  "wordCount" : "3557",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/04-graphics/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Part IV: Graphics and Applications
+    </h1>
+  </header> 
+  <div class="post-content"><p>Programs with windows: opening one and keeping it on screen, drawing,
+taking input, the view layer that builds interfaces out of widgets, menus,
+vector output, and a tour of the example applications.  Parts I–III are
+assumed.  Every method is listed in the
+<a href="/docs/ui/lq-ui-reference/">LQ-UI-REFERENCE</a>.</p>
+<p>A windowed example&rsquo;s output is a picture.  The screenshots here are made
+from the fixture programs, the same way as the diagrams, so they show what
+the program draws today.</p>
+<p><a href="/docs/manual/">Contents of the manual</a></p>
+<p><em>Part IV is complete: Chapters 29–35.</em></p>
+<hr>
+<h2 id="29-windows-and-the-frame-loop">29. Windows and the Frame Loop<a hidden class="anchor" aria-hidden="true" href="#29-windows-and-the-frame-loop">#</a></h2>
+<h3 id="a-window-and-its-view">A window and its view<a hidden class="anchor" aria-hidden="true" href="#a-window-and-its-view">#</a></h3>
+<p><code>runReactiveApp(title, size)</code> opens a window and keeps it on screen until
+it is closed.  It is a header above a closure (Chapter 11): the closure is
+the window&rsquo;s <strong>view</strong>, and it draws the window&rsquo;s contents each time they
+need drawing.  Here the view calls a method, <code>drawScene</code>, that does the
+drawing:</p>
+<p><img src="/docs/manual/diagrams/29-main.svg" alt="runReactiveApp with a title and a Size, above a closure that calls drawScene" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/29-drawScene.svg" alt="drawScene: fill the window with MIDNIGHT, then draw an AMBER circle" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/29-window.png" alt="The window: a dark background with an orange circle" loading="lazy">
+</p>
+<p><code>currentWindow()</code> answers the window being drawn, for the calls that need
+one; <code>windowFill</code> without a window fills the current one.  Chapter 30
+covers the drawing calls themselves.</p>
+<p><code>runReactiveApp</code> returns when its window closes — by the close button, or
+by a call to <code>windowRequestClose(window)</code> from the program — and the
+program carries on after it.</p>
+<h3 id="when-the-view-runs">When the view runs<a hidden class="anchor" aria-hidden="true" href="#when-the-view-runs">#</a></h3>
+<p>The view runs when the window needs a new picture: when it first opens,
+after input — a click, a key, the pointer moving — when it is resized, and
+when something asks for a frame.  At all other times the program is
+waiting, and uses no processor time.</p>
+<p>A picture that changes by itself, such as an animation, asks for the next
+frame.  <code>requestFrame()</code> asks for one straight away, so an animation runs
+at the display&rsquo;s rate; <code>windowTicks()</code> gives the milliseconds since the
+program started, to position things by time:</p>
+<p><img src="/docs/manual/diagrams/29-swing.svg" alt="swing: a TEAL circle whose x follows sin of windowTicks; requestFrame at the end" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/29-animation.png" alt="One frame of the animation: a teal ball on a dark background" loading="lazy">
+</p>
+<p><code>requestFrameEvery(ms)</code> asks for frames at a slower, steady pace — a clock
+needs one a second, not sixty — and <code>stopFrameTimer()</code> ends it.  A timer
+(Chapter 26) also redraws the window each time it fires.</p>
+<h3 id="the-frame-loop-runapp">The frame loop: <code>runApp</code><a hidden class="anchor" aria-hidden="true" href="#the-frame-loop-runapp">#</a></h3>
+<p><code>runApp</code> is the other loop.  It runs its closure for <strong>every</strong> frame,
+whether or not anything changed, and threads a value from one frame to the
+next: the closure&rsquo;s first input is the value the previous frame returned,
+starting from <code>initialState</code>, and its <code>newState</code> output is the value for
+the next frame.  The other inputs are the window and the pointer&rsquo;s
+position:</p>
+<p><img src="/docs/manual/diagrams/29-frameloop.svg" alt="runApp with a title, a width, a height and 0; its closure calls bar and returns frames &#43; 1" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/29-bar.svg" alt="bar: an AMBER rectangle 20 pixels wide plus ten for each frame so far" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/29-frameloop.png" alt="Frame 30: an orange bar 320 pixels wide" loading="lazy">
+</p>
+<p>Because it draws sixty times a second forever, <code>runApp</code> keeps a processor
+busy even while the picture is still.  Use <code>runReactiveApp</code> unless the
+program really does change every frame, or needs a value threaded through
+each frame in exactly this way; state in a reactive program lives in
+globals (Chapter 17) or cells (Chapter 32).</p>
+<h3 id="more-than-one-window">More than one window<a hidden class="anchor" aria-hidden="true" href="#more-than-one-window">#</a></h3>
+<p><code>openReactiveWindow(title, size, view)</code> opens another window from inside a
+running program, with its own view closure.  One loop drives every window.
+Here the first window&rsquo;s view opens the second on its first frame; a
+<strong>cell</strong> (Chapter 32) remembers that it already did:</p>
+<p><img src="/docs/manual/diagrams/29-firstView.svg" alt="firstView: cellGet 1 == 0 guards a call to openSecond; then paintAll" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/29-openSecond.svg" alt="openSecond: cellSet 1 to 1, then openReactiveWindow &ldquo;Second&rdquo; with the view secondView" loading="lazy">
+</p>
+<p>Each window&rsquo;s view draws that window: <code>currentWindow()</code> answers the one
+being drawn, and input goes to the window it happened in.  Closing a
+second window closes only that window; closing the first ends
+<code>runReactiveApp</code>.  <code>openWindowCount()</code> says how many are open.</p>
+<p>Fixtures: <code>ManualWindow</code>, <code>ManualAnimation</code>, <code>ManualFrameLoop</code>,
+<code>ManualWindows</code>.</p>
+<h2 id="30-drawing">30. Drawing<a hidden class="anchor" aria-hidden="true" href="#30-drawing">#</a></h2>
+<p>A view draws with calls that take the window, a shape and a <strong>paint</strong>.
+This chapter goes through them: shapes and outlines, paths, colour,
+transforms, text, images and recorded pictures, and the scene graph, which
+builds a picture out of parts that lay themselves out.</p>
+<h3 id="shapes-and-paints">Shapes and paints<a hidden class="anchor" aria-hidden="true" href="#shapes-and-paints">#</a></h3>
+<p>The shapes are values — <code>Rect</code>, <code>RoundRect</code>, <code>Circle</code>, <code>Ellipse</code>, <code>Line</code>
+— made from <code>Point</code>s and <code>Size</code>s (Chapter 15), and each has a draw call:
+<code>windowDrawRect</code>, <code>windowDrawRoundRect</code>, <code>windowDrawCircle</code>,
+<code>windowDrawEllipse</code>, <code>windowDrawLine</code>.  A <code>Paint</code> says how: <code>fill(color)</code>
+fills the shape, and <code>stroke(color(c), width)</code> draws its outline with a
+pen of that width:</p>
+<p><img src="/docs/manual/diagrams/30-filled.svg" alt="filled: a Rect, a RoundRect, a circle and an Ellipse, each with its own fill" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/30-outlined.svg" alt="outlined: the same shapes and a Line, all drawn with one 3-pixel INK stroke" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/30-shapes.png" alt="Top row filled in red, amber, green and blue; second row outlined in black; a violet star and a teal wave below" loading="lazy">
+</p>
+<p>Coordinates are in points from the window&rsquo;s top-left corner, with <em>y</em>
+growing downwards.  A value written as a constructor, such as
+<code>Rect(Point(30.0, 30.0), Size(110.0, 80.0))</code>, reads as the shape it
+makes.</p>
+<h3 id="paths">Paths<a hidden class="anchor" aria-hidden="true" href="#paths">#</a></h3>
+<p>Any other outline is a <strong>path</strong>.  The simplest way to give one is SVG
+path text — <code>M</code> moves, <code>L</code> draws a line, <code>Q</code> and <code>C</code> draw curves, <code>Z</code>
+closes the shape — and <code>windowFillPath</code> fills it while <code>windowDrawPath</code>
+draws along it:</p>
+<p><img src="/docs/manual/diagrams/30-paths.svg" alt="paths: a star as SVG path text filled VIOLET; a wave of Q and T curves stroked TEAL" loading="lazy">
+</p>
+<p><code>pathNew</code> and the <code>path…</code> methods build a path piece by piece instead —
+<code>pathMoveTo</code>, <code>pathLineTo</code>, <code>pathQuadTo</code>, <code>pathCubicTo</code>, <code>pathClose</code> — and
+can ask it for its bounds or whether it contains a point.</p>
+<h3 id="colour">Colour<a hidden class="anchor" aria-hidden="true" href="#colour">#</a></h3>
+<p>A <code>Color</code> holds red, green and blue from 0 to 255, and alpha.  The
+palette has names for common ones — <code>RED</code>, <code>AMBER</code>, <code>TEAL</code>, <code>INK</code>,
+<code>MIDNIGHT</code> and the rest.  <code>hsl(hue, saturation, lightness)</code> makes a colour
+by hue, in degrees around the colour wheel, with saturation and lightness
+from 0 to 1; here one method draws a dot per hue, through an each input:</p>
+<p><img src="/docs/manual/diagrams/30-colours.svg" alt="colours: hueDot called with each hue and each x from two tables; then overlap, ramp and turned" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/30-hueDot.svg" alt="hueDot: hsl of the hue, filled, drawn at x" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/30-colour.png" alt="Eight dots around the colour wheel; a red circle half under a translucent blue one; an amber-to-violet band; a teal card turned by a small angle" loading="lazy">
+</p>
+<p>A colour&rsquo;s alpha runs from 0 (invisible) to 255 (solid), and a paint
+made from a translucent colour draws translucent: <code>fill(Color(0, 0, 255, 128))</code> draws half-transparent blue.  To make a whole group of drawing
+translucent at once, draw it inside a <strong>transparency layer</strong>:
+<code>windowPushLayerAlpha(window, alpha)</code> starts one and <code>windowPop</code> ends it:</p>
+<p><img src="/docs/manual/diagrams/30-overlap.svg" alt="overlap: a red circle, then a blue circle drawn inside a layer of alpha 128" loading="lazy">
+</p>
+<p>A layer is different from a translucent paint where shapes overlap: two
+translucent shapes show through each other, while a layer flattens what
+is drawn inside it first and makes the result translucent as one.  Scene
+nodes made from a paint honour its alpha too, for their own drawing: a
+translucent <code>sceneBackground</code> leaves the node it holds opaque.  For a whole
+scene subtree at once, <code>sceneOpacity</code> is the scene&rsquo;s layer.</p>
+<p><code>windowFillRectLinear</code> fills a rectangle with a <code>Gradient</code>, which blends
+between two colours along a line:</p>
+<p><img src="/docs/manual/diagrams/30-ramp.svg" alt="ramp: a Rect filled with a Gradient from AMBER to VIOLET" loading="lazy">
+</p>
+<h3 id="transforms">Transforms<a hidden class="anchor" aria-hidden="true" href="#transforms">#</a></h3>
+<p><code>windowPushTranslate</code>, <code>windowPushRotate</code> and <code>windowPushScale</code> move,
+turn or scale everything drawn until the matching <code>windowPop</code>.  A rotation
+turns about a pivot, by an angle in radians:</p>
+<p><img src="/docs/manual/diagrams/30-turned.svg" alt="turned: windowPushRotate about a point by pi/8; a TEAL Rect; windowPop" loading="lazy">
+</p>
+<p>Every push needs its pop, in the reverse order; a group (Chapter 11) keeps
+the three in order and together.</p>
+<h3 id="text">Text<a hidden class="anchor" aria-hidden="true" href="#text">#</a></h3>
+<p><code>windowDrawText(window, position, text, size, paint)</code> draws one line of
+text; the position is the text&rsquo;s top-left corner.
+<code>windowTextWidth(text, size)</code> measures a line before drawing it, which is
+how to centre or right-align:</p>
+<p><img src="/docs/manual/diagrams/30-heading.svg" alt="heading: windowDrawText of &ldquo;Setting type&rdquo; at 40 points in INK" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/30-centred.svg" alt="centred: windowTextWidth of the text; x is (600 minus the width) / 2; windowDrawText at x" loading="lazy">
+</p>
+<p>For more than one line, build a <strong>paragraph</strong>: <code>paragraphBuild</code> lays the
+text out once into lines that fit a width, and <code>windowParagraphDraw</code> draws
+it.  A paragraph can then be asked its height, how many lines it has, and
+which character lies under a point — what a text editor needs:</p>
+<p><img src="/docs/manual/diagrams/30-wrapped.svg" alt="wrapped: paragraphBuild with the text, a family, a size, a colour, an alignment and a width of 540; windowParagraphDraw" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/30-text.png" alt="A 40-point heading, a centred violet line, and a paragraph wrapped over three lines" loading="lazy">
+</p>
+<h3 id="images-and-pictures">Images and pictures<a hidden class="anchor" aria-hidden="true" href="#images-and-pictures">#</a></h3>
+<p><code>imageNew(path)</code> loads an image file — PNG, JPEG and the other common
+formats — and <code>windowDrawImageHS</code> draws it scaled into a rectangle
+(<code>windowDrawImageH</code> draws it at its own size):</p>
+<p><img src="/docs/manual/diagrams/30-photo.svg" alt="photo: imageNew &ldquo;picture.png&rdquo;, drawn at 20, 30 scaled to 300 by 190" loading="lazy">
+</p>
+<p>A <strong>picture</strong> records drawing to replay later.  Between <code>pictureBegin</code>
+and <code>pictureEnd</code>, draw calls are recorded instead of drawn;
+<code>windowDrawPicture</code> then draws the recording wherever it is wanted, as
+often as wanted:</p>
+<p><img src="/docs/manual/diagrams/30-stamp.svg" alt="stamp: pictureBegin 100 by 100; tile; pictureEnd; the picture drawn at two points" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/30-images.png" alt="The shapes screenshot scaled down on the left; an amber tile with a black dot, stamped twice on the right" loading="lazy">
+</p>
+<h3 id="the-scene-graph">The scene graph<a hidden class="anchor" aria-hidden="true" href="#the-scene-graph">#</a></h3>
+<p>Drawing call by call means working out every coordinate.  A <strong>scene</strong> is
+the other way: a tree of nodes that lay themselves out.  <code>sceneTextSized</code>
+and <code>sceneFilled</code> make leaves; <code>sceneHStack</code> and <code>sceneVStack</code> lay
+children out in a row or a column with a spacing; <code>scenePadded</code> adds space
+around a node; <code>sceneBackgroundRounded</code> puts a rounded background behind
+it; and <code>windowPaintScene</code> draws the finished tree.  The nodes stay until
+they are released, so a view, which builds its scene again every time it
+draws, ends with <code>sceneReleaseAll</code> (Chapter 72).  The swatches here are
+made by an each input, one scene per colour:</p>
+<p><img src="/docs/manual/diagrams/30-card.svg" alt="card: a heading, a row of swatches in an HStack, both in a VStack, padded, on a rounded background, padded again" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/30-swatch.svg" alt="swatch: a 60 by 60 sceneFilled in the colour given" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/30-scene.png" alt="A rounded card with the heading &ldquo;A card of scene nodes&rdquo; above six coloured squares" loading="lazy">
+</p>
+<p>Scene nodes can also be given frames, opacity, rotation, shadows and tap
+actions; the view layer (Chapter 32) is built on the same idea, with
+widgets that keep their own state.</p>
+<p>Fixtures: <code>ManualShapes</code>, <code>ManualColor</code>, <code>ManualText</code>, <code>ManualImages</code>,
+<code>ManualScene</code>.</p>
+<h2 id="31-input-and-events">31. Input and Events<a hidden class="anchor" aria-hidden="true" href="#31-input-and-events">#</a></h2>
+<p>A view learns about input in two ways.  It can <strong>ask</strong>, as it draws —
+where the pointer is, whether a key is down.  Or it can <strong>register a
+region</strong> with a closure to run when something happens there: a click, the
+pointer entering or leaving, a drag, a key while the region has focus, a
+scroll.  Registering is usually better: the handler runs once, when the
+event happens, and the view only has to say where the region is.</p>
+<h3 id="regions-and-handlers">Regions and handlers<a hidden class="anchor" aria-hidden="true" href="#regions-and-handlers">#</a></h3>
+<p>A view registers its regions as it draws them, every time it draws:
+<code>windowHitTestRegister(x, y, w, h, handler)</code> runs <code>handler</code> when the
+region is clicked.  Every event handler is a closure (Chapter 12), and it
+can capture values from the view that registered it.</p>
+<p><img src="/docs/manual/diagrams/31-clicking.svg" alt="clicking: a click region with the handler {bump()}, a TEAL rectangle drawn over it, and a label showing cellGet(1)" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/31-bump.svg" alt="bump: cellGet(1) &#43; 1, stored with cellSet" loading="lazy">
+</p>
+<p><code>windowHoverTestRegister</code> takes two closures, one for the pointer
+entering the region and one for it leaving:</p>
+<p><img src="/docs/manual/diagrams/31-hovering.svg" alt="hovering: a hover region whose enter sets cell 2 to 1 and whose leave sets it to 0; the rectangle is AMBER while cell 2 is 1, GRAY otherwise" loading="lazy">
+</p>
+<p>A handler runs between frames, and the window is redrawn after it, so the
+view shows what the handler changed.  The changes here are kept in
+<strong>cells</strong> — small numbered pieces of state that outlive a single drawing
+(Chapter 32).</p>
+<h3 id="typing">Typing<a hidden class="anchor" aria-hidden="true" href="#typing">#</a></h3>
+<p>Text the user types arrives as text, not as keys: <code>windowTextBuffer(window)</code>
+answers what was typed since the last frame — letters with their case,
+accented characters, anything an input method produced.  Collect it into
+a text buffer (Chapter 20) to keep it:</p>
+<p><img src="/docs/manual/diagrams/31-typing.svg" alt="typing: textBufEnsure 3; insert windowTextBuffer into it; draw its value" loading="lazy">
+</p>
+<p>After two clicks on the button, the pointer resting on the second box,
+and &ldquo;hello&rdquo; typed:</p>
+<p><img src="/docs/manual/shots/31-input.png" alt="The teal button reads &ldquo;clicked 2 times&rdquo;, the hover box is amber, and &ldquo;typed: hello&rdquo; below" loading="lazy">
+</p>
+<p>For individual keys — arrows, Escape, a letter as a command —
+<code>keyHit(window, KEY_SPACE())</code> is true on the frame the key goes down, and
+<code>windowKeyDown(window, key)</code> while it is held.  Keys are named <code>KEY_A</code>,
+<code>KEY_LEFT</code>, <code>KEY_ESCAPE</code> and so on; <code>windowKeyMods(window)</code> says which of
+Shift, Control, Option and Command are held.  <code>windowFocusRegister</code>
+gives a region the keyboard focus, with a closure to run for each key
+while it has it.</p>
+<h3 id="dragging">Dragging<a hidden class="anchor" aria-hidden="true" href="#dragging">#</a></h3>
+<p><code>windowDragTestRegister(x, y, w, h, start, move, end)</code> takes three
+closures: one when a drag begins in the region, one each time the pointer
+moves while it continues, and one when it ends.  Where the pointer is,
+each closure asks with <code>windowMouseX</code> and <code>windowMouseY</code>.  Here the box&rsquo;s
+position lives in cells 1 and 2; <code>grab</code> remembers where in the box the
+drag began, and <code>follow</code> moves the box so that point stays under the
+pointer:</p>
+<p><img src="/docs/manual/diagrams/31-board.svg" alt="board: the box&rsquo;s x and y from cells 1 and 2; a drag region with {grab()}, {follow()} and noClosure(); the box drawn there" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/31-grab.svg" alt="grab: the pointer minus the box&rsquo;s position, stored in cells 3 and 4" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/31-follow.svg" alt="follow: the pointer minus the grab offset, stored as the box&rsquo;s new position" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/31-drag.png" alt="The violet box after being dragged from the top-left corner" loading="lazy">
+</p>
+<p><code>noClosure()</code> fills a handler slot that has nothing to do.</p>
+<h3 id="scrolling">Scrolling<a hidden class="anchor" aria-hidden="true" href="#scrolling">#</a></h3>
+<p><code>windowScrollTestRegister(x, y, w, h, onScroll)</code> runs its closure when the
+wheel or trackpad scrolls over the region; <code>windowScrollDelta(window)</code>
+says by how much.</p>
+<h3 id="shortcuts-the-clipboard-dialogs-and-dropped-files">Shortcuts, the clipboard, dialogs and dropped files<a hidden class="anchor" aria-hidden="true" href="#shortcuts-the-clipboard-dialogs-and-dropped-files">#</a></h3>
+<ul>
+<li><strong>Shortcuts.</strong> <code>windowBindShortcut(key, modifiers, action)</code> binds a key
+combination to a number, and <code>windowPollShortcut()</code> answers the next
+one pressed, or 0.  Menus (Chapter 33) bind their own.</li>
+<li><strong>The clipboard.</strong> <code>windowClipboardSet(text)</code> puts text on the
+clipboard, and <code>windowClipboardGet()</code> reads it.</li>
+<li><strong>File dialogs.</strong> <code>windowOpenFileDialog(window, path)</code> and
+<code>windowSaveFileDialog(window, path)</code> show the system&rsquo;s dialog and return
+at once.  The view then checks <code>windowDialogStatus()</code> each frame — 1
+while the dialog is open, 2 once the user has chosen or cancelled — and
+reads the chosen path with <code>windowDialogResult()</code>, which is empty after
+a cancel.</li>
+<li><strong>Dropped files.</strong> When files are dragged onto the window,
+<code>windowDroppedFileCount()</code> says how many and <code>windowDroppedFile()</code>
+answers each path in turn.</li>
+</ul>
+<p>Fixtures: <code>ManualInput</code>, <code>ManualDrag</code>.</p>
+<h2 id="32-the-view-layer">32. The View Layer<a hidden class="anchor" aria-hidden="true" href="#32-the-view-layer">#</a></h2>
+<p>Chapters 30 and 31 drew and handled input call by call.  The view layer
+does both from a description: a <strong>view</strong> is a value that says what to
+show, and <code>paintView(view, window, bounds)</code> lays it out in the bounds,
+draws it, and registers its handlers.  Views are built from constructors
+(Chapter 15) and combined like any other values.</p>
+<h3 id="views-are-values">Views are values<a hidden class="anchor" aria-hidden="true" href="#views-are-values">#</a></h3>
+<p>The leaves are <code>TextV(text, size, paint)</code> and <code>RectV(paint)</code>.  The
+containers take other views: <code>VList(spacing, children)</code> and <code>HList</code>
+arrange an array of views in a column or a row, <code>VStack</code>, <code>HStack</code> and
+<code>ZStack</code> arrange two, <code>Padded(child, insets)</code> adds space around one and
+<code>Background(child, paint)</code> fills behind it.  <code>Tappable(child, action)</code>,
+<code>Hoverable</code> and <code>Draggable</code> wrap a view with the handlers of Chapter 31,
+and <code>ButtonRaw(label, action)</code> is a ready-made button.</p>
+<p>The widgets are views too.  Here a view method builds a heading, a
+<code>TextField</code>, a <code>SelectList</code>, a <code>Palette</code> and a status line, and stacks them
+in a <code>VList</code>:</p>
+<p><img src="/docs/manual/diagrams/32-form.svg" alt="form: a TextV heading, TextField on key 1, SelectList of three colours on key 2, Palette of three modes on key 3, the summary line; all in a VList" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/32-screen.svg" alt="screen: the form, padded by 20 on each side, painted into the whole window" loading="lazy">
+</p>
+<h3 id="state-by-key">State by key<a hidden class="anchor" aria-hidden="true" href="#state-by-key">#</a></h3>
+<p>A widget does not hold its state; it names where the state lives, with a
+<strong>key</strong> — a number the program chooses.  A <code>TextField</code> keeps its text in
+the text buffer with its key (Chapter 20); a <code>SelectList</code> and a <code>Palette</code>
+keep the chosen index in the <strong>cell</strong> with theirs.  A cell is a single
+<code>i64</code> kept by number: <code>cellGet(key)</code> reads it (0 until written) and
+<code>cellSet(key, value)</code> writes it.  So anything that knows the key can read
+the widget&rsquo;s state, and the view is rebuilt from scratch every time
+without losing it:</p>
+<p><img src="/docs/manual/diagrams/32-summary.svg" alt="summary: the colour at cellGet(2), the text of text buffer 1, joined into a line" loading="lazy">
+</p>
+<p>After clicking the field and typing &ldquo;Ada&rdquo;, choosing &ldquo;Both&rdquo; and picking
+&ldquo;green&rdquo;:</p>
+<p><img src="/docs/manual/shots/32-views.png" alt="A heading, a field reading &ldquo;Ada&rdquo;, a list with &ldquo;green&rdquo; selected, a palette with &ldquo;Both&rdquo; active, and &ldquo;Ada picked green&rdquo;" loading="lazy">
+</p>
+<p>Widgets that take a closure run it when their state changes —
+<code>onSubmit</code> for Return in a text field, <code>onPick</code> after a list or palette
+selection — so a program can react to a choice without checking on every
+frame.</p>
+<h3 id="the-other-widgets">The other widgets<a hidden class="anchor" aria-hidden="true" href="#the-other-widgets">#</a></h3>
+<table>
+  <thead>
+      <tr>
+          <th>Widget</th>
+          <th>What it is</th>
+          <th>Its state</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>TextEditor(key, size)</code></td>
+          <td>multi-line text with a cursor and selection</td>
+          <td>the text buffer <code>key</code></td>
+      </tr>
+      <tr>
+          <td><code>Tabs(titles, children, key)</code></td>
+          <td>a tab bar over switching content</td>
+          <td>the cell <code>key</code>: the open tab</td>
+      </tr>
+      <tr>
+          <td><code>Table(headers, cells, rowH, sel, scroll, onPick)</code></td>
+          <td>rows and columns, one row selectable</td>
+          <td>the cells <code>sel</code> and <code>scroll</code></td>
+      </tr>
+      <tr>
+          <td><code>Form(labels, baseKey, …)</code></td>
+          <td>labelled text fields</td>
+          <td>text buffers <code>baseKey</code>, <code>baseKey + 1</code>, …</td>
+      </tr>
+      <tr>
+          <td><code>HSplit(left, right, key, initW, onResize)</code></td>
+          <td>two panes and a draggable divider</td>
+          <td>the cell <code>key</code>: the left width</td>
+      </tr>
+      <tr>
+          <td><code>CommandLine(key, histKey, size, onRun)</code></td>
+          <td>an input line with history; Return runs <code>onRun</code></td>
+          <td>the text buffer <code>key</code>; the history under <code>histKey</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="layout">Layout<a hidden class="anchor" aria-hidden="true" href="#layout">#</a></h3>
+<p><code>VList</code> and <code>HList</code> divide their bounds among their children <strong>equally</strong> —
+a <code>VList</code> of five children gives each a fifth of its height, which is why
+the text field above is tall.  <code>VFit</code> and <code>HFit</code> take the same arguments and
+give each child its <strong>natural</strong> size instead: <code>measure(view)</code> of it, the
+height in a <code>VFit</code> and the width in an <code>HFit</code>.  The children stack from the
+top (or the left), <code>spacing</code> apart, and what they do not use is left
+empty.  Every view can be measured — text by its size, padding by what it
+adds, a stack or list by its children — so a fitted container can hold
+anything a list can, including another container.</p>
+<h3 id="identity-and-motion">Identity and motion<a hidden class="anchor" aria-hidden="true" href="#identity-and-motion">#</a></h3>
+<p><code>Keyed(key, child)</code> gives a view an identity, like a record&rsquo;s id.  When a
+keyed view&rsquo;s bounds change from one frame to the next — a card moved to
+another column, a row sorted to a new place — it slides from its old
+position to its new one instead of jumping, and its handlers follow it.
+The key must belong to the thing shown, never to its position in a list.
+KanbanApp (Chapter 35) draws every card inside a <code>Keyed</code>.</p>
+<h3 id="accessibility">Accessibility<a hidden class="anchor" aria-hidden="true" href="#accessibility">#</a></h3>
+<p><code>windowSetA11yRole</code>, <code>windowSetA11yLabel</code> and <code>windowSetA11yValue</code> set the
+description a window keeps for assistive technology such as a screen
+reader, and <code>windowAnnounceA11y</code> queues a spoken announcement.  Today the
+runtime only stores them — it does not yet pass them to the operating
+system, so no screen reader hears them (Chapter 73).</p>
+<p>Fixture: <code>ManualViews</code>.</p>
+<h2 id="33-menus-and-application-chrome">33. Menus and Application Chrome<a hidden class="anchor" aria-hidden="true" href="#33-menus-and-application-chrome">#</a></h2>
+<h3 id="menus">Menus<a hidden class="anchor" aria-hidden="true" href="#menus">#</a></h3>
+<p>A menu is a title and a list of items.  <code>MenuItem(label, key, modifiers, action)</code> describes one item: its text, its keyboard equivalent — a key such
+as <code>KEY_R</code> and modifiers such as <code>CMD</code>, <code>SHIFT</code>, <code>OPT</code> and <code>CTRL</code>, added
+together for more than one — and the closure to run when it is chosen.
+<code>applyMenu(title, items)</code> adds the menu:</p>
+<p><img src="/docs/manual/diagrams/33-colourItems.svg" alt="colourItems: MenuItem &ldquo;Red&rdquo; with KEY_R, CMD and {choose(1)}; MenuItem &ldquo;Blue&rdquo; with KEY_B, CMD and {choose(2)}; both in an array" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/33-colourMenu.svg" alt="colourMenu: applyMenu &ldquo;Colour&rdquo; with those items" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/33-choose.svg" alt="choose: cellSet 1 to the number given" loading="lazy">
+</p>
+<p>Choosing an item — from the menu bar, or with its key equivalent — runs
+its action.  The action is an ordinary closure value, so it can also be
+called directly; here the program installs the menu, counts its entries,
+and runs the first item&rsquo;s action by hand to show what choosing it does:</p>
+<p><img src="/docs/manual/diagrams/33-main.svg" alt="main: windowMenuClear; colourMenu; windowMenuEntryCount printed; the first item&rsquo;s action invoked; cell 1 printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+1
+</code></pre><p><code>windowMenuClear()</code> starts the menus over, <code>windowMenuAddSeparator(title)</code>
+adds a dividing line, and a fifth argument to <code>MenuItem</code> — a closure
+answering a <code>boolean</code> — says whether the item is enabled; the menu asks
+it each time it is shown and each time the key equivalent is pressed.
+<code>windowMenuApply()</code> puts the menus built so far into the menu bar, so
+call it once the window is open — from the view is fine, since applying a
+menu that has not changed costs nothing.  On macOS the menus appear in the
+menu bar at the top of the screen.  Linux and Windows show no menu bar,
+but each item&rsquo;s key works there all the same, with Ctrl where the Mac
+has ⌘: <code>CMD</code> is whichever key the system makes its shortcuts with
+(Chapter 74).</p>
+<h3 id="the-window-itself">The window itself<a hidden class="anchor" aria-hidden="true" href="#the-window-itself">#</a></h3>
+<p><code>windowSetTitle</code>, <code>windowSetSize</code> and <code>windowSetPosition</code> change the
+window; <code>windowMinimize</code>, <code>windowMaximize</code>, <code>windowRestore</code> and
+<code>windowRaise</code> change its state; and <code>windowGetTitle</code>, <code>windowWidth</code>,
+<code>windowHeight</code>, <code>windowGetX</code> and <code>windowGetY</code> read it back.  A view reads
+the window&rsquo;s size on each frame, so a picture laid out from
+<code>windowWidth(window)</code> follows the window when the user resizes it.</p>
+<p>Fixture: <code>ManualMenus</code>.</p>
+<h2 id="34-vector-output-svg-and-pdf">34. Vector Output: SVG and PDF<a hidden class="anchor" aria-hidden="true" href="#34-vector-output-svg-and-pdf">#</a></h2>
+<h3 id="drawing-an-svg-document">Drawing an SVG document<a hidden class="anchor" aria-hidden="true" href="#drawing-an-svg-document">#</a></h3>
+<p><code>svgNew(path)</code> reads an SVG file and <code>svgParse(text)</code> reads SVG text; both
+answer an <code>Svg</code>, and <code>svgValid</code> says whether it parsed.
+<code>windowDrawSvg(window, svg, x, y, w, h)</code> draws the document fitted into
+that rectangle, its text shaped with the window&rsquo;s own fonts, and
+<code>svgRelease</code> frees it.  <code>svgWidth</code> and <code>svgHeight</code> answer its own size.</p>
+<h3 id="a-paint-method-is-also-an-exporter">A paint method is also an exporter<a hidden class="anchor" aria-hidden="true" href="#a-paint-method-is-also-an-exporter">#</a></h3>
+<p>Between <code>svgRecordBegin(window, path, w, h)</code> and <code>svgRecordEnd(window)</code>,
+every draw call on the window writes an SVG element to the file instead
+of painting.  So the method that paints a picture also exports it: call
+it once while recording, and the file holds the same picture.</p>
+<p>Here <code>scene</code> paints two shapes.  On the first frame, <code>record</code> runs it
+while recording to a file; on every frame, <code>frame</code> paints the scene on
+the left and draws the recorded file on the right:</p>
+<p><img src="/docs/manual/diagrams/34-scene.svg" alt="scene: a TEAL Rect and an AMBER circle" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/34-record.svg" alt="record: svgRecordBegin to the path, 220 by 200; scene; svgRecordEnd; cell 9 set" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/34-frame.svg" alt="frame: record guarded by cellGet(9) == 0; fill; scene; svgNew of the path, drawn at 220, 0 fitted to 220 by 200" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/34-vector.png" alt="The same teal square and amber circle twice, painted on the left and drawn from the SVG file on the right" loading="lazy">
+</p>
+<p>The file it writes:</p>
+<pre tabindex="0"><code>&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34; ?&gt;
+&lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; xmlns:xlink=&#34;http://www.w3.org/1999/xlink&#34; width=&#34;220&#34; height=&#34;200&#34;&gt;
+	&lt;rect fill=&#34;#0D9488&#34; x=&#34;30&#34; y=&#34;40&#34; width=&#34;90&#34; height=&#34;90&#34;/&gt;
+	&lt;ellipse fill=&#34;#D97706&#34; cx=&#34;150&#34; cy=&#34;110&#34; rx=&#34;45&#34; ry=&#34;45&#34;/&gt;
+&lt;/svg&gt;
+</code></pre><h3 id="pdf">PDF<a hidden class="anchor" aria-hidden="true" href="#pdf">#</a></h3>
+<p><code>pdfRecordBegin(window, path, w, h)</code>, <code>pdfRecordPage(window)</code> and
+<code>pdfRecordEnd(window)</code> do the same for PDF: between begin and end, drawing
+goes onto pages of <code>w</code> by <code>h</code> points, and <code>pdfRecordPage</code> ends one page
+and starts the next.  A program&rsquo;s print command is its paint method run
+while recording — the Editor&rsquo;s Print to PDF works this way.</p>
+<p>Fixture: <code>ManualVector</code>.</p>
+<h2 id="35-a-tour-of-the-example-applications">35. A Tour of the Example Applications<a hidden class="anchor" aria-hidden="true" href="#35-a-tour-of-the-example-applications">#</a></h2>
+<p>Five complete programs in <code>tests/projects/</code> show the pieces of this part
+working together.  Each runs with <code>lqc run tests/projects/&lt;name&gt;</code>, and
+each has a gate in the test suite that replays a session and checks what
+it did.  They are worth reading in the IDE for how their spaces and
+methods are divided, as much as for what they do.</p>
+<h3 id="checkersapp">CheckersApp<a hidden class="anchor" aria-hidden="true" href="#checkersapp">#</a></h3>
+<p><img src="/docs/manual/shots/35-checkersapp.png" alt="CheckersApp: a checkerboard with red and black pieces and a status bar" loading="lazy">
+</p>
+<p>Checkers against the computer.  The board is held as <strong>bitboards</strong> — one
+<code>i64</code> per side, and one for the kings, each bit a square — so a move is a
+few bit operations (Chapter 22).  The computer&rsquo;s move comes from a
+search that looks several moves ahead; the status bar&rsquo;s button picks how
+far.  The rules live in four spaces — <code>Board</code>, <code>Moves</code>, <code>Rules</code>,
+<code>Search</code> — shared by symbolic link with <code>CheckersEngine</code>, a headless
+program that checks the rules on hand-built positions as text.  Splitting
+the engine from the window this way is what makes the rules testable.</p>
+<h3 id="sketchapp">SketchApp<a hidden class="anchor" aria-hidden="true" href="#sketchapp">#</a></h3>
+<p><img src="/docs/manual/shots/35-sketchapp.png" alt="SketchApp: a toolbar of Rect, Circle, Delete, Undo, Save, Load, SVG and Import; a blue rectangle and a selected orange circle" loading="lazy">
+</p>
+<p>A vector drawing: add rectangles and circles, select, drag, resize,
+delete, undo, save and load as JSON, export to SVG.  The document is an
+immutable array of shapes, and every edit returns a new array (Chapter 21),
+so the undo history is simply the old arrays.  A shape is a <code>Box | Disc</code>
+(Chapter 8&rsquo;s unions): how big it is, whether a press is inside it, how it
+resizes and how it paints are each an overload per member, so a circle stays
+round because its own <code>resized</code> says so.  Its toolbar is the view
+layer — a <code>Palette</code> for the tool and buttons whose actions are closures
+(Chapter 32).  The SVG button is Chapter 34&rsquo;s recording in use.</p>
+<h3 id="kanbanapp">KanbanApp<a hidden class="anchor" aria-hidden="true" href="#kanbanapp">#</a></h3>
+<p><img src="/docs/manual/shots/35-kanbanapp.png" alt="KanbanApp: three columns, To do, Doing and Done, with cards, and a row of buttons below" loading="lazy">
+</p>
+<p>Cards in three columns.  Every card is drawn inside a <code>Keyed</code> whose key is
+the card&rsquo;s id, so moving a card makes it <strong>slide</strong> to its new place
+(Chapter 32).  One array holds the whole board: each card records its
+column, and its position in the array is its position in the column.  Each
+edit is a value — an <code>AddCard</code>, <code>MoveCard</code>, <code>NudgeCard</code> or <code>RemoveCard</code> —
+and one <code>commit</code> takes the union of the four, applying and reporting it by
+the overloads for the one it holds.  The <code>Board</code> space is shared with
+<code>KanbanBoard</code>, a headless twin that checks the rules as text, by folding a
+list of edits over a board.</p>
+<h3 id="svgeditor">SvgEditor<a hidden class="anchor" aria-hidden="true" href="#svgeditor">#</a></h3>
+<p><img src="/docs/manual/shots/35-svgeditor.png" alt="SvgEditor: shapes, a path, text and a key reference line" loading="lazy">
+</p>
+<p>An SVG file on screen, edited in place — select, move, resize, add,
+recolour, reorder, undo, save.  It reads SVG itself, including every path
+command, and converts arcs and curves for drawing.  What makes it an
+editor is its save: an element nobody touched is written back exactly as
+it was read, so saving changes only the lines that were edited.</p>
+<h3 id="editor">Editor<a hidden class="anchor" aria-hidden="true" href="#editor">#</a></h3>
+<p><img src="/docs/manual/shots/35-editor.png" alt="Editor: a New, Open, Save toolbar over a text page with a line typed into it, and a status line" loading="lazy">
+</p>
+<p>A text editor built on a text buffer (Chapter 20): typing, selection,
+undo, find and replace, menus with key equivalents (Chapter 33), open and
+save dialogs (Chapter 31), and Print to PDF — its paint method run while
+recording (Chapter 34).  It uses <code>runApp</code> (Chapter 29), threading the
+buffer&rsquo;s key from frame to frame.</p>
+<p>The screenshots above were made by running each program with a short
+input script, as this part&rsquo;s other pictures were.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

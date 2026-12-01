@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="845" height="391" viewBox="0 0 845 391">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 218 102 C 218 130.74, 137 105.26, 137 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 514 46 C 514 146, 100.67 90, 100.67 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 137 158 C 137 178, 169.33 170, 169.33 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 514 46 C 514 146, 175.75 146, 175.75 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 516 214 C 516 303.40, 247 156.60, 247 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 786 214 C 786 314, 318.25 146, 318.25 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 514 46 C 514 139.44, 635 208.56, 635 302" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 137 158 C 137 258, 666 258, 666 358" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="514,32 507,46 521,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="514" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="188" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 188 102 L 248 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="218" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">4</text>
+  <circle cx="218" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="58.50" y="134" width="157" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="137" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">filterBlur(sigma, sigma)</text>
+  <circle cx="137" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="137" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="190" width="206" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="135" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowPushFilter(window, soft)</text>
+  <circle cx="100.67" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="169.33" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="328" y="190" width="376" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="516" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">RoundRect(Rect(Point(460.0, 30.0), Size(140.0, 90.0)), 12.0)</text>
+  <circle cx="516" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="736" y="190" width="100" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="786" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">fill(VIOLET())</text>
+  <circle cx="786" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="104.50" y="246" width="285" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="247" y="262" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowDrawRoundRect(window, card, violet)</text>
+  <circle cx="175.75" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="247" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="318.25" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="563.50" y="302" width="143" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="635" y="318" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowPop(window)</text>
+  <circle cx="635" cy="302" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="603" y="358" width="126" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="666" y="374" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">filterRelease(soft)</text>
+  <circle cx="666" cy="358" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

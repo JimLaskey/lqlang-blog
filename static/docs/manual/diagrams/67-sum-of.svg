@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="213" viewBox="0 0 135 213">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 62 102 C 62 122, 82 114, 82 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 104 46 C 104 75.04, 104 104.96, 104 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 93 158 C 93 178, 93 170, 93 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="104,32 97,46 111,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="104" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 102 L 92 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="62" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0</text>
+  <circle cx="62" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="60" y="134" width="66" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="93" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">acc + v</text>
+  <ellipse cx="82" cy="134" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 82 130 L 86 134" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 82 138 L 78 134" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="98,134 110,131 110,137 98,137" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <ellipse cx="93" cy="158" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 93 154 L 97 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 93 162 L 89 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="93,204 86,190 100,190" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="93" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="226" height="163" viewBox="0 0 226 163">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 125 98 C 125 118, 125 110, 125 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32.50" y="32" width="185" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="32.50" y="32" width="185" height="22" fill="#DAE4F2" fill-opacity="0.5" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle" font-weight="bold">Place</text>
+  <rect x="32.50" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34.50" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">x</text>
+  <rect x="112.50" y="54" width="105" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="114.50" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">3</text>
+  <rect x="32.50" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34.50" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">facing</text>
+  <rect x="112.50" y="76" width="105" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="114.50" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">Direction.West</text>
+  <circle cx="125" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="77.50" y="130" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="125" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(here)</text>
+  <circle cx="125" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

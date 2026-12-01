@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>72. The Scene Graph | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="A scene is a picture described as a tree of nodes rather than drawn call by
+call.  Leaves say what to draw — a rectangle, a circle, a line of text, an
+image, a path; containers say where — in a row, a column, a grid, on top of
+one another; and wrappers add space, a background, a border, a shadow, a
+clip or a transform.  Nothing is drawn while the tree is built.
+windowPaintScene (Chapter 69) walks it, asks each container to measure its
+children, places them and draws them.  Chapter 30 introduces the idea with a
+worked example; this chapter describes every method.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-72-scenes/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-72-scenes/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-72-scenes/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="72. The Scene Graph">
+  <meta property="og:description" content="A scene is a picture described as a tree of nodes rather than drawn call by call. Leaves say what to draw — a rectangle, a circle, a line of text, an image, a path; containers say where — in a row, a column, a grid, on top of one another; and wrappers add space, a background, a border, a shadow, a clip or a transform. Nothing is drawn while the tree is built. windowPaintScene (Chapter 69) walks it, asks each container to measure its children, places them and draws them. Chapter 30 introduces the idea with a worked example; this chapter describes every method.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="72. The Scene Graph">
+<meta name="twitter:description" content="A scene is a picture described as a tree of nodes rather than drawn call by
+call.  Leaves say what to draw — a rectangle, a circle, a line of text, an
+image, a path; containers say where — in a row, a column, a grid, on top of
+one another; and wrappers add space, a background, a border, a shadow, a
+clip or a transform.  Nothing is drawn while the tree is built.
+windowPaintScene (Chapter 69) walks it, asks each container to measure its
+children, places them and draws them.  Chapter 30 introduces the idea with a
+worked example; this chapter describes every method.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "72. The Scene Graph",
+      "item": "https://lqlang.org/docs/manual/09-72-scenes/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "72. The Scene Graph",
+  "name": "72. The Scene Graph",
+  "description": "A scene is a picture described as a tree of nodes rather than drawn call by call. Leaves say what to draw — a rectangle, a circle, a line of text, an image, a path; containers say where — in a row, a column, a grid, on top of one another; and wrappers add space, a background, a border, a shadow, a clip or a transform. Nothing is drawn while the tree is built. windowPaintScene (Chapter 69) walks it, asks each container to measure its children, places them and draws them. Chapter 30 introduces the idea with a worked example; this chapter describes every method.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "A scene is a picture described as a tree of nodes rather than drawn call by call. Leaves say what to draw — a rectangle, a circle, a line of text, an image, a path; containers say where — in a row, a column, a grid, on top of one another; and wrappers add space, a background, a border, a shadow, a clip or a transform. Nothing is drawn while the tree is built. windowPaintScene (Chapter 69) walks it, asks each container to measure its children, places them and draws them. Chapter 30 introduces the idea with a worked example; this chapter describes every method.\nPart VIII · Contents of the manual\nScenes, keys and the node table Every node lives in a table in the runtime, and a builder returns the node’s place in it. That place can be carried two ways, and every builder comes in both: one form answers a Scene, the other an i64 key for the same node. The compiler picks between them by the type the node’s output is declared with (Chapter 19, “Choosing by result type”). The containers and wrappers take what the builders give: [Scene] and Scene in one form, [i64] and i64 in the other.\nUse the Scene forms. A Scene cannot be confused with a window handle, an image or a number, so a connection that mixes them up is an error at compile time; an i64 key is just a number. The i64 forms remain for older programs. The signatures in this chapter are the Scene forms; each has an i64 twin with i64 in place of every Scene, except where an entry says otherwise.\nsceneKey and sceneOf sceneKey(node: Scene) -\u003e i64\nsceneOf(key: i64) -\u003e Scene\nThe two directions between the forms. Both name the same node, so measuring through either gives the same answer. A key is opaque — it is not an index or a count — and a number that names no node measures 0 by 0 and draws nothing:\n40 40 0 block, used by this and the other measuring examples, is a teal sceneFilledC of the width and height it is given.\nsceneCount, sceneRelease and sceneReleaseAll sceneCount() -\u003e i64\nsceneRelease(key: i64)\nsceneReleaseAll()\nA node stays in the table until it is released, and painting a scene does not release it. sceneCount is the number of nodes in the table. sceneRelease releases the node with that key and every node inside it, and a key that names no node is ignored. sceneReleaseAll empties the table. A released node measures 0 and draws nothing:\n2 1 0 30 0 The table has no fixed size: it grows to hold every node made and not yet released. Here it holds 5000, and a block made after them is as good as the first:\n5000 40 0 So a view that builds its scene each time it draws — the usual way — must release the nodes afterwards, or the table grows a little more with every frame. Call sceneReleaseAll after windowPaintScene, as every view in this chapter’s examples does, or paint with paintScene (Chapter 75), which releases every node in the table once it has painted.\nPainting a scene windowPaintScene(window, scene) (Chapter 69) draws a scene with its top left at the window’s top left. A view that paints a scene is three steps: build it, paint it, release it. This is the view of the leaves example below:\nThe layout is worked out each time the scene is painted. Sizes and positions are whole points.\nColours The leaves and decorations take their colour in up to four ways:\nForm Parameters Alpha a Paint (Chapter 68) paint: Paint honoured a Color color: Color ignored red, green and blue, 0 to 255 r: i64, g: i64, b: i64 — a packed colour, in the methods whose names end in C c: i64 ignored A packed colour is the i64 that color(r, g, b) or color(c: Color) makes (Chapter 68). Only a Paint carries transparency into a scene: a Color with an alpha, or a packed colour made by colorRGBA, draws solid. A paint’s alpha applies to its own node’s drawing and not to the nodes it holds, so a translucent background leaves its content opaque; to make a whole subtree translucent use sceneOpacity.\nThe three squares are identical: they are the first three in the screenshot at the end of “Leaves at a position”.\nLeaves without a position These leaves have a size and no position: whatever holds them decides where they go. Inside a stack, that is the next place along it.\nsceneFilled and sceneFilledC sceneFilled(size: Size, paint: Paint) -\u003e Scene\nsceneFilled(w: i64, h: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneFilledC(w: i64, h: i64, c: i64) -\u003e Scene\nA filled rectangle w wide and h high. It measures w by h. It is always filled: given a paint that strokes, it fills with the paint’s colour.\nsceneCircleSized and sceneCircleSizedC sceneCircleSized(diameter: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneCircleSizedC(diameter: i64, c: i64) -\u003e Scene\nA filled circle that fills a square diameter on a side, and measures that square.\nsceneTextSized and sceneTextSizedC sceneTextSized(text: String, size: i64, color: Color) -\u003e Scene\nsceneTextSized(text: String, size: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneTextSizedC(text: String, size: i64, c: i64) -\u003e Scene\nOne line of text at font size size. It measures as wide as windowTextWidth(text, size) and size high.\nLeaves at a position These leaves carry their own position. It is measured from the top left of the place their container gives them — from the window’s top left when nothing holds them — and a leaf measures to its far corner: a rectangle at 10, 20 that is 40 by 30 measures 50 by 50. So in a stack the offset counts as part of the leaf, and in sceneGroup or sceneZStack the leaves keep their positions relative to each other.\nsceneRect, sceneRectC and sceneRoundRect sceneRect(rect: Rect, paint: Paint) -\u003e Scene\nsceneRect(x: i64, y: i64, w: i64, h: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneRectC(x: i64, y: i64, w: i64, h: i64, c: i64) -\u003e Scene\nsceneRoundRect(roundRect: RoundRect, paint: Paint) -\u003e Scene\nA filled rectangle at x, y, w by h; sceneRoundRect rounds its corners by the RoundRect’s radius. With a paint that strokes, the rectangle is outlined where it stands, the stroke’s width inside its edge (a rounded one gets a square outline). For an outline around another scene, use sceneBorder.\nsceneCircle, sceneCircleC and sceneCircleStroked sceneCircle(point: Point, radius: i64, paint: Paint) -\u003e Scene\nsceneCircle(cx: i64, cy: i64, radius: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneCircleC(cx: i64, cy: i64, radius: i64, c: i64) -\u003e Scene\nsceneCircleStroked(cx: i64, cy: i64, radius: i64, stroke_w: f64, r: i64, g: i64, b: i64) -\u003e Scene\nA circle centred at cx, cy. sceneCircle with a filling paint fills it, with a stroking paint draws a ring the paint’s width, and with a paint that does both draws both. sceneCircleStroked draws the ring stroke_w wide; a width of 0 or less draws it 1 wide. A circle measures cx + radius by cy + radius, so its centre must be at least radius from the top and left of its place for all of it to be inside.\nsceneText, sceneTextC and sceneTextStroked sceneText(point: Point, text: String, size: i64, paint: Paint) -\u003e Scene\nsceneText(x: i64, y: i64, text: String, size: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneTextC(x: i64, y: i64, text: String, size: i64, c: i64) -\u003e Scene\nsceneTextStroked(x: i64, y: i64, text: String, size: i64, stroke_w: f64, r: i64, g: i64, b: i64) -\u003e Scene\nOne line of text with its top left at x, y, as windowDrawText draws it. sceneTextStroked draws the outlines of the letters stroke_w wide instead of filling them. Text measures x plus its width by y + size.\nsceneImage sceneImage(img_key: Image, x: i64, y: i64, w: i64, h: i64) -\u003e Scene\nsceneImage(img: Image, rect: Rect) -\u003e i64\nAn image (Chapter 71) scaled into the rectangle x, y, w by h. It measures x + w by y + h. The Rect form has only the i64 result; declaring its output Scene is a compile error, so take the key it returns through sceneOf.\nscenePath scenePath(path: Path, paint: Paint) -\u003e Scene\nscenePath(path_key: Path, stroke_w: f64, r: i64, g: i64, b: i64) -\u003e Scene\nA path (Chapter 70). With a paint whose stroke width is greater than 0 the path is drawn along at that width, otherwise it is filled; the paint’s style is not consulted. The second form strokes it stroke_w wide, or fills it when stroke_w is 0 or less. Both answer only a Scene.\nA path is drawn at its own coordinates, which are the window’s: a container or sceneFrame does not move it, and it measures 0 by 0. The triangle here is built at window coordinates and painted on its own:\nStacks, layers and grids sceneHStack and sceneVStack sceneHStack(children: [Scene], spacing: i64) -\u003e Scene\nsceneVStack(children: [Scene], spacing: i64) -\u003e Scene\nsceneHStack places its children in a row, left to right in array order, spacing apart; sceneVStack places them in a column, top to bottom. A row measures the sum of its children’s widths plus the spacing between them, by the tallest child’s height; a column the other way round. Each child is centred across the stack. A negative spacing counts as 0.\nsceneHStackAligned and sceneVStackAligned sceneHStackAligned(children: [Scene], spacing: i64, alignment: i64) -\u003e Scene\nsceneVStackAligned(children: [Scene], spacing: i64, alignment: i64) -\u003e Scene\nThe same, with the cross-axis alignment chosen: 0 puts each child at the top of a row or the left of a column, 1 centres it (what sceneHStack and sceneVStack do), 2 puts it at the bottom or right. Any other value centres.\nThe grey background shows each row’s box: as tall as its tallest tile.\nsceneZStack and sceneGroup sceneZStack(children: [Scene]) -\u003e Scene\nsceneGroup(children: [Scene]) -\u003e Scene\nBoth draw their children over one another in array order, the last on top, every child from the same top-left corner; both measure the widest child’s width by the tallest child’s height. Nothing is centred: to centre a child on another, give it a sceneFrameSized the other’s size. sceneGroup is the natural holder for leaves at a position, which then keep their places relative to each other (as in placedShapes above).\nsceneGrid sceneGrid(children: [Scene], cols: i64, spacing: i64) -\u003e Scene\nPlaces the children in rows of cols, left to right and then down, with spacing between both columns and rows. Every cell is as wide as the widest child and as tall as the tallest, and each child sits at its cell’s top left. The grid measures cols cells across and as many rows as the children fill. A cols of 0 or less makes one column.\nPlacing and sizing The examples in this section draw each scene on a grey background, which covers exactly the box the scene measures:\nsceneFrame sceneFrame(child: Scene, x: i64, y: i64) -\u003e Scene\nMoves child x right and y down. The offset becomes part of the size: the frame measures x plus the child’s width by y plus its height, so a stack leaves room for it. A negative offset moves the child left or up. This is also the way to place a whole scene in a window, since windowPaintScene draws from the window’s top left.\nscenePadded scenePadded(child: Scene, pad: i64) -\u003e Scene\nAdds pad points of space on every side of child; it measures the child’s width and height plus twice pad. A negative pad counts as 0.\ntile is a 40-square teal sceneFilled. The moved square’s background starts at the frame’s corner, not the square’s: the offset is inside the box.\nsceneFrameSized sceneFrameSized(child: Scene, size: Size, alignment: i64) -\u003e Scene\nsceneFrameSized(child: Scene, w: i64, h: i64, alignment: i64) -\u003e Scene\nGives child a box w by h and places it inside: alignment 0 at the top left, 1 centred, 2 at the bottom right — one value for both directions; any other value centres. The frame measures w by h whatever the child’s size, and does not clip a child bigger than the box. A negative w or h counts as 0.\nsceneSpacer and sceneFlex sceneSpacer() -\u003e Scene\nsceneFlex(child: Scene, weight: i64) -\u003e Scene\nA spacer takes up the room left over in a stack. It works when the stack knows how much room it has, which is when the stack is inside a sceneFrameSized: the stack is then as long as the frame, whatever the frame’s alignment, and the space its other children do not use is shared among its spacers, evenly. The room reaches the stack through anything in between — a background, a border, a padding (less the padding), a tap region, a sceneZStack — and a stack offers its own width (a column) or height (a row) to its children, so a row with a spacer inside a column in a frame stretches to the frame’s width. Elsewhere a spacer measures 0 by 0 and takes no room.\nsceneFlex makes child share the left-over room the same way, in proportion to weight: in one stack, weights 1 and 2 take a third and two thirds. A weight of 0 or less counts as 1. The child is drawn at its own size at the start of its share, and a share is never smaller than the child: with no room to share — outside a sceneFrameSized — a flex takes just its child’s size.\nIn the first row the spacer takes all 220 points the two tiles leave, so the second tile ends at the frame’s right edge. In the second the 300 points are shared 100 and 200, so the second tile starts 100 in.\nsceneClipFrame sceneClipFrame(child: Scene, w: i64, h: i64) -\u003e Scene\nDraws only the part of child inside a box w by h at its top left, and measures w by h. A w or h of 0 or less draws nothing. A clip frame holding a column moved up with sceneFrame is a scrolled view of it.\nBackgrounds, borders and shadows These wrap one child and measure what it measures. The examples decorate label, a word at 20 points padded 10 on every side.\nsceneBackground and sceneBackgroundC sceneBackground(scene: Scene, paint: Paint) -\u003e Scene\nsceneBackground(child: Scene, r: i64, g: i64, b: i64) -\u003e Scene\nsceneBackgroundC(child: Scene, c: i64) -\u003e Scene\nFills the box child measures, then draws child over it. It always fills, whatever the paint’s style.\nsceneBackgroundRounded and sceneBackgroundRoundedC sceneBackgroundRounded(child: Scene, radius: f64, color: Color) -\u003e Scene\nsceneBackgroundRounded(child: Scene, radius: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneBackgroundRoundedC(child: Scene, radius: i64, c: i64) -\u003e Scene\nThe same with the background’s corners rounded by radius. Only the background is rounded; the child is not clipped.\nsceneGradientBg sceneGradientBg(child: Scene, shader: Shader) -\u003e Scene\nFills the child’s box with a shader — a gradient made by shaderLinear or shaderRadial (Chapter 71) — and draws the child over it. The shader’s points are window coordinates, not the node’s: the gradient stays where it was defined however the node is placed.\nsceneBorder and sceneBorderC sceneBorder(scene: Scene, paint: Paint) -\u003e Scene\nsceneBorder(child: Scene, stroke_w: f64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneBorderC(child: Scene, stroke_w: f64, c: i64) -\u003e Scene\nDraws child, then a border over the edge of its box — inside the box, so the border covers the outer stroke_w points of what it surrounds and adds nothing to the size. The width is in whole points, at least 1; the Paint form takes the paint’s stroke width, and draws the border whatever the paint’s style.\nsceneShadow and sceneShadowC sceneShadow(child: Scene, shadow: Shadow) -\u003e Scene\nsceneShadow(scene: Scene, point: Point, blur: i64, paint: Paint) -\u003e Scene\nsceneShadow(child: Scene, dx: i64, dy: i64, blur: i64, r: i64, g: i64, b: i64) -\u003e Scene\nsceneShadowC(child: Scene, dx: i64, dy: i64, blur: i64, c: i64) -\u003e Scene\nDraws child with a drop shadow: a copy of its shape in the shadow colour, moved dx right and dy down and blurred by blur. The Shadow value (Chapter 68) holds the offset, blur and colour together; the Point form gives the offset as a point. The shadow follows what is drawn, so a rounded background casts a rounded shadow.\ncard is a label on a white sceneBackgroundRounded of radius 8.\nClips, opacity and transforms These wrap one child and keep its size: whatever they do to the drawing, the child takes the same room in its container.\nsceneCornerRadius sceneCornerRadius(child: Scene, radius: i64) -\u003e Scene\nClips child to its box with the corners rounded by radius — the child’s own drawing is cut, unlike sceneBackgroundRounded.\nsceneOpacity sceneOpacity(child: Scene, alpha: i64) -\u003e Scene\nDraws child and everything in it at alpha, from 0 (invisible) to 255 (opaque); values outside are clamped. The subtree is drawn first and then made translucent as one, like windowPushLayerAlpha (Chapter 30), so overlapping parts inside it do not show through each other.\ntile here is 60 by 60, a teal half over an amber half.\nsceneRotation and sceneScale sceneRotation(child: Scene, degrees: i64) -\u003e Scene\nsceneScale(child: Scene, sx: f64, sy: f64) -\u003e Scene\nTurn child by degrees — positive is clockwise — or scale it by sx across and sy down, about the centre of its box. The box is not changed: a turned or scaled child can draw over its neighbours, which do not move.\nMeasuring sceneMeasureWidth and sceneMeasureHeight sceneMeasureWidth(key: Scene) -\u003e i64\nsceneMeasureHeight(key: Scene) -\u003e i64\nThe size the scene takes in its container, in whole points — what a stack uses to place it. Measuring needs no window, so a program can size a scene before deciding where to put it. A spacer or a path measures 0 by 0; a key that names no node measures 0. The examples print each size through report:\nfilled: 40 x 30 rect at 10, 20: 50 x 50 20 true hstack: 70 x 50 vstack: 40 x 90 zstack: 40 x 50 grid: 90 x 170 padded: 56 x 46 frame: 45 x 37 frameSized: 100 x 60 rotated: 40 x 30 spacer: 0 x 0 Hit testing A scene can say which part of it is under the mouse. Mark a part with sceneTappable; when the scene is painted, each marked part’s box is recorded with its tag; then sceneHitTest answers the tag at a point. Chapter 73 covers reading the mouse.\nsceneTappable sceneTappable(child: Scene, tag: i64) -\u003e Scene\nMarks child with tag. It changes nothing drawn, and its region is the box child measures, where it is painted. Use tags other than 0, which sceneHitTest answers for “nothing”.\nsceneHitTest and sceneHitCount sceneHitTest(x: i64, y: i64) -\u003e i64\nsceneHitCount() -\u003e i64\nsceneHitTest answers the tag of the region containing the window point x, y, or 0 when none does. Where regions overlap, the one painted last wins — and a tappable inside a tappable is painted after it, so the inner tag wins over the outer. A box includes its top and left edges and excludes its right and bottom ones. sceneHitCount is the number of regions recorded.\nThe regions belong to the last windowPaintScene call: each paint starts an empty list, so test after painting the scene you mean.\n2 110, 40: 2 30, 30: 1 200, 150: 0 The first point is on the badge, the second on the card, the third on neither. Painting another scene replaces the regions:\n0 110, 40: 0 Machinery scenePath(path: i64, paint: Paint) -\u003e i64, and scenePath(path_key: i64, stroke_w: f64, r: i64, g: i64, b: i64) in both result forms — take a path as a raw i64 key. The path methods make and take only Path values and nothing converts one to an i64, so these cannot be given a built path (tests/projects/PathIntoScene); use the Path forms of scenePath. The windowed examples are the methods of tests/projects/LibScenes, LibScenesStacks, LibScenesFrames and LibScenesStyle; the sizes, keys and counts are printed by tests/projects/LibScenesMeasure, run in order; the hit tests are tests/projects/LibScenesHits, which opens a window and runs only with PIXEL=1.\n",
+  "wordCount" : "3347",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-72-scenes/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      72. The Scene Graph
+    </h1>
+  </header> 
+  <div class="post-content"><p>A scene is a picture described as a tree of nodes rather than drawn call by
+call.  Leaves say what to draw — a rectangle, a circle, a line of text, an
+image, a path; containers say where — in a row, a column, a grid, on top of
+one another; and wrappers add space, a background, a border, a shadow, a
+clip or a transform.  Nothing is drawn while the tree is built.
+<code>windowPaintScene</code> (Chapter 69) walks it, asks each container to measure its
+children, places them and draws them.  Chapter 30 introduces the idea with a
+worked example; this chapter describes every method.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="scenes-keys-and-the-node-table">Scenes, keys and the node table<a hidden class="anchor" aria-hidden="true" href="#scenes-keys-and-the-node-table">#</a></h2>
+<p>Every node lives in a table in the runtime, and a builder returns the node&rsquo;s
+place in it.  That place can be carried two ways, and every builder comes in
+both: one form answers a <code>Scene</code>, the other an <code>i64</code> key for the same node.
+The compiler picks between them by the type the node&rsquo;s output is declared
+with (Chapter 19, &ldquo;Choosing by result type&rdquo;).  The containers and wrappers
+take what the builders give: <code>[Scene]</code> and <code>Scene</code> in one form, <code>[i64]</code> and
+<code>i64</code> in the other.</p>
+<p>Use the <code>Scene</code> forms.  A <code>Scene</code> cannot be confused with a window handle, an
+image or a number, so a connection that mixes them up is an error at compile
+time; an <code>i64</code> key is just a number.  The <code>i64</code> forms remain for older
+programs.  The signatures in this chapter are the <code>Scene</code> forms; each has an
+<code>i64</code> twin with <code>i64</code> in place of every <code>Scene</code>, except where an entry says
+otherwise.</p>
+<h3 id="scenekey-and-sceneof"><code>sceneKey</code> and <code>sceneOf</code><a hidden class="anchor" aria-hidden="true" href="#scenekey-and-sceneof">#</a></h3>
+<p><code>sceneKey(node: Scene) -&gt; i64</code></p>
+<p><code>sceneOf(key: i64) -&gt; Scene</code></p>
+<p>The two directions between the forms.  Both name the same node, so
+measuring through either gives the same answer.  A key is opaque — it is not
+an index or a count — and a number that names no node measures 0 by 0 and
+draws nothing:</p>
+<p><img src="/docs/manual/diagrams/72-keys.svg" alt="keys: a 40 by 30 block; its key measured; sceneOf of the key measured; the number 7 measured" loading="lazy">
+</p>
+<pre tabindex="0"><code>40
+40
+0
+</code></pre><p><code>block</code>, used by this and the other measuring examples, is a teal
+<code>sceneFilledC</code> of the width and height it is given.</p>
+<h3 id="scenecount-scenerelease-and-scenereleaseall"><code>sceneCount</code>, <code>sceneRelease</code> and <code>sceneReleaseAll</code><a hidden class="anchor" aria-hidden="true" href="#scenecount-scenerelease-and-scenereleaseall">#</a></h3>
+<p><code>sceneCount() -&gt; i64</code></p>
+<p><code>sceneRelease(key: i64)</code></p>
+<p><code>sceneReleaseAll()</code></p>
+<p>A node stays in the table until it is released, and painting a scene does
+not release it.  <code>sceneCount</code> is the number of nodes in the table.
+<code>sceneRelease</code> releases the node with that key and every node inside it,
+and a key that names no node is ignored.  <code>sceneReleaseAll</code> empties the table.  A released node
+measures 0 and draws nothing:</p>
+<p><img src="/docs/manual/diagrams/72-releasing.svg" alt="releasing: sceneReleaseAll; two blocks; the count; one released; the count; both widths; sceneReleaseAll; the count" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+1
+0 30
+0
+</code></pre><p>The table has no fixed size: it grows to hold every node made and not yet
+released.  Here it holds 5000, and a block made after them is as good as
+the first:</p>
+<p><img src="/docs/manual/diagrams/72-big-table.svg" alt="bigTable: fill the table to 5000 nodes; the count; one more block&rsquo;s width; sceneReleaseAll; the count" loading="lazy">
+</p>
+<pre tabindex="0"><code>5000
+40
+0
+</code></pre><p>So a view that builds its scene each time it draws — the usual way — must
+release the nodes afterwards, or the table grows a little more with every
+frame.  Call <code>sceneReleaseAll</code> after <code>windowPaintScene</code>, as every view in
+this chapter&rsquo;s examples does, or paint with <code>paintScene</code> (Chapter 75), which
+releases every node in the table once it has painted.</p>
+<h3 id="painting-a-scene">Painting a scene<a hidden class="anchor" aria-hidden="true" href="#painting-a-scene">#</a></h3>
+<p><code>windowPaintScene(window, scene)</code> (Chapter 69) draws a scene with its top
+left at the window&rsquo;s top left.  A view that paints a scene is three steps:
+build it, paint it, release it.  This is the view of the leaves example
+below:</p>
+<p><img src="/docs/manual/diagrams/72-show.svg" alt="show: fill the window white; build the gallery; paint it; paint the path leaf; sceneReleaseAll" loading="lazy">
+</p>
+<p>The layout is worked out each time the scene is painted.  Sizes and
+positions are whole points.</p>
+<hr>
+<h2 id="colours">Colours<a hidden class="anchor" aria-hidden="true" href="#colours">#</a></h2>
+<p>The leaves and decorations take their colour in up to four ways:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Form</th>
+          <th>Parameters</th>
+          <th>Alpha</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>a <code>Paint</code> (Chapter 68)</td>
+          <td><code>paint: Paint</code></td>
+          <td>honoured</td>
+      </tr>
+      <tr>
+          <td>a <code>Color</code></td>
+          <td><code>color: Color</code></td>
+          <td>ignored</td>
+      </tr>
+      <tr>
+          <td>red, green and blue, 0 to 255</td>
+          <td><code>r: i64, g: i64, b: i64</code></td>
+          <td>—</td>
+      </tr>
+      <tr>
+          <td>a packed colour, in the methods whose names end in <code>C</code></td>
+          <td><code>c: i64</code></td>
+          <td>ignored</td>
+      </tr>
+  </tbody>
+</table>
+<p>A packed colour is the <code>i64</code> that <code>color(r, g, b)</code> or <code>color(c: Color)</code>
+makes (Chapter 68).  Only a <code>Paint</code> carries transparency into a scene: a
+<code>Color</code> with an alpha, or a packed colour made by <code>colorRGBA</code>, draws solid.
+A paint&rsquo;s alpha applies to its own node&rsquo;s drawing and not to the nodes it
+holds, so a translucent background leaves its content opaque; to make a
+whole subtree translucent use <code>sceneOpacity</code>.</p>
+<p><img src="/docs/manual/diagrams/72-colour-forms.svg" alt="colourForms: one teal square as a Paint, as red, green and blue, and as a packed colour; the three in a row" loading="lazy">
+</p>
+<p>The three squares are identical: they are the first three in the screenshot
+at the end of &ldquo;Leaves at a position&rdquo;.</p>
+<hr>
+<h2 id="leaves-without-a-position">Leaves without a position<a hidden class="anchor" aria-hidden="true" href="#leaves-without-a-position">#</a></h2>
+<p>These leaves have a size and no position: whatever holds them decides where
+they go.  Inside a stack, that is the next place along it.</p>
+<h3 id="scenefilled-and-scenefilledc"><code>sceneFilled</code> and <code>sceneFilledC</code><a hidden class="anchor" aria-hidden="true" href="#scenefilled-and-scenefilledc">#</a></h3>
+<p><code>sceneFilled(size: Size, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneFilled(w: i64, h: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneFilledC(w: i64, h: i64, c: i64) -&gt; Scene</code></p>
+<p>A filled rectangle <code>w</code> wide and <code>h</code> high.  It measures <code>w</code> by <code>h</code>.  It is
+always filled: given a paint that strokes, it fills with the paint&rsquo;s colour.</p>
+<h3 id="scenecirclesized-and-scenecirclesizedc"><code>sceneCircleSized</code> and <code>sceneCircleSizedC</code><a hidden class="anchor" aria-hidden="true" href="#scenecirclesized-and-scenecirclesizedc">#</a></h3>
+<p><code>sceneCircleSized(diameter: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneCircleSizedC(diameter: i64, c: i64) -&gt; Scene</code></p>
+<p>A filled circle that fills a square <code>diameter</code> on a side, and measures that
+square.</p>
+<h3 id="scenetextsized-and-scenetextsizedc"><code>sceneTextSized</code> and <code>sceneTextSizedC</code><a hidden class="anchor" aria-hidden="true" href="#scenetextsized-and-scenetextsizedc">#</a></h3>
+<p><code>sceneTextSized(text: String, size: i64, color: Color) -&gt; Scene</code></p>
+<p><code>sceneTextSized(text: String, size: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneTextSizedC(text: String, size: i64, c: i64) -&gt; Scene</code></p>
+<p>One line of <code>text</code> at font size <code>size</code>.  It measures as wide as
+<code>windowTextWidth(text, size)</code> and <code>size</code> high.</p>
+<p><img src="/docs/manual/diagrams/72-sized-leaves.svg" alt="sizedLeaves: a 60 by 40 amber sceneFilled, a 40-wide violet sceneCircleSized and &ldquo;Sized&rdquo; at 28 points, in a row 12 apart" loading="lazy">
+</p>
+<hr>
+<h2 id="leaves-at-a-position">Leaves at a position<a hidden class="anchor" aria-hidden="true" href="#leaves-at-a-position">#</a></h2>
+<p>These leaves carry their own position.  It is measured from the top left of
+the place their container gives them — from the window&rsquo;s top left when
+nothing holds them — and a leaf measures to its far corner: a rectangle at
+10, 20 that is 40 by 30 measures 50 by 50.  So in a stack the offset counts
+as part of the leaf, and in <code>sceneGroup</code> or <code>sceneZStack</code> the leaves keep
+their positions relative to each other.</p>
+<h3 id="scenerect-scenerectc-and-sceneroundrect"><code>sceneRect</code>, <code>sceneRectC</code> and <code>sceneRoundRect</code><a hidden class="anchor" aria-hidden="true" href="#scenerect-scenerectc-and-sceneroundrect">#</a></h3>
+<p><code>sceneRect(rect: Rect, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneRect(x: i64, y: i64, w: i64, h: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneRectC(x: i64, y: i64, w: i64, h: i64, c: i64) -&gt; Scene</code></p>
+<p><code>sceneRoundRect(roundRect: RoundRect, paint: Paint) -&gt; Scene</code></p>
+<p>A filled rectangle at <code>x</code>, <code>y</code>, <code>w</code> by <code>h</code>; <code>sceneRoundRect</code> rounds its
+corners by the <code>RoundRect</code>&rsquo;s radius.  With a paint that strokes, the
+rectangle is outlined where it stands, the stroke&rsquo;s width inside its edge
+(a rounded one gets a square outline).  For an outline around another
+scene, use <code>sceneBorder</code>.</p>
+<h3 id="scenecircle-scenecirclec-and-scenecirclestroked"><code>sceneCircle</code>, <code>sceneCircleC</code> and <code>sceneCircleStroked</code><a hidden class="anchor" aria-hidden="true" href="#scenecircle-scenecirclec-and-scenecirclestroked">#</a></h3>
+<p><code>sceneCircle(point: Point, radius: i64, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneCircle(cx: i64, cy: i64, radius: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneCircleC(cx: i64, cy: i64, radius: i64, c: i64) -&gt; Scene</code></p>
+<p><code>sceneCircleStroked(cx: i64, cy: i64, radius: i64, stroke_w: f64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p>A circle centred at <code>cx</code>, <code>cy</code>.  <code>sceneCircle</code> with a filling paint fills
+it, with a stroking paint draws a ring the paint&rsquo;s width, and with a paint
+that does both draws both.  <code>sceneCircleStroked</code> draws the ring <code>stroke_w</code>
+wide; a width of 0 or less draws it 1 wide.  A circle measures <code>cx + radius</code> by <code>cy + radius</code>, so its centre must be at least <code>radius</code> from the
+top and left of its place for all of it to be inside.</p>
+<p><img src="/docs/manual/diagrams/72-placed-shapes.svg" alt="placedShapes: a sceneRect, a sceneRoundRect, a sceneCircle and a sceneCircleStroked, all GREEN, side by side in one sceneGroup" loading="lazy">
+</p>
+<h3 id="scenetext-scenetextc-and-scenetextstroked"><code>sceneText</code>, <code>sceneTextC</code> and <code>sceneTextStroked</code><a hidden class="anchor" aria-hidden="true" href="#scenetext-scenetextc-and-scenetextstroked">#</a></h3>
+<p><code>sceneText(point: Point, text: String, size: i64, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneText(x: i64, y: i64, text: String, size: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneTextC(x: i64, y: i64, text: String, size: i64, c: i64) -&gt; Scene</code></p>
+<p><code>sceneTextStroked(x: i64, y: i64, text: String, size: i64, stroke_w: f64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p>One line of text with its top left at <code>x</code>, <code>y</code>, as <code>windowDrawText</code> draws
+it.  <code>sceneTextStroked</code> draws the outlines of the letters <code>stroke_w</code> wide
+instead of filling them.  Text measures <code>x</code> plus its width by <code>y + size</code>.</p>
+<p><img src="/docs/manual/diagrams/72-placed-text.svg" alt="placedText: &ldquo;Placed&rdquo; at 0, 0 in BLUE; &ldquo;Outlined&rdquo; at 0, 40, stroked 1.5 wide in red; both in a sceneGroup" loading="lazy">
+</p>
+<h3 id="sceneimage"><code>sceneImage</code><a hidden class="anchor" aria-hidden="true" href="#sceneimage">#</a></h3>
+<p><code>sceneImage(img_key: Image, x: i64, y: i64, w: i64, h: i64) -&gt; Scene</code></p>
+<p><code>sceneImage(img: Image, rect: Rect) -&gt; i64</code></p>
+<p>An image (Chapter 71) scaled into the rectangle <code>x</code>, <code>y</code>, <code>w</code> by <code>h</code>.  It
+measures <code>x + w</code> by <code>y + h</code>.  The <code>Rect</code> form has only the <code>i64</code> result;
+declaring its output <code>Scene</code> is a compile error, so take the key it returns
+through <code>sceneOf</code>.</p>
+<p><img src="/docs/manual/diagrams/72-picture.svg" alt="picture: imageNew &ldquo;picture.png&rdquo;; sceneImage at 0, 0, 180 by 114" loading="lazy">
+</p>
+<h3 id="scenepath"><code>scenePath</code><a hidden class="anchor" aria-hidden="true" href="#scenepath">#</a></h3>
+<p><code>scenePath(path: Path, paint: Paint) -&gt; Scene</code></p>
+<p><code>scenePath(path_key: Path, stroke_w: f64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p>A path (Chapter 70).  With a paint whose stroke width is greater than 0 the
+path is drawn along at that width, otherwise it is filled; the paint&rsquo;s style
+is not consulted.  The second form strokes it <code>stroke_w</code> wide, or fills it
+when <code>stroke_w</code> is 0 or less.  Both answer only a <code>Scene</code>.</p>
+<p>A path is drawn at its own coordinates, which are the window&rsquo;s: a container
+or <code>sceneFrame</code> does not move it, and it measures 0 by 0.  The triangle here
+is built at window coordinates and painted on its own:</p>
+<p><img src="/docs/manual/diagrams/72-path.svg" alt="pathLeaf: pathNew; move to 640, 140; lines to 700, 250 and 580, 250; close; scenePath filled VIOLET" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/72-leaves.png" alt="Three identical teal squares; an amber rectangle, a violet circle and the word &ldquo;Sized&rdquo;; &ldquo;Placed&rdquo; in blue above &ldquo;Outlined&rdquo; in red outline; a green rectangle, rounded rectangle, disc and ring; a small screenshot of shapes; a violet triangle" loading="lazy">
+</p>
+<hr>
+<h2 id="stacks-layers-and-grids">Stacks, layers and grids<a hidden class="anchor" aria-hidden="true" href="#stacks-layers-and-grids">#</a></h2>
+<h3 id="scenehstack-and-scenevstack"><code>sceneHStack</code> and <code>sceneVStack</code><a hidden class="anchor" aria-hidden="true" href="#scenehstack-and-scenevstack">#</a></h3>
+<p><code>sceneHStack(children: [Scene], spacing: i64) -&gt; Scene</code></p>
+<p><code>sceneVStack(children: [Scene], spacing: i64) -&gt; Scene</code></p>
+<p><code>sceneHStack</code> places its children in a row, left to right in array order,
+<code>spacing</code> apart; <code>sceneVStack</code> places them in a column, top to bottom.  A
+row measures the sum of its children&rsquo;s widths plus the spacing between
+them, by the tallest child&rsquo;s height; a column the other way round.  Each
+child is centred across the stack.  A negative spacing counts as 0.</p>
+<p><img src="/docs/manual/diagrams/72-stacks.svg" alt="stacks: swatches into an HStack 8 apart; swatches into a VStack 8 apart; the two in a row 40 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-swatches.svg" alt="swatches: three tiles 40 wide, 40, 64 and 28 high, in RED, AMBER and GREEN" loading="lazy">
+</p>
+<h3 id="scenehstackaligned-and-scenevstackaligned"><code>sceneHStackAligned</code> and <code>sceneVStackAligned</code><a hidden class="anchor" aria-hidden="true" href="#scenehstackaligned-and-scenevstackaligned">#</a></h3>
+<p><code>sceneHStackAligned(children: [Scene], spacing: i64, alignment: i64) -&gt; Scene</code></p>
+<p><code>sceneVStackAligned(children: [Scene], spacing: i64, alignment: i64) -&gt; Scene</code></p>
+<p>The same, with the cross-axis alignment chosen: 0 puts each child at the
+top of a row or the left of a column, 1 centres it (what <code>sceneHStack</code> and
+<code>sceneVStack</code> do), 2 puts it at the bottom or right.  Any other value
+centres.</p>
+<p><img src="/docs/manual/diagrams/72-aligned.svg" alt="aligned: alignedRow called with each alignment 0, 1 and 2; the three in a row 24 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-aligned-row.svg" alt="alignedRow: the swatches in an HStackAligned 4 apart with the alignment given, on a grey background" loading="lazy">
+</p>
+<p>The grey background shows each row&rsquo;s box: as tall as its tallest tile.</p>
+<h3 id="scenezstack-and-scenegroup"><code>sceneZStack</code> and <code>sceneGroup</code><a hidden class="anchor" aria-hidden="true" href="#scenezstack-and-scenegroup">#</a></h3>
+<p><code>sceneZStack(children: [Scene]) -&gt; Scene</code></p>
+<p><code>sceneGroup(children: [Scene]) -&gt; Scene</code></p>
+<p>Both draw their children over one another in array order, the last on top,
+every child from the same top-left corner; both measure the widest child&rsquo;s
+width by the tallest child&rsquo;s height.  Nothing is centred: to centre a child
+on another, give it a <code>sceneFrameSized</code> the other&rsquo;s size.  <code>sceneGroup</code> is
+the natural holder for leaves at a position, which then keep their places
+relative to each other (as in <code>placedShapes</code> above).</p>
+<p><img src="/docs/manual/diagrams/72-layered.svg" alt="layered: an 80-square and a 40 circle in a ZStack; the circle framed to 80 by 80, centred, over the square in a second ZStack" loading="lazy">
+</p>
+<h3 id="scenegrid"><code>sceneGrid</code><a hidden class="anchor" aria-hidden="true" href="#scenegrid">#</a></h3>
+<p><code>sceneGrid(children: [Scene], cols: i64, spacing: i64) -&gt; Scene</code></p>
+<p>Places the children in rows of <code>cols</code>, left to right and then down, with
+<code>spacing</code> between both columns and rows.  Every cell is as wide as the
+widest child and as tall as the tallest, and each child sits at its cell&rsquo;s
+top left.  The grid measures <code>cols</code> cells across and as many rows as the
+children fill.  A <code>cols</code> of 0 or less makes one column.</p>
+<p><img src="/docs/manual/diagrams/72-grid.svg" alt="grid: seven violet squares of sides 20 to 44, in a grid of 3 columns 6 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/72-stacks.png" alt="Three tiles in a row and the same three in a column; a blue square with an amber circle in its corner, and one with the circle centred; three grey rows with the tiles aligned to the top, centre and bottom; seven violet squares in a three-column grid" loading="lazy">
+</p>
+<hr>
+<h2 id="placing-and-sizing">Placing and sizing<a hidden class="anchor" aria-hidden="true" href="#placing-and-sizing">#</a></h2>
+<p>The examples in this section draw each scene on a grey background, which
+covers exactly the box the scene measures:</p>
+<p><img src="/docs/manual/diagrams/72-boxed.svg" alt="boxed: a scene on a sceneBackground of light grey" loading="lazy">
+</p>
+<h3 id="sceneframe"><code>sceneFrame</code><a hidden class="anchor" aria-hidden="true" href="#sceneframe">#</a></h3>
+<p><code>sceneFrame(child: Scene, x: i64, y: i64) -&gt; Scene</code></p>
+<p>Moves <code>child</code> <code>x</code> right and <code>y</code> down.  The offset becomes part of the
+size: the frame measures <code>x</code> plus the child&rsquo;s width by <code>y</code> plus its height,
+so a stack leaves room for it.  A negative offset moves the child left or
+up.  This is also the way to place a whole scene in a window, since
+<code>windowPaintScene</code> draws from the window&rsquo;s top left.</p>
+<h3 id="scenepadded"><code>scenePadded</code><a hidden class="anchor" aria-hidden="true" href="#scenepadded">#</a></h3>
+<p><code>scenePadded(child: Scene, pad: i64) -&gt; Scene</code></p>
+<p>Adds <code>pad</code> points of space on every side of <code>child</code>; it measures the
+child&rsquo;s width and height plus twice <code>pad</code>.  A negative <code>pad</code> counts as 0.</p>
+<p><img src="/docs/manual/diagrams/72-offsets.svg" alt="offsets: a square as it is; moved 30 by 20 with sceneFrame; padded 12 with scenePadded; each on the grey background" loading="lazy">
+</p>
+<p><code>tile</code> is a 40-square teal <code>sceneFilled</code>.  The moved square&rsquo;s background
+starts at the frame&rsquo;s corner, not the square&rsquo;s: the offset is inside the
+box.</p>
+<h3 id="sceneframesized"><code>sceneFrameSized</code><a hidden class="anchor" aria-hidden="true" href="#sceneframesized">#</a></h3>
+<p><code>sceneFrameSized(child: Scene, size: Size, alignment: i64) -&gt; Scene</code></p>
+<p><code>sceneFrameSized(child: Scene, w: i64, h: i64, alignment: i64) -&gt; Scene</code></p>
+<p>Gives <code>child</code> a box <code>w</code> by <code>h</code> and places it inside: alignment 0 at the top
+left, 1 centred, 2 at the bottom right — one value for both directions; any
+other value centres.  The frame measures <code>w</code> by <code>h</code> whatever the child&rsquo;s
+size, and does not clip a child bigger than the box.  A negative <code>w</code> or <code>h</code>
+counts as 0.</p>
+<p><img src="/docs/manual/diagrams/72-frame-sized.svg" alt="sized: framedAt called with each alignment 0, 1 and 2, in a row 24 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-framed-at.svg" alt="framedAt: the tile in a 90 by 70 sceneFrameSized with the alignment given, on the grey background" loading="lazy">
+</p>
+<h3 id="scenespacer-and-sceneflex"><code>sceneSpacer</code> and <code>sceneFlex</code><a hidden class="anchor" aria-hidden="true" href="#scenespacer-and-sceneflex">#</a></h3>
+<p><code>sceneSpacer() -&gt; Scene</code></p>
+<p><code>sceneFlex(child: Scene, weight: i64) -&gt; Scene</code></p>
+<p>A spacer takes up the room left over in a stack.  It works when the
+stack knows how much room it has, which is when the stack is inside a
+<code>sceneFrameSized</code>: the stack is then as long as the frame, whatever the
+frame&rsquo;s alignment, and the space its other children do not use is shared
+among its spacers, evenly.  The room reaches the stack through anything
+in between — a background, a border, a padding (less the padding), a tap
+region, a <code>sceneZStack</code> — and a stack offers its own width (a column) or
+height (a row) to its children, so a row with a spacer inside a column in
+a frame stretches to the frame&rsquo;s width.  Elsewhere a spacer measures 0 by
+0 and takes no room.</p>
+<p><code>sceneFlex</code> makes <code>child</code> share the left-over room the same way, in
+proportion to <code>weight</code>: in one stack, weights 1 and 2 take a third and two
+thirds.  A weight of 0 or less counts as 1.  The child is drawn at its own
+size at the start of its share, and a share is never smaller than the
+child: with no room to share — outside a <code>sceneFrameSized</code> — a flex takes
+just its child&rsquo;s size.</p>
+<p><img src="/docs/manual/diagrams/72-spaced.svg" alt="spaced: two tiles with a spacer between them; two tiles in sceneFlex weighted 1 and 2; each row in inFrame; the two in a column 12 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-in-frame.svg" alt="inFrame: the children in an HStack with no spacing, in a 300 by 40 sceneFrameSized aligned 0, on the grey background" loading="lazy">
+</p>
+<p>In the first row the spacer takes all 220 points the two tiles leave, so
+the second tile ends at the frame&rsquo;s right edge.  In the second the 300
+points are shared 100 and 200, so the second tile starts 100 in.</p>
+<h3 id="sceneclipframe"><code>sceneClipFrame</code><a hidden class="anchor" aria-hidden="true" href="#sceneclipframe">#</a></h3>
+<p><code>sceneClipFrame(child: Scene, w: i64, h: i64) -&gt; Scene</code></p>
+<p>Draws only the part of <code>child</code> inside a box <code>w</code> by <code>h</code> at its top left,
+and measures <code>w</code> by <code>h</code>.  A <code>w</code> or <code>h</code> of 0 or less draws nothing.  A
+clip frame holding a column moved up with <code>sceneFrame</code> is a scrolled view
+of it.</p>
+<p><img src="/docs/manual/diagrams/72-clipped.svg" alt="clipped: a 100-wide amber circle; the same circle in a 60 by 60 sceneClipFrame on the grey background; the two in a row" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/72-frames.png" alt="A teal square; the square moved down and right in a larger grey box; the square in a grey border of padding; three grey boxes with the square at the top left, centre and bottom right; a long grey bar with squares at both ends, and one with squares a third of the way apart; an amber circle and its top-left corner clipped" loading="lazy">
+</p>
+<hr>
+<h2 id="backgrounds-borders-and-shadows">Backgrounds, borders and shadows<a hidden class="anchor" aria-hidden="true" href="#backgrounds-borders-and-shadows">#</a></h2>
+<p>These wrap one child and measure what it measures.  The examples decorate
+<code>label</code>, a word at 20 points padded 10 on every side.</p>
+<h3 id="scenebackground-and-scenebackgroundc"><code>sceneBackground</code> and <code>sceneBackgroundC</code><a hidden class="anchor" aria-hidden="true" href="#scenebackground-and-scenebackgroundc">#</a></h3>
+<p><code>sceneBackground(scene: Scene, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneBackground(child: Scene, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneBackgroundC(child: Scene, c: i64) -&gt; Scene</code></p>
+<p>Fills the box <code>child</code> measures, then draws <code>child</code> over it.  It always
+fills, whatever the paint&rsquo;s style.</p>
+<h3 id="scenebackgroundrounded-and-scenebackgroundroundedc"><code>sceneBackgroundRounded</code> and <code>sceneBackgroundRoundedC</code><a hidden class="anchor" aria-hidden="true" href="#scenebackgroundrounded-and-scenebackgroundroundedc">#</a></h3>
+<p><code>sceneBackgroundRounded(child: Scene, radius: f64, color: Color) -&gt; Scene</code></p>
+<p><code>sceneBackgroundRounded(child: Scene, radius: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneBackgroundRoundedC(child: Scene, radius: i64, c: i64) -&gt; Scene</code></p>
+<p>The same with the background&rsquo;s corners rounded by <code>radius</code>.  Only the
+background is rounded; the child is not clipped.</p>
+<h3 id="scenegradientbg"><code>sceneGradientBg</code><a hidden class="anchor" aria-hidden="true" href="#scenegradientbg">#</a></h3>
+<p><code>sceneGradientBg(child: Scene, shader: Shader) -&gt; Scene</code></p>
+<p>Fills the child&rsquo;s box with a shader — a gradient made by <code>shaderLinear</code> or
+<code>shaderRadial</code> (Chapter 71) — and draws the child over it.  The shader&rsquo;s
+points are window coordinates, not the node&rsquo;s: the gradient stays where it
+was defined however the node is placed.</p>
+<p><img src="/docs/manual/diagrams/72-backgrounds.svg" alt="backgrounds: &ldquo;Paint&rdquo; on a sky-blue sceneBackground; &ldquo;Packed&rdquo; on a sceneBackgroundC; &ldquo;Rounded&rdquo; on a mint sceneBackgroundRounded of radius 12; shaded; in a row 12 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-shaded.svg" alt="shaded: &ldquo;Shader&rdquo; on a sceneGradientBg of a shaderLinear from amber at x 330 to violet at x 430" loading="lazy">
+</p>
+<h3 id="sceneborder-and-sceneborderc"><code>sceneBorder</code> and <code>sceneBorderC</code><a hidden class="anchor" aria-hidden="true" href="#sceneborder-and-sceneborderc">#</a></h3>
+<p><code>sceneBorder(scene: Scene, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneBorder(child: Scene, stroke_w: f64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneBorderC(child: Scene, stroke_w: f64, c: i64) -&gt; Scene</code></p>
+<p>Draws <code>child</code>, then a border over the edge of its box — inside the box, so
+the border covers the outer <code>stroke_w</code> points of what it surrounds and adds
+nothing to the size.  The width is in whole points, at least 1; the <code>Paint</code>
+form takes the paint&rsquo;s stroke width, and draws the border whatever the
+paint&rsquo;s style.</p>
+<p><img src="/docs/manual/diagrams/72-borders.svg" alt="borders: &ldquo;Thin&rdquo; with a 1-wide ink Paint border; &ldquo;Three&rdquo; with a sceneBorderC 3 wide in blue; &ldquo;Six&rdquo; with a border 6 wide in red; in a row 12 apart" loading="lazy">
+</p>
+<h3 id="sceneshadow-and-sceneshadowc"><code>sceneShadow</code> and <code>sceneShadowC</code><a hidden class="anchor" aria-hidden="true" href="#sceneshadow-and-sceneshadowc">#</a></h3>
+<p><code>sceneShadow(child: Scene, shadow: Shadow) -&gt; Scene</code></p>
+<p><code>sceneShadow(scene: Scene, point: Point, blur: i64, paint: Paint) -&gt; Scene</code></p>
+<p><code>sceneShadow(child: Scene, dx: i64, dy: i64, blur: i64, r: i64, g: i64, b: i64) -&gt; Scene</code></p>
+<p><code>sceneShadowC(child: Scene, dx: i64, dy: i64, blur: i64, c: i64) -&gt; Scene</code></p>
+<p>Draws <code>child</code> with a drop shadow: a copy of its shape in the shadow colour,
+moved <code>dx</code> right and <code>dy</code> down and blurred by <code>blur</code>.  The <code>Shadow</code> value
+(Chapter 68) holds the offset, blur and colour together; the <code>Point</code> form
+gives the offset as a point.  The shadow follows what is drawn, so a
+rounded background casts a rounded shadow.</p>
+<p><img src="/docs/manual/diagrams/72-shadows.svg" alt="shadows: a card with Shadow(Point(4, 4), 4, black); a card with sceneShadowC 0 right, 6 down, blur 8, grey" loading="lazy">
+</p>
+<p><code>card</code> is a <code>label</code> on a white <code>sceneBackgroundRounded</code> of radius 8.</p>
+<hr>
+<h2 id="clips-opacity-and-transforms">Clips, opacity and transforms<a hidden class="anchor" aria-hidden="true" href="#clips-opacity-and-transforms">#</a></h2>
+<p>These wrap one child and keep its size: whatever they do to the drawing,
+the child takes the same room in its container.</p>
+<h3 id="scenecornerradius"><code>sceneCornerRadius</code><a hidden class="anchor" aria-hidden="true" href="#scenecornerradius">#</a></h3>
+<p><code>sceneCornerRadius(child: Scene, radius: i64) -&gt; Scene</code></p>
+<p>Clips <code>child</code> to its box with the corners rounded by <code>radius</code> — the child&rsquo;s
+own drawing is cut, unlike <code>sceneBackgroundRounded</code>.</p>
+<h3 id="sceneopacity"><code>sceneOpacity</code><a hidden class="anchor" aria-hidden="true" href="#sceneopacity">#</a></h3>
+<p><code>sceneOpacity(child: Scene, alpha: i64) -&gt; Scene</code></p>
+<p>Draws <code>child</code> and everything in it at <code>alpha</code>, from 0 (invisible) to 255
+(opaque); values outside are clamped.  The subtree is drawn first and then
+made translucent as one, like <code>windowPushLayerAlpha</code> (Chapter 30), so
+overlapping parts inside it do not show through each other.</p>
+<p><img src="/docs/manual/diagrams/72-clips-and-fades.svg" alt="clipsAndFades: a tile clipped by sceneCornerRadius 16; a tile at sceneOpacity 128; in a row 24 apart" loading="lazy">
+</p>
+<p><code>tile</code> here is 60 by 60, a teal half over an amber half.</p>
+<h3 id="scenerotation-and-scenescale"><code>sceneRotation</code> and <code>sceneScale</code><a hidden class="anchor" aria-hidden="true" href="#scenerotation-and-scenescale">#</a></h3>
+<p><code>sceneRotation(child: Scene, degrees: i64) -&gt; Scene</code></p>
+<p><code>sceneScale(child: Scene, sx: f64, sy: f64) -&gt; Scene</code></p>
+<p>Turn <code>child</code> by <code>degrees</code> — positive is clockwise — or scale it by <code>sx</code>
+across and <code>sy</code> down, about the centre of its box.  The box is not changed:
+a turned or scaled child can draw over its neighbours, which do not move.</p>
+<p><img src="/docs/manual/diagrams/72-turned.svg" alt="turned: the tile turned 30 degrees; the tile scaled 1.5 across and 0.5 down; in a row 40 apart" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/72-style.png" alt="Four labels on a blue, a sand, a rounded mint and a gradient background; three labels with thin, medium and thick borders; two white cards with shadows; a tile with rounded corners and a faded one; a tile turned clockwise and one stretched wide and flat" loading="lazy">
+</p>
+<hr>
+<h2 id="measuring">Measuring<a hidden class="anchor" aria-hidden="true" href="#measuring">#</a></h2>
+<h3 id="scenemeasurewidth-and-scenemeasureheight"><code>sceneMeasureWidth</code> and <code>sceneMeasureHeight</code><a hidden class="anchor" aria-hidden="true" href="#scenemeasurewidth-and-scenemeasureheight">#</a></h3>
+<p><code>sceneMeasureWidth(key: Scene) -&gt; i64</code></p>
+<p><code>sceneMeasureHeight(key: Scene) -&gt; i64</code></p>
+<p>The size the scene takes in its container, in whole points — what a stack
+uses to place it.  Measuring needs no window, so a program can size a
+scene before deciding where to put it.  A spacer or a path measures 0 by 0;
+a key that names no node measures 0.  The examples print each size through
+<code>report</code>:</p>
+<p><img src="/docs/manual/diagrams/72-report.svg" alt="report: measure the width and the height; print the label, the width and the height" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-leaf-sizes.svg" alt="leafSizes: a 40 by 30 block; a sceneRectC at 10, 20, 40 by 30; &ldquo;Hello&rdquo; at 20 points measured, and compared with windowTextWidth" loading="lazy">
+</p>
+<pre tabindex="0"><code>filled: 40 x 30
+rect at 10, 20: 50 x 50
+20
+true
+</code></pre><p><img src="/docs/manual/diagrams/72-stack-sizes.svg" alt="stackSizes: blocks 40 by 30 and 20 by 50, in an HStack and a VStack 10 apart and in a ZStack" loading="lazy">
+</p>
+<pre tabindex="0"><code>hstack: 70 x 50
+vstack: 40 x 90
+zstack: 40 x 50
+</code></pre><p><img src="/docs/manual/diagrams/72-grid-size.svg" alt="gridSize: five blocks, 40 by 30 and 20 by 50 in turn, in a two-column grid 10 apart" loading="lazy">
+</p>
+<pre tabindex="0"><code>grid: 90 x 170
+</code></pre><p><img src="/docs/manual/diagrams/72-frame-sizes.svg" alt="frameSizes: a 40 by 30 block padded 8, framed at 5, 7, in a 100 by 60 sceneFrameSized, rotated 90 degrees; a spacer" loading="lazy">
+</p>
+<pre tabindex="0"><code>padded: 56 x 46
+frame: 45 x 37
+frameSized: 100 x 60
+rotated: 40 x 30
+spacer: 0 x 0
+</code></pre><hr>
+<h2 id="hit-testing">Hit testing<a hidden class="anchor" aria-hidden="true" href="#hit-testing">#</a></h2>
+<p>A scene can say which part of it is under the mouse.  Mark a part with
+<code>sceneTappable</code>; when the scene is painted, each marked part&rsquo;s box is
+recorded with its tag; then <code>sceneHitTest</code> answers the tag at a point.
+Chapter 73 covers reading the mouse.</p>
+<h3 id="scenetappable"><code>sceneTappable</code><a hidden class="anchor" aria-hidden="true" href="#scenetappable">#</a></h3>
+<p><code>sceneTappable(child: Scene, tag: i64) -&gt; Scene</code></p>
+<p>Marks <code>child</code> with <code>tag</code>.  It changes nothing drawn, and its region is the
+box <code>child</code> measures, where it is painted.  Use tags other than 0, which
+<code>sceneHitTest</code> answers for &ldquo;nothing&rdquo;.</p>
+<h3 id="scenehittest-and-scenehitcount"><code>sceneHitTest</code> and <code>sceneHitCount</code><a hidden class="anchor" aria-hidden="true" href="#scenehittest-and-scenehitcount">#</a></h3>
+<p><code>sceneHitTest(x: i64, y: i64) -&gt; i64</code></p>
+<p><code>sceneHitCount() -&gt; i64</code></p>
+<p><code>sceneHitTest</code> answers the tag of the region containing the window point
+<code>x</code>, <code>y</code>, or 0 when none does.  Where regions overlap, the one painted last
+wins — and a tappable inside a tappable is painted after it, so the inner
+tag wins over the outer.  A box includes its top and left edges and
+excludes its right and bottom ones.  <code>sceneHitCount</code> is the number of
+regions recorded.</p>
+<p>The regions belong to the last <code>windowPaintScene</code> call: each paint starts
+an empty list, so test after painting the scene you mean.</p>
+<p><img src="/docs/manual/diagrams/72-tapping.svg" alt="tapping: tappableCard framed at 20, 20 and painted; the region count; probe at 110, 40, at 30, 30 and at 200, 150" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/72-tappable-card.svg" alt="tappableCard: a 120 by 80 grey card; a 30-square red badge tagged 2, framed 80 across and 10 down; the two in a ZStack, tagged 1" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+110, 40: 2
+30, 30: 1
+200, 150: 0
+</code></pre><p>The first point is on the badge, the second on the card, the third on
+neither.  Painting another scene replaces the regions:</p>
+<p><img src="/docs/manual/diagrams/72-repainting.svg" alt="repainting: a plain grey card painted; the region count; probe at 110, 40" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+110, 40: 0
+</code></pre><hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>scenePath(path: i64, paint: Paint) -&gt; i64</code>, and <code>scenePath(path_key: i64, stroke_w: f64, r: i64, g: i64, b: i64)</code> in both result forms — take a
+path as a raw <code>i64</code> key.  The path methods make and take only <code>Path</code>
+values and nothing converts one to an <code>i64</code>, so these cannot be given a
+built path (<code>tests/projects/PathIntoScene</code>); use the <code>Path</code> forms of
+<code>scenePath</code>.</li>
+</ul>
+<hr>
+<p>The windowed examples are the methods of <code>tests/projects/LibScenes</code>,
+<code>LibScenesStacks</code>, <code>LibScenesFrames</code> and <code>LibScenesStyle</code>; the sizes,
+keys and counts are printed by <code>tests/projects/LibScenesMeasure</code>, run in
+order; the hit tests are <code>tests/projects/LibScenesHits</code>, which opens a
+window and runs only with <code>PIXEL=1</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

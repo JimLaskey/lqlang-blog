@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="177" viewBox="0 0 196 177">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 84 56 C 84 76, 84.17 68, 84.17 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 156 56 C 156 76, 135.83 68, 135.83 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 110 112 C 110 132, 110 124, 110 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="54" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 54 56 L 114 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="84" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">3</text>
+  <circle cx="84" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="126" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 126 56 L 186 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="156" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">4</text>
+  <circle cx="156" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="88" width="155" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="110" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">describe(width, height)</text>
+  <circle cx="84.17" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="135.83" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="110" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="64" y="144" width="92" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="110" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(said)</text>
+  <circle cx="110" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

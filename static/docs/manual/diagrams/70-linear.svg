@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="167" viewBox="0 0 762 167">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 306 46 C 306 75.04, 306 104.96, 306 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 163 102 C 163 171.77, 372 64.23, 372 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 553 102 C 553 141.39, 438 94.61, 438 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="306,32 299,46 313,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="306" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="78" width="262" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="163" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">Rect(Point(20.0, 20.0), Size(180.0, 90.0))</text>
+  <circle cx="163" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="353.50" y="78" width="399" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="553" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">Gradient(Point(20.0, 0.0), AMBER(), Point(200.0, 0.0), VIOLET())</text>
+  <circle cx="553" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="240" y="134" width="264" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="372" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowFillRectLinear(window, box, ramp)</text>
+  <circle cx="306" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="372" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="438" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

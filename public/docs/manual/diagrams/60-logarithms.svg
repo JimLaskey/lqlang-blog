@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="289" viewBox="0 0 326 289">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 91 56 C 91 76, 91 68, 91 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 91 112 C 91 141.04, 91 170.96, 91 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 193 168 C 193 188, 220.83 180, 220.83 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 287 168 C 287 188, 259.17 180, 259.17 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 240 224 C 240 244, 240 236, 240 256" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="59" y="32" width="64" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 59 56 L 123 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="91" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">1000.0</text>
+  <circle cx="91" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="88" width="118" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="91" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">log10(thousand)</text>
+  <circle cx="91" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="91" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="48" y="200" width="86" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="91" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(l10)</text>
+  <circle cx="91" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="161" y="144" width="64" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 161 168 L 225 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="193" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">1024.0</text>
+  <circle cx="193" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="257" y="144" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 257 168 L 317 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="287" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">2.0</text>
+  <circle cx="287" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="182.50" y="200" width="115" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="240" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">log(n) / log(two)</text>
+  <circle cx="220.83" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="259.17" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="240" cy="224" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="200.50" y="256" width="79" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="240" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(l2)</text>
+  <circle cx="240" cy="256" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

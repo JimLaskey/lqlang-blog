@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>75. The View Library | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="The view types and widgets of Chapter 32, one by one: the leaves and the
+wrappers, the stacks and lists, the views that take input, identity and
+motion, the nine widgets, paintView and measure, the builder form
+(VStack { … }), and the pieces of the frame loop a program can reach —
+repaint requests, the memo table, change watching.  The chapter ends with
+brushes, the paints that are changed in place, and paintScene.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-75-views/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-75-views/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-75-views/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="75. The View Library">
+  <meta property="og:description" content="The view types and widgets of Chapter 32, one by one: the leaves and the wrappers, the stacks and lists, the views that take input, identity and motion, the nine widgets, paintView and measure, the builder form (VStack { … }), and the pieces of the frame loop a program can reach — repaint requests, the memo table, change watching. The chapter ends with brushes, the paints that are changed in place, and paintScene.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="75. The View Library">
+<meta name="twitter:description" content="The view types and widgets of Chapter 32, one by one: the leaves and the
+wrappers, the stacks and lists, the views that take input, identity and
+motion, the nine widgets, paintView and measure, the builder form
+(VStack { … }), and the pieces of the frame loop a program can reach —
+repaint requests, the memo table, change watching.  The chapter ends with
+brushes, the paints that are changed in place, and paintScene.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "75. The View Library",
+      "item": "https://lqlang.org/docs/manual/09-75-views/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "75. The View Library",
+  "name": "75. The View Library",
+  "description": "The view types and widgets of Chapter 32, one by one: the leaves and the wrappers, the stacks and lists, the views that take input, identity and motion, the nine widgets, paintView and measure, the builder form (VStack { … }), and the pieces of the frame loop a program can reach — repaint requests, the memo table, change watching. The chapter ends with brushes, the paints that are changed in place, and paintScene.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The view types and widgets of Chapter 32, one by one: the leaves and the wrappers, the stacks and lists, the views that take input, identity and motion, the nine widgets, paintView and measure, the builder form (VStack { … }), and the pieces of the frame loop a program can reach — repaint requests, the memo table, change watching. The chapter ends with brushes, the paints that are changed in place, and paintScene.\nA view is a struct value (Chapter 15) whose constructor takes what it shows; nothing is drawn until paintView is given the view, a window and a rectangle. Every view type has the generated field getters, so get child on a Padded gives back its child. The window examples are the screens of one program: a Palette across the top picks a screen, and each screen is a method.\nPart VIII · Contents of the manual\nViews as values A view prints like any struct, and its fields read back with getters. Padded’s child is typed Any — a container can hold any view — so typeOf says what it is:\nTextV(content: hello, size: 16, fill: Paint(color: 4279505950, strokeWidth: 0, style: 0)) TextV 16 The fill of a view is a Paint value (Chapter 68): a packed colour, a stroke width and a style.\npaintView paintView(v: , window: Window, b: Rect)\npaintView(v: , w: i64, b: Rect)\nLays v out in the rectangle b, draws it, and registers its handlers — one overload per view type, so the call is the same whatever v is. The second form takes the window’s handle (window.handle) instead of the Window. The view is not kept: painted again next frame, it is laid out and registered again, and a handler region exists only for a frame in which its view was painted. Call it from inside a window’s view (Chapter 29).\npaintView is also how a container paints its children. A child held as Any — a list’s elements, a ZStack’s two — is painted by whichever overload its type selects. A list child that is not a view at all is not drawn, and the program says so once on standard error: lq: a list child of type '…' has no painter; it is not drawn.\nmeasure measure(v: ) -\u003e Size\nThe size a view would like to be, for the fitted containers (VFit, HFit) and for a program’s own layout. Every view type has one. Each is described with its view below; in summary:\nView measure RectV 1 × 1 TextV (characters × size ÷ 2) × size — an estimate, not the font’s metrics Padded the child’s size plus the insets Background, Keyed, Tappable, Hoverable, Draggable, Focusable, Scrollable the child’s size VStack, VList, VFit widest child × (heights added, plus the spacing between) HStack, HList, HFit (widths added, plus the spacing between) × tallest child ZStack the larger width × the larger height TextField, CommandLine 240 × (size + 20), 320 × (size + 20) SelectList 200 × (rows × rowH) Table (columns × 120) × 200 Form 400 × (labels × rowH) Palette (items × 96) × 32 TextEditor 320 × 160 Tabs, HSplit 400 × 300 The text estimate counts characters, not bytes, and divides as integers:\nSize(w: 1, h: 1) Size(w: 40, h: 16) Size(w: 37, h: 15) Leaves RectV RectV(fill: Paint) -\u003e RectV\nA rectangle filling its bounds, drawn with fill — a fill or, with a stroke paint (Chapter 68), an outline.\nTextV TextV(content: String, size: i64, fill: Paint) -\u003e TextV\nText at size points in fill’s colour, drawn from the top-left corner of its bounds and wrapped to their width. The text is not centred in the bounds; to place it, pad it.\nWrappers Padded and padding Padded(child: Any, insets: Insets) -\u003e Padded\npadding(v: Any, insets: Insets) -\u003e Padded\nPaints child in its bounds less insets — Insets(top, right, bottom, left), in that order. padding is the same constructor with a lower-case name.\nBackground and background Background(child: Any, fill: Paint) -\u003e Background\nbackground(v: Any, fill: Paint) -\u003e Background\nFills the whole of its bounds with fill, then paints child in the same bounds. A padded child sits inside the background’s colour:\nA Padded measures as its child plus the insets; a Background and a Keyed measure as their child:\nSize(w: 50, h: 21) Size(w: 50, h: 21) Size(w: 50, h: 21) shrink shrink(r: Rect, ins: Insets) -\u003e Rect\nThe rectangle inside r after taking away ins from each side — what Padded does to its bounds. Insets wider than the rectangle are not clamped, and the size comes out negative:\nRect(origin: Point(x: 18, y: 21), size: Size(w: 90, h: 55)) Rect(origin: Point(x: 8, y: 8), size: Size(w: -6, h: -6)) Stacks and lists VStack, HStack and ZStack VStack(spacing: i64, child0: Any, child1: Any) -\u003e VStack\nHStack(spacing: i64, child0: Any, child1: Any) -\u003e HStack\nZStack(child0: Any, child1: Any) -\u003e ZStack\nExactly two children. VStack gives each half the height, less spacing between them; HStack does the same across. ZStack paints both in the whole of its bounds, child0 first, so child1 is on top:\nStacks nest, which is how a screen is built from a few parts:\nThe same three names with a parent input are the builder form, at the end of this chapter.\nVList and HList VList(spacing: i64, children: [Any]) -\u003e VList\nHList(spacing: i64, children: [Any]) -\u003e HList\nAny number of children, dividing the bounds equally: each child of a VList gets the height less the spacing, divided by the number of children, and the full width. An empty list draws nothing.\nVFit and HFit VFit(spacing: i64, children: [Any]) -\u003e VFit\nHFit(spacing: i64, children: [Any]) -\u003e HFit\nThe same arguments, but each child gets its natural size — measure(child), its height in a VFit and its width in an HFit — from the top (or the left), spacing apart. What the children do not use is left empty. Children are not shrunk to fit: one that runs past the end of the bounds is drawn past it.\nThe same three chips, in a VList on the left and a VFit on the right:\nA list or a fitted container measures as its children stacked — here a 10-point “ab”, a 20-point “abcd” and a RectV, 4 apart:\nSize(w: 40, h: 39) Size(w: 59, h: 20) Size(w: 0, h: 0) Views that take input Each wraps a child, paints it, and registers the child’s bounds with the window as a region (Chapter 31), with the closures given. Handlers run between frames, and the window is painted again after one runs, so a handler that changes state — a cell, a global — sees the change on screen next frame.\nTappable, tappable and ButtonRaw Tappable(child: Any, handler: Callback) -\u003e Tappable\ntappable(v: Any, handler: Callback) -\u003e Tappable\nButtonRaw(label: String, onTap: Callback) -\u003e Tappable\nhandler runs when the view is clicked. A click on a clickable view inside another runs the inner one’s handler only. ButtonRaw is a ready-made button: the label at 16 points, padded 12 above and below and 24 at the sides, on a light grey background, in a Tappable. Any view can be made clickable — here a button and a line of text share one closure:\nA Tappable drawn as a child of a list or a fitted container is outlined in blue while the mouse button is held down over it.\nHoverable and hoverable Hoverable(child: Any, enter: Callback, leave: Callback) -\u003e Hoverable\nhoverable(v: Any, enter: Callback, leave: Callback) -\u003e Hoverable\nenter runs when the pointer moves into the view, leave when it moves out:\nFocusable Focusable(child: Any, onKey: Callback) -\u003e Focusable\nClicking the view gives it the keyboard focus; then onKey runs once for each key pressed. The closure reads the key itself — windowKeyDown, or windowTextBuffer for typed text (Chapter 31):\nScrollable Scrollable(child: Any, onScroll: Callback) -\u003e Scrollable\nonScroll runs when the wheel or trackpad scrolls over the view; windowScrollDelta says by how much:\nDraggable Draggable(child: Any, start: Callback, move: Callback, end: Callback) -\u003e Draggable\nstart runs when a drag begins on the view, move for each movement while it continues, end when the button is released; noClosure() fills a slot with nothing to do. The closures read the pointer with windowMouseX and windowMouseY. Here move stores the pointer’s x in a cell, and the view is painted where the cell says:\nAfter two clicks on the button and one on the text, the pointer resting on the hover row, three keys typed into the focusable row, two notches of scrolling, and the violet box dragged to the right:\nIdentity and motion Keyed Keyed(key: i64, child: Any) -\u003e Keyed\nGives child an identity, key — a number belonging to the thing shown, such as a record’s id, never its position in a list. When a keyed view is painted at different bounds from the frame before, it does not jump: it is drawn along a short slide from where it was to where it is now, and the window asks for frames until it arrives. Its handlers are registered where it is drawn, so they follow it. A key that is not painted in some frame is forgotten; when it appears again it starts where it is painted, without a slide.\nTwo cards whose order depends on a cell, and a button that flips it:\nkeyedMoveDuration and keyedMoving keyedMoveDuration(ms: i64)\nkeyedMoving() -\u003e i64\nkeyedMoveDuration sets how long a slide takes, in milliseconds, for every keyed view from then on — 160 until it is set; 0, or a negative number, draws a moved view at its new place at once. keyedMoving answers 1 while any keyed view is part way along a slide, and 0 otherwise.\nWhat Keyed’s paint does around its child can be called directly, which shows the timing without a window: push the key with its bounds, read where it is drawn, pop (the calls are listed under Machinery):\nThe key’s first bounds are y = 20. Moved to y = 140, it is sliding, and drawn short of 140; with the duration 0, a move back is immediate:\n1 true 0 20 Widgets A widget does not hold its state. It names where the state lives with a key (Chapter 32): a text buffer (Chapter 57) for the text widgets, a cell for a selection, an open tab or a width. The view is built again every frame; the state is what persists, and whatever else knows the key reads the same state. A widget’s closure reads that state by the key: a pick has already been written to the cell when onPick runs, and the text is still in its buffer when onSubmit or onRun runs.\nTextField TextField(key: i64, size: i64, onSubmit: Callback) -\u003e TextField\nTextField(key: i64, size: i64) -\u003e TextField\nA single line of editable text at size points, kept in the text buffer key; read it with textBufValue(textBufEnsure(key)). Clicking the field gives it the focus. Typing inserts at the cursor; Backspace and Delete, Home and End (with Shift, selecting), Command-A, the clipboard keys and Command-Z work as in Chapter 57. Return runs onSubmit and leaves the text in place. The second form has no onSubmit. Typing while no field has the focus is discarded, not saved for the next field to be clicked. The caret is drawn whether or not the field has the focus. It measures 240 × (size + 20).\nForm Form(labels: [String], baseKey: i64, rowH: i64, size: i64, onSubmit: Callback) -\u003e Form\nForm(labels: [String], baseKey: i64) -\u003e Form\nOne row per label, rowH high: the label in a 120-point column, and a TextField filling the rest. Row i’s field keeps its text in the buffer baseKey + i, so the whole form is the run of buffers from baseKey. Return in any row runs onSubmit. The second form has rows 36 high, 16-point text and no onSubmit. It measures 400 × (labels × rowH).\nCommandLine CommandLine(key: i64, histKey: i64, size: i64, onRun: Callback) -\u003e CommandLine\nAn input line shown after a \u003e prompt, with a history. The line is in the text buffer key. Return runs onRun — the line is still in the buffer when it runs — then adds the line to the history and clears it; a Return on an empty line does nothing. Up and Down step through the history, newest first, replacing the line. histKey names both halves of the history: the text buffer histKey holds the entries, one per line, and the cell histKey holds how far back Up has gone (0 is the line being typed). Typing, Backspace and Delete edit the line; the other editing keys of TextField do not. It measures 320 × (size + 20).\nTextEditor TextEditor(key: i64, size: i64) -\u003e TextEditor\nSeveral lines of text at size points, in the text buffer key, wrapped to the width. Return inserts a new line; the arrows move the cursor, Up and Down by line as wrapped; Shift with a movement key selects, and the selection is highlighted; the other keys are TextField’s. It measures 320 × 160.\nHSplit HSplit(left: Any, right: Any, key: i64, initW: i64, onResize: Callback) -\u003e HSplit\nHSplit(left: Any, right: Any, key: i64) -\u003e HSplit\nTwo panes side by side, with a 6-point grip between them that can be dragged. The left pane’s width is the cell key; until the grip has been dragged the cell is 0 and the width is initW. The width is kept at least 40 points from either edge, however it was set. onResize runs once, when a drag of the grip ends. The second form starts at 200 with no onResize. It measures 400 × 300.\nThe text widgets, in the left pane of a split with a TextEditor on the right:\nAfter typing into each — “Ada” and Return in the field, the form’s two rows, ls and pwd each with Return and then Up in the command line, and two lines in the editor:\nThe program printed:\n13: Ada 30: ls 30: pwd SelectList SelectList(items: [String], rowH: i64, sel: i64, scroll: i64, onPick: Callback) -\u003e SelectList\nSelectList(items: [String], rowH: i64, sel: i64, onPick: Callback) -\u003e SelectList\nSelectList(items: [String], sel: i64) -\u003e SelectList\nA column of rows, each rowH high whatever the bounds, one of them selected. The selected row’s index is the cell sel; clicking a row writes its index there, then runs onPick. Before anything has been picked the cell is 0, so the first row shows as selected. A click below the last row picks nothing.\nscroll is the cell holding the first row shown. The wheel moves it a row per notch, kept between 0 and the number of rows that do not fit; rows scrolled out of the bounds are neither drawn nor clickable, so a click picks the row drawn under it. Without the scroll argument, or with scroll 0, the list does not scroll. The shortest form has rows 22 high and no onPick. It measures 200 × (rows × rowH).\nTable Table(headers: [String], cells: [String], rowH: i64, sel: i64, scroll: i64, onPick: Callback) -\u003e Table\nTable(headers: [String], cells: [String], sel: i64) -\u003e Table\nRows and columns: one column per header, of equal width, and cells holding the data row by row — row r, column c is cells[r × length(headers) + c]; a partial last row is not shown. The header row is drawn first and is not clickable. A click on a data row writes its index to the cell sel, then runs onPick; scrolling works as in SelectList, counting data rows. The second form has rows 22 high, no scrolling and no onPick. It measures (columns × 120) × 200.\nPalette Palette(items: [String], key: i64, onPick: Callback) -\u003e Palette\nPalette(items: [String], key: i64) -\u003e Palette\nA row of segments of equal width, one per item, the active one highlighted. The active index is the cell key; clicking a segment writes its index there, then runs onPick. The second form has no onPick. It measures (items × 96) × 32. The palette across the top of the example program picks the screen, and the screen method reads the same cell:\nTabs Tabs(titles: [String], children: [Any], key: i64, onPick: Callback) -\u003e Tabs\nTabs(titles: [String], children: [Any], key: i64) -\u003e Tabs\nA bar of titles, 32 points high — a Palette on the cell key — over the open tab’s child, which fills the rest of the bounds below a 4-point gap. Only the open child is painted, so only its handlers are registered. The cell is clamped to the children there are. The second form has no onPick. It measures 400 × 300.\nAfter two notches of scrolling the list, a click on Donald, and a click on the Colour tab:\npicked Donald What a widget measures The sizes that depend on the arguments: a 24-point TextField, a SelectList of three rows from the two-argument form (rows 22 high), a Palette of three, and a TextEditor, which is fixed:\nSize(w: 240, h: 44) Size(w: 200, h: 66) Size(w: 288, h: 32) Size(w: 320, h: 160) The view builder The builder form makes a tree of view nodes with closures, the way a nested layout is written in text: each container is a header above a closure, and the calls inside the closure add children to it.\nViewNode, newViewNode and addChild ViewNode(view: Any, parent: Any, children: ArrayBuilder) -\u003e ViewNode\nnewViewNode(view: Any, parent: Any) -\u003e ViewNode\naddChild(parent: ViewNode, child: ViewNode)\nA node holds a view, its parent, and its children in an ArrayBuilder. newViewNode makes one with no children; addChild appends a child to a node, changing the node. A tree starts from a root made with newViewNode(0, 0) — a node with no view.\nVStack, HStack and ZStack with a body VStack(parent: ViewNode, spacing: i64, body: Callback) -\u003e ViewNode\nHStack(parent: ViewNode, spacing: i64, body: Callback) -\u003e ViewNode\nZStack(parent: ViewNode, body: Callback) -\u003e ViewNode\nEach makes a node holding a stack, adds it to parent, runs body with the new node as the body’s parent input, and answers the new node. parent defaults to whatever is named parent where the call is made, so inside a body a call written as an expression — Label(\"one\") — adds to the body’s node without a connection.\nLabel and Button Label(parent: ViewNode, text: String, size: i64) -\u003e ViewNode\nButton(parent: ViewNode, label: String, action: Callback) -\u003e ViewNode\nEach adds a leaf to parent and answers its node. Label is a TextV in a light grey (210, 214, 226) meant for a dark background; size is 16 if not given. Button looks like ButtonRaw; action does nothing if not given.\nA VStack holding a label and a button gives the root one child, and the stack two:\n1 2 VStack paintViewNode paintViewNode(node: ViewNode, window: Window, rect: Rect)\npaintViewNode(viewNode: ViewNode, w: i64, rect: Rect)\nPaints a tree of nodes in rect. A VStack node divides the height equally among all its children, spacing between; an HStack node divides the width; a ZStack node gives each child the whole rectangle. A node with no view — the root — paints its children over one another in the whole rectangle. Any other view a node holds — a leaf, a list, a widget — is painted as paintView paints it, in the node’s rectangle.\nRepainting and caching invalidate invalidate()\nAsks for the current window to be painted again, whole. A handler does not need it: the window is painted after every handler. Outside a window it does nothing. wasInvalidated (Chapter 69) reads and clears the request; a window that has never been painted counts as requested:\ntrue false true onChange onChange(key: String, current: i64, handler: Callback)\nRuns handler when current differs from the value given under the same key last time. The first call for a key records the value and runs nothing; calls with the same value run nothing. The record is per window, and is kept only while the view keeps calling onChange for that key in every frame: a key left out of a frame is forgotten, and its next call is a first call again. Outside a window onChange does nothing.\nafter the first call changed memoHandle, memoCount and memoClear memoHandle(key: String, builder_thunk: i64) -\u003e i64\nmemoCount() -\u003e i64\nmemoClear()\nmemoHandle answers the value stored under key for the current window; the first time, it runs builder_thunk — a closure with no captures and no inputs answering an i64, such as a handle to something slow to build — stores what it answers, and answers that. A capturing closure is a compile error here. With no window, the builder runs every time and nothing is stored. The table grows to hold every entry the views ask for. memoCount says how many entries there are, memoClear empties the table.\nmemoBeginFrame and memoEndFrame memoBeginFrame()\nmemoEndFrame()\nThe frame loop calls these around every paint of a window’s view: begin marks the window’s entries unused, memoHandle marks each it answers, and end drops the ones not used. So an entry lives as long as the view keeps asking for it. A program calls them itself only to drive the table without the loop:\n7 7 1 0 The second memoHandle answers 7: the entry was there, so {8} did not run. onChange keeps its values in the same table, so they count in memoCount and are dropped the same way.\nBrushes A brush is a paint kept by the runtime and changed in place, where a Paint (Chapter 68) is a value. It carries more than a Paint: alpha, anti-aliasing, a shader, a filter, a blend mode, and the stroke’s caps, joins and miter limit. Brushes are drawn with windowDrawRectP, windowDrawCircleP and windowDrawPathP (Chapter 70); views take Paint values, not brushes.\npaintNew, paintRelease and paintValid paintNew() -\u003e Brush\npaintRelease(key: Brush)\npaintRelease(key: i64)\npaintValid(key: Brush) -\u003e boolean\npaintNew makes a brush: black, filled, anti-aliased. paintRelease frees a brush. paintValid says only whether paintNew made the brush: it is still true after paintRelease, and the released brush must not be used. There is no limit to how many brushes exist at once, so a brush made in a view and not released is made again every frame and kept until the program ends: release each brush when the drawing is done, or make it once.\ntrue true paintHandle paintHandle(key: Brush) -\u003e Handle\nWraps the brush in a Handle (Chapter 67): the brush is released when the handle is collected as garbage, or at once by release(handle).\nColour and alpha paintSetColor(key: Brush, r: i64, g: i64, b: i64)\npaintSetColorRGBA(key: Brush, r: i64, g: i64, b: i64, a: i64)\npaintSetColorC(key: Brush, color: i64)\npaintSetAlpha(key: Brush, alpha: i64)\nThe brush’s colour, from channels 0–255, from channels with alpha, or from a packed colour (color(…), Chapter 68) whose alpha it also takes. paintSetAlpha changes only the alpha. Channels outside 0–255 are clamped.\nStyle and stroke paintSetStyle(key: Brush, style: i64)\npaintSetStrokeWidth(key: Brush, width: f64)\npaintSetStrokeCap(key: Brush, cap: i64)\npaintSetStrokeJoin(key: Brush, join: i64)\npaintSetStrokeMiter(key: Brush, limit: i64)\npaintSetAntiAlias(key: Brush, aa: i64)\nStyle 0 fills, 1 strokes the outline, 2 does both. The cap ends an open line: 0 butt, 1 round, 2 square. The join turns a corner: 0 miter, 1 round, 2 bevel. A miter longer than limit times the stroke width is cut to a bevel; the limit is 4 until set, and a limit of 0 or less sets it back to 4. A code out of range sets the default (fill, butt, miter). aa 0 turns anti-aliasing off, anything else on.\nShaders, filters and blending paintSetShader(key: Brush, shader_key: Shader)\npaintSetFilter(key: Brush, filter_key: Filter)\npaintSetBlendMode(key: Brush, mode: i64)\nA shader (Chapter 71) colours what the brush draws in place of its colour — a gradient, an image. A filter (Chapter 71) is applied to each shape the brush draws — a blur, a shadow. A null shader or filter removes it. The blend mode says how the brush combines with what is already drawn: the codes are Skia’s, 0 clear, 3 normal (the default), 12 plus, 14 screen, 15 overlay, 16 darken, 17 lighten, 22 difference, 24 multiply, and the rest up to 28; a code out of range is normal.\npaintScene paintScene(window: Window, root: Scene)\npaintScene(window: Window, root: i64)\nPaints a scene (Chapter 72) centred in the whole window, then releases every scene node made so far — so a scene is built again for each paint, and none may be used after the call.\nRounding round round(value: f64) -\u003e i64\nThe nearest integer; a value exactly halfway rounds away from zero:\n3 -3 2 floor and ceil are in Chapter 60.\nroundRect roundRect(x: i64, y: i64, w: i64, h: i64, radius: i64) -\u003e RoundRect\nA rounded rectangle (Chapter 68) from whole numbers:\nRoundRect(rect: Rect(origin: Point(x: 10, y: 20), size: Size(w: 120, h: 40)), radius: 8) Machinery What the widgets and the frame loop use inside. These have no examples.\npaintListV(children: [Any], w: i64, rect: Rect, spacing: i64) and paintListH(items_arr: [Any], w: i64, rect: Rect, spacing: i64) — the equal division of VList and HList, and the per-child painting by type; Tabs paints its open child through paintListV. paintFitV(children: [Any], heights: [f64], w: i64, rect: Rect, spacing: i64) and paintFitH(children, widths, …) — VFit and HFit’s placement at the measured sizes. fieldEdit(key: i64, submit: Callback) — TextField’s focus handler: the editing keys, and Return running submit. editorEdit(key: i64, size: i64, wrapW: f64) — TextEditor’s focus handler. cmdEdit(key: i64, histKey: i64, onRun: Callback) — CommandLine’s focus handler. cmdRun(key: i64, histKey: i64, onRun: Callback) — CommandLine’s Return: onRun, then the line into the history, then cleared. histMove(key: i64, histKey: i64, delta: i64) — CommandLine’s Up and Down. seedLine(key: i64, text: String) — replaces a CommandLine’s line with a history entry. listPick(sel: i64, row: i64, onPick: Callback) — a click on a row of a SelectList or Table, or a segment of a Palette or a Tabs bar: writes the index to the cell, then runs onPick. listScroll(scroll: i64, n: i64, vis: i64) — the wheel handler of a scrolling SelectList or Table. tableHeader(c, headers, size, colW, w, x0, y0) and tableCell(c, cells, row, cols, size, colW, w, x0, y) — draw one header and one cell of a Table. viewDiffBeginFrame(), viewDiffEndFrame(), viewDiffRect(…), viewDiffText(…), viewDiffRectKeyed(…), viewDiffTextKeyed(…) — the frame loop’s record of what each leaf drew where, compared with the frame before so that only what changed is repainted; RectV, TextV and Background report to it as they paint. viewKeyPush(key: i64, x: f64, y: f64, w: f64, h: f64), viewKeyPop(), viewKeyDrawX(), viewKeyDrawY(), viewKeyDrawW(), viewKeyDrawH() — Keyed’s paint: push the key with its bounds, read the bounds to draw at, pop. The getters of each view type’s fields (child, content, children, …) — generated for every struct, Chapter 15. The examples are the methods of tests/projects/LibViewsHeadless, run in order, and the screens of tests/projects/LibViews. The widgets' behaviour under the pointer and the keyboard is pinned by the input-script gates in tests/input_script/run.sh: SS (TextField), SL and SC (SelectList), PL (Palette), TB (Tabs), TA (Table), FM (Form), SV (HSplit), TE (TextEditor) and CL (CommandLine).\n",
+  "wordCount" : "4504",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-75-views/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      75. The View Library
+    </h1>
+  </header> 
+  <div class="post-content"><p>The view types and widgets of Chapter 32, one by one: the leaves and the
+wrappers, the stacks and lists, the views that take input, identity and
+motion, the nine widgets, <code>paintView</code> and <code>measure</code>, the builder form
+(<code>VStack { … }</code>), and the pieces of the frame loop a program can reach —
+repaint requests, the memo table, change watching.  The chapter ends with
+<strong>brushes</strong>, the paints that are changed in place, and <code>paintScene</code>.</p>
+<p>A view is a struct value (Chapter 15) whose constructor takes what it
+shows; nothing is drawn until <code>paintView</code> is given the view, a window and
+a rectangle.  Every view type has the generated field getters, so
+<code>get child</code> on a <code>Padded</code> gives back its child.  The window examples are
+the screens of one program: a <code>Palette</code> across the top picks a screen, and
+each screen is a method.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="views-as-values">Views as values<a hidden class="anchor" aria-hidden="true" href="#views-as-values">#</a></h2>
+<p>A view prints like any struct, and its fields read back with getters.
+<code>Padded</code>&rsquo;s child is typed <code>Any</code> — a container can hold any view — so
+<code>typeOf</code> says what it is:</p>
+<p><img src="/docs/manual/diagrams/75-values.svg" alt="TextV &ldquo;hello&rdquo; printed; Padded around it; get child, typeOf; get size" loading="lazy">
+</p>
+<pre tabindex="0"><code>TextV(content: hello, size: 16, fill: Paint(color: 4279505950, strokeWidth: 0, style: 0))
+TextV
+16
+</code></pre><p>The <code>fill</code> of a view is a <code>Paint</code> value (Chapter 68): a packed colour, a
+stroke width and a style.</p>
+<h3 id="paintview"><code>paintView</code><a hidden class="anchor" aria-hidden="true" href="#paintview">#</a></h3>
+<p><code>paintView(v: &lt;view&gt;, window: Window, b: Rect)</code></p>
+<p><code>paintView(v: &lt;view&gt;, w: i64, b: Rect)</code></p>
+<p>Lays <code>v</code> out in the rectangle <code>b</code>, draws it, and registers its handlers —
+one overload per view type, so the call is the same whatever <code>v</code> is.  The
+second form takes the window&rsquo;s handle (<code>window.handle</code>) instead of the
+<code>Window</code>.  The view is not kept: painted again next frame, it is laid out
+and registered again, and a handler region exists only for a frame in
+which its view was painted.  Call it from inside a window&rsquo;s
+view (Chapter 29).</p>
+<p><code>paintView</code> is also how a container paints its children.  A child held as
+<code>Any</code> — a list&rsquo;s elements, a <code>ZStack</code>&rsquo;s two — is painted by whichever
+overload its type selects.  A list child that is not a view at all is not
+drawn, and the program says so once on standard error: <code>lq: a list child of type '…' has no painter; it is not drawn</code>.</p>
+<h3 id="measure"><code>measure</code><a hidden class="anchor" aria-hidden="true" href="#measure">#</a></h3>
+<p><code>measure(v: &lt;view&gt;) -&gt; Size</code></p>
+<p>The size a view would like to be, for the fitted containers (<code>VFit</code>,
+<code>HFit</code>) and for a program&rsquo;s own layout.  Every view type has one.  Each is
+described with its view below; in summary:</p>
+<table>
+  <thead>
+      <tr>
+          <th>View</th>
+          <th><code>measure</code></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>RectV</code></td>
+          <td>1 × 1</td>
+      </tr>
+      <tr>
+          <td><code>TextV</code></td>
+          <td>(characters × size ÷ 2) × size — an estimate, not the font&rsquo;s metrics</td>
+      </tr>
+      <tr>
+          <td><code>Padded</code></td>
+          <td>the child&rsquo;s size plus the insets</td>
+      </tr>
+      <tr>
+          <td><code>Background</code>, <code>Keyed</code>, <code>Tappable</code>, <code>Hoverable</code>, <code>Draggable</code>, <code>Focusable</code>, <code>Scrollable</code></td>
+          <td>the child&rsquo;s size</td>
+      </tr>
+      <tr>
+          <td><code>VStack</code>, <code>VList</code>, <code>VFit</code></td>
+          <td>widest child × (heights added, plus the spacing between)</td>
+      </tr>
+      <tr>
+          <td><code>HStack</code>, <code>HList</code>, <code>HFit</code></td>
+          <td>(widths added, plus the spacing between) × tallest child</td>
+      </tr>
+      <tr>
+          <td><code>ZStack</code></td>
+          <td>the larger width × the larger height</td>
+      </tr>
+      <tr>
+          <td><code>TextField</code>, <code>CommandLine</code></td>
+          <td>240 × (size + 20), 320 × (size + 20)</td>
+      </tr>
+      <tr>
+          <td><code>SelectList</code></td>
+          <td>200 × (rows × rowH)</td>
+      </tr>
+      <tr>
+          <td><code>Table</code></td>
+          <td>(columns × 120) × 200</td>
+      </tr>
+      <tr>
+          <td><code>Form</code></td>
+          <td>400 × (labels × rowH)</td>
+      </tr>
+      <tr>
+          <td><code>Palette</code></td>
+          <td>(items × 96) × 32</td>
+      </tr>
+      <tr>
+          <td><code>TextEditor</code></td>
+          <td>320 × 160</td>
+      </tr>
+      <tr>
+          <td><code>Tabs</code>, <code>HSplit</code></td>
+          <td>400 × 300</td>
+      </tr>
+  </tbody>
+</table>
+<p>The text estimate counts characters, not bytes, and divides as integers:</p>
+<p><img src="/docs/manual/diagrams/75-measuring-leaves.svg" alt="measure of a RectV, of &ldquo;hello&rdquo; at 16 and &ldquo;héllo&rdquo; at 15" loading="lazy">
+</p>
+<pre tabindex="0"><code>Size(w: 1, h: 1)
+Size(w: 40, h: 16)
+Size(w: 37, h: 15)
+</code></pre><hr>
+<h2 id="leaves">Leaves<a hidden class="anchor" aria-hidden="true" href="#leaves">#</a></h2>
+<h3 id="rectv"><code>RectV</code><a hidden class="anchor" aria-hidden="true" href="#rectv">#</a></h3>
+<p><code>RectV(fill: Paint) -&gt; RectV</code></p>
+<p>A rectangle filling its bounds, drawn with <code>fill</code> — a fill or, with a
+stroke paint (Chapter 68), an outline.</p>
+<h3 id="textv"><code>TextV</code><a hidden class="anchor" aria-hidden="true" href="#textv">#</a></h3>
+<p><code>TextV(content: String, size: i64, fill: Paint) -&gt; TextV</code></p>
+<p>Text at <code>size</code> points in <code>fill</code>&rsquo;s colour, drawn from the top-left corner of
+its bounds and wrapped to their width.  The text is not centred in the
+bounds; to place it, pad it.</p>
+<p><img src="/docs/manual/diagrams/75-leaves.svg" alt="leaves: a TEAL RectV and a TextV, side by side in an HStack" loading="lazy">
+</p>
+<hr>
+<h2 id="wrappers">Wrappers<a hidden class="anchor" aria-hidden="true" href="#wrappers">#</a></h2>
+<h3 id="padded-and-padding"><code>Padded</code> and <code>padding</code><a hidden class="anchor" aria-hidden="true" href="#padded-and-padding">#</a></h3>
+<p><code>Padded(child: Any, insets: Insets) -&gt; Padded</code></p>
+<p><code>padding(v: Any, insets: Insets) -&gt; Padded</code></p>
+<p>Paints <code>child</code> in its bounds less <code>insets</code> — <code>Insets(top, right, bottom, left)</code>, in that order.  <code>padding</code> is the same constructor with a lower-case
+name.</p>
+<h3 id="background-and-background"><code>Background</code> and <code>background</code><a hidden class="anchor" aria-hidden="true" href="#background-and-background">#</a></h3>
+<p><code>Background(child: Any, fill: Paint) -&gt; Background</code></p>
+<p><code>background(v: Any, fill: Paint) -&gt; Background</code></p>
+<p>Fills the whole of its bounds with <code>fill</code>, then paints <code>child</code> in the same
+bounds.  A padded child sits inside the background&rsquo;s colour:</p>
+<p><img src="/docs/manual/diagrams/75-wrappers.svg" alt="wrappers: a TextV, Padded by 16 on each side, on an AMBER Background" loading="lazy">
+</p>
+<p>A <code>Padded</code> measures as its child plus the insets; a <code>Background</code> and a
+<code>Keyed</code> measure as their child:</p>
+<p><img src="/docs/manual/diagrams/75-measuring-wrappers.svg" alt="measure of a Padded with insets 1, 2, 4, 8; of a Background around it; of a Keyed around that" loading="lazy">
+</p>
+<pre tabindex="0"><code>Size(w: 50, h: 21)
+Size(w: 50, h: 21)
+Size(w: 50, h: 21)
+</code></pre><h3 id="shrink"><code>shrink</code><a hidden class="anchor" aria-hidden="true" href="#shrink">#</a></h3>
+<p><code>shrink(r: Rect, ins: Insets) -&gt; Rect</code></p>
+<p>The rectangle inside <code>r</code> after taking away <code>ins</code> from each side — what
+<code>Padded</code> does to its bounds.  Insets wider than the rectangle are not
+clamped, and the size comes out negative:</p>
+<p><img src="/docs/manual/diagrams/75-shrinking.svg" alt="shrink a 100 × 60 rectangle by 1, 2, 4, 8; shrink 10 × 10 by 8 on each side" loading="lazy">
+</p>
+<pre tabindex="0"><code>Rect(origin: Point(x: 18, y: 21), size: Size(w: 90, h: 55))
+Rect(origin: Point(x: 8, y: 8), size: Size(w: -6, h: -6))
+</code></pre><hr>
+<h2 id="stacks-and-lists">Stacks and lists<a hidden class="anchor" aria-hidden="true" href="#stacks-and-lists">#</a></h2>
+<h3 id="vstack-hstack-and-zstack"><code>VStack</code>, <code>HStack</code> and <code>ZStack</code><a hidden class="anchor" aria-hidden="true" href="#vstack-hstack-and-zstack">#</a></h3>
+<p><code>VStack(spacing: i64, child0: Any, child1: Any) -&gt; VStack</code></p>
+<p><code>HStack(spacing: i64, child0: Any, child1: Any) -&gt; HStack</code></p>
+<p><code>ZStack(child0: Any, child1: Any) -&gt; ZStack</code></p>
+<p>Exactly two children.  <code>VStack</code> gives each half the height, less
+<code>spacing</code> between them; <code>HStack</code> does the same across.  <code>ZStack</code> paints
+both in the whole of its bounds, <code>child0</code> first, so <code>child1</code> is on top:</p>
+<p><img src="/docs/manual/diagrams/75-layered.svg" alt="layered: a MIDNIGHT RectV under a padded white TextV, in a ZStack" loading="lazy">
+</p>
+<p>Stacks nest, which is how a screen is built from a few parts:</p>
+<p><img src="/docs/manual/diagrams/75-views.svg" alt="views: leaves above, wrappers beside layered, in a VStack of an HStack" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/75-views.png" alt="The Views screen: a teal rectangle beside &ldquo;A TextV beside a RectV&rdquo;; below, an amber card and a dark card with white text" loading="lazy">
+</p>
+<p>The same three names with a <code>parent</code> input are the builder form, at the
+end of this chapter.</p>
+<h3 id="vlist-and-hlist"><code>VList</code> and <code>HList</code><a hidden class="anchor" aria-hidden="true" href="#vlist-and-hlist">#</a></h3>
+<p><code>VList(spacing: i64, children: [Any]) -&gt; VList</code></p>
+<p><code>HList(spacing: i64, children: [Any]) -&gt; HList</code></p>
+<p>Any number of children, dividing the bounds <strong>equally</strong>: each child of a
+<code>VList</code> gets the height less the spacing, divided by the number of
+children, and the full width.  An empty list draws nothing.</p>
+<h3 id="vfit-and-hfit"><code>VFit</code> and <code>HFit</code><a hidden class="anchor" aria-hidden="true" href="#vfit-and-hfit">#</a></h3>
+<p><code>VFit(spacing: i64, children: [Any]) -&gt; VFit</code></p>
+<p><code>HFit(spacing: i64, children: [Any]) -&gt; HFit</code></p>
+<p>The same arguments, but each child gets its <strong>natural</strong> size —
+<code>measure(child)</code>, its height in a <code>VFit</code> and its width in an <code>HFit</code> — from
+the top (or the left), <code>spacing</code> apart.  What the children do not use is
+left empty.  Children are not shrunk to fit: one that runs past the end
+of the bounds is drawn past it.</p>
+<p>The same three chips, in a <code>VList</code> on the left and a <code>VFit</code> on the right:</p>
+<p><img src="/docs/manual/diagrams/75-fitting.svg" alt="fitting: one array of chips in a VList and in a VFit, side by side in an HStack" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/75-fit.png" alt="The Fit screen: on the left three tall chips filling the height; on the right three short chips at the top" loading="lazy">
+</p>
+<p>A list or a fitted container measures as its children stacked — here a
+10-point &ldquo;ab&rdquo;, a 20-point &ldquo;abcd&rdquo; and a <code>RectV</code>, 4 apart:</p>
+<p><img src="/docs/manual/diagrams/75-measuring-containers.svg" alt="measure of a VList and an HFit of three children, and of an empty VFit" loading="lazy">
+</p>
+<pre tabindex="0"><code>Size(w: 40, h: 39)
+Size(w: 59, h: 20)
+Size(w: 0, h: 0)
+</code></pre><hr>
+<h2 id="views-that-take-input">Views that take input<a hidden class="anchor" aria-hidden="true" href="#views-that-take-input">#</a></h2>
+<p>Each wraps a child, paints it, and registers the child&rsquo;s bounds with the
+window as a region (Chapter 31), with the closures given.  Handlers run
+between frames, and the window is painted again after one runs, so a
+handler that changes state — a cell, a global — sees the change on screen
+next frame.</p>
+<h3 id="tappable-tappable-and-buttonraw"><code>Tappable</code>, <code>tappable</code> and <code>ButtonRaw</code><a hidden class="anchor" aria-hidden="true" href="#tappable-tappable-and-buttonraw">#</a></h3>
+<p><code>Tappable(child: Any, handler: Callback) -&gt; Tappable</code></p>
+<p><code>tappable(v: Any, handler: Callback) -&gt; Tappable</code></p>
+<p><code>ButtonRaw(label: String, onTap: Callback) -&gt; Tappable</code></p>
+<p><code>handler</code> runs when the view is clicked.  A click on a clickable view
+inside another runs the inner one&rsquo;s handler only.  <code>ButtonRaw</code> is a
+ready-made button: the label at 16 points, padded 12 above and below and
+24 at the sides, on a light grey background, in a <code>Tappable</code>.  Any view can be made
+clickable — here a button and a line of text share one closure:</p>
+<p><img src="/docs/manual/diagrams/75-tapping.svg" alt="tapping: ButtonRaw &ldquo;Add one&rdquo; and a Tappable TextV, both running {bump(2)}" loading="lazy">
+</p>
+<p>A <code>Tappable</code> drawn as a child of a list or a fitted container is outlined
+in blue while the mouse button is held down over it.</p>
+<h3 id="hoverable-and-hoverable"><code>Hoverable</code> and <code>hoverable</code><a hidden class="anchor" aria-hidden="true" href="#hoverable-and-hoverable">#</a></h3>
+<p><code>Hoverable(child: Any, enter: Callback, leave: Callback) -&gt; Hoverable</code></p>
+<p><code>hoverable(v: Any, enter: Callback, leave: Callback) -&gt; Hoverable</code></p>
+<p><code>enter</code> runs when the pointer moves into the view, <code>leave</code> when it moves
+out:</p>
+<p><img src="/docs/manual/diagrams/75-hovering.svg" alt="hovering: a ZStack of a RectV (AMBER while cell 3 is 1, else GRAY) and a padded TextV, in a Hoverable whose enter and leave set cell 3" loading="lazy">
+</p>
+<h3 id="focusable"><code>Focusable</code><a hidden class="anchor" aria-hidden="true" href="#focusable">#</a></h3>
+<p><code>Focusable(child: Any, onKey: Callback) -&gt; Focusable</code></p>
+<p>Clicking the view gives it the keyboard focus; then <code>onKey</code> runs once for
+each key pressed.  The closure reads the key itself — <code>windowKeyDown</code>, or
+<code>windowTextBuffer</code> for typed text (Chapter 31):</p>
+<p><img src="/docs/manual/diagrams/75-focusing.svg" alt="focusing: a padded TextV showing cell 4 on a pale Background, in a Focusable whose onKey is {bump(4)}" loading="lazy">
+</p>
+<h3 id="scrollable"><code>Scrollable</code><a hidden class="anchor" aria-hidden="true" href="#scrollable">#</a></h3>
+<p><code>Scrollable(child: Any, onScroll: Callback) -&gt; Scrollable</code></p>
+<p><code>onScroll</code> runs when the wheel or trackpad scrolls over the view;
+<code>windowScrollDelta</code> says by how much:</p>
+<p><img src="/docs/manual/diagrams/75-scrolling.svg" alt="scrolling: a Scrollable whose onScroll is {scrolled()}" loading="lazy">
+</p>
+<h3 id="draggable"><code>Draggable</code><a hidden class="anchor" aria-hidden="true" href="#draggable">#</a></h3>
+<p><code>Draggable(child: Any, start: Callback, move: Callback, end: Callback) -&gt; Draggable</code></p>
+<p><code>start</code> runs when a drag begins on the view, <code>move</code> for each movement
+while it continues, <code>end</code> when the button is released; <code>noClosure()</code>
+fills a slot with nothing to do.  The closures read the pointer with
+<code>windowMouseX</code> and <code>windowMouseY</code>.  Here <code>move</code> stores the pointer&rsquo;s x in
+a cell, and the view is painted where the cell says:</p>
+<p><img src="/docs/manual/diagrams/75-dragging.svg" alt="dragging: a VIOLET RectV in a Draggable, painted at 20 &#43; cellGet(6); move is {slide()}" loading="lazy">
+</p>
+<p>After two clicks on the button and one on the text, the pointer resting on
+the hover row, three keys typed into the focusable row, two notches of
+scrolling, and the violet box dragged to the right:</p>
+<p><img src="/docs/manual/shots/75-input.png" alt="The Input screen: &ldquo;3 taps&rdquo;, the hover row amber, &ldquo;3 keys&rdquo;, &ldquo;2 so far&rdquo;, the violet box moved right" loading="lazy">
+</p>
+<hr>
+<h2 id="identity-and-motion">Identity and motion<a hidden class="anchor" aria-hidden="true" href="#identity-and-motion">#</a></h2>
+<h3 id="keyed"><code>Keyed</code><a hidden class="anchor" aria-hidden="true" href="#keyed">#</a></h3>
+<p><code>Keyed(key: i64, child: Any) -&gt; Keyed</code></p>
+<p>Gives <code>child</code> an identity, <code>key</code> — a number belonging to the thing shown,
+such as a record&rsquo;s id, never its position in a list.  When a keyed view is
+painted at different bounds from the frame before, it does not jump: it is
+drawn along a short slide from where it was to where it is now, and the
+window asks for frames until it arrives.  Its handlers are registered
+where it is drawn, so they follow it.  A key that is not painted in some
+frame is forgotten; when it appears again it starts where it is painted,
+without a slide.</p>
+<p>Two cards whose order depends on a cell, and a button that flips it:</p>
+<p><img src="/docs/manual/diagrams/75-card.svg" alt="card: a padded TextV on a pale Background, in a Keyed with the card&rsquo;s key" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/75-keyed.svg" alt="keyed: keyedMoveDuration 400; a ButtonRaw &ldquo;Swap&rdquo;; the two cards in a VFit" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/75-keyed.png" alt="The Keyed screen after Swap: card two above card one" loading="lazy">
+</p>
+<h3 id="keyedmoveduration-and-keyedmoving"><code>keyedMoveDuration</code> and <code>keyedMoving</code><a hidden class="anchor" aria-hidden="true" href="#keyedmoveduration-and-keyedmoving">#</a></h3>
+<p><code>keyedMoveDuration(ms: i64)</code></p>
+<p><code>keyedMoving() -&gt; i64</code></p>
+<p><code>keyedMoveDuration</code> sets how long a slide takes, in milliseconds, for every
+keyed view from then on — 160 until it is set; 0, or a negative number,
+draws a moved view at its new place at once.  <code>keyedMoving</code> answers 1
+while any keyed view is part way along a slide, and 0 otherwise.</p>
+<p>What <code>Keyed</code>&rsquo;s paint does around its child can be called directly, which
+shows the timing without a window: push the key with its bounds, read
+where it is drawn, pop (the calls are listed under Machinery):</p>
+<p><img src="/docs/manual/diagrams/75-move-to.svg" alt="moveTo: viewKeyPush with key, x, y, w, h; keyedMoving; viewKeyDrawY; viewKeyPop" loading="lazy">
+</p>
+<p>The key&rsquo;s first bounds are y = 20.  Moved to y = 140, it is sliding, and
+drawn short of 140; with the duration 0, a move back is immediate:</p>
+<p><img src="/docs/manual/diagrams/75-sliding.svg" alt="sliding: moveTo 20, moveTo 140 and print; keyedMoveDuration 0; moveTo 20 and print" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+true
+0
+20
+</code></pre><hr>
+<h2 id="widgets">Widgets<a hidden class="anchor" aria-hidden="true" href="#widgets">#</a></h2>
+<p>A widget does not hold its state.  It names where the state lives with a
+<strong>key</strong> (Chapter 32): a text buffer (Chapter 57) for the text widgets, a
+cell for a selection, an open tab or a width.  The view is built again
+every frame; the state is what persists, and whatever else knows the key
+reads the same state.  A widget&rsquo;s closure reads that state by the key: a
+pick has already been written to the cell when <code>onPick</code> runs, and the
+text is still in its buffer when <code>onSubmit</code> or <code>onRun</code> runs.</p>
+<h3 id="textfield"><code>TextField</code><a hidden class="anchor" aria-hidden="true" href="#textfield">#</a></h3>
+<p><code>TextField(key: i64, size: i64, onSubmit: Callback) -&gt; TextField</code></p>
+<p><code>TextField(key: i64, size: i64) -&gt; TextField</code></p>
+<p>A single line of editable text at <code>size</code> points, kept in the text buffer
+<code>key</code>; read it with <code>textBufValue(textBufEnsure(key))</code>.  Clicking the
+field gives it the focus.  Typing inserts at the cursor; Backspace and
+Delete, Home and End (with Shift, selecting), Command-A, the clipboard
+keys and Command-Z work as in Chapter 57.  Return runs <code>onSubmit</code> and
+leaves the text in place.  The second form has no <code>onSubmit</code>.  Typing
+while no field has the focus is discarded, not saved for the next field
+to be clicked.  The caret is drawn whether or not the field has the
+focus.  It measures 240 × (size + 20).</p>
+<p><img src="/docs/manual/diagrams/75-field.svg" alt="field: TextField with key 13, size 18 and onSubmit {said(13)}" loading="lazy">
+</p>
+<h3 id="form"><code>Form</code><a hidden class="anchor" aria-hidden="true" href="#form">#</a></h3>
+<p><code>Form(labels: [String], baseKey: i64, rowH: i64, size: i64, onSubmit: Callback) -&gt; Form</code></p>
+<p><code>Form(labels: [String], baseKey: i64) -&gt; Form</code></p>
+<p>One row per label, <code>rowH</code> high: the label in a 120-point column, and a
+<code>TextField</code> filling the rest.  Row <code>i</code>&rsquo;s field keeps its text in the
+buffer <code>baseKey + i</code>, so the whole form is the run of buffers from
+<code>baseKey</code>.  Return in any row runs <code>onSubmit</code>.  The second form has rows 36
+high, 16-point text and no <code>onSubmit</code>.  It measures 400 × (labels × rowH).</p>
+<p><img src="/docs/manual/diagrams/75-form.svg" alt="form: Form with labels &ldquo;Name&rdquo; and &ldquo;City&rdquo; and baseKey 20" loading="lazy">
+</p>
+<h3 id="commandline"><code>CommandLine</code><a hidden class="anchor" aria-hidden="true" href="#commandline">#</a></h3>
+<p><code>CommandLine(key: i64, histKey: i64, size: i64, onRun: Callback) -&gt; CommandLine</code></p>
+<p>An input line shown after a <code>&gt;</code> prompt, with a history.  The line is in
+the text buffer <code>key</code>.  Return runs <code>onRun</code> — the line is still in the
+buffer when it runs — then adds the line to the history and clears it; a
+Return on an empty line does nothing.  Up and Down step through the
+history, newest first, replacing the line.  <code>histKey</code> names both halves of
+the history: the text buffer <code>histKey</code> holds the entries, one per line, and
+the cell <code>histKey</code> holds how far back Up has gone (0 is the line being
+typed).  Typing, Backspace and Delete edit the line; the other editing
+keys of <code>TextField</code> do not.  It measures 320 × (size + 20).</p>
+<p><img src="/docs/manual/diagrams/75-console.svg" alt="console: CommandLine with key 30, histKey 31, size 18 and onRun {said(30)}" loading="lazy">
+</p>
+<h3 id="texteditor"><code>TextEditor</code><a hidden class="anchor" aria-hidden="true" href="#texteditor">#</a></h3>
+<p><code>TextEditor(key: i64, size: i64) -&gt; TextEditor</code></p>
+<p>Several lines of text at <code>size</code> points, in the text buffer <code>key</code>, wrapped
+to the width.  Return inserts a new line; the arrows move the cursor, Up
+and Down by line as wrapped; Shift with a movement key selects, and the
+selection is highlighted; the other keys are <code>TextField</code>&rsquo;s.  It measures
+320 × 160.</p>
+<h3 id="hsplit"><code>HSplit</code><a hidden class="anchor" aria-hidden="true" href="#hsplit">#</a></h3>
+<p><code>HSplit(left: Any, right: Any, key: i64, initW: i64, onResize: Callback) -&gt; HSplit</code></p>
+<p><code>HSplit(left: Any, right: Any, key: i64) -&gt; HSplit</code></p>
+<p>Two panes side by side, with a 6-point grip between them that can be
+dragged.  The left pane&rsquo;s width is the cell <code>key</code>; until the grip has been
+dragged the cell is 0 and the width is <code>initW</code>.  The width is kept at
+least 40 points from either edge, however it was set.  <code>onResize</code> runs
+once, when a drag of the grip ends.  The second form starts at 200 with no
+<code>onResize</code>.  It measures 400 × 300.</p>
+<p>The text widgets, in the left pane of a split with a <code>TextEditor</code> on the
+right:</p>
+<p><img src="/docs/manual/diagrams/75-fields.svg" alt="fields: the field, the form and the console in a VFit" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/75-texts.svg" alt="texts: HSplit of fields and a TextEditor with key 40, cell 12, initW 380" loading="lazy">
+</p>
+<p>After typing into each — &ldquo;Ada&rdquo; and Return in the field, the form&rsquo;s two
+rows, <code>ls</code> and <code>pwd</code> each with Return and then Up in the command line, and
+two lines in the editor:</p>
+<p><img src="/docs/manual/shots/75-text.png" alt="The Text screen: &ldquo;Ada&rdquo; in the field, Lovelace and London in the form, &ldquo;&gt; pwd&rdquo; recalled, two lines in the editor" loading="lazy">
+</p>
+<p>The program printed:</p>
+<pre tabindex="0"><code>13: Ada
+30: ls
+30: pwd
+</code></pre><h3 id="selectlist"><code>SelectList</code><a hidden class="anchor" aria-hidden="true" href="#selectlist">#</a></h3>
+<p><code>SelectList(items: [String], rowH: i64, sel: i64, scroll: i64, onPick: Callback) -&gt; SelectList</code></p>
+<p><code>SelectList(items: [String], rowH: i64, sel: i64, onPick: Callback) -&gt; SelectList</code></p>
+<p><code>SelectList(items: [String], sel: i64) -&gt; SelectList</code></p>
+<p>A column of rows, each <code>rowH</code> high whatever the bounds, one of them
+selected.  The selected row&rsquo;s index is the cell <code>sel</code>; clicking a row
+writes its index there, then runs <code>onPick</code>.  Before anything has been
+picked the cell is 0, so the first row shows as selected.  A click below
+the last row picks nothing.</p>
+<p><code>scroll</code> is the cell holding the first row shown.  The wheel moves it a
+row per notch, kept between 0 and the number of rows that do not fit; rows
+scrolled out of the bounds are neither drawn nor clickable, so a click
+picks the row drawn under it.  Without the <code>scroll</code> argument, or with
+<code>scroll</code> 0, the list does not scroll.  The shortest form has rows 22 high
+and no <code>onPick</code>.  It measures 200 × (rows × rowH).</p>
+<p><img src="/docs/manual/diagrams/75-picker.svg" alt="picker: a SelectList of twelve names, rowH 24, cells 8 and 9, onPick {picked(names)}" loading="lazy">
+</p>
+<h3 id="table"><code>Table</code><a hidden class="anchor" aria-hidden="true" href="#table">#</a></h3>
+<p><code>Table(headers: [String], cells: [String], rowH: i64, sel: i64, scroll: i64, onPick: Callback) -&gt; Table</code></p>
+<p><code>Table(headers: [String], cells: [String], sel: i64) -&gt; Table</code></p>
+<p>Rows and columns: one column per header, of equal width, and <code>cells</code>
+holding the data row by row — row <code>r</code>, column <code>c</code> is
+<code>cells[r × length(headers) + c]</code>; a partial last row is not shown.  The
+header row is drawn first and is not clickable.  A click on a data row
+writes its index to the cell <code>sel</code>, then runs <code>onPick</code>; scrolling works as
+in <code>SelectList</code>, counting data rows.  The second form has rows 22 high, no
+scrolling and no <code>onPick</code>.  It measures (columns × 120) × 200.</p>
+<p><img src="/docs/manual/diagrams/75-languages.svg" alt="languages: a Table with headers &ldquo;Language&rdquo; and &ldquo;Year&rdquo;, eight cells, rowH 24, cell 10" loading="lazy">
+</p>
+<h3 id="palette"><code>Palette</code><a hidden class="anchor" aria-hidden="true" href="#palette">#</a></h3>
+<p><code>Palette(items: [String], key: i64, onPick: Callback) -&gt; Palette</code></p>
+<p><code>Palette(items: [String], key: i64) -&gt; Palette</code></p>
+<p>A row of segments of equal width, one per item, the active one
+highlighted.  The active index is the cell <code>key</code>; clicking a segment
+writes its index there, then runs <code>onPick</code>.  The second form has no
+<code>onPick</code>.  It measures (items × 96) × 32.  The palette across the top of
+the example program picks the screen, and the screen method reads the same
+cell:</p>
+<p><img src="/docs/manual/diagrams/75-screen.svg" alt="screen: a Palette of nine names on cell 1, painted across the top; cellGet(1) chooses the screen" loading="lazy">
+</p>
+<h3 id="tabs"><code>Tabs</code><a hidden class="anchor" aria-hidden="true" href="#tabs">#</a></h3>
+<p><code>Tabs(titles: [String], children: [Any], key: i64, onPick: Callback) -&gt; Tabs</code></p>
+<p><code>Tabs(titles: [String], children: [Any], key: i64) -&gt; Tabs</code></p>
+<p>A bar of titles, 32 points high — a <code>Palette</code> on the cell <code>key</code> — over the
+open tab&rsquo;s child, which fills the rest of the bounds below a 4-point gap.
+Only the open child is painted, so only its handlers are registered.  The
+cell is clamped to the children there are.  The second form has no
+<code>onPick</code>.  It measures 400 × 300.</p>
+<p><img src="/docs/manual/diagrams/75-tabbed.svg" alt="tabbed: Tabs with titles &ldquo;Note&rdquo; and &ldquo;Colour&rdquo; over a TextV and a TEAL RectV, cell 11" loading="lazy">
+</p>
+<p>After two notches of scrolling the list, a click on Donald, and a click on
+the Colour tab:</p>
+<p><img src="/docs/manual/shots/75-lists.png" alt="The Lists screen: the list scrolled two rows with Donald selected, the table beside it, the Colour tab open below" loading="lazy">
+</p>
+<pre tabindex="0"><code>picked Donald
+</code></pre><h3 id="what-a-widget-measures">What a widget measures<a hidden class="anchor" aria-hidden="true" href="#what-a-widget-measures">#</a></h3>
+<p>The sizes that depend on the arguments: a 24-point <code>TextField</code>, a
+<code>SelectList</code> of three rows from the two-argument form (rows 22 high), a
+<code>Palette</code> of three, and a <code>TextEditor</code>, which is fixed:</p>
+<p><img src="/docs/manual/diagrams/75-measuring-widgets.svg" alt="measure of a TextField, a SelectList, a Palette and a TextEditor" loading="lazy">
+</p>
+<pre tabindex="0"><code>Size(w: 240, h: 44)
+Size(w: 200, h: 66)
+Size(w: 288, h: 32)
+Size(w: 320, h: 160)
+</code></pre><hr>
+<h2 id="the-view-builder">The view builder<a hidden class="anchor" aria-hidden="true" href="#the-view-builder">#</a></h2>
+<p>The builder form makes a tree of <strong>view nodes</strong> with closures, the way a
+nested layout is written in text: each container is a header above a
+closure, and the calls inside the closure add children to it.</p>
+<h3 id="viewnode-newviewnode-and-addchild"><code>ViewNode</code>, <code>newViewNode</code> and <code>addChild</code><a hidden class="anchor" aria-hidden="true" href="#viewnode-newviewnode-and-addchild">#</a></h3>
+<p><code>ViewNode(view: Any, parent: Any, children: ArrayBuilder) -&gt; ViewNode</code></p>
+<p><code>newViewNode(view: Any, parent: Any) -&gt; ViewNode</code></p>
+<p><code>addChild(parent: ViewNode, child: ViewNode)</code></p>
+<p>A node holds a view, its parent, and its children in an <code>ArrayBuilder</code>.
+<code>newViewNode</code> makes one with no children; <code>addChild</code> appends a child to a
+node, changing the node.  A tree starts from a root made with
+<code>newViewNode(0, 0)</code> — a node with no view.</p>
+<h3 id="vstack-hstack-and-zstack-with-a-body"><code>VStack</code>, <code>HStack</code> and <code>ZStack</code> with a body<a hidden class="anchor" aria-hidden="true" href="#vstack-hstack-and-zstack-with-a-body">#</a></h3>
+<p><code>VStack(parent: ViewNode, spacing: i64, body: Callback) -&gt; ViewNode</code></p>
+<p><code>HStack(parent: ViewNode, spacing: i64, body: Callback) -&gt; ViewNode</code></p>
+<p><code>ZStack(parent: ViewNode, body: Callback) -&gt; ViewNode</code></p>
+<p>Each makes a node holding a stack, adds it to <code>parent</code>, runs <code>body</code> with
+the new node as the body&rsquo;s <code>parent</code> input, and answers the new node.
+<code>parent</code> defaults to whatever is named <code>parent</code> where the call is made, so
+inside a body a call written as an expression — <code>Label(&quot;one&quot;)</code> — adds to
+the body&rsquo;s node without a connection.</p>
+<h3 id="label-and-button"><code>Label</code> and <code>Button</code><a hidden class="anchor" aria-hidden="true" href="#label-and-button">#</a></h3>
+<p><code>Label(parent: ViewNode, text: String, size: i64) -&gt; ViewNode</code></p>
+<p><code>Button(parent: ViewNode, label: String, action: Callback) -&gt; ViewNode</code></p>
+<p>Each adds a leaf to <code>parent</code> and answers its node.  <code>Label</code> is a <code>TextV</code>
+in a light grey (210, 214, 226) meant for a dark background; <code>size</code> is 16
+if not given.  <code>Button</code> looks like <code>ButtonRaw</code>; <code>action</code> does nothing if
+not given.</p>
+<p>A <code>VStack</code> holding a label and a button gives the root one child, and the
+stack two:</p>
+<p><img src="/docs/manual/diagrams/75-builder-tree.svg" alt="building: newViewNode(0, 0); VStack with a body adding Label &ldquo;one&rdquo; and Button &ldquo;two&rdquo;; the children counted" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+2
+VStack
+</code></pre><h3 id="paintviewnode"><code>paintViewNode</code><a hidden class="anchor" aria-hidden="true" href="#paintviewnode">#</a></h3>
+<p><code>paintViewNode(node: ViewNode, window: Window, rect: Rect)</code></p>
+<p><code>paintViewNode(viewNode: ViewNode, w: i64, rect: Rect)</code></p>
+<p>Paints a tree of nodes in <code>rect</code>.  A <code>VStack</code> node divides the height
+equally among <strong>all</strong> its children, spacing between; an <code>HStack</code> node
+divides the width; a <code>ZStack</code> node gives each child the whole rectangle.
+A node with no view — the root — paints its children over one another in
+the whole rectangle.  Any other view a node holds — a leaf, a list, a
+widget — is painted as <code>paintView</code> paints it, in the node&rsquo;s rectangle.</p>
+<p><img src="/docs/manual/diagrams/75-building.svg" alt="building: a MIDNIGHT RectV behind the area; a VStack whose body adds a Label, a Button and a Label with the count; paintViewNode" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/75-builder.png" alt="The Builder screen: a light label, a grey button &ldquo;Press me&rdquo;, and &ldquo;pressed 1 times&rdquo;, in thirds of a dark rectangle" loading="lazy">
+</p>
+<hr>
+<h2 id="repainting-and-caching">Repainting and caching<a hidden class="anchor" aria-hidden="true" href="#repainting-and-caching">#</a></h2>
+<h3 id="invalidate"><code>invalidate</code><a hidden class="anchor" aria-hidden="true" href="#invalidate">#</a></h3>
+<p><code>invalidate()</code></p>
+<p>Asks for the current window to be painted again, whole.  A handler does
+not need it: the window is painted after every handler.  Outside a window
+it does nothing.  <code>wasInvalidated</code> (Chapter 69) reads and clears the request; a
+window that has never been painted counts as requested:</p>
+<p><img src="/docs/manual/diagrams/75-invalidating.svg" alt="invalidating: windowEnter 902; wasInvalidated twice; invalidate; wasInvalidated" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+true
+</code></pre><h3 id="onchange"><code>onChange</code><a hidden class="anchor" aria-hidden="true" href="#onchange">#</a></h3>
+<p><code>onChange(key: String, current: i64, handler: Callback)</code></p>
+<p>Runs <code>handler</code> when <code>current</code> differs from the value given under the same
+<code>key</code> last time.  The first call for a key records the value and runs
+nothing; calls with the same value run nothing.  The record is per window,
+and is kept only while the view keeps calling <code>onChange</code> for that key in
+every frame: a key left out of a frame is forgotten, and its next call is
+a first call again.  Outside a window <code>onChange</code> does nothing.</p>
+<p><img src="/docs/manual/diagrams/75-watching.svg" alt="watching: onChange &ldquo;count&rdquo; with 1, a println, onChange 1 again, onChange 2" loading="lazy">
+</p>
+<pre tabindex="0"><code>after the first call
+changed
+</code></pre><h3 id="memohandle-memocount-and-memoclear"><code>memoHandle</code>, <code>memoCount</code> and <code>memoClear</code><a hidden class="anchor" aria-hidden="true" href="#memohandle-memocount-and-memoclear">#</a></h3>
+<p><code>memoHandle(key: String, builder_thunk: i64) -&gt; i64</code></p>
+<p><code>memoCount() -&gt; i64</code></p>
+<p><code>memoClear()</code></p>
+<p><code>memoHandle</code> answers the value stored under <code>key</code> for the current window;
+the first time, it runs <code>builder_thunk</code> — a closure with no captures and
+no inputs answering an <code>i64</code>, such as a handle to something slow to build
+— stores what it answers, and answers that.  A capturing closure is a
+compile error here.  With no window, the builder runs every time and
+nothing is stored.  The table grows to hold every entry the views ask
+for.  <code>memoCount</code> says how many entries there are, <code>memoClear</code> empties the
+table.</p>
+<h3 id="memobeginframe-and-memoendframe"><code>memoBeginFrame</code> and <code>memoEndFrame</code><a hidden class="anchor" aria-hidden="true" href="#memobeginframe-and-memoendframe">#</a></h3>
+<p><code>memoBeginFrame()</code></p>
+<p><code>memoEndFrame()</code></p>
+<p>The frame loop calls these around every paint of a window&rsquo;s view: begin
+marks the window&rsquo;s entries unused, <code>memoHandle</code> marks each it answers, and
+end drops the ones not used.  So an entry lives as long as the view keeps
+asking for it.  A program calls them itself only to drive the table
+without the loop:</p>
+<p><img src="/docs/manual/diagrams/75-memoizing.svg" alt="memoizing: windowEnter 900; memoClear; begin; memoHandle &ldquo;title&rdquo; with {7} then {8}; memoCount; end; begin; end; memoCount" loading="lazy">
+</p>
+<pre tabindex="0"><code>7
+7
+1
+0
+</code></pre><p>The second <code>memoHandle</code> answers 7: the entry was there, so <code>{8}</code> did not
+run.  <code>onChange</code> keeps its values in the same table, so they count in
+<code>memoCount</code> and are dropped the same way.</p>
+<hr>
+<h2 id="brushes">Brushes<a hidden class="anchor" aria-hidden="true" href="#brushes">#</a></h2>
+<p>A <strong>brush</strong> is a paint kept by the runtime and changed in place, where a
+<code>Paint</code> (Chapter 68) is a value.  It carries more than a <code>Paint</code>: alpha,
+anti-aliasing, a shader, a filter, a blend mode, and the stroke&rsquo;s caps,
+joins and miter limit.  Brushes are drawn with <code>windowDrawRectP</code>,
+<code>windowDrawCircleP</code> and <code>windowDrawPathP</code> (Chapter 70); views take
+<code>Paint</code> values, not brushes.</p>
+<h3 id="paintnew-paintrelease-and-paintvalid"><code>paintNew</code>, <code>paintRelease</code> and <code>paintValid</code><a hidden class="anchor" aria-hidden="true" href="#paintnew-paintrelease-and-paintvalid">#</a></h3>
+<p><code>paintNew() -&gt; Brush</code></p>
+<p><code>paintRelease(key: Brush)</code></p>
+<p><code>paintRelease(key: i64)</code></p>
+<p><code>paintValid(key: Brush) -&gt; boolean</code></p>
+<p><code>paintNew</code> makes a brush: black, filled, anti-aliased.  <code>paintRelease</code>
+frees a brush.  <code>paintValid</code> says only whether <code>paintNew</code> made the brush:
+it is still <code>true</code> after <code>paintRelease</code>, and the released brush must not
+be used.  There is no limit to how many brushes exist at once, so a brush
+made in a view and not released is made again every frame and kept until
+the program ends: release each brush when the drawing is done, or make it
+once.</p>
+<p><img src="/docs/manual/diagrams/75-brush-limit.svg" alt="brushes: paintNew and paintValid; 64 more; a 66th and paintValid" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+</code></pre><h3 id="painthandle"><code>paintHandle</code><a hidden class="anchor" aria-hidden="true" href="#painthandle">#</a></h3>
+<p><code>paintHandle(key: Brush) -&gt; Handle</code></p>
+<p>Wraps the brush in a <code>Handle</code> (Chapter 67): the brush is released when the
+handle is collected as garbage, or at once by <code>release(handle)</code>.</p>
+<h3 id="colour-and-alpha">Colour and alpha<a hidden class="anchor" aria-hidden="true" href="#colour-and-alpha">#</a></h3>
+<p><code>paintSetColor(key: Brush, r: i64, g: i64, b: i64)</code></p>
+<p><code>paintSetColorRGBA(key: Brush, r: i64, g: i64, b: i64, a: i64)</code></p>
+<p><code>paintSetColorC(key: Brush, color: i64)</code></p>
+<p><code>paintSetAlpha(key: Brush, alpha: i64)</code></p>
+<p>The brush&rsquo;s colour, from channels 0–255, from channels with alpha, or from
+a packed colour (<code>color(…)</code>, Chapter 68) whose alpha it also takes.
+<code>paintSetAlpha</code> changes only the alpha.  Channels outside 0–255 are clamped.</p>
+<p><img src="/docs/manual/diagrams/75-solid.svg" alt="solid: paintNew, paintSetColor 30, 150, 140, windowDrawRectP, paintRelease" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/75-translucent.svg" alt="translucent: paintSetColorRGBA with alpha 140, two overlapping circles" loading="lazy">
+</p>
+<h3 id="style-and-stroke">Style and stroke<a hidden class="anchor" aria-hidden="true" href="#style-and-stroke">#</a></h3>
+<p><code>paintSetStyle(key: Brush, style: i64)</code></p>
+<p><code>paintSetStrokeWidth(key: Brush, width: f64)</code></p>
+<p><code>paintSetStrokeCap(key: Brush, cap: i64)</code></p>
+<p><code>paintSetStrokeJoin(key: Brush, join: i64)</code></p>
+<p><code>paintSetStrokeMiter(key: Brush, limit: i64)</code></p>
+<p><code>paintSetAntiAlias(key: Brush, aa: i64)</code></p>
+<p>Style 0 fills, 1 strokes the outline, 2 does both.  The cap ends an open
+line: 0 butt, 1 round, 2 square.  The join turns a corner: 0 miter, 1
+round, 2 bevel.  A miter longer than <code>limit</code> times the stroke width is
+cut to a bevel; the limit is 4 until set, and a limit of 0 or less sets it
+back to 4.  A code out of range sets the default (fill, butt, miter).
+<code>aa</code> 0 turns anti-aliasing off, anything else on.</p>
+<p><img src="/docs/manual/diagrams/75-outlined.svg" alt="outlined: paintSetColorC INK, style 1, width 16.0, join 1 (round), windowDrawRectP" loading="lazy">
+</p>
+<h3 id="shaders-filters-and-blending">Shaders, filters and blending<a hidden class="anchor" aria-hidden="true" href="#shaders-filters-and-blending">#</a></h3>
+<p><code>paintSetShader(key: Brush, shader_key: Shader)</code></p>
+<p><code>paintSetFilter(key: Brush, filter_key: Filter)</code></p>
+<p><code>paintSetBlendMode(key: Brush, mode: i64)</code></p>
+<p>A shader (Chapter 71) colours what the brush draws in place of its colour
+— a gradient, an image.  A filter (Chapter 71) is applied to each shape
+the brush draws — a blur, a shadow.  A null shader or filter removes it.
+The blend mode says how the brush combines with what is already drawn:
+the codes are Skia&rsquo;s, 0 clear, 3 normal (the default), 12 plus, 14
+screen, 15 overlay, 16 darken, 17 lighten, 22 difference, 24 multiply,
+and the rest up to 28; a code out of range is normal.</p>
+<p><img src="/docs/manual/diagrams/75-shaded.svg" alt="shaded: shaderLinear from teal to amber; paintSetShader; windowDrawRectP" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/75-brush.png" alt="The Brush screen: a teal rectangle, a thick dark outline with round corners, two translucent red circles overlapping, and a teal-to-amber gradient" loading="lazy">
+</p>
+<h3 id="paintscene"><code>paintScene</code><a hidden class="anchor" aria-hidden="true" href="#paintscene">#</a></h3>
+<p><code>paintScene(window: Window, root: Scene)</code></p>
+<p><code>paintScene(window: Window, root: i64)</code></p>
+<p>Paints a scene (Chapter 72) centred in the whole window, then releases
+every scene node made so far — so a scene is built again for each paint,
+and none may be used after the call.</p>
+<p><img src="/docs/manual/diagrams/75-scene.svg" alt="scene: a sceneTextSized, padded, on a rounded background; paintScene" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/75-scene.png" alt="The Scene screen: a rounded amber card in the middle of the window" loading="lazy">
+</p>
+<hr>
+<h2 id="rounding">Rounding<a hidden class="anchor" aria-hidden="true" href="#rounding">#</a></h2>
+<h3 id="round"><code>round</code><a hidden class="anchor" aria-hidden="true" href="#round">#</a></h3>
+<p><code>round(value: f64) -&gt; i64</code></p>
+<p>The nearest integer; a value exactly halfway rounds away from zero:</p>
+<p><img src="/docs/manual/diagrams/75-rounding.svg" alt="round 2.5, -2.5 and 2.4999" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+-3
+2
+</code></pre><p><code>floor</code> and <code>ceil</code> are in Chapter 60.</p>
+<h3 id="roundrect"><code>roundRect</code><a hidden class="anchor" aria-hidden="true" href="#roundrect">#</a></h3>
+<p><code>roundRect(x: i64, y: i64, w: i64, h: i64, radius: i64) -&gt; RoundRect</code></p>
+<p>A rounded rectangle (Chapter 68) from whole numbers:</p>
+<p><img src="/docs/manual/diagrams/75-round-rect.svg" alt="roundRect 10, 20, 120, 40 with radius 8" loading="lazy">
+</p>
+<pre tabindex="0"><code>RoundRect(rect: Rect(origin: Point(x: 10, y: 20), size: Size(w: 120, h: 40)), radius: 8)
+</code></pre><hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<p>What the widgets and the frame loop use inside.  These have no examples.</p>
+<ul>
+<li><code>paintListV(children: [Any], w: i64, rect: Rect, spacing: i64)</code> and
+<code>paintListH(items_arr: [Any], w: i64, rect: Rect, spacing: i64)</code> — the
+equal division of <code>VList</code> and <code>HList</code>, and the per-child painting by
+type; <code>Tabs</code> paints its open child through <code>paintListV</code>.</li>
+<li><code>paintFitV(children: [Any], heights: [f64], w: i64, rect: Rect, spacing: i64)</code> and <code>paintFitH(children, widths, …)</code> — <code>VFit</code> and
+<code>HFit</code>&rsquo;s placement at the measured sizes.</li>
+<li><code>fieldEdit(key: i64, submit: Callback)</code> — <code>TextField</code>&rsquo;s focus handler:
+the editing keys, and Return running <code>submit</code>.</li>
+<li><code>editorEdit(key: i64, size: i64, wrapW: f64)</code> — <code>TextEditor</code>&rsquo;s focus
+handler.</li>
+<li><code>cmdEdit(key: i64, histKey: i64, onRun: Callback)</code> — <code>CommandLine</code>&rsquo;s
+focus handler.</li>
+<li><code>cmdRun(key: i64, histKey: i64, onRun: Callback)</code> — <code>CommandLine</code>&rsquo;s
+Return: <code>onRun</code>, then the line into the history, then cleared.</li>
+<li><code>histMove(key: i64, histKey: i64, delta: i64)</code> — <code>CommandLine</code>&rsquo;s Up and
+Down.</li>
+<li><code>seedLine(key: i64, text: String)</code> — replaces a <code>CommandLine</code>&rsquo;s line
+with a history entry.</li>
+<li><code>listPick(sel: i64, row: i64, onPick: Callback)</code> — a click on a row of a
+<code>SelectList</code> or <code>Table</code>, or a segment of a <code>Palette</code> or a <code>Tabs</code> bar:
+writes the index to the cell, then runs <code>onPick</code>.</li>
+<li><code>listScroll(scroll: i64, n: i64, vis: i64)</code> — the wheel handler of a
+scrolling <code>SelectList</code> or <code>Table</code>.</li>
+<li><code>tableHeader(c, headers, size, colW, w, x0, y0)</code> and
+<code>tableCell(c, cells, row, cols, size, colW, w, x0, y)</code> — draw one
+header and one cell of a <code>Table</code>.</li>
+<li><code>viewDiffBeginFrame()</code>, <code>viewDiffEndFrame()</code>, <code>viewDiffRect(…)</code>,
+<code>viewDiffText(…)</code>, <code>viewDiffRectKeyed(…)</code>, <code>viewDiffTextKeyed(…)</code> — the
+frame loop&rsquo;s record of what each leaf drew where, compared with the
+frame before so that only what changed is repainted; <code>RectV</code>, <code>TextV</code>
+and <code>Background</code> report to it as they paint.</li>
+<li><code>viewKeyPush(key: i64, x: f64, y: f64, w: f64, h: f64)</code>, <code>viewKeyPop()</code>,
+<code>viewKeyDrawX()</code>, <code>viewKeyDrawY()</code>, <code>viewKeyDrawW()</code>, <code>viewKeyDrawH()</code> —
+<code>Keyed</code>&rsquo;s paint: push the key with its bounds, read the bounds to draw
+at, pop.</li>
+<li>The getters of each view type&rsquo;s fields (<code>child</code>, <code>content</code>,
+<code>children</code>, …) — generated for every struct, Chapter 15.</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibViewsHeadless</code>, run in
+order, and the screens of <code>tests/projects/LibViews</code>.  The widgets'
+behaviour under the pointer and the keyboard is pinned by the input-script
+gates in <code>tests/input_script/run.sh</code>: SS (<code>TextField</code>), SL and SC
+(<code>SelectList</code>), PL (<code>Palette</code>), TB (<code>Tabs</code>), TA (<code>Table</code>), FM (<code>Form</code>), SV
+(<code>HSplit</code>), TE (<code>TextEditor</code>) and CL (<code>CommandLine</code>).</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

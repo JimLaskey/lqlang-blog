@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>68. Geometry, Colour and Paint | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="The values the drawing calls take: points, sizes and rectangles; the
+shapes built from them; colours, in two forms; and paints, which say how a
+shape is drawn.  Every one of them is a plain value — a struct made by its
+constructor (Chapter 15), printed with its fields, never changed in place.
+Chapter 30 shows them at work in a window; Chapter 70 lists the calls that
+draw them.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-68-geometry/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-68-geometry/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-68-geometry/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="68. Geometry, Colour and Paint">
+  <meta property="og:description" content="The values the drawing calls take: points, sizes and rectangles; the shapes built from them; colours, in two forms; and paints, which say how a shape is drawn. Every one of them is a plain value — a struct made by its constructor (Chapter 15), printed with its fields, never changed in place. Chapter 30 shows them at work in a window; Chapter 70 lists the calls that draw them.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="68. Geometry, Colour and Paint">
+<meta name="twitter:description" content="The values the drawing calls take: points, sizes and rectangles; the
+shapes built from them; colours, in two forms; and paints, which say how a
+shape is drawn.  Every one of them is a plain value — a struct made by its
+constructor (Chapter 15), printed with its fields, never changed in place.
+Chapter 30 shows them at work in a window; Chapter 70 lists the calls that
+draw them.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "68. Geometry, Colour and Paint",
+      "item": "https://lqlang.org/docs/manual/09-68-geometry/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "68. Geometry, Colour and Paint",
+  "name": "68. Geometry, Colour and Paint",
+  "description": "The values the drawing calls take: points, sizes and rectangles; the shapes built from them; colours, in two forms; and paints, which say how a shape is drawn. Every one of them is a plain value — a struct made by its constructor (Chapter 15), printed with its fields, never changed in place. Chapter 30 shows them at work in a window; Chapter 70 lists the calls that draw them.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The values the drawing calls take: points, sizes and rectangles; the shapes built from them; colours, in two forms; and paints, which say how a shape is drawn. Every one of them is a plain value — a struct made by its constructor (Chapter 15), printed with its fields, never changed in place. Chapter 30 shows them at work in a window; Chapter 70 lists the calls that draw them.\nPart VIII · Contents of the manual\nReading a value’s fields Each type below is a struct, and its fields are its constructor’s parameters, in order. A field is read the ways Chapter 15 describes: with . in an expression (p.x), with a getter node, or with an unpack node, which gives every field at once. A struct that holds another lets the inner fields be read through it — r.x on a Rect reads r.origin.x, and r.w reads r.size.w.\nTo change a field, build a new value from the old one’s fields: Rect(p, r.size) is r moved to p.\nPoints and sizes Point, ORIGIN Point(x: f64, y: f64) -\u003e Point\nORIGIN() -\u003e Point\nA position: x across, y down, in points from the window’s top-left corner (Chapter 30). Fields x and y. ORIGIN is Point(0.0, 0.0).\nSize, ZERO_SIZE Size(w: f64, h: f64) -\u003e Size\nZERO_SIZE() -\u003e Size\nA width and a height. Fields w and h. Nothing stops either from being negative; the methods that use a size take it as given. ZERO_SIZE is Size(0.0, 0.0).\nA struct prints as its type name and fields; whole numbers print without a decimal point:\nPoint(x: 3, y: 4) 7 Point(x: 0, y: 0) Size(w: 640, h: 480) Size(w: 0, h: 0) Rectangles and insets Rect Rect(origin: Point, size: Size) -\u003e Rect\nRect(x: f64, y: f64, w: f64, h: f64) -\u003e Rect\nA rectangle: its top-left corner and its size. Fields origin (a Point) and size (a Size); r.x, r.y, r.w and r.h read through them. The right edge is r.x + r.w and the bottom r.y + r.h:\nRect(origin: Point(x: 10, y: 20), size: Size(w: 300, h: 200)) 310 The second form takes the four numbers and builds the Point and Size itself; it is the same rectangle. Each of its parameters defaults to 0, so a call node with only x and y connected makes an empty rectangle at that point:\nRect(origin: Point(x: 10, y: 20), size: Size(w: 300, h: 200)) Rect(origin: Point(x: 10, y: 20), size: Size(w: 0, h: 0)) Whether a point is inside a rectangle is contains(r, p), described in Chapter 56.\nInsets, INSET_20 Insets(top: f64, right: f64, bottom: f64, left: f64) -\u003e Insets\nINSET_20() -\u003e Insets\nDistances in from each edge of a rectangle — the padding a view keeps around its content (Chapter 75). The order is top, right, bottom, left: clockwise from the top, not left-to-right. Fields top, right, bottom, left. INSET_20 is 20 on every side.\nshrink(r, insets) (Chapter 75) is the rectangle inside the insets. Here left is 20 and top 5, so the inner rectangle starts at (20, 5), and its width loses left and right, its height top and bottom:\nInsets(top: 5, right: 10, bottom: 15, left: 20) Rect(origin: Point(x: 20, y: 5), size: Size(w: 70, h: 30)) Insets(top: 20, right: 20, bottom: 20, left: 20) Shapes Each shape has its draw call — windowDrawLine, windowDrawCircle, windowDrawEllipse, windowDrawRoundRect (Chapter 70) — and a Rect is drawn with windowDrawRect.\nLine and Circle Line(start: Point, end: Point) -\u003e Line\nCircle(center: Point, radius: f64) -\u003e Circle\nA Line is a segment between two points, fields start and end. A Circle is a centre and a radius, fields center and radius:\nLine(start: Point(x: 100, y: 80), end: Point(x: 200, y: 80)) Circle(center: Point(x: 100, y: 80), radius: 30) Ellipse and RoundRect Ellipse(center: Point, radii: Size) -\u003e Ellipse\nRoundRect(rect: Rect, radius: f64) -\u003e RoundRect\nAn Ellipse is a centre and a radius along each axis, fields center and radii — radii.w across, radii.h down, so the ellipse is twice as wide and twice as tall as radii. A RoundRect is a rectangle whose corners are rounded with radius, fields rect and radius. The same Point and Size make different shapes in each — a centre and radii for the ellipse, a corner and a size for the rectangle:\nEllipse(center: Point(x: 100, y: 80), radii: Size(w: 60, h: 30)) RoundRect(rect: Rect(origin: Point(x: 100, y: 80), size: Size(w: 60, h: 30)), radius: 8) Window sizes DEFAULT_WINDOW_SIZE DEFAULT_WINDOW_SIZE() -\u003e Size\n1024 by 768: the size runApp and runReactiveApp (Chapter 69) open their window at when they are not given one.\nsize size(app: App) -\u003e Size\nsize(win: Window) -\u003e Size\nThe size an App or a Window was opened at, as a Size. Both keep their width and height as whole numbers (i64, Chapter 69); size hands them back as f64, ready for geometry:\nSize(w: 1024, h: 768) Size(w: 800, h: 600) size is also the name of a field of several types — Rect, Font, TextV and the text widgets — and on those it reads that field.\nColours A colour comes in two forms. A Color is a struct of four f64 channels. A packed colour is one i64 holding the four channels as bytes, 0xAARRGGBB — the form a Paint carries and many draw calls take. color(c) turns the first into the second. In both, each channel runs from 0 to 255, and alpha from 0 (invisible) to 255 (solid).\nColor, OPAQUE Color(r: f64, g: f64, b: f64, a: f64) -\u003e Color\nColor(r: f64, g: f64, b: f64) -\u003e Color\nOPAQUE() -\u003e i64\nRed, green, blue and alpha; fields r, g, b, a. The three-argument form is solid: its alpha is 255. OPAQUE is that 255. The channels are stored as given — fractions and values outside 0–255 included; they are clamped when the colour is packed (below):\nColor(r: 255, g: 128, b: 0, a: 255) Color(r: 255, g: 128, b: 0, a: 128) Color(r: 13, g: 148, b: 136, a: 255) 255 The named colours CLEAR() -\u003e Color · BLACK() -\u003e Color · WHITE() -\u003e Color · INK() -\u003e Color · MIDNIGHT() -\u003e Color · GRAY() -\u003e Color · RED() -\u003e Color · ORANGE() -\u003e Color · AMBER() -\u003e Color · GREEN() -\u003e Color · TEAL() -\u003e Color · BLUE() -\u003e Color · VIOLET() -\u003e Color · MAGENTA() -\u003e Color\nA palette of solid colours that sit well together, plus CLEAR. Called with no arguments; as a node, the name alone:\nName r, g, b Use CLEAR 0, 0, 0 — alpha 0 nothing: fully transparent BLACK 0, 0, 0 WHITE 255, 255, 255 INK 20, 20, 30 text and outlines on a light page MIDNIGHT 22, 24, 32 a dark page GRAY 107, 114, 128 secondary text, borders RED 220, 38, 38 ORANGE 234, 88, 12 AMBER 217, 119, 6 GREEN 22, 163, 74 TEAL 13, 148, 136 BLUE 37, 99, 235 VIOLET 124, 58, 237 MAGENTA 192, 38, 211 Every one but CLEAR has alpha 255. The top two rows here are these colours, on a light grey page so that CLEAR and WHITE can be told apart; the third row is the packed constants described below:\nhsl, hsla and hslC hsl(h: f64, s: f64, l: f64) -\u003e Color\nhsla(h: f64, s: f64, l: f64, a: f64) -\u003e Color\nhslC(h: f64, s: f64, l: f64) -\u003e i64\nA colour by hue, saturation and lightness. The hue h is an angle in degrees around the colour wheel — 0 red, 120 green, 240 blue — and wraps, so 370 is 10 and -20 is 340. Saturation s runs from 0 (grey) to 1 (full colour), lightness l from 0 (black) through 0.5 (the pure hue) to 1 (white). Values of s and l outside 0–1 are clamped.\nhsl is solid. hsla takes alpha as 0 to 1, not 0 to 255 — 0.5 is half transparent — and clamps it to that range. hsl and hsla keep the exact channels the formula gives, fractions and all; hslC returns the packed form, with each channel rounded to the nearest whole number:\nColor(r: 63.75, g: 191.25, b: 63.75, a: 255) 64 191 64 Color(r: 255, g: 42.5, b: 0, a: 127.5) hsb, hsba and hsbC hsb(h: f64, s: f64, v: f64) -\u003e Color\nhsba(h: f64, s: f64, v: f64, a: f64) -\u003e Color\nhsbC(h: f64, s: f64, v: f64) -\u003e i64\nA colour by hue, saturation and brightness (also called HSV). The hue is the same angle as for hsl; brightness v runs from 0 (black) to 1, where the colour is as bright as it gets — hsb(h, 1, 1) is the pure hue, and hsb(h, 0, 1) is white. The clamping, the 0-to-1 alpha of hsba and the rounding of hsbC are as for the hsl methods:\nColor(r: 0, g: 0, b: 127.5, a: 255) Color(r: 0, g: 0, b: 255, a: 63.75) true hue, saturation, lightness and brightness hue(color: Color) -\u003e f64\nsaturation(color: Color) -\u003e f64\nlightness(color: Color) -\u003e f64\nbrightness(color: Color) -\u003e f64\nA colour’s place on the wheel, read back. hue is in degrees, from 0 up to (not including) 360; the other three are from 0 to 1. saturation and lightness are HSL’s and brightness is HSB’s, so hsl(h, s, l) reads back s and l, but a colour made with hsb reads back HSL’s saturation, not the s it was given — hsb(0, 0.5, 1) has a saturation of 1. Alpha is ignored. A grey — red, green and blue all equal — has no hue: hue and saturation both answer 0. GRAY (107, 114, 128) leans toward blue, so it does have a hue; WHITE is a true grey:\n174.667 0.838509 0.315686 0.580392 220 0 Packed colours colorRGBA, colorR, colorG, colorB, colorA, colorWithAlpha colorRGBA(r: i64, g: i64, b: i64, a: i64) -\u003e i64\ncolorR(c: i64) -\u003e i64 · colorG(c: i64) -\u003e i64 · colorB(c: i64) -\u003e i64 · colorA(c: i64) -\u003e i64\ncolorWithAlpha(c: i64, a: i64) -\u003e i64\ncolorRGBA packs four channels into 0xAARRGGBB; colorR, colorG, colorB and colorA take one back out. colorWithAlpha replaces a packed colour’s alpha and keeps its red, green and blue — a fade of a known colour. An LQ literal can be written in hexadecimal as 16#…, which is the easiest way to read a packed colour:\ntrue 255 128 0 128 255 Every channel given to these methods is clamped to 0–255, so a value out of range cannot spill into its neighbour. The readers look only at the low 32 bits of c.\ncolor color(r: i64, g: i64, b: i64) -\u003e i64\ncolor(c: Color) -\u003e i64\nThe packed form of a solid colour from three channels, or of a Color. Channels are clamped to 0–255; a Color’s fractions are dropped, so 63.75 packs as 63 (where hslC and hsbC round, giving 64):\n255 0 128 255 Color(r: 300, g: -5, b: 63.75, a: 255) 255 0 63 color is also the name of a field — a Paint’s packed colour and a Shadow’s Color — and on those it reads that field.\nThe packed constants colorBlack() -\u003e i64 · colorWhite() -\u003e i64 · colorRed() -\u003e i64 · colorGreen() -\u003e i64 · colorBlue() -\u003e i64 · colorYellow() -\u003e i64 · colorCyan() -\u003e i64 · colorMagenta() -\u003e i64 · colorClear() -\u003e i64\nPacked colours at full strength, all solid except colorClear:\nName Packed colorBlack 16#FF000000 colorWhite 16#FFFFFFFF colorRed 16#FFFF0000 colorGreen 16#FF00FF00 colorBlue 16#FF0000FF colorYellow 16#FFFFFF00 colorCyan 16#FF00FFFF colorMagenta 16#FFFF00FF colorClear 0 These are the pure primaries, unlike the named palette: colorRed is (255, 0, 0) where RED is (220, 38, 38). Compare them in the picture above.\ntrue 0 255 Paints Paint Paint(color: i64, strokeWidth: f64, style: i64) -\u003e Paint\nHow a shape is drawn: a packed colour, a pen width, and a style — 0 fills the shape, 1 draws its outline with a pen strokeWidth wide, 2 does both. Fields color, strokeWidth, style. The width is not used for a fill. A paint whose colour is translucent draws translucent (Chapter 30). The constructors below are the usual way to make one.\nfill, stroke and strokeFill fill(c: Color) -\u003e Paint\nfill(color: i64) -\u003e Paint\nstroke(color: i64, width: f64) -\u003e Paint\nstrokeFill(color: i64, width: f64) -\u003e Paint\nfill makes a fill paint from a Color or a packed colour; a Color is packed with color, so its alpha is kept and its fractions dropped. stroke makes an outline paint and strokeFill one that does both; they take a packed colour, so a Color is passed as color(c). A paint prints its colour as a decimal integer: 4279080072 is 16#FF0D9488, TEAL, and 4278190335 is 16#FF0000FF:\nPaint(color: 4279080072, strokeWidth: 0, style: 0) Paint(color: 4278190335, strokeWidth: 3, style: 1) Paint(color: 4278190335, strokeWidth: 3, style: 2) Paint(color: 4278190335, strokeWidth: 0, style: 0) fill is also the name of a field of the views RectV, TextV and Background (Chapter 75), and on those it reads that field.\nfillColor and strokeColor fillColor(r: f64, g: f64, b: f64, a: f64) -\u003e Paint\nfillColor(r: f64, g: f64, b: f64) -\u003e Paint\nstrokeColor(r: f64, g: f64, b: f64, a: f64, width: f64) -\u003e Paint\nstrokeColor(r: f64, g: f64, b: f64, width: f64) -\u003e Paint\nA paint straight from channels: fillColor(r, g, b, a) is fill(Color(r, g, b, a)) and strokeColor(r, g, b, a, width) is stroke(color(Color(r, g, b, a)), width). Without a, the paint is solid. Alpha here is 0–255, as in Color:\n128 Paint(color: 4294901760, strokeWidth: 2.5, style: 1) mix mix(a: f64, b: f64, t: f64) -\u003e f64\nThe value a fraction t of the way from a to b: a + t × (b − a). t = 0 gives a, 1 gives b, 0.5 the midpoint. t is not clamped, so values outside 0–1 carry on past either end. It is lerp (Chapter 60) under the name shader code uses. Mixing each channel blends two colours:\n12.5 25 Color(r: 170.5, g: 88.5, b: 121.5, a: 255) Gradient and Shadow Gradient(from: Point, fromColor: Color, to: Point, toColor: Color) -\u003e Gradient\nShadow(offset: Point, blur: f64, color: Color) -\u003e Shadow\nA Gradient blends from fromColor at the point from to toColor at to, along the line between them; fields from, fromColor, to, toColor. windowFillRectLinear (Chapter 70) fills a rectangle with one; it uses the two colours’ red, green and blue, not their alpha.\nA Shadow is a drop shadow: how far it falls (offset), how soft its edge is (blur, in points), and its colour; fields offset, blur, color. sceneShadow (Chapter 72) puts one under a scene node.\nGradient(from: Point(x: 0, y: 0), fromColor: Color(r: 217, g: 119, b: 6, a: 255), to: Point(x: 200, y: 0), toColor: Color(r: 124, g: 58, b: 237, a: 255)) Shadow(offset: Point(x: 4, y: 6), blur: 8, color: Color(r: 20, g: 20, b: 30, a: 255)) Font Font(family: String, size: i64, weight: i64, italic: i64) -\u003e Font\nA font description: a family name, a size in points, a weight and an italic flag; fields family, size, weight, italic. font(family, size) (Chapter 71) makes one with weight and italic 0. No drawing call takes a Font in this release — the text calls of Chapter 71 take the family and size directly — so it is a value for a program to keep its own text settings in:\nFont(family: Helvetica, size: 14, weight: 700, italic: 0) 14 Rectangles from text A text editor draws a caret and a selection band where the text actually lies. These methods ask a laid-out paragraph (paragraphBuild, Chapter 71) for those rectangles. ox and oy are where the paragraph’s top-left corner is drawn — the same origin editPointAt takes (Chapter 57) — so the rectangle comes back in the window’s coordinates, ready to draw. Offsets are bytes into the text, as everywhere in a text buffer. Every edge is a whole number of points, each rounded down on its own, so a band’s right end can fall one point short of the caret at the end of its range.\nThe examples lay out \"one two three\" in the default font at 20 points with paragraphOf, a helper in the fixture.\neditCaretRect and editSelectionRect editCaretRect(para: Paragraph, buf: TextBuf, ox: f64, oy: f64) -\u003e Rect\neditSelectionRect(para: Paragraph, buf: TextBuf, ox: f64, oy: f64) -\u003e Rect\neditCaretRect is the caret for the buffer’s cursor: 1 point wide and a line high, at the left edge of the character after the cursor (at the end of the text, the right edge of the last one). editSelectionRect is the band behind the buffer’s selection. With no selection it is a rectangle of width and height 0 at (ox, oy). A selection that crosses lines answers with one box around all of it; to draw one band per line, call editRangeRect for each line’s part. The paragraph must have been laid out from the buffer’s text.\nHere the buffer holds the text with the cursor at its end and the anchor at byte 4, so the selection is two three:\n1 true editCaretRectAt and editRangeRect editCaretRectAt(para: Paragraph, at: i64, ox: f64, oy: f64) -\u003e Rect\neditRangeRect(para: Paragraph, s0: i64, e0: i64, ox: f64, oy: f64) -\u003e Rect\nThe same two rectangles for an explicit offset and an explicit range, for a caret that is not a buffer’s cursor — a command line that draws a prompt ahead of the text has its caret two bytes further along — and for drawing a selection line by line. at is an offset from 0 to the text’s length. A range starts where the caret at s0 would be:\ntrue A range that runs past the end of the text stops at the end, and a range whose end comes before its start is empty:\ntrue 0 Measuring views measureColumn and measureRow measureColumn(kids: [Any], spacing: i64) -\u003e Size\nmeasureRow(kids: [Any], spacing: i64) -\u003e Size\nThe natural size of views laid out together (Chapter 75). measureColumn stacks them top to bottom: its height is their heights added, with spacing between each pair, and its width is the widest. measureRow lays them left to right: widths added with the spacing between, and the tallest height. Each view is measured with measure; a TextV estimates half its point size per character, so “Hello” at 20 points is 50 wide and 20 high. No views measure 0 by 0:\nSize(w: 50, h: 58) Size(w: 88, h: 30) VList, VFit and VStack measure with measureColumn, and their horizontal twins with measureRow.\nMachinery Field accessors. Every field of every type above has a getter, a setter and the in-place set! and set~ forms (Chapters 6 and 17), listed in the Method Reference under the field’s name — x, origin, radius, fromColor and so on. Three of those names are shared with methods in this chapter: color (the field of Paint and Shadow), fill (of RectV, TextV, Background) and size (of Rect, Font, Form, TextV, TextField, TextEditor, CommandLine). keyedRect(key: i64, b: Rect) -\u003e Rect — gives a keyed view’s key and the bounds its layout chose to the runtime, and returns the bounds to draw at: the target, or a point along a move from where the view was last drawn. Used by paintView for Keyed (Chapter 75). The widget painters, each the drawing half of one widget’s paintView (Chapter 75), taking the widget’s fields as typed parameters with the window w and bounds b: fieldPaint (TextField), listPaint with listRowIf and listRow (SelectList: every visible row, then one row), tablePaint with tableRowIf and tableRow (Table), formPaint with formRow (Form), palettePaint with paletteSeg (Palette), tabsPaint (Tabs), splitPaint (HSplit), editorPaint with editorSelPaint and editorSelLine (TextEditor: the selection band, one per line), and cmdPaint (CommandLine). pointDot(point: Point, point1: Point) -\u003e i64, rectArea(rect: Rect) -\u003e i64 and rectXPlusY(rect: Rect) -\u003e i64 — the runtime’s own checks that a struct passed to a C function arrives as its fields, in order: x1 × x2 + y1 × y2, w × h and x + y, each cut to a whole number toward zero. Not meant for programs. The examples are the methods of tests/projects/LibGeometry, run in order; the palette is tests/projects/LibGeometryWindow.\n",
+  "wordCount" : "3339",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-68-geometry/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      68. Geometry, Colour and Paint
+    </h1>
+  </header> 
+  <div class="post-content"><p>The values the drawing calls take: points, sizes and rectangles; the
+shapes built from them; colours, in two forms; and paints, which say how a
+shape is drawn.  Every one of them is a plain value — a struct made by its
+constructor (Chapter 15), printed with its fields, never changed in place.
+Chapter 30 shows them at work in a window; Chapter 70 lists the calls that
+draw them.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="reading-a-values-fields">Reading a value&rsquo;s fields<a hidden class="anchor" aria-hidden="true" href="#reading-a-values-fields">#</a></h2>
+<p>Each type below is a struct, and its fields are its constructor&rsquo;s
+parameters, in order.  A field is read the ways Chapter 15 describes: with
+<code>.</code> in an expression (<code>p.x</code>), with a getter node, or with an unpack node,
+which gives every field at once.  A struct that holds another lets the
+inner fields be read through it — <code>r.x</code> on a <code>Rect</code> reads <code>r.origin.x</code>,
+and <code>r.w</code> reads <code>r.size.w</code>.</p>
+<p>To change a field, build a new value from the old one&rsquo;s fields:
+<code>Rect(p, r.size)</code> is <code>r</code> moved to <code>p</code>.</p>
+<hr>
+<h2 id="points-and-sizes">Points and sizes<a hidden class="anchor" aria-hidden="true" href="#points-and-sizes">#</a></h2>
+<h3 id="point-origin"><code>Point</code>, <code>ORIGIN</code><a hidden class="anchor" aria-hidden="true" href="#point-origin">#</a></h3>
+<p><code>Point(x: f64, y: f64) -&gt; Point</code></p>
+<p><code>ORIGIN() -&gt; Point</code></p>
+<p>A position: <code>x</code> across, <code>y</code> down, in points from the window&rsquo;s top-left
+corner (Chapter 30).  Fields <code>x</code> and <code>y</code>.  <code>ORIGIN</code> is <code>Point(0.0, 0.0)</code>.</p>
+<h3 id="size-zero_size"><code>Size</code>, <code>ZERO_SIZE</code><a hidden class="anchor" aria-hidden="true" href="#size-zero_size">#</a></h3>
+<p><code>Size(w: f64, h: f64) -&gt; Size</code></p>
+<p><code>ZERO_SIZE() -&gt; Size</code></p>
+<p>A width and a height.  Fields <code>w</code> and <code>h</code>.  Nothing stops either from
+being negative; the methods that use a size take it as given.
+<code>ZERO_SIZE</code> is <code>Size(0.0, 0.0)</code>.</p>
+<p>A struct prints as its type name and fields; whole numbers print without
+a decimal point:</p>
+<p><img src="/docs/manual/diagrams/68-points.svg" alt="Point(x, y) printed, p.x &#43; p.y, ORIGIN, Size(w, h) and ZERO_SIZE" loading="lazy">
+</p>
+<pre tabindex="0"><code>Point(x: 3, y: 4)
+7
+Point(x: 0, y: 0)
+Size(w: 640, h: 480)
+Size(w: 0, h: 0)
+</code></pre><hr>
+<h2 id="rectangles-and-insets">Rectangles and insets<a hidden class="anchor" aria-hidden="true" href="#rectangles-and-insets">#</a></h2>
+<h3 id="rect"><code>Rect</code><a hidden class="anchor" aria-hidden="true" href="#rect">#</a></h3>
+<p><code>Rect(origin: Point, size: Size) -&gt; Rect</code></p>
+<p><code>Rect(x: f64, y: f64, w: f64, h: f64) -&gt; Rect</code></p>
+<p>A rectangle: its top-left corner and its size.  Fields <code>origin</code> (a
+<code>Point</code>) and <code>size</code> (a <code>Size</code>); <code>r.x</code>, <code>r.y</code>, <code>r.w</code> and <code>r.h</code> read
+through them.  The right edge is <code>r.x + r.w</code> and the bottom <code>r.y + r.h</code>:</p>
+<p><img src="/docs/manual/diagrams/68-rects.svg" alt="Rect(corner, dims) from a Point and a Size; r.x &#43; r.w" loading="lazy">
+</p>
+<pre tabindex="0"><code>Rect(origin: Point(x: 10, y: 20), size: Size(w: 300, h: 200))
+310
+</code></pre><p>The second form takes the four numbers and builds the <code>Point</code> and <code>Size</code>
+itself; it is the same rectangle.  Each of its parameters defaults to 0,
+so a call node with only <code>x</code> and <code>y</code> connected makes an empty rectangle
+at that point:</p>
+<p><img src="/docs/manual/diagrams/68-rect-numbers.svg" alt="Rect(x, y, w, h); a Rect call node with only x and y connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>Rect(origin: Point(x: 10, y: 20), size: Size(w: 300, h: 200))
+Rect(origin: Point(x: 10, y: 20), size: Size(w: 0, h: 0))
+</code></pre><p>Whether a point is inside a rectangle is <code>contains(r, p)</code>, described in
+Chapter 56.</p>
+<h3 id="insets-inset_20"><code>Insets</code>, <code>INSET_20</code><a hidden class="anchor" aria-hidden="true" href="#insets-inset_20">#</a></h3>
+<p><code>Insets(top: f64, right: f64, bottom: f64, left: f64) -&gt; Insets</code></p>
+<p><code>INSET_20() -&gt; Insets</code></p>
+<p>Distances in from each edge of a rectangle — the padding a view keeps
+around its content (Chapter 75).  The order is <strong>top, right, bottom,
+left</strong>: clockwise from the top, not left-to-right.  Fields <code>top</code>,
+<code>right</code>, <code>bottom</code>, <code>left</code>.  <code>INSET_20</code> is 20 on every side.</p>
+<p><code>shrink(r, insets)</code> (Chapter 75) is the rectangle inside the insets.
+Here <code>left</code> is 20 and <code>top</code> 5, so the inner rectangle starts at (20, 5),
+and its width loses <code>left</code> and <code>right</code>, its height <code>top</code> and <code>bottom</code>:</p>
+<p><img src="/docs/manual/diagrams/68-insets.svg" alt="Rect(0, 0, 100, 50); Insets(5, 10, 15, 20); shrink; INSET_20" loading="lazy">
+</p>
+<pre tabindex="0"><code>Insets(top: 5, right: 10, bottom: 15, left: 20)
+Rect(origin: Point(x: 20, y: 5), size: Size(w: 70, h: 30))
+Insets(top: 20, right: 20, bottom: 20, left: 20)
+</code></pre><hr>
+<h2 id="shapes">Shapes<a hidden class="anchor" aria-hidden="true" href="#shapes">#</a></h2>
+<p>Each shape has its draw call — <code>windowDrawLine</code>, <code>windowDrawCircle</code>,
+<code>windowDrawEllipse</code>, <code>windowDrawRoundRect</code> (Chapter 70) — and a <code>Rect</code>
+is drawn with <code>windowDrawRect</code>.</p>
+<h3 id="line-and-circle"><code>Line</code> and <code>Circle</code><a hidden class="anchor" aria-hidden="true" href="#line-and-circle">#</a></h3>
+<p><code>Line(start: Point, end: Point) -&gt; Line</code></p>
+<p><code>Circle(center: Point, radius: f64) -&gt; Circle</code></p>
+<p>A <code>Line</code> is a segment between two points, fields <code>start</code> and <code>end</code>.  A
+<code>Circle</code> is a centre and a radius, fields <code>center</code> and <code>radius</code>:</p>
+<p><img src="/docs/manual/diagrams/68-segments.svg" alt="Line(c, e) and Circle(c, r) from the point (100, 80)" loading="lazy">
+</p>
+<pre tabindex="0"><code>Line(start: Point(x: 100, y: 80), end: Point(x: 200, y: 80))
+Circle(center: Point(x: 100, y: 80), radius: 30)
+</code></pre><h3 id="ellipse-and-roundrect"><code>Ellipse</code> and <code>RoundRect</code><a hidden class="anchor" aria-hidden="true" href="#ellipse-and-roundrect">#</a></h3>
+<p><code>Ellipse(center: Point, radii: Size) -&gt; Ellipse</code></p>
+<p><code>RoundRect(rect: Rect, radius: f64) -&gt; RoundRect</code></p>
+<p>An <code>Ellipse</code> is a centre and a radius along each axis, fields <code>center</code>
+and <code>radii</code> — <code>radii.w</code> across, <code>radii.h</code> down, so the ellipse is twice
+as wide and twice as tall as <code>radii</code>.  A <code>RoundRect</code> is a rectangle whose
+corners are rounded with <code>radius</code>, fields <code>rect</code> and <code>radius</code>.  The same
+<code>Point</code> and <code>Size</code> make different shapes in each — a centre and radii for
+the ellipse, a corner and a size for the rectangle:</p>
+<p><img src="/docs/manual/diagrams/68-ovals.svg" alt="Ellipse(c, radii) and RoundRect(Rect(c, radii), 8.0)" loading="lazy">
+</p>
+<pre tabindex="0"><code>Ellipse(center: Point(x: 100, y: 80), radii: Size(w: 60, h: 30))
+RoundRect(rect: Rect(origin: Point(x: 100, y: 80), size: Size(w: 60, h: 30)), radius: 8)
+</code></pre><hr>
+<h2 id="window-sizes">Window sizes<a hidden class="anchor" aria-hidden="true" href="#window-sizes">#</a></h2>
+<h3 id="default_window_size"><code>DEFAULT_WINDOW_SIZE</code><a hidden class="anchor" aria-hidden="true" href="#default_window_size">#</a></h3>
+<p><code>DEFAULT_WINDOW_SIZE() -&gt; Size</code></p>
+<p>1024 by 768: the size <code>runApp</code> and <code>runReactiveApp</code> (Chapter 69) open
+their window at when they are not given one.</p>
+<h3 id="size"><code>size</code><a hidden class="anchor" aria-hidden="true" href="#size">#</a></h3>
+<p><code>size(app: App) -&gt; Size</code></p>
+<p><code>size(win: Window) -&gt; Size</code></p>
+<p>The size an <code>App</code> or a <code>Window</code> was opened at, as a <code>Size</code>.  Both keep
+their width and height as whole numbers (<code>i64</code>, Chapter 69); <code>size</code>
+hands them back as <code>f64</code>, ready for geometry:</p>
+<p><img src="/docs/manual/diagrams/68-window-sizes.svg" alt="DEFAULT_WINDOW_SIZE; size of App(&ldquo;Notes&rdquo;, 800, 600)" loading="lazy">
+</p>
+<pre tabindex="0"><code>Size(w: 1024, h: 768)
+Size(w: 800, h: 600)
+</code></pre><p><code>size</code> is also the name of a field of several types — <code>Rect</code>, <code>Font</code>,
+<code>TextV</code> and the text widgets — and on those it reads that field.</p>
+<hr>
+<h2 id="colours">Colours<a hidden class="anchor" aria-hidden="true" href="#colours">#</a></h2>
+<p>A colour comes in two forms.  A <strong><code>Color</code></strong> is a struct of four <code>f64</code>
+channels.  A <strong>packed colour</strong> is one <code>i64</code> holding the four channels as
+bytes, <code>0xAARRGGBB</code> — the form a <code>Paint</code> carries and many draw calls
+take.  <code>color(c)</code> turns the first into the second.  In both, each channel
+runs from 0 to 255, and alpha from 0 (invisible) to 255 (solid).</p>
+<h3 id="color-opaque"><code>Color</code>, <code>OPAQUE</code><a hidden class="anchor" aria-hidden="true" href="#color-opaque">#</a></h3>
+<p><code>Color(r: f64, g: f64, b: f64, a: f64) -&gt; Color</code></p>
+<p><code>Color(r: f64, g: f64, b: f64) -&gt; Color</code></p>
+<p><code>OPAQUE() -&gt; i64</code></p>
+<p>Red, green, blue and alpha; fields <code>r</code>, <code>g</code>, <code>b</code>, <code>a</code>.  The
+three-argument form is solid: its alpha is 255.  <code>OPAQUE</code> is that 255.
+The channels are stored as given — fractions and values outside 0–255
+included; they are clamped when the colour is packed (below):</p>
+<p><img src="/docs/manual/diagrams/68-colours.svg" alt="Color(255, 128, 0); the same with alpha 128; TEAL; OPAQUE" loading="lazy">
+</p>
+<pre tabindex="0"><code>Color(r: 255, g: 128, b: 0, a: 255)
+Color(r: 255, g: 128, b: 0, a: 128)
+Color(r: 13, g: 148, b: 136, a: 255)
+255
+</code></pre><h3 id="the-named-colours">The named colours<a hidden class="anchor" aria-hidden="true" href="#the-named-colours">#</a></h3>
+<p><code>CLEAR() -&gt; Color</code> · <code>BLACK() -&gt; Color</code> · <code>WHITE() -&gt; Color</code> ·
+<code>INK() -&gt; Color</code> · <code>MIDNIGHT() -&gt; Color</code> · <code>GRAY() -&gt; Color</code> ·
+<code>RED() -&gt; Color</code> · <code>ORANGE() -&gt; Color</code> · <code>AMBER() -&gt; Color</code> ·
+<code>GREEN() -&gt; Color</code> · <code>TEAL() -&gt; Color</code> · <code>BLUE() -&gt; Color</code> ·
+<code>VIOLET() -&gt; Color</code> · <code>MAGENTA() -&gt; Color</code></p>
+<p>A palette of solid colours that sit well together, plus <code>CLEAR</code>.  Called
+with no arguments; as a node, the name alone:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Name</th>
+          <th>r, g, b</th>
+          <th>Use</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>CLEAR</code></td>
+          <td>0, 0, 0 — alpha 0</td>
+          <td>nothing: fully transparent</td>
+      </tr>
+      <tr>
+          <td><code>BLACK</code></td>
+          <td>0, 0, 0</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>WHITE</code></td>
+          <td>255, 255, 255</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>INK</code></td>
+          <td>20, 20, 30</td>
+          <td>text and outlines on a light page</td>
+      </tr>
+      <tr>
+          <td><code>MIDNIGHT</code></td>
+          <td>22, 24, 32</td>
+          <td>a dark page</td>
+      </tr>
+      <tr>
+          <td><code>GRAY</code></td>
+          <td>107, 114, 128</td>
+          <td>secondary text, borders</td>
+      </tr>
+      <tr>
+          <td><code>RED</code></td>
+          <td>220, 38, 38</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>ORANGE</code></td>
+          <td>234, 88, 12</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>AMBER</code></td>
+          <td>217, 119, 6</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>GREEN</code></td>
+          <td>22, 163, 74</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>TEAL</code></td>
+          <td>13, 148, 136</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>BLUE</code></td>
+          <td>37, 99, 235</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>VIOLET</code></td>
+          <td>124, 58, 237</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>MAGENTA</code></td>
+          <td>192, 38, 211</td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>Every one but <code>CLEAR</code> has alpha 255.  The top two rows here are these
+colours, on a light grey page so that <code>CLEAR</code> and <code>WHITE</code> can be told
+apart; the third row is the packed constants described below:</p>
+<p><img src="/docs/manual/shots/68-palette.png" alt="Fourteen named colour tiles in two rows, then nine packed colour tiles" loading="lazy">
+</p>
+<h3 id="hsl-hsla-and-hslc"><code>hsl</code>, <code>hsla</code> and <code>hslC</code><a hidden class="anchor" aria-hidden="true" href="#hsl-hsla-and-hslc">#</a></h3>
+<p><code>hsl(h: f64, s: f64, l: f64) -&gt; Color</code></p>
+<p><code>hsla(h: f64, s: f64, l: f64, a: f64) -&gt; Color</code></p>
+<p><code>hslC(h: f64, s: f64, l: f64) -&gt; i64</code></p>
+<p>A colour by <strong>hue, saturation and lightness</strong>.  The hue <code>h</code> is an angle
+in degrees around the colour wheel — 0 red, 120 green, 240 blue — and
+wraps, so 370 is 10 and -20 is 340.  Saturation <code>s</code> runs from 0 (grey)
+to 1 (full colour), lightness <code>l</code> from 0 (black) through 0.5 (the pure
+hue) to 1 (white).  Values of <code>s</code> and <code>l</code> outside 0–1 are clamped.</p>
+<p><code>hsl</code> is solid.  <code>hsla</code> takes alpha as <strong>0 to 1</strong>, not 0 to 255 — 0.5 is
+half transparent — and clamps it to that range.  <code>hsl</code> and <code>hsla</code> keep
+the exact channels the formula gives, fractions and all; <code>hslC</code> returns
+the packed form, with each channel rounded to the nearest whole number:</p>
+<p><img src="/docs/manual/diagrams/68-hsl.svg" alt="hsl(120, 0.5, 0.5); hslC of the same, its three channels" loading="lazy">
+</p>
+<pre tabindex="0"><code>Color(r: 63.75, g: 191.25, b: 63.75, a: 255)
+64 191 64
+</code></pre><p><img src="/docs/manual/diagrams/68-hsl-wrap.svg" alt="hsla(370, 1, 0.5, 0.5): the hue wraps to 10" loading="lazy">
+</p>
+<pre tabindex="0"><code>Color(r: 255, g: 42.5, b: 0, a: 127.5)
+</code></pre><h3 id="hsb-hsba-and-hsbc"><code>hsb</code>, <code>hsba</code> and <code>hsbC</code><a hidden class="anchor" aria-hidden="true" href="#hsb-hsba-and-hsbc">#</a></h3>
+<p><code>hsb(h: f64, s: f64, v: f64) -&gt; Color</code></p>
+<p><code>hsba(h: f64, s: f64, v: f64, a: f64) -&gt; Color</code></p>
+<p><code>hsbC(h: f64, s: f64, v: f64) -&gt; i64</code></p>
+<p>A colour by <strong>hue, saturation and brightness</strong> (also called HSV).  The
+hue is the same angle as for <code>hsl</code>; brightness <code>v</code> runs from 0 (black) to
+1, where the colour is as bright as it gets — <code>hsb(h, 1, 1)</code> is the pure
+hue, and <code>hsb(h, 0, 1)</code> is white.  The clamping, the 0-to-1 alpha of
+<code>hsba</code> and the rounding of <code>hsbC</code> are as for the <code>hsl</code> methods:</p>
+<p><img src="/docs/manual/diagrams/68-hsb.svg" alt="hsb(240, 1, 0.5); hsba(240, 1, 1, 0.25); hsbC(60, 1, 1) compared with colorYellow" loading="lazy">
+</p>
+<pre tabindex="0"><code>Color(r: 0, g: 0, b: 127.5, a: 255)
+Color(r: 0, g: 0, b: 255, a: 63.75)
+true
+</code></pre><h3 id="hue-saturation-lightness-and-brightness"><code>hue</code>, <code>saturation</code>, <code>lightness</code> and <code>brightness</code><a hidden class="anchor" aria-hidden="true" href="#hue-saturation-lightness-and-brightness">#</a></h3>
+<p><code>hue(color: Color) -&gt; f64</code></p>
+<p><code>saturation(color: Color) -&gt; f64</code></p>
+<p><code>lightness(color: Color) -&gt; f64</code></p>
+<p><code>brightness(color: Color) -&gt; f64</code></p>
+<p>A colour&rsquo;s place on the wheel, read back.  <code>hue</code> is in degrees, from 0
+up to (not including) 360; the other three are from 0 to 1.  <code>saturation</code>
+and <code>lightness</code> are HSL&rsquo;s and <code>brightness</code> is HSB&rsquo;s, so <code>hsl(h, s, l)</code>
+reads back <code>s</code> and <code>l</code>, but a colour made with <code>hsb</code> reads back HSL&rsquo;s
+saturation, not the <code>s</code> it was given — <code>hsb(0, 0.5, 1)</code> has a
+<code>saturation</code> of 1.  Alpha is ignored.  A grey — red, green and blue all
+equal — has no hue: <code>hue</code> and <code>saturation</code> both answer 0.  <code>GRAY</code>
+(107, 114, 128) leans toward blue, so it does have a hue; <code>WHITE</code> is a
+true grey:</p>
+<p><img src="/docs/manual/diagrams/68-reading.svg" alt="hue, saturation, lightness and brightness of TEAL; hue of GRAY; saturation of WHITE" loading="lazy">
+</p>
+<pre tabindex="0"><code>174.667
+0.838509
+0.315686
+0.580392
+220
+0
+</code></pre><hr>
+<h2 id="packed-colours">Packed colours<a hidden class="anchor" aria-hidden="true" href="#packed-colours">#</a></h2>
+<h3 id="colorrgba-colorr-colorg-colorb-colora-colorwithalpha"><code>colorRGBA</code>, <code>colorR</code>, <code>colorG</code>, <code>colorB</code>, <code>colorA</code>, <code>colorWithAlpha</code><a hidden class="anchor" aria-hidden="true" href="#colorrgba-colorr-colorg-colorb-colora-colorwithalpha">#</a></h3>
+<p><code>colorRGBA(r: i64, g: i64, b: i64, a: i64) -&gt; i64</code></p>
+<p><code>colorR(c: i64) -&gt; i64</code> · <code>colorG(c: i64) -&gt; i64</code> ·
+<code>colorB(c: i64) -&gt; i64</code> · <code>colorA(c: i64) -&gt; i64</code></p>
+<p><code>colorWithAlpha(c: i64, a: i64) -&gt; i64</code></p>
+<p><code>colorRGBA</code> packs four channels into <code>0xAARRGGBB</code>; <code>colorR</code>, <code>colorG</code>,
+<code>colorB</code> and <code>colorA</code> take one back out.  <code>colorWithAlpha</code> replaces a
+packed colour&rsquo;s alpha and keeps its red, green and blue — a fade of a
+known colour.  An LQ literal can be written in hexadecimal as <code>16#…</code>,
+which is the easiest way to read a packed colour:</p>
+<p><img src="/docs/manual/diagrams/68-packing.svg" alt="colorRGBA(255, 128, 0, 128) compared with 16#80FF8000; its four channels; colorWithAlpha 255" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+255 128 0 128
+255
+</code></pre><p>Every channel given to these methods is clamped to 0–255, so a value out
+of range cannot spill into its neighbour.  The readers look only at the
+low 32 bits of <code>c</code>.</p>
+<h3 id="color"><code>color</code><a hidden class="anchor" aria-hidden="true" href="#color">#</a></h3>
+<p><code>color(r: i64, g: i64, b: i64) -&gt; i64</code></p>
+<p><code>color(c: Color) -&gt; i64</code></p>
+<p>The packed form of a solid colour from three channels, or of a <code>Color</code>.
+Channels are clamped to 0–255; a <code>Color</code>&rsquo;s fractions are dropped, so
+63.75 packs as 63 (where <code>hslC</code> and <code>hsbC</code> round, giving 64):</p>
+<p><img src="/docs/manual/diagrams/68-clamping.svg" alt="color(300, -5, 128); Color(300, -5, 63.75) printed and packed" loading="lazy">
+</p>
+<pre tabindex="0"><code>255 0 128 255
+Color(r: 300, g: -5, b: 63.75, a: 255)
+255 0 63
+</code></pre><p><code>color</code> is also the name of a field — a <code>Paint</code>&rsquo;s packed colour and a
+<code>Shadow</code>&rsquo;s <code>Color</code> — and on those it reads that field.</p>
+<h3 id="the-packed-constants">The packed constants<a hidden class="anchor" aria-hidden="true" href="#the-packed-constants">#</a></h3>
+<p><code>colorBlack() -&gt; i64</code> · <code>colorWhite() -&gt; i64</code> · <code>colorRed() -&gt; i64</code> ·
+<code>colorGreen() -&gt; i64</code> · <code>colorBlue() -&gt; i64</code> · <code>colorYellow() -&gt; i64</code> ·
+<code>colorCyan() -&gt; i64</code> · <code>colorMagenta() -&gt; i64</code> · <code>colorClear() -&gt; i64</code></p>
+<p>Packed colours at full strength, all solid except <code>colorClear</code>:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Name</th>
+          <th>Packed</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>colorBlack</code></td>
+          <td><code>16#FF000000</code></td>
+      </tr>
+      <tr>
+          <td><code>colorWhite</code></td>
+          <td><code>16#FFFFFFFF</code></td>
+      </tr>
+      <tr>
+          <td><code>colorRed</code></td>
+          <td><code>16#FFFF0000</code></td>
+      </tr>
+      <tr>
+          <td><code>colorGreen</code></td>
+          <td><code>16#FF00FF00</code></td>
+      </tr>
+      <tr>
+          <td><code>colorBlue</code></td>
+          <td><code>16#FF0000FF</code></td>
+      </tr>
+      <tr>
+          <td><code>colorYellow</code></td>
+          <td><code>16#FFFFFF00</code></td>
+      </tr>
+      <tr>
+          <td><code>colorCyan</code></td>
+          <td><code>16#FF00FFFF</code></td>
+      </tr>
+      <tr>
+          <td><code>colorMagenta</code></td>
+          <td><code>16#FFFF00FF</code></td>
+      </tr>
+      <tr>
+          <td><code>colorClear</code></td>
+          <td><code>0</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>These are the pure primaries, unlike the named palette: <code>colorRed</code> is
+(255, 0, 0) where <code>RED</code> is (220, 38, 38).  Compare them in the picture
+above.</p>
+<p><img src="/docs/manual/diagrams/68-packed-names.svg" alt="colorYellow equals color(255, 255, 0); colorClear; the alpha of colorBlack" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+0
+255
+</code></pre><hr>
+<h2 id="paints">Paints<a hidden class="anchor" aria-hidden="true" href="#paints">#</a></h2>
+<h3 id="paint"><code>Paint</code><a hidden class="anchor" aria-hidden="true" href="#paint">#</a></h3>
+<p><code>Paint(color: i64, strokeWidth: f64, style: i64) -&gt; Paint</code></p>
+<p>How a shape is drawn: a packed colour, a pen width, and a style — <strong>0</strong>
+fills the shape, <strong>1</strong> draws its outline with a pen <code>strokeWidth</code> wide,
+<strong>2</strong> does both.  Fields <code>color</code>, <code>strokeWidth</code>, <code>style</code>.  The width is
+not used for a fill.  A paint whose colour is translucent draws
+translucent (Chapter 30).  The constructors below are the usual way to
+make one.</p>
+<h3 id="fill-stroke-and-strokefill"><code>fill</code>, <code>stroke</code> and <code>strokeFill</code><a hidden class="anchor" aria-hidden="true" href="#fill-stroke-and-strokefill">#</a></h3>
+<p><code>fill(c: Color) -&gt; Paint</code></p>
+<p><code>fill(color: i64) -&gt; Paint</code></p>
+<p><code>stroke(color: i64, width: f64) -&gt; Paint</code></p>
+<p><code>strokeFill(color: i64, width: f64) -&gt; Paint</code></p>
+<p><code>fill</code> makes a fill paint from a <code>Color</code> or a packed colour; a <code>Color</code>
+is packed with <code>color</code>, so its alpha is kept and its fractions dropped.
+<code>stroke</code> makes an outline paint and <code>strokeFill</code> one that does both; they
+take a packed colour, so a <code>Color</code> is passed as <code>color(c)</code>.  A paint
+prints its colour as a decimal integer: 4279080072 is <code>16#FF0D9488</code>,
+<code>TEAL</code>, and 4278190335 is <code>16#FF0000FF</code>:</p>
+<p><img src="/docs/manual/diagrams/68-paints.svg" alt="fill(TEAL); stroke, strokeFill and fill of colorBlue" loading="lazy">
+</p>
+<pre tabindex="0"><code>Paint(color: 4279080072, strokeWidth: 0, style: 0)
+Paint(color: 4278190335, strokeWidth: 3, style: 1)
+Paint(color: 4278190335, strokeWidth: 3, style: 2)
+Paint(color: 4278190335, strokeWidth: 0, style: 0)
+</code></pre><p><code>fill</code> is also the name of a field of the views <code>RectV</code>, <code>TextV</code> and
+<code>Background</code> (Chapter 75), and on those it reads that field.</p>
+<h3 id="fillcolor-and-strokecolor"><code>fillColor</code> and <code>strokeColor</code><a hidden class="anchor" aria-hidden="true" href="#fillcolor-and-strokecolor">#</a></h3>
+<p><code>fillColor(r: f64, g: f64, b: f64, a: f64) -&gt; Paint</code></p>
+<p><code>fillColor(r: f64, g: f64, b: f64) -&gt; Paint</code></p>
+<p><code>strokeColor(r: f64, g: f64, b: f64, a: f64, width: f64) -&gt; Paint</code></p>
+<p><code>strokeColor(r: f64, g: f64, b: f64, width: f64) -&gt; Paint</code></p>
+<p>A paint straight from channels: <code>fillColor(r, g, b, a)</code> is
+<code>fill(Color(r, g, b, a))</code> and <code>strokeColor(r, g, b, a, width)</code> is
+<code>stroke(color(Color(r, g, b, a)), width)</code>.  Without <code>a</code>, the paint is
+solid.  Alpha here is 0–255, as in <code>Color</code>:</p>
+<p><img src="/docs/manual/diagrams/68-paints-from-numbers.svg" alt="fillColor(255, 0, 0, 128), the alpha of its colour; strokeColor(255, 0, 0, 2.5)" loading="lazy">
+</p>
+<pre tabindex="0"><code>128
+Paint(color: 4294901760, strokeWidth: 2.5, style: 1)
+</code></pre><h3 id="mix"><code>mix</code><a hidden class="anchor" aria-hidden="true" href="#mix">#</a></h3>
+<p><code>mix(a: f64, b: f64, t: f64) -&gt; f64</code></p>
+<p>The value a fraction <code>t</code> of the way from <code>a</code> to <code>b</code>: <code>a + t × (b − a)</code>.
+<code>t</code> = 0 gives <code>a</code>, 1 gives <code>b</code>, 0.5 the midpoint.  <code>t</code> is not clamped,
+so values outside 0–1 carry on past either end.  It is <code>lerp</code> (Chapter
+60) under the name shader code uses.  Mixing each channel blends two
+colours:</p>
+<p><img src="/docs/manual/diagrams/68-mixing.svg" alt="mix(10, 20, 0.25); mix(10, 20, 1.5); AMBER and VIOLET mixed channel by channel at 0.5" loading="lazy">
+</p>
+<pre tabindex="0"><code>12.5
+25
+Color(r: 170.5, g: 88.5, b: 121.5, a: 255)
+</code></pre><h3 id="gradient-and-shadow"><code>Gradient</code> and <code>Shadow</code><a hidden class="anchor" aria-hidden="true" href="#gradient-and-shadow">#</a></h3>
+<p><code>Gradient(from: Point, fromColor: Color, to: Point, toColor: Color) -&gt; Gradient</code></p>
+<p><code>Shadow(offset: Point, blur: f64, color: Color) -&gt; Shadow</code></p>
+<p>A <code>Gradient</code> blends from <code>fromColor</code> at the point <code>from</code> to <code>toColor</code> at
+<code>to</code>, along the line between them; fields <code>from</code>, <code>fromColor</code>, <code>to</code>,
+<code>toColor</code>.  <code>windowFillRectLinear</code> (Chapter 70) fills a rectangle with
+one; it uses the two colours&rsquo; red, green and blue, not their alpha.</p>
+<p>A <code>Shadow</code> is a drop shadow: how far it falls (<code>offset</code>), how soft its
+edge is (<code>blur</code>, in points), and its colour; fields <code>offset</code>, <code>blur</code>,
+<code>color</code>.  <code>sceneShadow</code> (Chapter 72) puts one under a scene node.</p>
+<p><img src="/docs/manual/diagrams/68-gradients.svg" alt="Gradient from ORIGIN in AMBER to (200, 0) in VIOLET; Shadow offset (4, 6), blur 8, INK" loading="lazy">
+</p>
+<pre tabindex="0"><code>Gradient(from: Point(x: 0, y: 0), fromColor: Color(r: 217, g: 119, b: 6, a: 255), to: Point(x: 200, y: 0), toColor: Color(r: 124, g: 58, b: 237, a: 255))
+Shadow(offset: Point(x: 4, y: 6), blur: 8, color: Color(r: 20, g: 20, b: 30, a: 255))
+</code></pre><h3 id="font"><code>Font</code><a hidden class="anchor" aria-hidden="true" href="#font">#</a></h3>
+<p><code>Font(family: String, size: i64, weight: i64, italic: i64) -&gt; Font</code></p>
+<p>A font description: a family name, a size in points, a weight and an
+italic flag; fields <code>family</code>, <code>size</code>, <code>weight</code>, <code>italic</code>.  <code>font(family, size)</code> (Chapter 71) makes one with weight and italic 0.  No drawing call
+takes a <code>Font</code> in this release — the text calls of Chapter 71 take the
+family and size directly — so it is a value for a program to keep its
+own text settings in:</p>
+<p><img src="/docs/manual/diagrams/68-fonts.svg" alt="Font(&ldquo;Helvetica&rdquo;, 14, 700, 0); f.size" loading="lazy">
+</p>
+<pre tabindex="0"><code>Font(family: Helvetica, size: 14, weight: 700, italic: 0)
+14
+</code></pre><hr>
+<h2 id="rectangles-from-text">Rectangles from text<a hidden class="anchor" aria-hidden="true" href="#rectangles-from-text">#</a></h2>
+<p>A text editor draws a caret and a selection band where the text actually
+lies.  These methods ask a laid-out paragraph (<code>paragraphBuild</code>, Chapter
+71) for those rectangles.  <code>ox</code> and <code>oy</code> are where the paragraph&rsquo;s
+top-left corner is drawn — the same origin <code>editPointAt</code> takes (Chapter
+57) — so the rectangle comes back in the window&rsquo;s coordinates, ready to
+draw.  Offsets are <strong>bytes</strong> into the text, as everywhere in a text
+buffer.  Every edge is a whole number of points, each rounded down on its
+own, so a band&rsquo;s right end can fall one point short of the caret at the
+end of its range.</p>
+<p>The examples lay out <code>&quot;one two three&quot;</code> in the default font at 20 points
+with <code>paragraphOf</code>, a helper in the fixture.</p>
+<h3 id="editcaretrect-and-editselectionrect"><code>editCaretRect</code> and <code>editSelectionRect</code><a hidden class="anchor" aria-hidden="true" href="#editcaretrect-and-editselectionrect">#</a></h3>
+<p><code>editCaretRect(para: Paragraph, buf: TextBuf, ox: f64, oy: f64) -&gt; Rect</code></p>
+<p><code>editSelectionRect(para: Paragraph, buf: TextBuf, ox: f64, oy: f64) -&gt; Rect</code></p>
+<p><code>editCaretRect</code> is the caret for the buffer&rsquo;s cursor: 1 point wide and a
+line high, at the left edge of the character after the cursor (at the end
+of the text, the right edge of the last one).  <code>editSelectionRect</code> is the
+band behind the buffer&rsquo;s selection.  With no selection it is a rectangle
+of width and height 0 at (<code>ox</code>, <code>oy</code>).  A selection that crosses lines
+answers with one box around all of it; to draw one band per line, call
+<code>editRangeRect</code> for each line&rsquo;s part.  The paragraph must have been laid
+out from the buffer&rsquo;s text.</p>
+<p>Here the buffer holds the text with the cursor at its end and the anchor
+at byte 4, so the selection is <code>two three</code>:</p>
+<p><img src="/docs/manual/diagrams/68-caret.svg" alt="a buffer with &ldquo;one two three&rdquo;, anchor 4; editCaretRect, its width; editSelectionRect level with it" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+true
+</code></pre><h3 id="editcaretrectat-and-editrangerect"><code>editCaretRectAt</code> and <code>editRangeRect</code><a hidden class="anchor" aria-hidden="true" href="#editcaretrectat-and-editrangerect">#</a></h3>
+<p><code>editCaretRectAt(para: Paragraph, at: i64, ox: f64, oy: f64) -&gt; Rect</code></p>
+<p><code>editRangeRect(para: Paragraph, s0: i64, e0: i64, ox: f64, oy: f64) -&gt; Rect</code></p>
+<p>The same two rectangles for an explicit offset and an explicit range, for
+a caret that is not a buffer&rsquo;s cursor — a command line that draws a
+prompt ahead of the text has its caret two bytes further along — and for
+drawing a selection line by line.  <code>at</code> is an offset from 0 to the
+text&rsquo;s length.  A range starts where the caret at <code>s0</code> would be:</p>
+<p><img src="/docs/manual/diagrams/68-caret-at.svg" alt="editRangeRect from 4 to 7, and editCaretRectAt 4: the same x" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>A range that runs past the end of the text stops at the end, and a range
+whose end comes before its start is empty:</p>
+<p><img src="/docs/manual/diagrams/68-ranges.svg" alt="editRangeRect 4 to 99 against 4 to 13; editRangeRect 7 to 4" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+0
+</code></pre><hr>
+<h2 id="measuring-views">Measuring views<a hidden class="anchor" aria-hidden="true" href="#measuring-views">#</a></h2>
+<h3 id="measurecolumn-and-measurerow"><code>measureColumn</code> and <code>measureRow</code><a hidden class="anchor" aria-hidden="true" href="#measurecolumn-and-measurerow">#</a></h3>
+<p><code>measureColumn(kids: [Any], spacing: i64) -&gt; Size</code></p>
+<p><code>measureRow(kids: [Any], spacing: i64) -&gt; Size</code></p>
+<p>The natural size of views laid out together (Chapter 75).
+<code>measureColumn</code> stacks them top to bottom: its height is their heights
+added, with <code>spacing</code> between each pair, and its width is the widest.
+<code>measureRow</code> lays them left to right: widths added with the spacing
+between, and the tallest height.  Each view is measured with <code>measure</code>;
+a <code>TextV</code> estimates half its point size per character, so &ldquo;Hello&rdquo; at 20
+points is 50 wide and 20 high.  No views measure 0 by 0:</p>
+<p><img src="/docs/manual/diagrams/68-measuring.svg" alt="two TextViews, &ldquo;Hello&rdquo; at 20 and &ldquo;LQ&rdquo; at 30; measureColumn and measureRow with spacing 8" loading="lazy">
+</p>
+<pre tabindex="0"><code>Size(w: 50, h: 58)
+Size(w: 88, h: 30)
+</code></pre><p><code>VList</code>, <code>VFit</code> and <code>VStack</code> measure with <code>measureColumn</code>, and their
+horizontal twins with <code>measureRow</code>.</p>
+<hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><strong>Field accessors.</strong>  Every field of every type above has a getter, a
+setter and the in-place <code>set!</code> and <code>set~</code> forms (Chapters 6 and 17),
+listed in the Method Reference under the field&rsquo;s name — <code>x</code>, <code>origin</code>,
+<code>radius</code>, <code>fromColor</code> and so on.  Three of those names are shared with
+methods in this chapter: <code>color</code> (the field of <code>Paint</code> and <code>Shadow</code>),
+<code>fill</code> (of <code>RectV</code>, <code>TextV</code>, <code>Background</code>) and <code>size</code> (of <code>Rect</code>,
+<code>Font</code>, <code>Form</code>, <code>TextV</code>, <code>TextField</code>, <code>TextEditor</code>, <code>CommandLine</code>).</li>
+<li><code>keyedRect(key: i64, b: Rect) -&gt; Rect</code> — gives a keyed view&rsquo;s key and
+the bounds its layout chose to the runtime, and returns the bounds to
+draw at: the target, or a point along a move from where the view was
+last drawn.  Used by <code>paintView</code> for <code>Keyed</code> (Chapter 75).</li>
+<li>The widget painters, each the drawing half of one widget&rsquo;s <code>paintView</code>
+(Chapter 75), taking the widget&rsquo;s fields as typed parameters with the
+window <code>w</code> and bounds <code>b</code>: <code>fieldPaint</code> (<code>TextField</code>), <code>listPaint</code> with
+<code>listRowIf</code> and <code>listRow</code> (<code>SelectList</code>: every visible row, then one
+row), <code>tablePaint</code> with <code>tableRowIf</code> and <code>tableRow</code> (<code>Table</code>),
+<code>formPaint</code> with <code>formRow</code> (<code>Form</code>), <code>palettePaint</code> with <code>paletteSeg</code>
+(<code>Palette</code>), <code>tabsPaint</code> (<code>Tabs</code>), <code>splitPaint</code> (<code>HSplit</code>),
+<code>editorPaint</code> with <code>editorSelPaint</code> and <code>editorSelLine</code> (<code>TextEditor</code>:
+the selection band, one per line), and <code>cmdPaint</code> (<code>CommandLine</code>).</li>
+<li><code>pointDot(point: Point, point1: Point) -&gt; i64</code>, <code>rectArea(rect: Rect) -&gt; i64</code> and <code>rectXPlusY(rect: Rect) -&gt; i64</code> — the runtime&rsquo;s own checks
+that a struct passed to a C function arrives as its fields, in order:
+<code>x1 × x2 + y1 × y2</code>, <code>w × h</code> and <code>x + y</code>, each cut to a whole number
+toward zero.  Not meant for programs.</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibGeometry</code>, run in
+order; the palette is <code>tests/projects/LibGeometryWindow</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

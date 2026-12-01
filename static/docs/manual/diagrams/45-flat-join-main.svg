@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="345" height="219" viewBox="0 0 345 219">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 72 98 C 72 128.51, 158.75 99.49, 158.75 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 184 98 C 184 118, 184 110, 184 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 296 98 C 296 128.51, 209.25 99.49, 209.25 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 184 154 C 184 174, 184 166, 184 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="32" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1</text>
+  <rect x="32" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">2</text>
+  <rect x="32" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">3</text>
+  <circle cx="72" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="144" y="32" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="144" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="146" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">4</text>
+  <rect x="144" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="146" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">5</text>
+  <rect x="144" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="146" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">6</text>
+  <circle cx="184" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="256" y="32" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="256" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="258" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">7</text>
+  <rect x="256" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="258" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">8</text>
+  <rect x="256" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="258" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">9</text>
+  <circle cx="296" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="133.50" y="130" width="101" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="184" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">join(v, v2, v3)</text>
+  <circle cx="158.75" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="184" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="209.25" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="184" cy="154" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="139.50" y="186" width="89" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="184" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(join)</text>
+  <circle cx="184" cy="186" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

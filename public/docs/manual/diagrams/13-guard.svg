@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="311" height="177" viewBox="0 0 311 177">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 167 56 C 167 76, 167 68, 167 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 167 112 C 167 132, 167 124, 167 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="137" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 137 56 L 197 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="167" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">85</text>
+  <circle cx="167" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="88" width="270" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="167" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">guard([s &gt;= 90, s &gt;= 80], {&quot;A&quot;}, {&quot;B&quot;}, {&quot;C&quot;})</text>
+  <circle cx="167" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="167" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="118.50" y="144" width="97" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="167" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(letter)</text>
+  <circle cx="167" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

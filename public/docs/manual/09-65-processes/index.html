@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>65. Processes and the Environment | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="What a program receives when it starts — its command line and its
+environment variables — the three standard streams it reads and writes,
+and the other programs it runs: to completion with exec and shell, or
+as a conversation with send and readLine.  Chapter 24 introduces these;
+this chapter gives every method&rsquo;s details.  The chapter ends with the two
+methods for a program&rsquo;s extra windows and the two for a web host.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-65-processes/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-65-processes/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-65-processes/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="65. Processes and the Environment">
+  <meta property="og:description" content="What a program receives when it starts — its command line and its environment variables — the three standard streams it reads and writes, and the other programs it runs: to completion with exec and shell, or as a conversation with send and readLine. Chapter 24 introduces these; this chapter gives every method’s details. The chapter ends with the two methods for a program’s extra windows and the two for a web host.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="65. Processes and the Environment">
+<meta name="twitter:description" content="What a program receives when it starts — its command line and its
+environment variables — the three standard streams it reads and writes,
+and the other programs it runs: to completion with exec and shell, or
+as a conversation with send and readLine.  Chapter 24 introduces these;
+this chapter gives every method&rsquo;s details.  The chapter ends with the two
+methods for a program&rsquo;s extra windows and the two for a web host.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "65. Processes and the Environment",
+      "item": "https://lqlang.org/docs/manual/09-65-processes/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "65. Processes and the Environment",
+  "name": "65. Processes and the Environment",
+  "description": "What a program receives when it starts — its command line and its environment variables — the three standard streams it reads and writes, and the other programs it runs: to completion with exec and shell, or as a conversation with send and readLine. Chapter 24 introduces these; this chapter gives every method\u0026rsquo;s details. The chapter ends with the two methods for a program\u0026rsquo;s extra windows and the two for a web host.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "What a program receives when it starts — its command line and its environment variables — the three standard streams it reads and writes, and the other programs it runs: to completion with exec and shell, or as a conversation with send and readLine. Chapter 24 introduces these; this chapter gives every method’s details. The chapter ends with the two methods for a program’s extra windows and the two for a web host.\nPart VIII · Contents of the manual\nThe command line ARGS ARGS() -\u003e [String]\nThe program’s command line, one element per argument. Element 0 is the program’s own path as it was started (./.build/app, say), and the arguments follow it. The shell that started the program has already split the line and removed its quotes, so \"my doc.svg\" arrives as one element, without its quotes. An empty argument (\"\") is still an element.\nlqc run passes no arguments, so ARGS holds only the path. Run the built program, .build/app in the project’s directory, to give it some:\n1 documentPath documentPath(fallback: String) -\u003e String\nThe document a program was started on: its first argument after its own path, or fallback when there is none. An application that opens one file uses it to read the file named on its command line, or a default file otherwise. An empty first argument counts as given and answers \"\", so pass \"\" as the fallback when the program must tell “no path” apart from a path:\nnotes.txt The environment env and setEnv env(name: String) -\u003e String\nsetEnv(name: String, value: String) -\u003e boolean\nenv answers the value of the environment variable name, or \"\" when it is not set. A variable set to the empty string also answers \"\", so the two cannot be told apart this way. setEnv sets a variable, replacing any value it had, and answers true:\n0 true teal setEnv answers false, and changes nothing, when name is empty or contains =:\nfalse false The change is to this program’s environment, which every program it starts afterwards inherits — through exec, shell or spawn. The environment belongs to the whole process, so setEnv is not safe to call while parallel work (Chapter 67) may be reading it; set variables before starting that work:\nshape is circle platform platform() -\u003e String\nplatform names the system the program was built for: \"macos\", \"linux\", \"windows\", \"ios\" or \"wasm\". The answer is fixed when the program is built, since a program is built for one of them. It says only WHICH; what differs between them — where a user’s files are kept, what opens a document — is the program’s to know, and a program that must know keeps it in one place.\nStandard streams print and println print(str: String)\nprintln(str: String)\nWrite text to standard output. println ends the line; print does not, so several prints build up one line. A value of another type is converted to text the way cast converts it (Chapter 23). Each call writes at once rather than waiting for the line to fill, so output from the program and from programs it starts appears in the order it happened:\ncount: 3 true error error(str: String)\nWrites str to standard error, the stream for messages about a problem. Like print, it does not end the line, so finish the text with \\n. It does not stop the program; to stop work in progress, throw an exception (Chapter 18):\nOn a terminal, which shows both streams, this prints:\nchecking warning: nothing to check done Standard output alone holds checking and done; redirecting it to a file leaves the warning on the terminal.\neprint and eprintln eprint(str: String)\neprintln(str: String)\nWrite text to standard error, as print and println do to standard output: eprintln ends the line, eprint does not. They are what a tool writes its messages with, so that its standard output stays the result alone.\nexit exit(status: i64)\nEnds the program now with status as its exit status; 0 is success and anything else tells the caller that the program failed. Nothing after the call runs. lq and lqc run hand the status to the shell, so a script written in LQ can be tested with $? like any other.\ndebug debug(value: Any) -\u003e String\nRenders any value as JSON text indented by two spaces: a string in quotes with its special characters escaped, a number as itself, an array or a map spread one element per line, and a struct as an object whose keys are its field names. A whole-valued f64 loses its fraction (1.0 is 1), as in any JSON. It is for looking at a value while working on a program; to write JSON for another program to read, use toPrettyJSON (Chapter 62):\n{ \"name\": \"lq\", \"version\": 1 } \"tab\\there\" readLine and stdinEOF readLine() -\u003e String\nstdinEOF() -\u003e boolean\nreadLine reads one line from standard input and answers it without its line ending (a \\r before the \\n is removed too). It waits until a whole line is available: run from a terminal, that is until a line is typed. A last line with no newline after it is answered like any other.\nWhen the input has run out, readLine answers \"\" and stdinEOF becomes true. An empty line also answers \"\", but leaves stdinEOF false — so a program that reads until the end asks stdinEOF after each empty answer. stdinEOF is false until a read has found the end. On a terminal, Control-D ends the input.\nThe examples run with an empty standard input:\nfalse 0 true The readLine(child) form, which reads from another program, is below.\nRunning a program to completion execReplace execReplace(command: String, args: [String]) -\u003e boolean\nThis program stops and command takes its place: the same process, with the same standard input and output and the same directory. What was printed before it still appears. Nothing after it runs, unless the command could not be started, when it answers false and the program goes on.\nalarm alarm(seconds: i64)\nAt the end of seconds the process is ended by a signal, which a shell reports as status 142; 0 cancels one that is waiting. It survives execReplace, which is how a tool puts a time limit on another program and then gets out of its way.\nexec exec(line: String) -\u003e (stdout: String, stderr: String, status: i64)\nexec(command: String, args: [String], env: [String]) -\u003e (stdout: String, stderr: String, status: i64)\nexec(command: String, args: [String], env: [String], input: String, limitMs: i64) -\u003e (stdout: String, stderr: String, status: i64)\nexec(command: String, args: [String], env: [String], input: String, limitMs: i64, directory: String) -\u003e (stdout: String, stderr: String, status: i64)\nRuns a program, waits for it to finish, and answers three outputs: the text it wrote to standard output, the text it wrote to standard error, and its exit status. A node names them as it likes, by position, and may ask for only the first ones. No form has a default, so a call says which it means: one giving a command and arguments gives env too, [] for none.\nThe first form has the program and its arguments together in line, split at white space. There is still no shell, so a quote or a $ is only a character, and an argument with a space in it wants another form:\ntwo words The second form runs command with the arguments args. A command without a / is looked for in the directories of the PATH variable, as a shell would; args does not repeat the program’s name.\nNo shell is involved: each element of args reaches the program exactly as written, one argument each, so spaces, quotes and ; in them need no escaping and cannot change what runs:\n[two words] [a;b] 0 A program that fails is not an error in LQ: its status and what it wrote to standard error are outputs, for the program to look at:\noops 3 A program that cannot be started — not found, or not executable — answers status 127 with both texts empty. A program ended by a signal answers status -1:\n127 The program runs in this one’s working directory, unless the fourth form names another, and inherits its environment. It has no standard input: a program that reads its input — cat with no arguments — finds the end at once, and what this program has yet to read stays here.\nThe third form says two things more. input names a file to be its standard input; \"\" gives it none, and \"/dev/stdin\" gives it this program’s. limitMs is how long it may take, in milliseconds: at the limit it is killed, and so is anything it started, its status is -2, which nothing else answers, and the texts hold what it had written by then. 0 is no limit.\nThe fourth form says one thing more, directory: where the program runs, \"\" for this program’s own. Its relative paths start there — the files its arguments name, and the program itself when command is a relative path with a / in it. A relative input is still read from this program’s directory. Nothing changes where this program is: a child’s directory is its own. A directory that is not there, or cannot be entered, answers status 127 and nothing runs.\n/ 0 env adds to the environment it inherits, for it alone. Each element is NAME=value, over any variable of that name, a later one over an earlier; this program’s own stay as they were, which also makes it the way to set a variable while parallel work is running, where setEnv is not safe:\nlarge 0 A PATH given this way is where the program is looked for, as with the env command. An element with no =, or nothing before it, answers status 127 and nothing runs. spawn takes env too; shell needs none, since its line can say A=1 command.\nshell shell(command: String) -\u003e String\nHands the whole line command to the system shell (/bin/sh), waits for it, and answers what it wrote to standard output, final newline included. Because a shell reads the line, pipes, wildcards, redirections and variables all work:\napple pear Only standard output is captured. What the command writes to standard error goes straight to this program’s standard error, and its exit status is not reported; a command that is not found answers \"\" and the shell’s complaint appears on standard error:\nout Here err reached standard error directly, and the exit status 4 is lost. The command has no standard input unless the line gives it one, as sort \u003c names does. When the status or the error text matters, or when any part of the command comes from data, use exec: with shell, text containing spaces, quotes or ; becomes part of the command.\nA conversation with a program spawn(command, args, errorFile, env) (Chapter 67) starts a program and leaves it running, answering an i64 handle for it — or 0 if it could not create the process. The program’s standard input and standard output are connected to this program; its standard error is this program’s own, or the file errorFile names, if it names one; and env adds to its environment, as for exec. The methods below take that handle.\nA fifth input, directory, says where the program runs, as exec’s directory does: the directory is the program’s own, and this program stays where it is. A file named in args, and a command named by a relative path, are looked for there; errorFile is not, since this program opens it. Left out, or \"\", it is this program’s directory.\nsend and readLine send(child: i64, line: String) -\u003e boolean\nreadLine(child: i64) -\u003e String\nsend writes line and a newline to the program’s standard input and answers true. It answers false for the handle 0 and for a program already closed with closeProcess.\nreadLine waits for the next line the program writes and answers it without its line ending (a \\r before the \\n is removed too). A last line with no newline after it is answered like any other. When the program has closed its output — usually because it has ended — readLine answers \"\". An empty line answers \"\" too, so use alive or the exit status to tell the two apart. Lines are read one at a time however much the program writes at once:\nfirst second 0 readLine waits as long as it takes, so a program that never answers holds this one up.\nreadLineWithin readLineWithin(child: i64, limitMs: i64) -\u003e (line: String, status: i64)\nreadLine with a limit, in milliseconds, for a program that may have nothing to say. status tells the answers apart: 0 is a line, perhaps an empty one; 1 is nothing within the limit, and the program may yet speak; 2 is the end of its output.\nkillProcess and processSignal killProcess(child: i64) -\u003e boolean\nprocessSignal(child: i64) -\u003e i64\nkillProcess ends the program at once, and answers whether the signal was sent; closeProcess still has to be called. Once the program has ended, processSignal answers the signal that ended it, or 0 if none did: after killProcess, 9.\nalive and closeProcess alive(child: i64) -\u003e boolean\ncloseProcess(child: i64) -\u003e i64\nalive answers true while the program is running and false once it has ended or been closed; it does not wait.\ncloseProcess ends the conversation: it closes the program’s input — so a program reading it, like cat, sees the end and finishes — and its output, waits for it to exit, and answers its exit status. What the program still writes after its input ends is read and dropped first, for up to a quarter of a second, so one that writes a last line exits cleanly; one that would write forever ends when its output closes. Calling it again answers the same status. Every spawned program should be closed: nothing closes it when its handle is no longer used.\nHere the program reads one line, answers, and exits with status 5:\ntrue got it 0 5 false The second readLine found the end of the output, and answered \"\".\nA program that cannot be started still gets a handle, because the failure happens after the process is created: readLine answers \"\" and closeProcess answers 127, as exec does. closeProcess answers -1 for a program ended by a signal and for the handle 0:\n0 127 -1 With a directory, the program runs there. A directory that cannot be entered is like a program that cannot be started — a handle, \"\", and 127:\n/ 0 More windows These two belong with the application loops of Chapter 69; Chapter 29 shows a program with two windows.\nopenReactiveWindow and openWindowCount openReactiveWindow(title: String, size: Size, view: Closure) -\u003e Window\nopenReactiveWindow(title: String, width: i64, height: i64, view: Closure) -\u003e i64\nopenWindowCount() -\u003e i64\nopenReactiveWindow opens another window, with its own view closure, on the running app loop (below); it paints from the next pass of the loop on. It answers the new window, or, in the second form, its handle. The window closes on its own close button or Escape without ending the program; closing the program’s first window ends runReactiveApp and closes the rest. At most 16 windows can be open, the first one included.\nopenWindowCount answers how many windows the program has open, counting every window, however it was opened.\nHere the first window’s view opens a second window once — a cell (Chapter 67) remembers that it did — and draws the count:\nOutside a running app loop — runReactiveApp or any form of runApp (Chapter 69) — there is no loop to drive a window. openReactiveWindow then opens nothing, says so on standard error, and answers the handle 0 — in the first form, a Window with the handle 0 and a width and height of -1. Opening more than 16 windows, or passing an empty closure, answers the same way:\n0 0 A web host eval and evalRef eval(code: String)\nevalRef(code: String) -\u003e String\nThese talk to a web host: a program that runs the LQ program as a subprocess, shows a web page, and reads the LQ program’s standard output as commands, one JSON object per line. eval writes the command to run code as JavaScript in the page. evalRef does the same for an expression whose result the program will need again: the host keeps the result, and evalRef answers a name for it — LQObjects[0], then LQObjects[1], and so on — to use inside later JavaScript. The name is answered at once, without waiting for the host.\nNeither runs anything itself, and neither is LQ code: without a host, the commands simply appear on standard output. registerCallback (Chapter 66) is the way back, from the page to the program:\n",
+  "wordCount" : "2874",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-65-processes/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      65. Processes and the Environment
+    </h1>
+  </header> 
+  <div class="post-content"><p>What a program receives when it starts — its command line and its
+environment variables — the three standard streams it reads and writes,
+and the other programs it runs: to completion with <code>exec</code> and <code>shell</code>, or
+as a conversation with <code>send</code> and <code>readLine</code>.  Chapter 24 introduces these;
+this chapter gives every method&rsquo;s details.  The chapter ends with the two
+methods for a program&rsquo;s extra windows and the two for a web host.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="the-command-line">The command line<a hidden class="anchor" aria-hidden="true" href="#the-command-line">#</a></h2>
+<h3 id="args"><code>ARGS</code><a hidden class="anchor" aria-hidden="true" href="#args">#</a></h3>
+<p><code>ARGS() -&gt; [String]</code></p>
+<p>The program&rsquo;s command line, one element per argument.  Element 0 is the
+program&rsquo;s own path as it was started (<code>./.build/app</code>, say), and the
+arguments follow it.  The shell that started the program has already split
+the line and removed its quotes, so <code>&quot;my doc.svg&quot;</code> arrives as one element,
+without its quotes.  An empty argument (<code>&quot;&quot;</code>) is still an element.</p>
+<p><code>lqc run</code> passes no arguments, so <code>ARGS</code> holds only the path.  Run the
+built program, <code>.build/app</code> in the project&rsquo;s directory, to give it some:</p>
+<p><img src="/docs/manual/diagrams/65-arguments.svg" alt="length of ARGS" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+</code></pre><h3 id="documentpath"><code>documentPath</code><a hidden class="anchor" aria-hidden="true" href="#documentpath">#</a></h3>
+<p><code>documentPath(fallback: String) -&gt; String</code></p>
+<p>The document a program was started on: its first argument after its own
+path, or <code>fallback</code> when there is none.  An application that opens one
+file uses it to read the file named on its command line, or a default
+file otherwise.  An empty first argument counts as given and answers <code>&quot;&quot;</code>,
+so pass <code>&quot;&quot;</code> as the fallback when the program must tell &ldquo;no path&rdquo; apart
+from a path:</p>
+<p><img src="/docs/manual/diagrams/65-document.svg" alt="documentPath with the fallback &ldquo;notes.txt&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>notes.txt
+</code></pre><hr>
+<h2 id="the-environment">The environment<a hidden class="anchor" aria-hidden="true" href="#the-environment">#</a></h2>
+<h3 id="env-and-setenv"><code>env</code> and <code>setEnv</code><a hidden class="anchor" aria-hidden="true" href="#env-and-setenv">#</a></h3>
+<p><code>env(name: String) -&gt; String</code></p>
+<p><code>setEnv(name: String, value: String) -&gt; boolean</code></p>
+<p><code>env</code> answers the value of the environment variable <code>name</code>, or <code>&quot;&quot;</code> when
+it is not set.  A variable set to the empty string also answers <code>&quot;&quot;</code>, so
+the two cannot be told apart this way.  <code>setEnv</code> sets a variable, replacing
+any value it had, and answers <code>true</code>:</p>
+<p><img src="/docs/manual/diagrams/65-environment.svg" alt="env before and after setEnv of LQ_MANUAL_COLOUR to &ldquo;teal&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+true
+teal
+</code></pre><p><code>setEnv</code> answers <code>false</code>, and changes nothing, when <code>name</code> is empty or
+contains <code>=</code>:</p>
+<p><img src="/docs/manual/diagrams/65-bad-names.svg" alt="setEnv with the names &ldquo;A=B&rdquo; and &ldquo;&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+false
+</code></pre><p>The change is to this program&rsquo;s environment, which every program it
+starts afterwards inherits — through <code>exec</code>, <code>shell</code> or <code>spawn</code>.  The
+environment belongs to the whole process, so <code>setEnv</code> is not safe to call
+while parallel work (Chapter 67) may be reading it; set variables before
+starting that work:</p>
+<p><img src="/docs/manual/diagrams/65-inheriting.svg" alt="setEnv LQ_MANUAL_SHAPE, then shell &ldquo;echo shape is $LQ_MANUAL_SHAPE&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>shape is circle
+</code></pre><h3 id="platform"><code>platform</code><a hidden class="anchor" aria-hidden="true" href="#platform">#</a></h3>
+<p><code>platform() -&gt; String</code></p>
+<p><code>platform</code> names the system the program was built for: <code>&quot;macos&quot;</code>,
+<code>&quot;linux&quot;</code>, <code>&quot;windows&quot;</code>, <code>&quot;ios&quot;</code> or <code>&quot;wasm&quot;</code>.  The answer is fixed when the
+program is built, since a program is built for one of them.  It says only
+WHICH; what differs between them — where a user&rsquo;s files are kept, what
+opens a document — is the program&rsquo;s to know, and a program that must know
+keeps it in one place.</p>
+<hr>
+<h2 id="standard-streams">Standard streams<a hidden class="anchor" aria-hidden="true" href="#standard-streams">#</a></h2>
+<h3 id="print-and-println"><code>print</code> and <code>println</code><a hidden class="anchor" aria-hidden="true" href="#print-and-println">#</a></h3>
+<p><code>print(str: String)</code></p>
+<p><code>println(str: String)</code></p>
+<p>Write text to standard output.  <code>println</code> ends the line; <code>print</code> does not,
+so several <code>print</code>s build up one line.  A value of another type is
+converted to text the way <code>cast</code> converts it (Chapter 23).  Each call
+writes at once rather than waiting for the line to fill, so output from
+the program and from programs it starts appears in the order it happened:</p>
+<p><img src="/docs/manual/diagrams/65-printing.svg" alt="print &ldquo;count: &ldquo;, then println 3 and println true" loading="lazy">
+</p>
+<pre tabindex="0"><code>count: 3
+true
+</code></pre><h3 id="error"><code>error</code><a hidden class="anchor" aria-hidden="true" href="#error">#</a></h3>
+<p><code>error(str: String)</code></p>
+<p>Writes <code>str</code> to standard error, the stream for messages about a problem.
+Like <code>print</code>, it does not end the line, so finish the text with <code>\n</code>.  It
+does not stop the program; to stop work in progress, throw an exception
+(Chapter 18):</p>
+<p><img src="/docs/manual/diagrams/65-errors.svg" alt="println &ldquo;checking&rdquo;, error a warning, println &ldquo;done&rdquo;" loading="lazy">
+</p>
+<p>On a terminal, which shows both streams, this prints:</p>
+<pre tabindex="0"><code>checking
+warning: nothing to check
+done
+</code></pre><p>Standard output alone holds <code>checking</code> and <code>done</code>; redirecting it to a
+file leaves the warning on the terminal.</p>
+<h3 id="eprint-and-eprintln"><code>eprint</code> and <code>eprintln</code><a hidden class="anchor" aria-hidden="true" href="#eprint-and-eprintln">#</a></h3>
+<p><code>eprint(str: String)</code></p>
+<p><code>eprintln(str: String)</code></p>
+<p>Write text to standard error, as <code>print</code> and <code>println</code> do to standard
+output: <code>eprintln</code> ends the line, <code>eprint</code> does not.  They are what a
+tool writes its messages with, so that its standard output stays the
+result alone.</p>
+<h3 id="exit"><code>exit</code><a hidden class="anchor" aria-hidden="true" href="#exit">#</a></h3>
+<p><code>exit(status: i64)</code></p>
+<p>Ends the program now with <code>status</code> as its exit status; <code>0</code> is success and
+anything else tells the caller that the program failed.  Nothing after the
+call runs.  <code>lq</code> and <code>lqc run</code> hand the status to the shell, so a script
+written in LQ can be tested with <code>$?</code> like any other.</p>
+<h3 id="debug"><code>debug</code><a hidden class="anchor" aria-hidden="true" href="#debug">#</a></h3>
+<p><code>debug(value: Any) -&gt; String</code></p>
+<p>Renders any value as JSON text indented by two spaces: a string in quotes
+with its special characters escaped, a number as itself, an array or a map
+spread one element per line, and a struct as an object whose keys are its
+field names.  A whole-valued <code>f64</code> loses its fraction (<code>1.0</code> is <code>1</code>), as in
+any JSON.  It is for looking at a value while working on a program; to
+write JSON for another program to read, use <code>toPrettyJSON</code> (Chapter 62):</p>
+<p><img src="/docs/manual/diagrams/65-debugging.svg" alt="debug of a map and of the text &ldquo;tab\there&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>{
+  &#34;name&#34;: &#34;lq&#34;,
+  &#34;version&#34;: 1
+}
+&#34;tab\there&#34;
+</code></pre><h3 id="readline-and-stdineof"><code>readLine</code> and <code>stdinEOF</code><a hidden class="anchor" aria-hidden="true" href="#readline-and-stdineof">#</a></h3>
+<p><code>readLine() -&gt; String</code></p>
+<p><code>stdinEOF() -&gt; boolean</code></p>
+<p><code>readLine</code> reads one line from standard input and answers it without its
+line ending (a <code>\r</code> before the <code>\n</code> is removed too).  It waits until a
+whole line is available: run from a terminal, that is until a line is
+typed.  A last line with no newline after it is answered like any other.</p>
+<p>When the input has run out, <code>readLine</code> answers <code>&quot;&quot;</code> and <code>stdinEOF</code> becomes
+<code>true</code>.  An empty line also answers <code>&quot;&quot;</code>, but leaves <code>stdinEOF</code> <code>false</code> —
+so a program that reads until the end asks <code>stdinEOF</code> after each empty
+answer.  <code>stdinEOF</code> is <code>false</code> until a read has found the end.  On a
+terminal, Control-D ends the input.</p>
+<p>The examples run with an empty standard input:</p>
+<p><img src="/docs/manual/diagrams/65-reading.svg" alt="stdinEOF, readLine and its length, stdinEOF again" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+0
+true
+</code></pre><p>The <code>readLine(child)</code> form, which reads from another program, is below.</p>
+<hr>
+<h2 id="running-a-program-to-completion">Running a program to completion<a hidden class="anchor" aria-hidden="true" href="#running-a-program-to-completion">#</a></h2>
+<h3 id="execreplace"><code>execReplace</code><a hidden class="anchor" aria-hidden="true" href="#execreplace">#</a></h3>
+<p><code>execReplace(command: String, args: [String]) -&gt; boolean</code></p>
+<p>This program stops and <code>command</code> takes its place: the same process, with the
+same standard input and output and the same directory.  What was printed before
+it still appears.  Nothing after it runs, unless the command could not be
+started, when it answers <code>false</code> and the program goes on.</p>
+<h3 id="alarm"><code>alarm</code><a hidden class="anchor" aria-hidden="true" href="#alarm">#</a></h3>
+<p><code>alarm(seconds: i64)</code></p>
+<p>At the end of <code>seconds</code> the process is ended by a signal, which a shell reports
+as status 142; <code>0</code> cancels one that is waiting.  It survives <code>execReplace</code>, which
+is how a tool puts a time limit on another program and then gets out of its way.</p>
+<h3 id="exec"><code>exec</code><a hidden class="anchor" aria-hidden="true" href="#exec">#</a></h3>
+<p><code>exec(line: String) -&gt; (stdout: String, stderr: String, status: i64)</code></p>
+<p><code>exec(command: String, args: [String], env: [String]) -&gt; (stdout: String, stderr: String, status: i64)</code></p>
+<p><code>exec(command: String, args: [String], env: [String], input: String, limitMs: i64) -&gt; (stdout: String, stderr: String, status: i64)</code></p>
+<p><code>exec(command: String, args: [String], env: [String], input: String, limitMs: i64, directory: String) -&gt; (stdout: String, stderr: String, status: i64)</code></p>
+<p>Runs a program, waits for it to finish, and answers three outputs: the text it
+wrote to standard output, the text it wrote to standard error, and its exit
+status.  A node names them as it likes, by position, and may ask for only the
+first ones.  No form has a default, so a call says which it means: one giving a
+command and arguments gives <code>env</code> too, <code>[]</code> for none.</p>
+<p>The first form has the program and its arguments together in <code>line</code>, split at
+white space.  There is still no shell, so a quote or a <code>$</code> is only a character,
+and an argument with a space in it wants another form:</p>
+<p><img src="/docs/manual/diagrams/65-exec-line.svg" alt="exec &ldquo;echo  two  words&rdquo;; print stdout" loading="lazy">
+</p>
+<pre tabindex="0"><code>two words
+</code></pre><p>The second form runs <code>command</code> with the arguments <code>args</code>.  A <code>command</code>
+without a <code>/</code> is looked for in the directories of the <code>PATH</code> variable, as
+a shell would; <code>args</code> does not repeat the program&rsquo;s name.</p>
+<p>No shell is involved: each element of <code>args</code> reaches the program exactly
+as written, one argument each, so spaces, quotes and <code>;</code> in them need no
+escaping and cannot change what runs:</p>
+<p><img src="/docs/manual/diagrams/65-executing.svg" alt="exec printf with &ldquo;[%s]\n&rdquo;, &ldquo;two words&rdquo; and &ldquo;a;b&rdquo;; print stdout and status" loading="lazy">
+</p>
+<pre tabindex="0"><code>[two words]
+[a;b]
+0
+</code></pre><p>A program that fails is not an error in LQ: its status and what it wrote to
+standard error are outputs, for the program to look at:</p>
+<p><img src="/docs/manual/diagrams/65-failing.svg" alt="exec sh -c &ldquo;echo oops &gt;&amp;2; exit 3&rdquo;; print stderr and status" loading="lazy">
+</p>
+<pre tabindex="0"><code>oops
+3
+</code></pre><p>A program that cannot be started — not found, or not executable — answers
+status 127 with both texts empty.  A program ended by a signal answers
+status -1:</p>
+<p><img src="/docs/manual/diagrams/65-missing.svg" alt="exec &ldquo;no-such-program&rdquo;; print status" loading="lazy">
+</p>
+<pre tabindex="0"><code>127
+</code></pre><p>The program runs in this one&rsquo;s working directory, unless the fourth form
+names another, and inherits its
+environment.  It has no standard input: a program that reads its input —
+<code>cat</code> with no arguments — finds the end at once, and what this program has
+yet to read stays here.</p>
+<p>The third form says two things more.  <code>input</code> names a file to be its standard
+input; <code>&quot;&quot;</code> gives it none, and <code>&quot;/dev/stdin&quot;</code> gives it this program&rsquo;s.  <code>limitMs</code>
+is how long it may take, in milliseconds: at the limit it is killed, and so is
+anything it started, its status is -2, which nothing else answers, and the texts
+hold what it had written by then.  <code>0</code> is no limit.</p>
+<p>The fourth form says one thing more, <code>directory</code>: where the program runs,
+<code>&quot;&quot;</code> for this program&rsquo;s own.  Its relative paths start there — the files its
+arguments name, and the program itself when <code>command</code> is a relative path with
+a <code>/</code> in it.  A relative <code>input</code> is still read from this program&rsquo;s directory.
+Nothing changes where this program is: a child&rsquo;s directory is its own.  A
+directory that is not there, or cannot be entered, answers status 127 and
+nothing runs.</p>
+<p><img src="/docs/manual/diagrams/65-in-directory.svg" alt="exec pwd with no arguments, variables, input or limit, in the directory &ldquo;/&rdquo;; print stdout and status" loading="lazy">
+</p>
+<pre tabindex="0"><code>/
+0
+</code></pre><p><code>env</code> adds to the environment it inherits, for it alone.  Each element is
+<code>NAME=value</code>, over any variable of that name, a later one over an earlier;
+this program&rsquo;s own stay as they were, which also makes it the way to set a
+variable while parallel work is running, where <code>setEnv</code> is not safe:</p>
+<p><img src="/docs/manual/diagrams/65-variables.svg" alt="exec sh printing LQ_MANUAL_SIZE, with env &ldquo;LQ_MANUAL_SIZE=large&rdquo;; then the length of env of LQ_MANUAL_SIZE here" loading="lazy">
+</p>
+<pre tabindex="0"><code>large
+0
+</code></pre><p>A <code>PATH</code> given this way is where the program is looked for, as with the <code>env</code>
+command.  An element with no <code>=</code>, or nothing before it, answers status 127
+and nothing runs.  <code>spawn</code> takes <code>env</code> too; <code>shell</code> needs none, since its line
+can say <code>A=1 command</code>.</p>
+<h3 id="shell"><code>shell</code><a hidden class="anchor" aria-hidden="true" href="#shell">#</a></h3>
+<p><code>shell(command: String) -&gt; String</code></p>
+<p>Hands the whole line <code>command</code> to the system shell (<code>/bin/sh</code>), waits for
+it, and answers what it wrote to standard output, final newline included.
+Because a shell reads the line, pipes, wildcards, redirections and
+variables all work:</p>
+<p><img src="/docs/manual/diagrams/65-shelling.svg" alt="shell &ldquo;printf &lsquo;pear\napple\n&rsquo; | sort&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>apple
+pear
+</code></pre><p>Only standard output is captured.  What the command writes to standard
+error goes straight to this program&rsquo;s standard error, and its exit status
+is not reported; a command that is not found answers <code>&quot;&quot;</code> and the shell&rsquo;s
+complaint appears on standard error:</p>
+<p><img src="/docs/manual/diagrams/65-shell-output.svg" alt="shell &ldquo;echo out; echo err &gt;&amp;2; exit 4&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>out
+</code></pre><p>Here <code>err</code> reached standard error directly, and the exit status 4 is
+lost.  The command has no standard input unless the line gives it one, as
+<code>sort &lt; names</code> does.  When the status or the error text matters, or when
+any part of the command comes from data, use <code>exec</code>: with <code>shell</code>, text
+containing spaces, quotes or <code>;</code> becomes part of the command.</p>
+<hr>
+<h2 id="a-conversation-with-a-program">A conversation with a program<a hidden class="anchor" aria-hidden="true" href="#a-conversation-with-a-program">#</a></h2>
+<p><code>spawn(command, args, errorFile, env)</code> (Chapter 67) starts a program and leaves
+it running, answering an <code>i64</code> handle for it — or 0 if it could not create the
+process.  The program&rsquo;s standard input and standard output are connected
+to this program; its standard error is this program&rsquo;s own, or the file
+<code>errorFile</code> names, if it names one; and <code>env</code> adds to its environment, as for
+<code>exec</code>.  The methods below take that handle.</p>
+<p>A fifth input, <code>directory</code>, says where the
+program runs, as <code>exec</code>&rsquo;s <code>directory</code> does: the directory is the program&rsquo;s
+own, and this program stays where it is.  A file named in <code>args</code>, and a
+command named by a relative path, are looked for there; <code>errorFile</code> is not,
+since this program opens it.  Left out, or <code>&quot;&quot;</code>, it is this program&rsquo;s directory.</p>
+<h3 id="send-and-readline"><code>send</code> and <code>readLine</code><a hidden class="anchor" aria-hidden="true" href="#send-and-readline">#</a></h3>
+<p><code>send(child: i64, line: String) -&gt; boolean</code></p>
+<p><code>readLine(child: i64) -&gt; String</code></p>
+<p><code>send</code> writes <code>line</code> and a newline to the program&rsquo;s standard input and
+answers <code>true</code>.  It answers <code>false</code> for the handle 0 and for a program
+already closed with <code>closeProcess</code>.</p>
+<p><code>readLine</code> waits for the next line the program writes and answers it
+without its line ending (a <code>\r</code> before the <code>\n</code> is removed too).  A last
+line with no newline after it is answered like any other.  When the
+program has closed its output — usually because it has ended — <code>readLine</code>
+answers <code>&quot;&quot;</code>.  An empty line answers <code>&quot;&quot;</code> too, so use <code>alive</code> or the exit
+status to tell the two apart.  Lines are read one at a time however much
+the program writes at once:</p>
+<p><img src="/docs/manual/diagrams/65-talking.svg" alt="spawn cat; send &ldquo;first&rdquo; and &ldquo;second&rdquo;; readLine twice; closeProcess" loading="lazy">
+</p>
+<pre tabindex="0"><code>first
+second
+0
+</code></pre><p><code>readLine</code> waits as long as it takes, so a program that never answers
+holds this one up.</p>
+<h3 id="readlinewithin"><code>readLineWithin</code><a hidden class="anchor" aria-hidden="true" href="#readlinewithin">#</a></h3>
+<p><code>readLineWithin(child: i64, limitMs: i64) -&gt; (line: String, status: i64)</code></p>
+<p><code>readLine</code> with a limit, in milliseconds, for a program that may have
+nothing to say.  <code>status</code> tells the answers apart: 0 is a line, perhaps an
+empty one; 1 is nothing within the limit, and the program may yet speak;
+2 is the end of its output.</p>
+<h3 id="killprocess-and-processsignal"><code>killProcess</code> and <code>processSignal</code><a hidden class="anchor" aria-hidden="true" href="#killprocess-and-processsignal">#</a></h3>
+<p><code>killProcess(child: i64) -&gt; boolean</code></p>
+<p><code>processSignal(child: i64) -&gt; i64</code></p>
+<p><code>killProcess</code> ends the program at once, and answers whether the signal was
+sent; <code>closeProcess</code> still has to be called.  Once the program has ended,
+<code>processSignal</code> answers the signal that ended it, or 0 if none did: after
+<code>killProcess</code>, 9.</p>
+<h3 id="alive-and-closeprocess"><code>alive</code> and <code>closeProcess</code><a hidden class="anchor" aria-hidden="true" href="#alive-and-closeprocess">#</a></h3>
+<p><code>alive(child: i64) -&gt; boolean</code></p>
+<p><code>closeProcess(child: i64) -&gt; i64</code></p>
+<p><code>alive</code> answers <code>true</code> while the program is running and <code>false</code> once it
+has ended or been closed; it does not wait.</p>
+<p><code>closeProcess</code> ends the conversation: it closes the program&rsquo;s input — so
+a program reading it, like <code>cat</code>, sees the end and finishes — and its
+output, waits for it to exit, and answers its exit status.  What the
+program still writes after its input ends is read and dropped first, for up
+to a quarter of a second, so one that writes a last line exits cleanly; one
+that would write forever ends when its output closes.  Calling it
+again answers the same status.  Every spawned program should be closed:
+nothing closes it when its handle is no longer used.</p>
+<p>Here the program reads one line, answers, and exits with status 5:</p>
+<p><img src="/docs/manual/diagrams/65-lifecycle.svg" alt="spawn sh reading a line; alive; send &ldquo;it&rdquo;; readLine twice; closeProcess; alive" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+got it
+0
+5
+false
+</code></pre><p>The second <code>readLine</code> found the end of the output, and answered <code>&quot;&quot;</code>.</p>
+<p>A program that cannot be started still gets a handle, because the
+failure happens after the process is created: <code>readLine</code> answers <code>&quot;&quot;</code>
+and <code>closeProcess</code> answers 127, as <code>exec</code> does.  <code>closeProcess</code> answers
+-1 for a program ended by a signal and for the handle 0:</p>
+<p><img src="/docs/manual/diagrams/65-no-child.svg" alt="spawn &ldquo;no-such-program&rdquo;; readLine; closeProcess; closeProcess of 0" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+127
+-1
+</code></pre><p>With a <code>directory</code>, the program runs there.  A directory that cannot be
+entered is like a program that cannot be started — a handle, <code>&quot;&quot;</code>, and 127:</p>
+<p><img src="/docs/manual/diagrams/65-talking-there.svg" alt="spawn pwd in &ldquo;/&rdquo;; readLine; closeProcess" loading="lazy">
+</p>
+<pre tabindex="0"><code>/
+0
+</code></pre><hr>
+<h2 id="more-windows">More windows<a hidden class="anchor" aria-hidden="true" href="#more-windows">#</a></h2>
+<p>These two belong with the application loops of Chapter 69; Chapter 29
+shows a program with two windows.</p>
+<h3 id="openreactivewindow-and-openwindowcount"><code>openReactiveWindow</code> and <code>openWindowCount</code><a hidden class="anchor" aria-hidden="true" href="#openreactivewindow-and-openwindowcount">#</a></h3>
+<p><code>openReactiveWindow(title: String, size: Size, view: Closure) -&gt; Window</code></p>
+<p><code>openReactiveWindow(title: String, width: i64, height: i64, view: Closure) -&gt; i64</code></p>
+<p><code>openWindowCount() -&gt; i64</code></p>
+<p><code>openReactiveWindow</code> opens another window, with its own view closure, on
+the running app loop (below); it paints from the next pass of
+the loop on.  It answers the new window, or, in the second form, its
+handle.  The window closes on its own close button or Escape without
+ending the program; closing the program&rsquo;s first window ends
+<code>runReactiveApp</code> and closes the rest.  At most 16 windows can be open,
+the first one included.</p>
+<p><code>openWindowCount</code> answers how many windows the program has open, counting
+every window, however it was opened.</p>
+<p>Here the first window&rsquo;s view opens a second window once — a cell
+(Chapter 67) remembers that it did — and draws the count:</p>
+<p><img src="/docs/manual/diagrams/65-counting.svg" alt="counting: cellGet guards openSecond; then openWindowCount drawn as &ldquo;n windows open&rdquo;" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/65-open-second.svg" alt="openSecond: cellSet, then openReactiveWindow &ldquo;Second&rdquo; with the view secondView" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/65-windows.png" alt="The first window: &ldquo;2 windows open&rdquo; on teal" loading="lazy">
+</p>
+<p>Outside a running app loop — <code>runReactiveApp</code> or any form of <code>runApp</code>
+(Chapter 69) — there is no loop to drive a window.
+<code>openReactiveWindow</code> then opens nothing, says so on standard error, and
+answers the handle 0 — in the first form, a <code>Window</code> with the handle 0
+and a width and height of -1.  Opening more than 16 windows, or passing an
+empty closure, answers the same way:</p>
+<p><img src="/docs/manual/diagrams/65-no-loop.svg" alt="openReactiveWindow outside an app, then openWindowCount" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+0
+</code></pre><hr>
+<h2 id="a-web-host">A web host<a hidden class="anchor" aria-hidden="true" href="#a-web-host">#</a></h2>
+<h3 id="eval-and-evalref"><code>eval</code> and <code>evalRef</code><a hidden class="anchor" aria-hidden="true" href="#eval-and-evalref">#</a></h3>
+<p><code>eval(code: String)</code></p>
+<p><code>evalRef(code: String) -&gt; String</code></p>
+<p>These talk to a web host: a program that runs the LQ program as a
+subprocess, shows a web page, and reads the LQ program&rsquo;s standard output
+as commands, one JSON object per line.  <code>eval</code> writes the command to run
+<code>code</code> as JavaScript in the page.  <code>evalRef</code> does the same for an
+expression whose result the program will need again: the host keeps the
+result, and <code>evalRef</code> answers a name for it — <code>LQObjects[0]</code>, then
+<code>LQObjects[1]</code>, and so on — to use inside later JavaScript.  The name is
+answered at once, without waiting for the host.</p>
+<p>Neither runs anything itself, and neither is LQ code: without a host, the
+commands simply appear on standard output.  <code>registerCallback</code>
+(Chapter 66) is the way back, from the page to the program:</p>
+<p><img src="/docs/manual/diagrams/65-web-host.svg" alt="eval &ldquo;document.title = &quot;LQ&quot;&rdquo;, then evalRef &ldquo;document.body&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;cmd&#34;:&#34;eval&#34;,&#34;code&#34;:&#34;document.title = \&#34;LQ\&#34;&#34;}
+{&#34;cmd&#34;:&#34;eval&#34;,&#34;code&#34;:&#34;addLQObject(document.body)&#34;}
+LQObjects[0]
+</code></pre><hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>openAsyncWakeDemo(title: String)</code> — a 400 × 300 window whose colour
+changes twice a second, driven by <code>requestFrame</code> (Chapter 69) called
+from a timer on another thread.  A visual check that a frame request
+from another thread wakes an idle loop; no library method uses it.</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibProcesses</code>, run in
+order with an empty standard input; the windows are
+<code>tests/projects/LibProcessesWindow</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

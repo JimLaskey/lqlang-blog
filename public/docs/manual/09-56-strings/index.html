@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>56. Strings | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Searching text, cutting it at what was found, splitting and joining,
+changing case and width, comparing, hashing and building text a piece at
+a time.  The search and cutting methods have array forms that work the
+same way, and they are described here too.  The last sections cover the
+methods for maps, rectangles, ranges and types that share names with the
+string methods or sit beside them — contains on a map, equals on a
+range, in, name — and a few others: caseIndex, the find term and
+invalidateRect.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-56-strings/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-56-strings/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-56-strings/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="56. Strings">
+  <meta property="og:description" content="Searching text, cutting it at what was found, splitting and joining, changing case and width, comparing, hashing and building text a piece at a time. The search and cutting methods have array forms that work the same way, and they are described here too. The last sections cover the methods for maps, rectangles, ranges and types that share names with the string methods or sit beside them — contains on a map, equals on a range, in, name — and a few others: caseIndex, the find term and invalidateRect.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="56. Strings">
+<meta name="twitter:description" content="Searching text, cutting it at what was found, splitting and joining,
+changing case and width, comparing, hashing and building text a piece at
+a time.  The search and cutting methods have array forms that work the
+same way, and they are described here too.  The last sections cover the
+methods for maps, rectangles, ranges and types that share names with the
+string methods or sit beside them — contains on a map, equals on a
+range, in, name — and a few others: caseIndex, the find term and
+invalidateRect.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "56. Strings",
+      "item": "https://lqlang.org/docs/manual/09-56-strings/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "56. Strings",
+  "name": "56. Strings",
+  "description": "Searching text, cutting it at what was found, splitting and joining, changing case and width, comparing, hashing and building text a piece at a time. The search and cutting methods have array forms that work the same way, and they are described here too. The last sections cover the methods for maps, rectangles, ranges and types that share names with the string methods or sit beside them — contains on a map, equals on a range, in, name — and a few others: caseIndex, the find term and invalidateRect.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Searching text, cutting it at what was found, splitting and joining, changing case and width, comparing, hashing and building text a piece at a time. The search and cutting methods have array forms that work the same way, and they are described here too. The last sections cover the methods for maps, rectangles, ranges and types that share names with the string methods or sit beside them — contains on a map, equals on a range, in, name — and a few others: caseIndex, the find term and invalidateRect.\nPart VIII · Contents of the manual\nSlices A String is a slice: a view of a stretch of UTF-8 text, not a copy of it (Chapter 20). find and its family return the slice of the text where the needle is, and that slice still knows where it sits. before and after use that position to cut the text, and findNext uses it to search on from there.\nSo the second input of before, after, findNext, findPrev and isSubstring must be a slice of the first — a result of a search or of another slice operation. A string written separately, even with the same characters, is somewhere else: before and after answer an empty string and isSubstring answers false. Search first, then cut.\nA search that finds nothing returns an empty slice, not an error. Test for it with empty (Chapter 59). Where that empty slice sits matters to the methods that cut at it, and each search says below.\nlength, byteLength, empty, withBefore and withAfter are described with the arrays in Chapter 59; fixed in Chapter 60; the pattern searches — findFirst, findAll, match, splitPattern, replacePattern, captureGroups — in Chapter 58.\nSearching find and findLast find(str: String, substr: String) -\u003e String\nfindLast(str: String, substr: String) -\u003e String\nfind returns the first occurrence of substr in str, findLast the last, as a slice of str. The search is for the exact characters — no pattern, so nothing in substr needs escaping. after the result is the rest of the text:\n1;y=2;x=3 3 When substr is not there, find returns an empty slice at the end of str and findLast one at the start. So cutting at a miss gives the whole text on one side: before a failed find is all of str, and after a failed findLast is all of str:\ntrue x=1;y=2 x=1;y=2 An empty substr is found at once: find answers the empty slice at the start of str, findLast the empty slice at its end.\nfindNext and findPrev findNext(original: String, cursor: String) -\u003e String\nfindPrev(original: String, cursor: String) -\u003e String\ncursor is a slice of original — usually what a search returned. findNext looks for the cursor’s own text again after the cursor, and findPrev looks for it before the cursor. A chain of them walks through every occurrence:\na=b b=c=d Past the last occurrence findNext returns the empty slice at the end of original; before the first, findPrev returns the empty slice at its start:\ntrue The cursor must be a slice of original. A separately written string with the same characters is somewhere else in memory, so it finds nothing: findNext answers an empty string at the end of the text and findPrev one at its start — the same answer as when no further occurrence exists. Find first, then step.\nfindInsensitive, findLastInsensitive, findNextInsensitive and findPrevInsensitive findInsensitive(str: String, substr: String) -\u003e String\nfindLastInsensitive(str: String, substr: String) -\u003e String\nfindNextInsensitive(original: String, cursor: String) -\u003e String\nfindPrevInsensitive(original: String, cursor: String) -\u003e String\nThe same four searches, with each of the letters A to Z treated as equal to its small letter. What they return is still a slice of the text, spelled the way the text spells it, and a miss is the same empty slice as for the case-sensitive search:\nTea TEA tea TEA findNextInsensitive and findPrevInsensitive search for the cursor’s text, ignoring its case too — so stepping on from Tea finds TEA. An empty cursor finds nothing: the result is the empty slice at the end (findNextInsensitive) or start (findPrevInsensitive) of original.\ncontains, startsWith and endsWith contains(str: String, substr: String) -\u003e boolean\nstartsWith(str: String, prefix: String) -\u003e boolean\nendsWith(str: String, suffix: String) -\u003e boolean\nYes-or-no questions: does substr occur anywhere in str, does str begin with prefix, does it end with suffix? The comparison is exact, character for character:\ntrue true false The empty string is contained in every string, and every string starts and ends with it: all three answer true for an empty second input. A prefix or suffix longer than str is false. contains on a map and on a rectangle is described under Maps, rectangles, ranges and types.\nCutting before and after before(original: String, sub: String) -\u003e String\nafter(original: String, sub: String) -\u003e String\nbefore returns the part of original in front of the slice sub, and after the part following it; sub itself is in neither. Both return slices of original. withBefore and withAfter (Chapter 59) are the same pair with sub included.\n",
+  "wordCount" : "3513",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-56-strings/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      56. Strings
+    </h1>
+  </header> 
+  <div class="post-content"><p>Searching text, cutting it at what was found, splitting and joining,
+changing case and width, comparing, hashing and building text a piece at
+a time.  The search and cutting methods have array forms that work the
+same way, and they are described here too.  The last sections cover the
+methods for maps, rectangles, ranges and types that share names with the
+string methods or sit beside them — <code>contains</code> on a map, <code>equals</code> on a
+range, <code>in</code>, <code>name</code> — and a few others: <code>caseIndex</code>, the find term and
+<code>invalidateRect</code>.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="slices">Slices<a hidden class="anchor" aria-hidden="true" href="#slices">#</a></h2>
+<p>A <code>String</code> is a <strong>slice</strong>: a view of a stretch of UTF-8 text, not a copy
+of it (Chapter 20).  <code>find</code> and its family return the slice of the text
+where the needle is, and that slice still knows where it sits.  <code>before</code>
+and <code>after</code> use that position to cut the text, and <code>findNext</code> uses it to
+search on from there.</p>
+<p>So the second input of <code>before</code>, <code>after</code>, <code>findNext</code>, <code>findPrev</code> and
+<code>isSubstring</code> must be a slice <strong>of the first</strong> — a result of a search or
+of another slice operation.  A string written separately, even with the
+same characters, is somewhere else: <code>before</code> and <code>after</code> answer an empty
+string and <code>isSubstring</code> answers <code>false</code>.  Search first, then cut.</p>
+<p>A search that finds nothing returns an <strong>empty</strong> slice, not an error.
+Test for it with <code>empty</code> (Chapter 59).  Where that empty slice sits
+matters to the methods that cut at it, and each search says below.</p>
+<p><code>length</code>, <code>byteLength</code>, <code>empty</code>, <code>withBefore</code> and <code>withAfter</code> are
+described with the arrays in Chapter 59; <code>fixed</code> in Chapter 60; the
+pattern searches — <code>findFirst</code>, <code>findAll</code>, <code>match</code>, <code>splitPattern</code>,
+<code>replacePattern</code>, <code>captureGroups</code> — in
+<a href="/docs/manual/09-58-patterns/">Chapter 58</a>.</p>
+<hr>
+<h2 id="searching">Searching<a hidden class="anchor" aria-hidden="true" href="#searching">#</a></h2>
+<h3 id="find-and-findlast"><code>find</code> and <code>findLast</code><a hidden class="anchor" aria-hidden="true" href="#find-and-findlast">#</a></h3>
+<p><code>find(str: String, substr: String) -&gt; String</code></p>
+<p><code>findLast(str: String, substr: String) -&gt; String</code></p>
+<p><code>find</code> returns the first occurrence of <code>substr</code> in <code>str</code>, <code>findLast</code> the
+last, as a slice of <code>str</code>.  The search is for the exact characters — no
+pattern, so nothing in <code>substr</code> needs escaping.  <code>after</code> the result is
+the rest of the text:</p>
+<p><img src="/docs/manual/diagrams/56-finding.svg" alt="find and findLast &ldquo;x=&rdquo; in &ldquo;x=1;y=2;x=3&rdquo;, then after each" loading="lazy">
+</p>
+<pre tabindex="0"><code>1;y=2;x=3
+3
+</code></pre><p>When <code>substr</code> is not there, <code>find</code> returns an empty slice at the <strong>end</strong>
+of <code>str</code> and <code>findLast</code> one at the <strong>start</strong>.  So cutting at a miss gives
+the whole text on one side: <code>before</code> a failed <code>find</code> is all of <code>str</code>,
+and <code>after</code> a failed <code>findLast</code> is all of <code>str</code>:</p>
+<p><img src="/docs/manual/diagrams/56-missing.svg" alt="find and findLast &ldquo;z=&rdquo; in &ldquo;x=1;y=2&rdquo;: empty, then before and after the misses" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+x=1;y=2
+x=1;y=2
+</code></pre><p>An empty <code>substr</code> is found at once: <code>find</code> answers the empty slice at the
+start of <code>str</code>, <code>findLast</code> the empty slice at its end.</p>
+<h3 id="findnext-and-findprev"><code>findNext</code> and <code>findPrev</code><a hidden class="anchor" aria-hidden="true" href="#findnext-and-findprev">#</a></h3>
+<p><code>findNext(original: String, cursor: String) -&gt; String</code></p>
+<p><code>findPrev(original: String, cursor: String) -&gt; String</code></p>
+<p><code>cursor</code> is a slice of <code>original</code> — usually what a search returned.
+<code>findNext</code> looks for the cursor&rsquo;s own text again <strong>after</strong> the cursor,
+and <code>findPrev</code> looks for it <strong>before</strong> the cursor.  A chain of them walks
+through every occurrence:</p>
+<p><img src="/docs/manual/diagrams/56-stepping.svg" alt="find the first &ldquo;=&rdquo;, findNext to the second, findPrev back to the first" loading="lazy">
+</p>
+<pre tabindex="0"><code>a=b
+b=c=d
+</code></pre><p>Past the last occurrence <code>findNext</code> returns the empty slice at the end of
+<code>original</code>; before the first, <code>findPrev</code> returns the empty slice at its
+start:</p>
+<p><img src="/docs/manual/diagrams/56-past-the-end.svg" alt="findLast &ldquo;=&rdquo;, then findNext from it, then empty" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>The cursor must be a slice of <code>original</code>.  A separately written string
+with the same characters is somewhere else in memory, so it finds
+nothing: <code>findNext</code> answers an empty string at the end of the text and
+<code>findPrev</code> one at its start — the same answer as when no further
+occurrence exists.  Find first, then step.</p>
+<h3 id="findinsensitive-findlastinsensitive-findnextinsensitive-and-findprevinsensitive"><code>findInsensitive</code>, <code>findLastInsensitive</code>, <code>findNextInsensitive</code> and <code>findPrevInsensitive</code><a hidden class="anchor" aria-hidden="true" href="#findinsensitive-findlastinsensitive-findnextinsensitive-and-findprevinsensitive">#</a></h3>
+<p><code>findInsensitive(str: String, substr: String) -&gt; String</code></p>
+<p><code>findLastInsensitive(str: String, substr: String) -&gt; String</code></p>
+<p><code>findNextInsensitive(original: String, cursor: String) -&gt; String</code></p>
+<p><code>findPrevInsensitive(original: String, cursor: String) -&gt; String</code></p>
+<p>The same four searches, with each of the letters A to Z treated as equal
+to its small letter.  What they return is still a slice of the text,
+spelled the way the text spells it, and a miss is the same empty slice as
+for the case-sensitive search:</p>
+<p><img src="/docs/manual/diagrams/56-ignoring-case.svg" alt="the four case-insensitive searches for &ldquo;tea&rdquo; in &ldquo;Tea, TEA or tea?&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>Tea
+TEA
+tea
+TEA
+</code></pre><p><code>findNextInsensitive</code> and <code>findPrevInsensitive</code> search for the cursor&rsquo;s
+text, ignoring its case too — so stepping on from <code>Tea</code> finds <code>TEA</code>.  An
+empty cursor finds nothing: the result is the empty slice at the end
+(<code>findNextInsensitive</code>) or start (<code>findPrevInsensitive</code>) of <code>original</code>.</p>
+<h3 id="contains-startswith-and-endswith"><code>contains</code>, <code>startsWith</code> and <code>endsWith</code><a hidden class="anchor" aria-hidden="true" href="#contains-startswith-and-endswith">#</a></h3>
+<p><code>contains(str: String, substr: String) -&gt; boolean</code></p>
+<p><code>startsWith(str: String, prefix: String) -&gt; boolean</code></p>
+<p><code>endsWith(str: String, suffix: String) -&gt; boolean</code></p>
+<p>Yes-or-no questions: does <code>substr</code> occur anywhere in <code>str</code>, does <code>str</code>
+begin with <code>prefix</code>, does it end with <code>suffix</code>?  The comparison is exact,
+character for character:</p>
+<p><img src="/docs/manual/diagrams/56-testing.svg" alt="contains &ldquo;2026&rdquo;, startsWith &ldquo;report&rdquo; and endsWith &ldquo;.txt&rdquo; on &ldquo;report-2026.csv&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+false
+</code></pre><p>The empty string is contained in every string, and every string starts
+and ends with it: all three answer <code>true</code> for an empty second input.  A
+prefix or suffix longer than <code>str</code> is <code>false</code>.  <code>contains</code> on a map and
+on a rectangle is described under
+<a href="#maps-rectangles-ranges-and-types">Maps, rectangles, ranges and types</a>.</p>
+<hr>
+<h2 id="cutting">Cutting<a hidden class="anchor" aria-hidden="true" href="#cutting">#</a></h2>
+<h3 id="before-and-after"><code>before</code> and <code>after</code><a hidden class="anchor" aria-hidden="true" href="#before-and-after">#</a></h3>
+<p><code>before(original: String, sub: String) -&gt; String</code></p>
+<p><code>after(original: String, sub: String) -&gt; String</code></p>
+<p><code>before</code> returns the part of <code>original</code> in front of the slice <code>sub</code>, and
+<code>after</code> the part following it; <code>sub</code> itself is in neither.  Both return
+slices of <code>original</code>.  <code>withBefore</code> and <code>withAfter</code> (Chapter 59) are the
+same pair with <code>sub</code> included.</p>
+<p><img src="/docs/manual/diagrams/56-cutting.svg" alt="find &ldquo;: &quot; in &ldquo;name: Ada Lovelace&rdquo;, before and after it; after a separate &ldquo;: &quot; literal" loading="lazy">
+</p>
+<pre tabindex="0"><code>name
+Ada Lovelace
+0
+</code></pre><p>The last line is the length of <code>after(line, &quot;: &quot;)</code> with a separately
+written <code>&quot;: &quot;</code> — not a slice of <code>line</code>, so the answer is empty.  When
+<code>sub</code> is not inside <code>original</code>, both methods return an empty string.</p>
+<h3 id="issubstring"><code>isSubstring</code><a hidden class="anchor" aria-hidden="true" href="#issubstring">#</a></h3>
+<p><code>isSubstring(str: String, sub: String) -&gt; boolean</code></p>
+<p><code>true</code> when the slice <code>sub</code> lies inside <code>str</code> <strong>by position</strong> — when it
+is part of the same text.  It does not search: a separate string with the
+same characters is <code>false</code>.  Use <code>contains</code> to ask whether the characters
+occur.</p>
+<p><img src="/docs/manual/diagrams/56-positions.svg" alt="isSubstring with the result of find, and with a separate &ldquo;=&rdquo; literal" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+</code></pre><p>A string is a substring of itself, and an empty slice taken from <code>str</code> —
+a miss from <code>find</code>, say — is inside it too.</p>
+<h3 id="copystring"><code>copyString</code><a hidden class="anchor" aria-hidden="true" href="#copystring">#</a></h3>
+<p><code>copyString(str: String) -&gt; String</code></p>
+<p>A copy of <code>str</code> with its own storage: the same characters, no longer a
+slice of anything.  Most string methods return slices, which is what
+makes them cheap, and nearly always that is what you want — strings never
+change.  The exception is a slice of text that <strong>does</strong> change: the
+value a text buffer hands out (Chapter 57) is a view of the buffer, and
+the next edit changes what it shows.  Copy it to keep it.</p>
+<p><img src="/docs/manual/diagrams/56-copying.svg" alt="copyString of a found &ldquo;=&rdquo;: equal to it, but not inside the line" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+</code></pre><p>The copy compares equal to the original (<code>==</code> compares contents), but
+<code>isSubstring</code> no longer finds it in the line.</p>
+<hr>
+<h2 id="splitting-and-joining">Splitting and joining<a hidden class="anchor" aria-hidden="true" href="#splitting-and-joining">#</a></h2>
+<h3 id="split"><code>split</code><a hidden class="anchor" aria-hidden="true" href="#split">#</a></h3>
+<p><code>split(str: String, delim: String = &quot; &quot;) -&gt; [String]</code></p>
+<p>Cuts <code>str</code> at every occurrence of <code>delim</code> and returns the pieces, left to
+right, without the separators.  The pieces are slices of <code>str</code>.  The
+separator defaults to a single space:</p>
+<p><img src="/docs/manual/diagrams/56-splitting.svg" alt="split &ldquo;a,b,,c,&rdquo; on &ldquo;,&rdquo;, its length, and split &ldquo;to be or&rdquo; on the default" loading="lazy">
+</p>
+<pre tabindex="0"><code>[a, b, , c, ]
+5
+[to, be, or]
+</code></pre><p>Every separator makes a cut, so two in a row leave an empty piece between
+them, and one at either end leaves an empty piece there — <code>&quot;a,b,,c,&quot;</code>
+has five.  Text with no separator in it is one piece, and so is the empty
+string (one empty piece).  An empty <code>delim</code> does not cut at all: the
+result is <code>str</code> as the only piece.  To split on a pattern — any run of
+spaces, say — use <code>splitPattern</code> (Chapter 58).</p>
+<h3 id="lines"><code>lines</code><a hidden class="anchor" aria-hidden="true" href="#lines">#</a></h3>
+<p><code>lines(str: String) -&gt; [String]</code></p>
+<p>The lines of <code>str</code>, without their newline characters.  A newline ends a
+line rather than starting another, so text that ends with a newline — as
+nearly every text file does — has no extra empty line at the end.  A
+blank line in the middle is a line:</p>
+<p><img src="/docs/manual/diagrams/56-splitting-lines.svg" alt="lines of &ldquo;first\n\nthird\n&rdquo; and of &ldquo;&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>[first, , third]
+3
+0
+</code></pre><p>The empty string has no lines, and <code>&quot;\n&quot;</code> alone is one empty line.  Only
+<code>\n</code> separates: in Windows text, each line keeps the carriage return
+(<code>\r</code>) in front of its newline; <code>trim</code> removes it.</p>
+<h3 id="join-with-strings"><code>join</code> with strings<a hidden class="anchor" aria-hidden="true" href="#join-with-strings">#</a></h3>
+<p><code>join(str1: String, str2: String) -&gt; String</code></p>
+<p><code>join(array: [String]) -&gt; String</code></p>
+<p><code>join(array: [String], infix: String) -&gt; String</code></p>
+<p><code>join(array: [String], infix: String, prefix: String, suffix: String) -&gt; String</code></p>
+<p>The two-string form puts <code>str2</code> after <code>str1</code>.  A value that is not a
+String is written as text first, the way a string hole writes it, so
+<code>join(&quot;x&quot;, 7)</code> is <code>x7</code>.  The array forms put the elements together in
+order: with no <code>infix</code>, directly; with one, <code>infix</code> goes <strong>between</strong>
+elements only; and <code>prefix</code> and <code>suffix</code> go once around the whole:</p>
+<p><img src="/docs/manual/diagrams/56-joining.svg" alt="join of [&ldquo;to&rdquo;, &ldquo;be&rdquo;, &ldquo;or&rdquo;] three ways, and join of &ldquo;Lady &quot; and &ldquo;Ada&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>tobeor
+to be or
+(to, be, or)
+Lady Ada
+</code></pre><p>An array of one element gives that element alone, with no <code>infix</code>; an
+empty array gives the empty string — or just <code>prefix</code> and <code>suffix</code>.
+Each <code>join</code> makes new text.  Building a string in a loop with <code>join</code> is
+shown in Chapter 49; the array forms of <code>join</code> are under
+<a href="#arrays">Arrays</a>.</p>
+<h3 id="replace"><code>replace</code><a hidden class="anchor" aria-hidden="true" href="#replace">#</a></h3>
+<p><code>replace(str: String, target: String, replacement: String = &quot;&quot;) -&gt; String</code></p>
+<p>Replaces every occurrence of <code>target</code> in <code>str</code> with <code>replacement</code> and
+returns the new text.  Occurrences are found left to right and do not
+overlap — <code>&quot;aa&quot;</code> in <code>&quot;aaa&quot;</code> is replaced once — and the replacement text
+is never searched again.  <code>replacement</code> defaults to the empty string, so
+leaving it unconnected deletes <code>target</code>:</p>
+<p><img src="/docs/manual/diagrams/56-replacing.svg" alt="replace &ldquo;a&rdquo; with &ldquo;bb&rdquo; and &ldquo;aa&rdquo; with &ldquo;bb&rdquo; in &ldquo;aaa&rdquo;; replace &ldquo;,&rdquo; with nothing in &ldquo;1,234,567&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>bbbbbb
+bba
+1234567
+</code></pre><p>An empty <code>target</code> matches nothing, and <code>str</code> comes back unchanged.
+<code>replacePattern</code> (Chapter 58) replaces matches of a pattern.</p>
+<hr>
+<h2 id="changing-text">Changing text<a hidden class="anchor" aria-hidden="true" href="#changing-text">#</a></h2>
+<h3 id="trim"><code>trim</code><a hidden class="anchor" aria-hidden="true" href="#trim">#</a></h3>
+<p><code>trim(str: String) -&gt; String</code></p>
+<p><code>str</code> without the whitespace at its start and end — spaces, tabs, line
+feeds, carriage returns, form feeds and vertical tabs.  Whitespace inside
+the text stays.  The result is a slice of <code>str</code>, so trimming costs
+nothing:</p>
+<p><img src="/docs/manual/diagrams/56-trimming.svg" alt="trim &quot;  \t pad \n &ldquo;, printed in brackets; isSubstring of the result" loading="lazy">
+</p>
+<pre tabindex="0"><code>[pad]
+true
+</code></pre><p>Text that is all whitespace trims to the empty string.</p>
+<h3 id="upper-and-lower"><code>upper</code> and <code>lower</code><a hidden class="anchor" aria-hidden="true" href="#upper-and-lower">#</a></h3>
+<p><code>upper(str: String) -&gt; String</code></p>
+<p><code>lower(str: String) -&gt; String</code></p>
+<p>A copy of <code>str</code> in which <code>upper</code> changes each small letter to its capital,
+and <code>lower</code> each capital to its small letter — in every alphabet, so
+<code>lower(&quot;ÉCOLE&quot;)</code> is <code>école</code> and <code>upper(&quot;αβγ&quot;)</code> is <code>ΑΒΓ</code>.  A letter whose
+capital is more than one letter, such as <code>ß</code>, is kept.  Digits, spaces
+and punctuation are copied as they are:</p>
+<p><img src="/docs/manual/diagrams/56-changing-case.svg" alt="upper and lower of &ldquo;Ada Lovelace&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>ADA LOVELACE
+ada lovelace
+</code></pre><p>To compare or search without regard to case, use <code>compareInsensitive</code>
+and the <code>…Insensitive</code> searches rather than changing the case of both
+strings first.</p>
+<h3 id="repeat"><code>repeat</code><a hidden class="anchor" aria-hidden="true" href="#repeat">#</a></h3>
+<p><code>repeat(str: String, count: i64) -&gt; String</code></p>
+<p><code>str</code> written <code>count</code> times in a row.  A <code>count</code> of zero or less, or an
+empty <code>str</code>, gives the empty string:</p>
+<p><img src="/docs/manual/diagrams/56-repeating.svg" alt="repeat &ldquo;ab&rdquo; 3 times and 0 times" loading="lazy">
+</p>
+<pre tabindex="0"><code>ababab
+[]
+</code></pre><h3 id="padleft-and-padright"><code>padLeft</code> and <code>padRight</code><a hidden class="anchor" aria-hidden="true" href="#padleft-and-padright">#</a></h3>
+<p><code>padLeft(text: String, width: i64, fill: String = &quot; &quot;) -&gt; String</code></p>
+<p><code>padRight(text: String, width: i64, fill: String = &quot; &quot;) -&gt; String</code></p>
+<p><code>text</code> made <code>width</code> characters wide by adding copies of <code>fill</code> in front
+of it (<code>padLeft</code>, which right-aligns) or after it (<code>padRight</code>, which
+left-aligns).  <code>fill</code> defaults to a space.  Width counts characters, not
+bytes, so <code>é</code> counts as one:</p>
+<p><img src="/docs/manual/diagrams/56-padding.svg" alt="padLeft &ldquo;42&rdquo; to 5 with spaces and with &ldquo;0&rdquo;; padRight with &ldquo;.&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>[   42]
+00042
+42...
+</code></pre><p>Text already <code>width</code> characters or wider comes back unchanged — padding
+never cuts — and so does any text when <code>fill</code> is empty.  A <code>fill</code> of more
+than one character is repeated and the last copy cut to fit:
+<code>padLeft(&quot;42&quot;, 5, &quot;ab&quot;)</code> is <code>aba42</code>.  To write a number with a fixed
+number of decimal places before padding it, use <code>fixed</code> (Chapter 60).</p>
+<hr>
+<h2 id="comparing-and-hashing">Comparing and hashing<a hidden class="anchor" aria-hidden="true" href="#comparing-and-hashing">#</a></h2>
+<h3 id="compare-and-compareinsensitive"><code>compare</code> and <code>compareInsensitive</code><a hidden class="anchor" aria-hidden="true" href="#compare-and-compareinsensitive">#</a></h3>
+<p><code>compare(str1: String, str2: String) -&gt; i64</code></p>
+<p><code>compareInsensitive(str1: String, str2: String) -&gt; i64</code></p>
+<p>Orders two strings: the result is negative when <code>str1</code> sorts first, zero
+when they are equal, positive when <code>str2</code> sorts first.  Strings are
+compared character by character, by character code, so every capital
+sorts before every small letter; when one string is the start of the
+other, the shorter sorts first.  <code>compareInsensitive</code> treats each capital
+letter, in every alphabet, as equal to its small letter.  Only the <strong>sign</strong> of the
+result is meaningful — the number itself is a difference of character
+codes or of lengths:</p>
+<p><img src="/docs/manual/diagrams/56-ordering.svg" alt="compare &ldquo;pear&rdquo; with &ldquo;peach&rdquo;, &ldquo;pea&rdquo; with &ldquo;peach&rdquo;; compareInsensitive &ldquo;PEAR&rdquo; with &ldquo;pear&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>15
+-2
+0
+</code></pre><p><code>==</code> and <code>!=</code> test two strings for equal contents; the ordering operators
+(<code>&lt;</code>, <code>&gt;</code>, …) are not defined for strings (Chapter 20).  <code>compare</code> on
+arrays is under <a href="#arrays">Arrays</a>.</p>
+<h3 id="hash"><code>hash</code><a hidden class="anchor" aria-hidden="true" href="#hash">#</a></h3>
+<p><code>hash(str: String) -&gt; i64</code></p>
+<p><code>hash(value: T) -&gt; i64</code></p>
+<p>A number computed from the value, for building hash tables and caches:
+two equal numbers, booleans or strings of the same type give the same
+hash, and different values almost always give different ones.  <code>T</code> is
+any of the integer and float types, <code>boolean</code> or <code>Any</code>.  A string hashes
+by its contents, so two slices with the same characters hash the same
+wherever they sit.  An integer that is zero or more hashes by its value
+whatever its width, and an <code>Any</code> holding a number, a boolean or a string
+hashes as that value does.  Arrays, structs and maps hash by their
+contents, so two that are <code>equals</code> hash the same:</p>
+<p><img src="/docs/manual/diagrams/56-hashing.svg" alt="hash of &ldquo;abc&rdquo; and of an &ldquo;abc&rdquo; found inside &ldquo;xabc&rdquo;; hash of 42 as i64 and as i32" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+</code></pre><p><code>0.0</code> and <code>-0.0</code> hash the same.  The number for a string depends on the
+processor the program runs on, so a hash is for use within one run of a
+program: do not store it or send it to another machine.  For a digest
+that is the same everywhere, use <code>sha256</code> (Chapter 58).</p>
+<hr>
+<h2 id="arrays">Arrays<a hidden class="anchor" aria-hidden="true" href="#arrays">#</a></h2>
+<p>The search and cutting methods work on arrays of numbers, booleans and
+strings, with the same rules: a search returns a slice of the array, a
+miss is an empty slice (at the end for <code>find</code> and <code>findNext</code>, at the
+start for <code>findLast</code> and <code>findPrev</code>), and the second input of <code>before</code>,
+<code>after</code>, <code>findNext</code>, <code>findPrev</code> and <code>isSubarray</code> must be a slice of the
+first.  Elements are compared by value — strings by their contents.
+Below, <code>[T]</code> is an array of any of the integer and float types, <code>boolean</code>
+or <code>String</code>; <code>before</code>, <code>after</code>, <code>isSubarray</code> and <code>join</code> also take
+<code>[Any]</code>.</p>
+<h3 id="find-with-arrays"><code>find</code> with arrays<a hidden class="anchor" aria-hidden="true" href="#find-with-arrays">#</a></h3>
+<p><code>find(arr: [T], elem: T) -&gt; [T]</code></p>
+<p><code>find(arr: [T], sub: [T]) -&gt; [T]</code></p>
+<p>The first place where <code>elem</code> occurs in <code>arr</code>, as a one-element slice, or
+the first place where the run of elements <code>sub</code> occurs:</p>
+<p><img src="/docs/manual/diagrams/56-array-finding.svg" alt="find 1 and the run [5, 9] in [3, 1, 4, 1, 5, 9]; find 7, which is missing" loading="lazy">
+</p>
+<pre tabindex="0"><code>[4, 1, 5, 9]
+[3, 1, 4, 1]
+true
+</code></pre><p>An empty <code>sub</code> is found at the start of <code>arr</code>.</p>
+<h3 id="findlast-findnext-and-findprev-with-arrays"><code>findLast</code>, <code>findNext</code> and <code>findPrev</code> with arrays<a hidden class="anchor" aria-hidden="true" href="#findlast-findnext-and-findprev-with-arrays">#</a></h3>
+<p><code>findLast(arr: [T], sub: [T]) -&gt; [T]</code></p>
+<p><code>findNext(original: [T], cursor: [T]) -&gt; [T]</code></p>
+<p><code>findPrev(original: [T], cursor: [T]) -&gt; [T]</code></p>
+<p>As for strings: <code>findNext</code> looks for the cursor&rsquo;s elements again after
+the cursor, <code>findPrev</code> before it:</p>
+<p><img src="/docs/manual/diagrams/56-array-stepping.svg" alt="find 1, findNext to the second 1, findPrev back to the first" loading="lazy">
+</p>
+<pre tabindex="0"><code>[3, 1, 4]
+[4, 1, 5, 9]
+</code></pre><p><code>findLast</code> finds the last occurrence of a run:</p>
+<p><img src="/docs/manual/diagrams/56-array-last.svg" alt="findLast of [&ldquo;to&rdquo;, &ldquo;be&rdquo;] in a list of words, and the words before it" loading="lazy">
+</p>
+<pre tabindex="0"><code>[to, be, or, not]
+</code></pre><p>To find a single element from the end, pass a one-element run — a result
+of <code>find</code> serves.</p>
+<h3 id="before-and-after-with-arrays"><code>before</code> and <code>after</code> with arrays<a hidden class="anchor" aria-hidden="true" href="#before-and-after-with-arrays">#</a></h3>
+<p><code>before(original: [T], sub: [T]) -&gt; [T]</code></p>
+<p><code>after(original: [T], sub: [T]) -&gt; [T]</code></p>
+<p>The elements of <code>original</code> in front of, or following, the slice <code>sub</code> —
+the examples above use both.  A <code>sub</code> that is not a slice of <code>original</code>
+— a separately written array, even with the same elements — gives an
+empty array.</p>
+<h3 id="issubarray"><code>isSubarray</code><a hidden class="anchor" aria-hidden="true" href="#issubarray">#</a></h3>
+<p><code>isSubarray(arr: [T], sub: [T]) -&gt; boolean</code></p>
+<p><code>true</code> when the slice <code>sub</code> lies inside <code>arr</code> <strong>by position</strong>, as
+<code>isSubstring</code> does for strings.  It does not search for the elements: use
+<code>find</code> and <code>empty</code> for that.</p>
+<p><img src="/docs/manual/diagrams/56-subarrays.svg" alt="isSubarray with the result of find, and with a separate [4, 1]" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+</code></pre><h3 id="join-with-arrays"><code>join</code> with arrays<a hidden class="anchor" aria-hidden="true" href="#join-with-arrays">#</a></h3>
+<p><code>join(a: [T], b: [T]) -&gt; [T]</code></p>
+<p><code>join(outer: [[T]]) -&gt; [T]</code></p>
+<p>With two arrays, a new array holding the elements of <code>a</code> and then those
+of <code>b</code>.  With one array of arrays, its arrays put end to end — a
+flatten:</p>
+<p><img src="/docs/manual/diagrams/56-array-joining.svg" alt="join [1, 2] and [3]; join of [[1, 2], [3], [4, 5]]" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 2, 3]
+[1, 2, 3, 4, 5]
+</code></pre><p><code>[String]</code> arrays join as arrays too: <code>join([&quot;x&quot;, &quot;y&quot;], [&quot;z&quot;])</code> is
+<code>[x, y, z]</code>.  To put strings together into one string, use the array
+forms under <a href="#join-with-strings"><code>join</code> with strings</a>.</p>
+<h3 id="compare-with-arrays"><code>compare</code> with arrays<a hidden class="anchor" aria-hidden="true" href="#compare-with-arrays">#</a></h3>
+<p><code>compare(a: [T], b: [T]) -&gt; i64</code></p>
+<p>Orders two arrays element by element, as <code>compare</code> orders strings
+character by character: the first pair of elements that differ decides,
+and when one array is the start of the other, the shorter sorts first.
+Strings are compared by their contents.  Only the sign is meaningful:</p>
+<p><img src="/docs/manual/diagrams/56-array-ordering.svg" alt="compare [1, 2, 3] with [1, 2, 4], [1, 2] with [1, 2, 3], and two word lists" loading="lazy">
+</p>
+<pre tabindex="0"><code>-1
+-1
+1
+</code></pre><hr>
+<h2 id="building-text">Building text<a hidden class="anchor" aria-hidden="true" href="#building-text">#</a></h2>
+<h3 id="stringbuilder"><code>StringBuilder</code><a hidden class="anchor" aria-hidden="true" href="#stringbuilder">#</a></h3>
+<p><code>StringBuilder() -&gt; StringBuilder</code></p>
+<p>A fresh, empty builder: a growing buffer for text made of many pieces.
+<code>append</code> (Chapter 59) adds a string at the end and returns the builder,
+and <code>build</code> (Chapter 59) turns what was appended into a String.  A fold
+(Chapter 45) is the natural shape — the builder is the reduce input and
+each piece goes through an each input:</p>
+<p><img src="/docs/manual/diagrams/56-building.svg" alt="StringBuilder, then append with a reduce input over four pieces, then build" loading="lazy">
+</p>
+<pre tabindex="0"><code>to be!
+</code></pre><p>A builder is one object, not a value: <code>append</code> adds to it and returns the
+same builder, so every connection from it sees every piece appended.
+Order the appends by connecting each to the builder the previous one
+returned, as the fold does.  <code>build</code> finishes the builder; start a new
+one for the next string.  For a few pieces, <code>join</code> or a string with holes
+is simpler.</p>
+<h3 id="prepend"><code>prepend</code><a hidden class="anchor" aria-hidden="true" href="#prepend">#</a></h3>
+<p><code>prepend(sb: StringBuilder, value: String) -&gt; StringBuilder</code></p>
+<p><code>prepend(ab: ArrayBuilder, element: Any) -&gt; ArrayBuilder</code></p>
+<p>Adds a piece at the <strong>front</strong> of a builder, before everything appended
+or prepended so far, and returns the builder.  Each <code>prepend</code> moves what
+the builder holds, so for many pieces appending in order is faster.</p>
+<hr>
+<h2 id="maps-rectangles-ranges-and-types">Maps, rectangles, ranges and types<a hidden class="anchor" aria-hidden="true" href="#maps-rectangles-ranges-and-types">#</a></h2>
+<p>These take maps, rectangles, ranges and types rather than strings.</p>
+<h3 id="contains-and-count-on-maps"><code>contains</code> and <code>count</code> on maps<a hidden class="anchor" aria-hidden="true" href="#contains-and-count-on-maps">#</a></h3>
+<p><code>contains(map: Map, key: Any) -&gt; boolean</code></p>
+<p><code>count(map: Map) -&gt; i64</code></p>
+<p><code>contains</code> asks whether <code>key</code> is one of the map&rsquo;s keys; <code>count</code> is the
+number of entries.  A key matches only a key of the same type and value —
+the <code>i64</code> <code>2</code> is not the key <code>&quot;2&quot;</code>.  Maps are described in Chapter 59.</p>
+<p><img src="/docs/manual/diagrams/56-map-contains.svg" alt="contains &ldquo;a&rdquo; and &ldquo;z&rdquo; on a two-entry map, and count of it" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+2
+</code></pre><h3 id="contains-on-rectangles"><code>contains</code> on rectangles<a hidden class="anchor" aria-hidden="true" href="#contains-on-rectangles">#</a></h3>
+<p><code>contains(r: Rect, p: Point) -&gt; boolean</code></p>
+<p><code>true</code> when the point is inside the rectangle.  The left and top edges
+are inside and the right and bottom edges are not — a rectangle covers
+<code>[x, x + w)</code> across and <code>[y, y + h)</code> down — so rectangles placed side by
+side never both contain a point on their shared edge.  <code>Rect</code> and
+<code>Point</code> are described in Chapter 68.</p>
+<p><img src="/docs/manual/diagrams/56-rect-contains.svg" alt="contains on a 10 by 10 Rect at the origin, with a point on its left edge and one on its right edge" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+</code></pre><h3 id="equals"><code>equals</code><a hidden class="anchor" aria-hidden="true" href="#equals">#</a></h3>
+<p><code>equals(a: Map, b: Map) -&gt; boolean</code></p>
+<p><code>equals(a: Range, b: Range) -&gt; boolean</code></p>
+<p><code>equals(a: StepRange, b: StepRange) -&gt; boolean</code></p>
+<p><code>equals(a: Type, b: Type) -&gt; boolean</code></p>
+<p><code>equals(a: Any, b: Any) -&gt; boolean</code></p>
+<p>Two maps are equal when they have the same keys, each with an equal
+value, whatever order the entries were put in.  Two ranges are equal
+when they cover the same numbers — <code>0..5</code> and <code>0...4</code> are the same range
+— and two step ranges when they also have the same step:</p>
+<p><img src="/docs/manual/diagrams/56-equal-values.svg" alt="equals of two maps built alike, and of 0..5 and 0&hellip;4" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+</code></pre><p>Two <code>Type</code>s are equal when they are the same type.  Two <code>Any</code>s are equal
+only when they hold the <strong>same type</strong> and equal values — an <code>i64</code> 7 and
+an <code>i32</code> 7 are not equal.  Numbers, booleans and strings compare by
+value, maps as above, arrays element by element, and structs field by
+field.  Connecting two values
+of different types to <code>equals</code> compares them as <code>Any</code>:</p>
+<p><img src="/docs/manual/diagrams/56-equal-types.svg" alt="equals of the types of 7 and &ldquo;seven&rdquo;; equals of 7 and 7 cast to i32" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+false
+</code></pre><h3 id="in"><code>in</code><a hidden class="anchor" aria-hidden="true" href="#in">#</a></h3>
+<p><code>in(range: Range, value: i64) -&gt; boolean</code></p>
+<p><code>in(range: StepRange, value: i64) -&gt; boolean</code></p>
+<p><code>true</code> when <code>value</code> is one of the numbers the range produces.  <code>0..5</code>
+stops before 5 and <code>1...5</code> includes it; a step range holds only the
+numbers it steps to, from its start:</p>
+<p><img src="/docs/manual/diagrams/56-in-ranges.svg" alt="in 0..5 and in 1&hellip;5 for 5; in 0..10:3 for 6 and 7" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+true
+true
+false
+</code></pre><p>A step range that counts down — <code>10...1:-3</code>, which produces 10, 7, 4 and
+1 — holds those numbers in the same way.</p>
+<h3 id="name"><code>name</code><a hidden class="anchor" aria-hidden="true" href="#name">#</a></h3>
+<p><code>name(type: Type) -&gt; String</code></p>
+<p>The name of a type, as <code>typeOf</code> (Chapter 61) reports it: <code>i64</code>,
+<code>String</code>, <code>[String]</code>, <code>Point</code>.</p>
+<p><img src="/docs/manual/diagrams/56-naming.svg" alt="name of typeOf 7 and of typeOf [&ldquo;a&rdquo;, &ldquo;b&rdquo;]" loading="lazy">
+</p>
+<pre tabindex="0"><code>i64
+[String]
+</code></pre><hr>
+<h2 id="other-methods">Other methods<a hidden class="anchor" aria-hidden="true" href="#other-methods">#</a></h2>
+<h3 id="caseindex"><code>caseIndex</code><a hidden class="anchor" aria-hidden="true" href="#caseindex">#</a></h3>
+<p><code>caseIndex(value: i64, count: i64) -&gt; i64</code></p>
+<p>Turns any number into an index from 0 to <code>count - 1</code>, for a <code>case</code> with
+<code>count</code> arms whose last arm is to serve as the default.  A <code>case</code> given
+an index that names no arm throws <code>outOfRange</code> (Chapter 61); connect
+<code>caseIndex(value, count)</code> as its index and every value names an arm,
+the last one for anything out of range.  A <code>value</code> from 0 up to
+<code>count - 2</code> is its own index, and anything else — negative, or too large
+— is <code>count - 1</code>.  A <code>count</code> of zero or less gives 0.</p>
+<p><img src="/docs/manual/diagrams/56-case-arms.svg" alt="caseIndex of -1, 0, 1, 2 and 7 for three arms" loading="lazy">
+</p>
+<pre tabindex="0"><code>[2, 0, 1, 2, 2]
+</code></pre><h3 id="findneedleset-and-findneedleget"><code>findNeedleSet</code> and <code>findNeedleGet</code><a hidden class="anchor" aria-hidden="true" href="#findneedleset-and-findneedleget">#</a></h3>
+<p><code>findNeedleSet(s: String)</code></p>
+<p><code>findNeedleGet() -&gt; String</code></p>
+<p>One string kept by the runtime for the whole program: the current
+&ldquo;find&rdquo; term, so that a Find Next command can search again for what Use
+Selection for Find stored, without the program keeping it itself.
+<code>findNeedleSet</code> stores a copy of <code>s</code>, so later changes to the text it
+came from do not reach it; <code>findNeedleGet</code> returns what was stored —
+the empty string until something is, and after an empty string is
+stored.  The Editor example program uses the pair this way with a text
+buffer&rsquo;s search (Chapter 57).</p>
+<p><img src="/docs/manual/diagrams/56-find-term.svg" alt="findNeedleGet before anything is stored; findNeedleSet &ldquo;needle&rdquo;; findNeedleGet again" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+needle
+</code></pre><h3 id="invalidaterect"><code>invalidateRect</code><a hidden class="anchor" aria-hidden="true" href="#invalidaterect">#</a></h3>
+<p><code>invalidateRect(x: i64, y: i64, w: i64, h: i64)</code></p>
+<p>Asks the reactive app loop to repaint part of the current window: the
+next paint is limited to the rectangles invalidated since the last one,
+in window coordinates, unless something asked for the whole window.  It
+belongs with <code>invalidate</code> (Chapter 75).  Outside a window it does
+nothing.</p>
+<hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>splitW</code> — the <code>HSplit</code> view&rsquo;s helper that reads the left pane&rsquo;s
+current width from its cell, falling back to the initial width and
+keeping both panes at least 40 points wide (Chapter 75).</li>
+<li><code>splitDrag</code> — the <code>HSplit</code> divider&rsquo;s drag handler: it reads the mouse,
+clamps the width the same way and writes it to the cell (Chapter 75).</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibStrings</code>, run in
+order.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

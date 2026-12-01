@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="789" height="177" viewBox="0 0 789 177">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 476 56 C 476 81.35, 545.83 62.65, 545.83 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 693 56 C 693 81.65, 622.17 62.35, 622.17 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 584 112 C 584 132, 584 124, 584 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="142" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="103" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowMenuApply()</text>
+    </g>
+    <g>
+  <rect x="206" y="32" width="140" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="276" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowMenuClear()</text>
+    </g>
+    <g>
+  <rect x="378" y="32" width="196" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="476" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowMenuTopLevelCount()</text>
+  <circle cx="476" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="606" y="32" width="174" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="693" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowMenuEntryCount()</text>
+  <circle cx="693" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="469.50" y="88" width="229" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 469.50 88 L 698.50 88" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 469.50 112 L 698.50 112" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="584" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;\{menus} menus, \{entries} entries&quot;</text>
+  <circle cx="545.83" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="622.17" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="584" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="539.50" y="144" width="89" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="584" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(line)</text>
+  <circle cx="584" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

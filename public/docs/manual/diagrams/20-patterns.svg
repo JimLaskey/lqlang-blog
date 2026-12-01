@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="483" height="289" viewBox="0 0 483 289">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 162 56 C 162 82.76, 87.50 61.24, 87.50 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 356 56 C 356 127.24, 142.50 16.76, 142.50 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 115 112 C 115 143.13, 149 168.87, 149 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 162 56 C 162 125.70, 316.50 130.30, 316.50 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 356 56 C 356 103.71, 369 152.29, 369 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 421 168 C 421 188, 421.50 180, 421.50 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 369 224 C 369 244, 369 236, 369 256" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="69" y="32" width="186" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 69 56 L 255 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="162" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;call 555-1234 or 555-9876&quot;</text>
+  <circle cx="162" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="286.50" y="32" width="139" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 286.50 56 L 425.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="356" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;([0-9]{3})-([0-9]{4})&quot;</text>
+  <circle cx="356" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="88" width="165" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="115" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">captureGroups(text, pat)</text>
+  <circle cx="87.50" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142.50" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="115" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="95" y="200" width="108" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="149" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(groups)</text>
+  <circle cx="149" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="376.50" y="144" width="89" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 376.50 168 L 465.50 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="421" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;###-####&quot;</text>
+  <circle cx="421" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="264" y="200" width="210" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="369" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">replacePattern(text, pat, hidden)</text>
+  <circle cx="316.50" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="369" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="421.50" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="369" cy="224" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="312" y="256" width="114" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="369" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(masked)</text>
+  <circle cx="369" cy="256" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

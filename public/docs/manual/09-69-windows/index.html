@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>69. Applications and Windows | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="The loops that open a window and keep it on screen; opening, presenting
+and closing a window yourself; the window&rsquo;s title, size, position and
+state; asking for frames and timing them; and the window-level registries
+the loops use for repainting and keyboard focus.  Chapter 29 teaches the
+loops by example; this chapter is the reference.  What is drawn inside a
+window is Chapter 70, and the input a window receives is Chapter 73.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-69-windows/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-69-windows/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-69-windows/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="69. Applications and Windows">
+  <meta property="og:description" content="The loops that open a window and keep it on screen; opening, presenting and closing a window yourself; the window’s title, size, position and state; asking for frames and timing them; and the window-level registries the loops use for repainting and keyboard focus. Chapter 29 teaches the loops by example; this chapter is the reference. What is drawn inside a window is Chapter 70, and the input a window receives is Chapter 73.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="69. Applications and Windows">
+<meta name="twitter:description" content="The loops that open a window and keep it on screen; opening, presenting
+and closing a window yourself; the window&rsquo;s title, size, position and
+state; asking for frames and timing them; and the window-level registries
+the loops use for repainting and keyboard focus.  Chapter 29 teaches the
+loops by example; this chapter is the reference.  What is drawn inside a
+window is Chapter 70, and the input a window receives is Chapter 73.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "69. Applications and Windows",
+      "item": "https://lqlang.org/docs/manual/09-69-windows/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "69. Applications and Windows",
+  "name": "69. Applications and Windows",
+  "description": "The loops that open a window and keep it on screen; opening, presenting and closing a window yourself; the window\u0026rsquo;s title, size, position and state; asking for frames and timing them; and the window-level registries the loops use for repainting and keyboard focus. Chapter 29 teaches the loops by example; this chapter is the reference. What is drawn inside a window is Chapter 70, and the input a window receives is Chapter 73.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The loops that open a window and keep it on screen; opening, presenting and closing a window yourself; the window’s title, size, position and state; asking for frames and timing them; and the window-level registries the loops use for repainting and keyboard focus. Chapter 29 teaches the loops by example; this chapter is the reference. What is drawn inside a window is Chapter 70, and the input a window receives is Chapter 73.\nPart VIII · Contents of the manual\nA window is named two ways. A handle is an i64 the runtime gives out when it opens a window; 0 means “no window”. A Window is a struct holding a handle and the window’s width and height. Almost every call here has both forms, windowWidth(window: Window) and windowWidth(handle: i64), and they do the same thing; the Window form reads the handle out of the struct. Pass a handle only as a window call returned it, or 0: a handle is the runtime’s own pointer to the window, and an invented number is not checked. (The exceptions are the calls that only keep state under the handle’s value — the current-window stack and the repaint mark, below — which accept any number.)\nEvery example in this chapter that opens a window paints it with one helper, paintCard: fill the window with a colour and write a label in white. windowFill with only a paint fills the current window — the one the running loop is drawing (below):\nThe windowed examples are the methods of tests/projects/LibWindows. Each opens its window, paints it, and closes it again by itself, so the program runs to the end with nobody at the window; the lines shown are what each prints.\nThe app loops An app loop opens a window, runs a closure to draw it, dispatches the input the window receives, and returns when the window closes. The program carries on after the loop. They differ in when the closure runs and what it is given:\nLoop The closure is given It runs State lives in runReactiveApp nothing when the window needs a new picture globals or cells runApp the state, the window, the pointer; in the App form an Event every frame the threaded i64; in the App form globals or cells runWindow nothing when the window needs a new picture globals or cells openWindowWithFrame the window, the pointer every frame globals or cells What the loops share:\nThe window opens centred on the screen, at the size given, and can be resized. Draw calls and pointer positions are in the window’s own points, whatever the display’s pixel density. While the closure runs, its window is the current window (currentWindow(), below), so a method called from it needs no window argument. The window closes when its close button is pressed, when Escape is pressed (both described from the runtime source, since only a person at the window can press them), or when the program calls windowRequestClose or windowClose. Then the loop closes the window and returns. A size given as a Size is rounded to whole points. A window that cannot be opened makes the loop return at once. runReactiveApp runReactiveApp(title: String, size: Size, view: Closure)\nrunReactiveApp(title: String, width: i64, height: i64, view: Closure)\nrunReactiveApp(title: String, view: Closure)\nThe event-driven loop. view is a closure with no inputs and no outputs — in the diagram, the call is a header above the closure (Chapter 11). It draws the whole window each time it runs, and it may capture values from the method around it. It runs when the window first opens and then only when the window needs a new picture: after input — a click, a key, the pointer moving — after a resize, after invalidateWindow or requestFrame, and when a timer fires. In between, the program waits and uses no processor time. Clicks, hovers, drags and key presses are delivered to the regions the previous picture registered (Chapter 31).\nWithout a size, the window is 1024 × 768.\nThis view reads the window’s title and size back and writes them into the window, then asks for the window to close. windowRequestClose lets the picture being drawn finish and appear; the loop ends after it:\nReactive: 360 x 200 A view that calls windowClose on its own window frees it on the spot: the loop ends at once, and the picture that view was drawing is never shown.\nrunApp runApp(title: String, width: i64, height: i64, initialState: i64, onFrame: Closure)\nrunApp(title: String, size: Size, state: i64, body: Closure)\nrunApp(title: String, body: Closure)\nrunApp(app: App, onFrame: Closure)\nThe frame loop. Its closure runs for every frame, at the display’s refresh rate, whether or not anything changed. In the first three forms the closure has four inputs — the state, the Window, and the pointer’s x and y — and one output, the new state: an i64 passed from each frame to the next, starting from initialState (state in the second form, 0 in the third). The third form opens a 1024 × 768 window.\nEach frame the loop clears the regions registered for clicks, hovers, drags, focus and scrolling, runs the closure (which registers them afresh), dispatches the frame’s input to them, and shows the picture. In every form, windows opened with openReactiveWindow (Chapter 65) are driven by the same loop.\nHere the state counts frames. The closure draws the count, and on frame 2 asks the window to close, so the loop runs three frames and returns:\nframe 0 frame 1 frame 2 The fourth form takes the window’s title and size from an App value (below), and its closure has a single input, an Event describing the frame’s input; no state is passed between frames, so a program keeps it in globals (Chapter 17) or cells (Chapter 32). A width or height of 0 in the App opens the window 800 or 600 points in that direction:\nclicked 0 Because it draws every frame forever, runApp keeps a processor busy even while the picture is still. Use it when the picture really changes every frame, or when the threaded state is what the program needs; use runReactiveApp otherwise.\nApp and Event App(title: String, size: Size) -\u003e App\nApp(title: String, width: i64, height: i64) -\u003e App\nEvent(mouseX: i64, mouseY: i64, clicked: i64, buttonDown: i64) -\u003e Event\nApp is the configuration the fourth form of runApp takes: fields title, width and height, read with app.title() and so on. The Size form rounds to whole points:\nNotes 640x481 Event is what that loop passes its closure each frame: the pointer’s position mouseX and mouseY; clicked, which is 1 on the one frame in which a mouse button went down and 0 otherwise; and buttonDown, the buttons held now, one bit each — 1 the left button, 2 the middle, 4 the right. A program can build one to call its own frame method directly:\nat 120,45 clicked 1 buttons 1 runWindow runWindow(title: String, size: Size, view: i64)\nrunWindow(title: String, width: i64, height: i64, view_ptr: i64)\nThe same event-driven loop as runReactiveApp, with the view given as an i64: a closure that captures nothing, written as an expression such as {plainView()} with its output declared i64. A closure that captures a value cannot be passed this way — the compiler reports an error — so a view that needs captured values uses runReactiveApp. A view of 0 opens the window, says so on standard error, and closes it again:\nopenWindowWithFrame openWindowWithFrame(title: String, width: i64, height: i64, onFrame: Closure)\nRuns onFrame every frame with three inputs — the Window (made afresh each frame, so its width and height follow a resize) and the pointer’s x and y — and shows the picture after each call. Nothing is passed from frame to frame, and the loop dispatches no input: regions registered for clicks, hovers or drags are never fired. It is the plainest of the loops — a picture as a function of the pointer:\n360 x 200 runLoop runLoop()\nNot a window loop. runLoop serves a program run by a web host as a separate process (Chapter 66): it reads the host’s event lines from standard input — {\"type\":\"event\",\"hid\":0,\"detail\":\"ok\"} runs the closure registerCallback registered as 0, with the input \"ok\" — and returns when the input ends. A line that is not an event, or names a closure that was never registered, is skipped. A program loaded into the host as a library has its closures called by the host instead, and runLoop returns at once. With no input at all it returns straight away:\nwaiting for events input ended A window by hand The loops are built from a handful of calls a program can use itself: open a window, draw, present, ask whether it should close, close it.\nwindowOpen windowOpen(title: String, size: Size) -\u003e Window\nwindowOpen(title: String, width: i64, height: i64) -\u003e i64\nOpens a window, centred and resizable, and returns it: a Window holding the handle and the size asked for (rounded), or in the second form the handle alone. When the window cannot be opened — the display is not available, or 16 windows are already open — the handle is 0 and the reason goes to standard error.\nA window opened this way is not driven by any loop and is not the current window; nothing repaints it, and it shows only what the program presents.\nwindowPresent, windowShouldClose, windowRequestClose and windowClose windowPresent(window: Window) · windowPresent(handle: i64)\nwindowShouldClose(window: Window) -\u003e boolean · windowShouldClose(handle: i64) -\u003e boolean\nwindowRequestClose(window: Window) · windowRequestClose(handle: i64)\nwindowClose(window: Window) · windowClose(handle: i64)\nwindowPresent shows what has been drawn since the last present. Presents are paced to the display: one waits for the next refresh, so a loop that presents runs at the display’s rate.\nwindowShouldClose is the question a frame loop asks each time round: it takes the input that has arrived for the window since it was last asked, then answers true once the close button, Escape or windowRequestClose has asked the window to close. For a window that is already closed, or the handle 0, it answers true.\nwindowRequestClose only sets that flag; whatever loop is driving the window ends after the current frame. windowClose closes the window at once: it stops the window’s timers, releases its state and frees it. Closing a window that is already closed, or the handle 0, does nothing.\nHere a window is opened, painted once and presented, then closed. paintOnce makes it the current window around the drawing (below), so paintCard draws into it:\nshould close: false, then true Window, windowOf and currentWindow Window(handle: i64, size: Size) -\u003e Window\nWindow(handle: i64, width: i64, height: i64) -\u003e Window\nwindowOf(handle: i64) -\u003e Window\ncurrentWindow() -\u003e Window\nWindow makes the struct from its parts — fields handle, width and height — rounding a Size. It is a value: its width and height are what they were when it was made. windowOf makes one for an open window with its size as it is now. currentWindow is windowOf of the current window. Outside any loop there is none, and currentWindow answers the handle 0 with a width and height of -1. The window calls given that window do nothing, or answer the “none” value each entry gives:\n7: 300 wide 0: -1 wide, should close true windowCurrent, windowEnter, windowExit and windowDepth windowCurrent() -\u003e i64\nwindowEnter(handle: i64)\nwindowExit()\nwindowDepth() -\u003e i64\nThe current window is the top of a small stack, one per thread. windowEnter pushes a handle and windowExit pops it; windowCurrent answers the handle on top, or 0 when the stack is empty, and windowDepth how many are stacked. The loops push their window around each call to the closure. A program pushes one to use the current-window forms of the draw calls on a window it opened itself, as paintOnce does above, or to work on a second window for a moment and then return to the first.\nThe stack holds 8: a ninth windowEnter is ignored, and so is a windowExit with nothing to pop. The handle is not checked — the registries described below keep their state by its value, so a program can push any number to use them without a window:\n99 at depth 2 42 0 at depth 0 The window’s title, size, position and state Title, size and position windowGetTitle(window: Window) -\u003e String · windowGetTitle(handle: i64) -\u003e String\nwindowSetTitle(window: Window, title: String) · windowSetTitle(handle: i64, title: String)\nwindowWidth(window: Window) -\u003e i64 · windowWidth(handle: i64) -\u003e i64\nwindowHeight(window: Window) -\u003e i64 · windowHeight(handle: i64) -\u003e i64\nwindowSetSize(window: Window, size: Size) · windowSetSize(window: Window, w: i64, h_arg: i64)\nwindowSetSize(handle: i64, size: Size) · windowSetSize(handle: i64, w: i64, h_arg: i64)\nwindowSetPosition(window: Window, x: i64, y: i64) · windowSetPosition(handle: i64, x: i64, y: i64)\nwindowGetX(window: Window) -\u003e i64 · windowGetX(handle: i64) -\u003e i64\nwindowGetY(window: Window) -\u003e i64 · windowGetY(handle: i64) -\u003e i64\nThe title is the text in the window’s title bar; windowSetTitle keeps at most its first 255 bytes, and an empty title reads back as \"\". windowWidth and windowHeight are the size of the area the program draws in, in points — the space draw calls and pointer positions use — and follow the window when the user resizes it, so a picture laid out from them fits the window on every frame. windowSetSize resizes the window; a width or height of 0 or less is taken as 1. windowGetX and windowGetY are the window’s position on the screen, and windowSetPosition moves it there. For the handle 0 the size reads -1, the position 0 and the title \"\".\nA new title or position reads back at once. A new size reaches windowWidth and windowHeight with the resize, which the window receives as input, so they still answer the old size until the next frame (measured). This view changes the window on its first frame and asks for a second, which reads the window back and closes it:\nAfter: 420 x 240 at 100, 120 The window was opened by runReactiveApp with the title \"Before\" and a Size of 360 × 200, as in reactiveApp above.\nwindowState, windowMinimize, windowMaximize, windowRestore and windowRaise windowState(window: Window) -\u003e i64 · windowState(handle: i64) -\u003e i64\nwindowMinimize(window: Window) · windowMinimize(handle: i64)\nwindowMaximize(window: Window) · windowMaximize(handle: i64)\nwindowRestore(window: Window) · windowRestore(handle: i64)\nwindowRaise(window: Window) · windowRaise(handle: i64)\nwindowState answers the window’s state as flags added together:\nFlag Meaning 1 minimised 2 maximised 4 has keyboard focus 8 hidden 16 full screen windowMinimize minimises the window to the Dock, windowMaximize enlarges it to fill the screen, windowRestore returns it from either to its previous size, and windowRaise brings it to the front. The change is made by the window system, with its animation, so it shows in windowState — and a maximised window’s size in windowWidth — some frames later: measured on macOS, a maximised window reported 2 and the screen’s width about a third of a second after the call, a minimised one 1, and a restored one 0 and its old size. A program started from a terminal does not take the keyboard focus from it, so flag 4 is set only once the user clicks the window; windowRaise did not set it. Nothing in the library hides a window or makes it full screen; flags 8 and 16 report what the user did. These are described from measurement and from the runtime source rather than by an example: a test that minimises windows would take them away from whoever is at the screen.\nFrame timing requestFrame requestFrame()\nAsks the event-driven loop for one more frame, straight away, even though nothing changed. Called from every frame, it makes the loop run at the display’s rate — an animation (Chapter 29); stop calling it and the loop waits again. It is safe to call from another thread: it also wakes a loop that is waiting. The request is for whichever loop is running; it names no window. runApp and openWindowWithFrame run every frame anyway and have no use for it.\nrequestFrameEvery and stopFrameTimer requestFrameEvery(milliseconds: i64)\nstopFrameTimer()\nrequestFrameEvery asks for a frame every milliseconds, from a timer: the loop sleeps in between. It suits a picture that changes at a steady, slow pace — a clock needs a frame a second, not sixty. There is one such timer: calling it again replaces the interval (measured: frames about 100 ms apart, then about 260 ms apart after a second call with 250), and a value of 0 or less stops it, as stopFrameTimer does. Closing the window also stops it. To run code on a timer rather than only redraw, use runAfter and runEvery (Chapter 63).\nwindowTicks, windowTween and windowTweenDone windowTicks() -\u003e i64\nwindowTween(startTicks: i64, durationMs: i64) -\u003e f64\nwindowTweenDone(startTicks: i64, durationMs: i64) -\u003e i64\nwindowTicks is a millisecond clock. It starts at 0 when the runtime first uses the window system — when the first window opens, or at the first call to windowTicks, whichever is earlier (measured: a program that waited 300 ms and then called it read 0) — so its value is useful only as a difference between two readings.\nwindowTween is the fraction of a span of time that has passed: 0 until startTicks, rising in a straight line to 1 at startTicks + durationMs, and 1 after. windowTweenDone is 1 once the span is over and 0 before. A durationMs of 0 or less is over at once. Feed the fraction to an easing function and lerp (Chapter 60) for eased motion. Started now with no duration, and started 10 seconds in the future:\n1 1 0 0 Together: a progress bar that fills over 400 ms, redrawn by a 100 ms frame timer, which closes its window when the span is over. The first frame stores the time in a cell and starts the timer:\nthe bar is full The window is opened as in reactiveApp, with the title \"Timed\"; drawBar fills the window and draws a rectangle 300 × t points wide.\nRepainting invalidateWindow and wasInvalidated invalidateWindow(window: Window) · invalidateWindow(handle: i64)\nwasInvalidated(window: Window) -\u003e boolean · wasInvalidated(handle: i64) -\u003e boolean\nEach window has a “needs repainting” mark. invalidateWindow sets it; the event-driven loops (runReactiveApp, runWindow) repaint a window whose mark is set. Input, a resize and the window being uncovered set it too, so a program calls invalidateWindow itself when something else — another window, another thread, the result of a request — changes what the window shows. invalidate() does the same for the current window.\nwasInvalidated reads the mark and clears it. It answers true for a window that has never been painted, so a loop always paints the first frame, and always true for the handle 0. The mark is kept by the handle’s value, so it works on any number:\ntrue false true true Keyboard focus and propagation These are the registries the widgets use (Chapter 75): a focusable view registers its region and its key handler each time it is painted, and the loops move focus on a click and give each key press to the focused handler. They are per window, kept for the current window — or, with no window current, in one shared set, which is how the examples here run without a window.\nwindowFocusRegister, windowFocusSetAt, windowFocusIs and windowFocusFireKey windowFocusRegister(x: i64, y: i64, w: i64, h: i64, onKey: Callback)\nwindowFocusRegister(x: f64, y: f64, w: f64, h: f64, onKey: Callback)\nwindowFocusSetAt(mx: i64, my: i64)\nwindowFocusIs(x: i64, y: i64, w: i64, h: i64) -\u003e boolean\nwindowFocusIs(x: f64, y: f64, w: f64, h: f64) -\u003e boolean\nwindowFocusFireKey()\nwindowFocusRegister adds a region and the closure to run when a key is pressed while it has the focus; the closure takes no inputs and reads the key itself (Chapter 73). The f64 forms drop the fractions. At most 1024 regions are kept per paint.\nwindowFocusSetAt is a click at a point: the focus goes to the region registered last among those containing it, or nowhere when none does. When the focus moves to a different region, text typed but not yet read is discarded, so it cannot land in the wrong field. windowFocusIs asks whether the focus is on exactly this region — the region, not the closure, is what identifies a field, since each paint makes its closures anew. windowFocusFireKey runs the focused region’s closure; the loops call it on each key press:\nfalse true a key for the field windowFocused and windowFocusClear windowFocused() -\u003e Callback\nwindowFocusClear()\nwindowFocused answers the focused region’s closure — the empty closure, which does nothing when invoked, when nothing has the focus. windowFocusClear empties the list of regions; the loops call it before each paint. It leaves the focus where it was: focus lasts from frame to frame, and only the next windowFocusSetAt moves it. After a clear, a click finds no region and takes the focus away:\ntrue a key for the field false windowStopPropagation windowStopPropagation()\nCalled from a click handler, stops the click from reaching any more handlers. It matters when a click is delivered to every region under the point — windowHitTestFireBubble goes from the innermost region out, and windowHitTestFireCapture from the outermost in (Chapter 73). The loops’ own click dispatch fires only the topmost region’s handler, so there is nothing for it to stop there. Here the inner region’s handler stops the bubbling walk, so the outer one is not reached; the capture walk reaches the outer one first, and stopping at the inner one, which is last, changes nothing:\ninner 1 outer inner 2 Other window calls windowPaintScene windowPaintScene(window: Window, scene: Scene)\nwindowPaintScene(window: Window, scene_key: i64)\nwindowPaintScene(window: i64, scene_key: i64)\nDraws a scene — a tree of nodes that lay themselves out (Chapter 72) — into the window, starting from its top-left corner, and resets the scene’s own list of tappable regions. The scene is not used up: it can be painted again. Chapter 30 shows one at work.\nwindowPop windowPop(window: Window) · windowPop(handle: i64)\nUndoes the most recent of the window’s pushes — a rotation, translation or scale, a clip, a layer or a filter (Chapter 70) — so the draw calls after it are drawn as they were before that push.\nwindowOpenFolderDialog windowOpenFolderDialog(window: Window, defaultPath: String)\nwindowOpenFolderDialog(handle: i64, defaultPath: String)\nShows the system’s choose-a-folder dialog over the window, starting at defaultPath (or the system’s choice when it is empty), and returns at once. The answer arrives later, the way the file dialogs’ does (Chapter 73): windowDialogStatus() is 1 while the dialog is showing and 2 when the answer is ready, and windowDialogResult() then gives the chosen folder’s path — \"\" when the user cancelled — and resets the status to 0. It exists because an LQ project is a folder, which a file dialog cannot choose. A call while a dialog is already showing, or for the handle 0, does nothing. Only a person can answer a dialog, so this is described from the runtime source.\nKey codes KEY_A to KEY_Z, KEY_0 to KEY_9, and the named keys KEY_A() -\u003e i64, and the same shape for every constant below.\nConstants for the keys, in the numbering the keyboard calls take and answer (Chapter 73) — a key’s position on a US keyboard, whatever the layout prints on it. The letters run in alphabetical order, and the digits from 1 to 9, then 0:\nConstant Value Constant Value Constant Value KEY_A 4 KEY_B 5 KEY_C 6 KEY_D 7 KEY_E 8 KEY_F 9 KEY_G 10 KEY_H 11 KEY_I 12 KEY_J 13 KEY_K 14 KEY_L 15 KEY_M 16 KEY_N 17 KEY_O 18 KEY_P 19 KEY_Q 20 KEY_R 21 KEY_S 22 KEY_T 23 KEY_U 24 KEY_V 25 KEY_W 26 KEY_X 27 KEY_Y 28 KEY_Z 29 KEY_1 30 KEY_2 31 KEY_3 32 KEY_4 33 KEY_5 34 KEY_6 35 KEY_7 36 KEY_8 37 KEY_9 38 KEY_0 39 KEY_RETURN 40 KEY_ESCAPE 41 KEY_BACKSPACE 42 KEY_TAB 43 KEY_SPACE 44 KEY_COMMA 54 KEY_PERIOD 55 KEY_SLASH 56 KEY_INSERT 73 KEY_HOME 74 KEY_PAGEUP 75 KEY_DELETE 76 KEY_END 77 KEY_PAGEDOWN 78 KEY_RIGHT 79 KEY_LEFT 80 KEY_DOWN 81 KEY_UP 82 A=4 Z=29 1=30 0=39 RETURN=40 ESCAPE=41 LEFT=80 Running a window without a person Two environment variables let a windowed program run where nobody is watching — a test, a screenshot. LQ_INPUT_SCRIPT= replaces the mouse and keyboard with a script, one event per line, each stamped with the frame it happens on:\nLine Effect 2 move 300 200 the pointer moves to 300, 200 3 down, 4 up the mouse button goes down, up 5 scroll -3, 5 scroll 0 4 the wheel turns: down, then across 6 key 42 the key with that code is held for one frame 7 text hello text typed 8 mods 1 modifiers held from now on: 1 Shift, 2 Control, 4 Option, 8 Command 9 menu 3 the menu item with that tag is chosen 10 window 1 the lines after it act on the second window open 11 close the window is asked to close Frames count from 0 across the whole run. Under a script the loops do not wait for input, and a key from the script does not close a window as Escape does. LQ_FRAME_DUMP= saves each frame as it is presented, so the file holds the last one; with LQ_FRAME_DUMP_AT= only the nth present of the run is saved. The screenshots in this chapter are made that way, with a script holding only a comment.\nMachinery openAndRunWindow(title: String, width: i64, height: i64) — a window filled with dark blue-green (31, 59, 77) every frame until it is closed; a check, written in C, that a window opens, presents and closes. No library method uses it. openInteractiveWindow(title: String, width: i64, height: i64) — a window whose colour follows the pointer (red from its x, green from its y, blue the inverse of red) until it is closed; the same check for input reaching the loop. openInteractiveCallbackWindow(title: String, width: i64, height: i64) — runs a frame closure written in C through openWindowWithFrame; a check of that loop’s closure dispatch. The windowed examples are the methods of tests/projects/LibWindows, run in order; the others are the methods of tests/projects/LibWindowsHeadless, whose output the test suite checks.\n",
+  "wordCount" : "4345",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-69-windows/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      69. Applications and Windows
+    </h1>
+  </header> 
+  <div class="post-content"><p>The loops that open a window and keep it on screen; opening, presenting
+and closing a window yourself; the window&rsquo;s title, size, position and
+state; asking for frames and timing them; and the window-level registries
+the loops use for repainting and keyboard focus.  Chapter 29 teaches the
+loops by example; this chapter is the reference.  What is drawn inside a
+window is Chapter 70, and the input a window receives is Chapter 73.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<p>A window is named two ways.  A <strong>handle</strong> is an <code>i64</code> the runtime gives
+out when it opens a window; 0 means &ldquo;no window&rdquo;.  A <strong><code>Window</code></strong> is a
+struct holding a handle and the window&rsquo;s width and height.  Almost every
+call here has both forms, <code>windowWidth(window: Window)</code> and
+<code>windowWidth(handle: i64)</code>, and they do the same thing; the <code>Window</code> form
+reads the handle out of the struct.  Pass a handle only as a window call
+returned it, or 0: a handle is the runtime&rsquo;s own pointer to the window,
+and an invented number is not checked.  (The exceptions are the calls
+that only keep state under the handle&rsquo;s value — the current-window stack
+and the repaint mark, below — which accept any number.)</p>
+<p>Every example in this chapter that opens a window paints it with one
+helper, <code>paintCard</code>: fill the window with a colour and write a label in
+white.  <code>windowFill</code> with only a paint fills the <strong>current</strong> window —
+the one the running loop is drawing (below):</p>
+<p><img src="/docs/manual/diagrams/69-paint-card.svg" alt="paintCard: fill the current window with the colour c, then draw the label in white at 24, 110" loading="lazy">
+</p>
+<p>The windowed examples are the methods of <code>tests/projects/LibWindows</code>.
+Each opens its window, paints it, and closes it again by itself, so the
+program runs to the end with nobody at the window; the lines shown are
+what each prints.</p>
+<hr>
+<h2 id="the-app-loops">The app loops<a hidden class="anchor" aria-hidden="true" href="#the-app-loops">#</a></h2>
+<p>An app loop opens a window, runs a closure to draw it, dispatches the
+input the window receives, and returns when the window closes.  The
+program carries on after the loop.  They differ in when the closure runs
+and what it is given:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Loop</th>
+          <th>The closure is given</th>
+          <th>It runs</th>
+          <th>State lives in</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>runReactiveApp</code></td>
+          <td>nothing</td>
+          <td>when the window needs a new picture</td>
+          <td>globals or cells</td>
+      </tr>
+      <tr>
+          <td><code>runApp</code></td>
+          <td>the state, the window, the pointer; in the <code>App</code> form an <code>Event</code></td>
+          <td>every frame</td>
+          <td>the threaded <code>i64</code>; in the <code>App</code> form globals or cells</td>
+      </tr>
+      <tr>
+          <td><code>runWindow</code></td>
+          <td>nothing</td>
+          <td>when the window needs a new picture</td>
+          <td>globals or cells</td>
+      </tr>
+      <tr>
+          <td><code>openWindowWithFrame</code></td>
+          <td>the window, the pointer</td>
+          <td>every frame</td>
+          <td>globals or cells</td>
+      </tr>
+  </tbody>
+</table>
+<p>What the loops share:</p>
+<ul>
+<li>The window opens centred on the screen, at the size given, and can be
+resized.  Draw calls and pointer positions are in the window&rsquo;s own
+points, whatever the display&rsquo;s pixel density.</li>
+<li>While the closure runs, its window is the current window
+(<code>currentWindow()</code>, below), so a method called from it needs no window
+argument.</li>
+<li>The window closes when its close button is pressed, when Escape is
+pressed (both described from the runtime source, since only a person at
+the window can press them), or when the program calls
+<code>windowRequestClose</code> or <code>windowClose</code>.  Then the loop closes the window
+and returns.</li>
+<li>A size given as a <code>Size</code> is rounded to whole points.  A window that
+cannot be opened makes the loop return at once.</li>
+</ul>
+<h3 id="runreactiveapp"><code>runReactiveApp</code><a hidden class="anchor" aria-hidden="true" href="#runreactiveapp">#</a></h3>
+<p><code>runReactiveApp(title: String, size: Size, view: Closure)</code></p>
+<p><code>runReactiveApp(title: String, width: i64, height: i64, view: Closure)</code></p>
+<p><code>runReactiveApp(title: String, view: Closure)</code></p>
+<p>The event-driven loop.  <code>view</code> is a closure with no inputs and no
+outputs — in the diagram, the call is a header above the closure
+(Chapter 11).  It draws the whole window each time it runs, and it may
+capture values from the method around it.  It runs when the window first
+opens and then only when the window needs a new picture: after input — a
+click, a key, the pointer moving — after a resize, after
+<code>invalidateWindow</code> or <code>requestFrame</code>, and when a timer fires.  In between,
+the program waits and uses no processor time.  Clicks, hovers, drags and
+key presses are delivered to the regions the previous picture
+registered (Chapter 31).</p>
+<p>Without a size, the window is 1024 × 768.</p>
+<p>This view reads the window&rsquo;s title and size back and writes them into
+the window, then asks for the window to close.  <code>windowRequestClose</code> lets
+the picture being drawn finish and appear; the loop ends after it:</p>
+<p><img src="/docs/manual/diagrams/69-reactive.svg" alt="reactiveApp: runReactiveApp &ldquo;Reactive&rdquo; with Size(360, 200), above a closure that calls reactiveView" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-reactive-view.svg" alt="reactiveView: currentWindow; windowGetTitle, windowWidth and windowHeight into a label; println; paintCard in TEAL; windowRequestClose" loading="lazy">
+</p>
+<pre tabindex="0"><code>Reactive: 360 x 200
+</code></pre><p><img src="/docs/manual/shots/69-reactive.png" alt="The window: &ldquo;Reactive: 360 x 200&rdquo; on teal" loading="lazy">
+</p>
+<p>A view that calls <code>windowClose</code> on its own window frees it on the spot:
+the loop ends at once, and the picture that view was drawing is never
+shown.</p>
+<h3 id="runapp"><code>runApp</code><a hidden class="anchor" aria-hidden="true" href="#runapp">#</a></h3>
+<p><code>runApp(title: String, width: i64, height: i64, initialState: i64, onFrame: Closure)</code></p>
+<p><code>runApp(title: String, size: Size, state: i64, body: Closure)</code></p>
+<p><code>runApp(title: String, body: Closure)</code></p>
+<p><code>runApp(app: App, onFrame: Closure)</code></p>
+<p>The frame loop.  Its closure runs for <strong>every</strong> frame, at the display&rsquo;s
+refresh rate, whether or not anything changed.  In the first three forms
+the closure has four inputs — the state, the <code>Window</code>, and the pointer&rsquo;s
+<code>x</code> and <code>y</code> — and one output, the new state: an <code>i64</code> passed from each
+frame to the next, starting from <code>initialState</code> (<code>state</code> in the second
+form, 0 in the third).  The third form opens a 1024 × 768 window.</p>
+<p>Each frame the loop clears the regions registered for clicks, hovers,
+drags, focus and scrolling, runs the closure (which registers them
+afresh), dispatches the frame&rsquo;s input to them, and shows the picture.
+In every form, windows opened with <code>openReactiveWindow</code> (Chapter 65)
+are driven by the same loop.</p>
+<p>Here the state counts frames.  The closure draws the count, and on frame
+2 asks the window to close, so the loop runs three frames and returns:</p>
+<p><img src="/docs/manual/diagrams/69-frame-loop.svg" alt="frameLoop: runApp with &ldquo;Frames&rdquo;, 360, 200 and 0, above a closure that calls frameView and outputs frames &#43; 1" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-frame-view.svg" alt="frameView: &ldquo;frame {frames}&rdquo; printed and drawn on VIOLET; windowRequestClose when frames == 2" loading="lazy">
+</p>
+<pre tabindex="0"><code>frame 0
+frame 1
+frame 2
+</code></pre><p><img src="/docs/manual/shots/69-frame-loop.png" alt="The last frame: &ldquo;frame 2&rdquo; on violet" loading="lazy">
+</p>
+<p>The fourth form takes the window&rsquo;s title and size from an <code>App</code> value
+(below), and its closure has a single input, an <code>Event</code> describing the
+frame&rsquo;s input; no state is passed between frames, so a program keeps it in
+globals (Chapter 17) or cells (Chapter 32).  A width or height of 0 in the
+<code>App</code> opens the window 800 or 600 points in that direction:</p>
+<p><img src="/docs/manual/diagrams/69-app-loop.svg" alt="appLoop: App &ldquo;App&rdquo; with Size(360, 200), then runApp with the app above a closure whose input is event: Event, calling eventView" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-event-view.svg" alt="eventView: event.clicked() into &ldquo;clicked {c}&rdquo;, printed and drawn on AMBER; then windowRequestClose on currentWindow" loading="lazy">
+</p>
+<pre tabindex="0"><code>clicked 0
+</code></pre><p>Because it draws every frame forever, <code>runApp</code> keeps a processor busy
+even while the picture is still.  Use it when the picture really changes
+every frame, or when the threaded state is what the program needs; use
+<code>runReactiveApp</code> otherwise.</p>
+<h3 id="app-and-event"><code>App</code> and <code>Event</code><a hidden class="anchor" aria-hidden="true" href="#app-and-event">#</a></h3>
+<p><code>App(title: String, size: Size) -&gt; App</code></p>
+<p><code>App(title: String, width: i64, height: i64) -&gt; App</code></p>
+<p><code>Event(mouseX: i64, mouseY: i64, clicked: i64, buttonDown: i64) -&gt; Event</code></p>
+<p><code>App</code> is the configuration the fourth form of <code>runApp</code> takes: fields
+<code>title</code>, <code>width</code> and <code>height</code>, read with <code>app.title()</code> and so on.  The
+<code>Size</code> form rounds to whole points:</p>
+<p><img src="/docs/manual/diagrams/69-app-values.svg" alt="appValues: App &ldquo;Notes&rdquo; with Size(640.4, 480.6); its title, width and height printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>Notes 640x481
+</code></pre><p><code>Event</code> is what that loop passes its closure each frame: the pointer&rsquo;s
+position <code>mouseX</code> and <code>mouseY</code>; <code>clicked</code>, which is 1 on the one frame in
+which a mouse button went down and 0 otherwise; and <code>buttonDown</code>, the
+buttons held now, one bit each — 1 the left button, 2 the middle, 4 the
+right.  A program can build one to call its own frame method directly:</p>
+<p><img src="/docs/manual/diagrams/69-event-values.svg" alt="eventValues: Event(120, 45, 1, 1); its four fields printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>at 120,45 clicked 1 buttons 1
+</code></pre><h3 id="runwindow"><code>runWindow</code><a hidden class="anchor" aria-hidden="true" href="#runwindow">#</a></h3>
+<p><code>runWindow(title: String, size: Size, view: i64)</code></p>
+<p><code>runWindow(title: String, width: i64, height: i64, view_ptr: i64)</code></p>
+<p>The same event-driven loop as <code>runReactiveApp</code>, with the view given as an
+<code>i64</code>: a closure that captures nothing, written as an expression such as
+<code>{plainView()}</code> with its output declared <code>i64</code>.  A closure that captures a
+value cannot be passed this way — the compiler reports an error — so a
+view that needs captured values uses <code>runReactiveApp</code>.  A <code>view</code> of 0
+opens the window, says so on standard error, and closes it again:</p>
+<p><img src="/docs/manual/diagrams/69-run-window.svg" alt="simpleView: Size(360, 200); {plainView()} as an i64; runWindow &ldquo;runWindow&rdquo; with both" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-plain-view.svg" alt="plainView: paintCard in GREEN with &ldquo;a simple closure&rdquo;; windowRequestClose on currentWindow" loading="lazy">
+</p>
+<h3 id="openwindowwithframe"><code>openWindowWithFrame</code><a hidden class="anchor" aria-hidden="true" href="#openwindowwithframe">#</a></h3>
+<p><code>openWindowWithFrame(title: String, width: i64, height: i64, onFrame: Closure)</code></p>
+<p>Runs <code>onFrame</code> every frame with three inputs — the <code>Window</code> (made afresh
+each frame, so its width and height follow a resize) and the pointer&rsquo;s
+<code>x</code> and <code>y</code> — and shows the picture after each call.  Nothing is passed
+from frame to frame, and the loop dispatches no input: regions registered
+for clicks, hovers or drags are never fired.  It is the plainest of the
+loops — a picture as a function of the pointer:</p>
+<p><img src="/docs/manual/diagrams/69-per-frame.svg" alt="perFrame: openWindowWithFrame &ldquo;Per frame&rdquo;, 360, 200 above a closure with inputs window, mouseX, mouseY, calling withFrameView" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-per-frame-view.svg" alt="withFrameView: window.width() and window.height() into a label, printed and drawn on BLUE; windowRequestClose" loading="lazy">
+</p>
+<pre tabindex="0"><code>360 x 200
+</code></pre><h3 id="runloop"><code>runLoop</code><a hidden class="anchor" aria-hidden="true" href="#runloop">#</a></h3>
+<p><code>runLoop()</code></p>
+<p>Not a window loop.  <code>runLoop</code> serves a program run by a web host as a
+separate process (Chapter 66): it reads the host&rsquo;s event lines from
+standard input — <code>{&quot;type&quot;:&quot;event&quot;,&quot;hid&quot;:0,&quot;detail&quot;:&quot;ok&quot;}</code> runs the
+closure <code>registerCallback</code> registered as 0, with the input <code>&quot;ok&quot;</code> — and
+returns when the input ends.  A line that is not an event, or names a
+closure that was never registered, is skipped.  A program loaded into the
+host as a library has its closures called by the host instead, and
+<code>runLoop</code> returns at once.  With no input at all it returns straight
+away:</p>
+<p><img src="/docs/manual/diagrams/69-web-events.svg" alt="webEvents: println &ldquo;waiting for events&rdquo;; runLoop; println &ldquo;input ended&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>waiting for events
+input ended
+</code></pre><hr>
+<h2 id="a-window-by-hand">A window by hand<a hidden class="anchor" aria-hidden="true" href="#a-window-by-hand">#</a></h2>
+<p>The loops are built from a handful of calls a program can use itself:
+open a window, draw, present, ask whether it should close, close it.</p>
+<h3 id="windowopen"><code>windowOpen</code><a hidden class="anchor" aria-hidden="true" href="#windowopen">#</a></h3>
+<p><code>windowOpen(title: String, size: Size) -&gt; Window</code></p>
+<p><code>windowOpen(title: String, width: i64, height: i64) -&gt; i64</code></p>
+<p>Opens a window, centred and resizable, and returns it: a <code>Window</code> holding
+the handle and the size asked for (rounded), or in the second form the
+handle alone.  When the window cannot be opened — the display is not
+available, or 16 windows are already open — the handle is 0 and the
+reason goes to standard error.</p>
+<p>A window opened this way is not driven by any loop and is not the current
+window; nothing repaints it, and it shows only what the program presents.</p>
+<h3 id="windowpresent-windowshouldclose-windowrequestclose-and-windowclose"><code>windowPresent</code>, <code>windowShouldClose</code>, <code>windowRequestClose</code> and <code>windowClose</code><a hidden class="anchor" aria-hidden="true" href="#windowpresent-windowshouldclose-windowrequestclose-and-windowclose">#</a></h3>
+<p><code>windowPresent(window: Window)</code> · <code>windowPresent(handle: i64)</code></p>
+<p><code>windowShouldClose(window: Window) -&gt; boolean</code> · <code>windowShouldClose(handle: i64) -&gt; boolean</code></p>
+<p><code>windowRequestClose(window: Window)</code> · <code>windowRequestClose(handle: i64)</code></p>
+<p><code>windowClose(window: Window)</code> · <code>windowClose(handle: i64)</code></p>
+<p><code>windowPresent</code> shows what has been drawn since the last present.
+Presents are paced to the display: one waits for the next refresh, so a
+loop that presents runs at the display&rsquo;s rate.</p>
+<p><code>windowShouldClose</code> is the question a frame loop asks each time round:
+it takes the input that has arrived for the window since it was last
+asked, then answers <code>true</code> once the close button, Escape or
+<code>windowRequestClose</code> has asked the window to close.  For a window that is
+already closed, or the handle 0, it answers <code>true</code>.</p>
+<p><code>windowRequestClose</code> only sets that flag; whatever loop is driving the
+window ends after the current frame.  <code>windowClose</code> closes the window at
+once: it stops the window&rsquo;s timers, releases its state and frees it.
+Closing a window that is already closed, or the handle 0, does nothing.</p>
+<p>Here a window is opened, painted once and presented, then closed.
+<code>paintOnce</code> makes it the current window around the drawing (below), so
+<code>paintCard</code> draws into it:</p>
+<p><img src="/docs/manual/diagrams/69-by-hand.svg" alt="ownWindow: windowOpen &ldquo;By hand&rdquo; with Size(360, 200); paintOnce; windowPresent; windowShouldClose; windowClose; windowShouldClose; both answers printed" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-paint-once.svg" alt="paintOnce: window.handle(); windowEnter; paintCard in GRAY; windowExit" loading="lazy">
+</p>
+<pre tabindex="0"><code>should close: false, then true
+</code></pre><p><img src="/docs/manual/shots/69-by-hand.png" alt="The window: &ldquo;one frame, by hand&rdquo; on grey" loading="lazy">
+</p>
+<h3 id="window-windowof-and-currentwindow"><code>Window</code>, <code>windowOf</code> and <code>currentWindow</code><a hidden class="anchor" aria-hidden="true" href="#window-windowof-and-currentwindow">#</a></h3>
+<p><code>Window(handle: i64, size: Size) -&gt; Window</code></p>
+<p><code>Window(handle: i64, width: i64, height: i64) -&gt; Window</code></p>
+<p><code>windowOf(handle: i64) -&gt; Window</code></p>
+<p><code>currentWindow() -&gt; Window</code></p>
+<p><code>Window</code> makes the struct from its parts — fields <code>handle</code>, <code>width</code> and
+<code>height</code> — rounding a <code>Size</code>.  It is a value: its width and height are
+what they were when it was made.  <code>windowOf</code> makes one for an open window
+with its size as it is now.  <code>currentWindow</code> is <code>windowOf</code> of the current
+window.  Outside any loop there is none, and <code>currentWindow</code> answers the
+handle 0 with a width and height of -1.  The window calls given that
+window do nothing, or answer the &ldquo;none&rdquo; value each entry gives:</p>
+<p><img src="/docs/manual/diagrams/69-window-values.svg" alt="windowValues: Window(7, Size(300, 200)) printed; currentWindow&rsquo;s handle, width and windowShouldClose printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>7: 300 wide
+0: -1 wide, should close true
+</code></pre><h3 id="windowcurrent-windowenter-windowexit-and-windowdepth"><code>windowCurrent</code>, <code>windowEnter</code>, <code>windowExit</code> and <code>windowDepth</code><a hidden class="anchor" aria-hidden="true" href="#windowcurrent-windowenter-windowexit-and-windowdepth">#</a></h3>
+<p><code>windowCurrent() -&gt; i64</code></p>
+<p><code>windowEnter(handle: i64)</code></p>
+<p><code>windowExit()</code></p>
+<p><code>windowDepth() -&gt; i64</code></p>
+<p>The current window is the top of a small stack, one per thread.
+<code>windowEnter</code> pushes a handle and <code>windowExit</code> pops it; <code>windowCurrent</code>
+answers the handle on top, or 0 when the stack is empty, and
+<code>windowDepth</code> how many are stacked.  The loops push their window around
+each call to the closure.  A program pushes one to use the
+current-window forms of the draw calls on a window it opened itself, as
+<code>paintOnce</code> does above, or to work on a second window for a moment and
+then return to the first.</p>
+<p>The stack holds 8: a ninth <code>windowEnter</code> is ignored, and so is a
+<code>windowExit</code> with nothing to pop.  The handle is not checked — the
+registries described below keep their state by its value, so a program
+can push any number to use them without a window:</p>
+<p><img src="/docs/manual/diagrams/69-window-stack.svg" alt="windowStack: windowEnter 42, windowEnter 99; windowCurrent and windowDepth printed; windowExit; windowCurrent printed; windowExit twice; windowCurrent and windowDepth printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>99 at depth 2
+42
+0 at depth 0
+</code></pre><hr>
+<h2 id="the-windows-title-size-position-and-state">The window&rsquo;s title, size, position and state<a hidden class="anchor" aria-hidden="true" href="#the-windows-title-size-position-and-state">#</a></h2>
+<h3 id="title-size-and-position">Title, size and position<a hidden class="anchor" aria-hidden="true" href="#title-size-and-position">#</a></h3>
+<p><code>windowGetTitle(window: Window) -&gt; String</code> · <code>windowGetTitle(handle: i64) -&gt; String</code></p>
+<p><code>windowSetTitle(window: Window, title: String)</code> · <code>windowSetTitle(handle: i64, title: String)</code></p>
+<p><code>windowWidth(window: Window) -&gt; i64</code> · <code>windowWidth(handle: i64) -&gt; i64</code></p>
+<p><code>windowHeight(window: Window) -&gt; i64</code> · <code>windowHeight(handle: i64) -&gt; i64</code></p>
+<p><code>windowSetSize(window: Window, size: Size)</code> · <code>windowSetSize(window: Window, w: i64, h_arg: i64)</code></p>
+<p><code>windowSetSize(handle: i64, size: Size)</code> · <code>windowSetSize(handle: i64, w: i64, h_arg: i64)</code></p>
+<p><code>windowSetPosition(window: Window, x: i64, y: i64)</code> · <code>windowSetPosition(handle: i64, x: i64, y: i64)</code></p>
+<p><code>windowGetX(window: Window) -&gt; i64</code> · <code>windowGetX(handle: i64) -&gt; i64</code></p>
+<p><code>windowGetY(window: Window) -&gt; i64</code> · <code>windowGetY(handle: i64) -&gt; i64</code></p>
+<p>The title is the text in the window&rsquo;s title bar; <code>windowSetTitle</code> keeps
+at most its first 255 bytes, and an empty title reads back as <code>&quot;&quot;</code>.
+<code>windowWidth</code> and <code>windowHeight</code> are the size of the area the program
+draws in, in points — the space draw calls and pointer positions use —
+and follow the window when the user resizes it, so a picture laid out
+from them fits the window on every frame.  <code>windowSetSize</code> resizes the
+window; a width or height of 0 or less is taken as 1.  <code>windowGetX</code> and
+<code>windowGetY</code> are the window&rsquo;s position on the screen, and
+<code>windowSetPosition</code> moves it there.  For the handle 0 the size reads -1,
+the position 0 and the title <code>&quot;&quot;</code>.</p>
+<p>A new title or position reads back at once.  A new size reaches
+<code>windowWidth</code> and <code>windowHeight</code> with the resize, which the window
+receives as input, so they still answer the old size until the next frame
+(measured).  This view changes the window on its first frame and asks
+for a second, which reads the window back and closes it:</p>
+<p><img src="/docs/manual/diagrams/69-changes-view.svg" alt="changesView: count frames in cell 1; describe the window and paint it on ORANGE; on frame 0 call change, on frame 1 call report" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-describe.svg" alt="describe: windowGetTitle, windowWidth and windowHeight into &ldquo;title: w x h&rdquo;" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-change.svg" alt="change: windowSetTitle &ldquo;After&rdquo;; windowSetSize 420, 240; windowSetPosition 100, 120; requestFrame" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-report.svg" alt="report: windowGetX and windowGetY added to the label and printed; windowRequestClose" loading="lazy">
+</p>
+<pre tabindex="0"><code>After: 420 x 240 at 100, 120
+</code></pre><p><img src="/docs/manual/shots/69-before.png" alt="The first frame: &ldquo;Before: 360 x 200&rdquo; on orange" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/69-after.png" alt="The second frame, in the resized window: &ldquo;After: 420 x 240&rdquo;" loading="lazy">
+</p>
+<p>The window was opened by <code>runReactiveApp</code> with the title <code>&quot;Before&quot;</code> and
+a <code>Size</code> of 360 × 200, as in <code>reactiveApp</code> above.</p>
+<h3 id="windowstate-windowminimize-windowmaximize-windowrestore-and-windowraise"><code>windowState</code>, <code>windowMinimize</code>, <code>windowMaximize</code>, <code>windowRestore</code> and <code>windowRaise</code><a hidden class="anchor" aria-hidden="true" href="#windowstate-windowminimize-windowmaximize-windowrestore-and-windowraise">#</a></h3>
+<p><code>windowState(window: Window) -&gt; i64</code> · <code>windowState(handle: i64) -&gt; i64</code></p>
+<p><code>windowMinimize(window: Window)</code> · <code>windowMinimize(handle: i64)</code></p>
+<p><code>windowMaximize(window: Window)</code> · <code>windowMaximize(handle: i64)</code></p>
+<p><code>windowRestore(window: Window)</code> · <code>windowRestore(handle: i64)</code></p>
+<p><code>windowRaise(window: Window)</code> · <code>windowRaise(handle: i64)</code></p>
+<p><code>windowState</code> answers the window&rsquo;s state as flags added together:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Flag</th>
+          <th>Meaning</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>minimised</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>maximised</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>has keyboard focus</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>hidden</td>
+      </tr>
+      <tr>
+          <td>16</td>
+          <td>full screen</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>windowMinimize</code> minimises the window to the Dock, <code>windowMaximize</code>
+enlarges it to fill the screen, <code>windowRestore</code> returns it from either
+to its previous size, and <code>windowRaise</code> brings it to the front.  The
+change is made by the window system, with its animation, so it shows in
+<code>windowState</code> — and a maximised window&rsquo;s size in <code>windowWidth</code> — some
+frames later: measured on macOS, a maximised window reported 2 and the
+screen&rsquo;s width about a third of a second after the call, a minimised one
+1, and a restored one 0 and its old size.  A program started from a
+terminal does not take the keyboard focus from it, so flag 4 is set only
+once the user clicks the window; <code>windowRaise</code> did not set it.  Nothing in the library hides a window or
+makes it full screen; flags 8 and 16 report what the user did.  These
+are described from measurement and from the runtime source rather than
+by an example: a test that minimises windows would take them away from
+whoever is at the screen.</p>
+<hr>
+<h2 id="frame-timing">Frame timing<a hidden class="anchor" aria-hidden="true" href="#frame-timing">#</a></h2>
+<h3 id="requestframe"><code>requestFrame</code><a hidden class="anchor" aria-hidden="true" href="#requestframe">#</a></h3>
+<p><code>requestFrame()</code></p>
+<p>Asks the event-driven loop for one more frame, straight away, even though
+nothing changed.  Called from every frame, it makes the loop run at the
+display&rsquo;s rate — an animation (Chapter 29); stop calling it and the loop
+waits again.  It is safe to call from another thread: it also wakes a
+loop that is waiting.  The request is for whichever loop is running; it
+names no window.  <code>runApp</code> and <code>openWindowWithFrame</code> run every frame
+anyway and have no use for it.</p>
+<h3 id="requestframeevery-and-stopframetimer"><code>requestFrameEvery</code> and <code>stopFrameTimer</code><a hidden class="anchor" aria-hidden="true" href="#requestframeevery-and-stopframetimer">#</a></h3>
+<p><code>requestFrameEvery(milliseconds: i64)</code></p>
+<p><code>stopFrameTimer()</code></p>
+<p><code>requestFrameEvery</code> asks for a frame every <code>milliseconds</code>, from a timer:
+the loop sleeps in between.  It suits a picture that changes at a
+steady, slow pace — a clock needs a frame a second, not sixty.  There is
+one such timer: calling it again replaces the interval (measured: frames
+about 100 ms apart, then about 260 ms apart after a second call with
+250), and a value of 0 or less stops it, as <code>stopFrameTimer</code> does.
+Closing the window also stops it.  To run code on a timer rather than
+only redraw, use <code>runAfter</code> and <code>runEvery</code> (Chapter 63).</p>
+<h3 id="windowticks-windowtween-and-windowtweendone"><code>windowTicks</code>, <code>windowTween</code> and <code>windowTweenDone</code><a hidden class="anchor" aria-hidden="true" href="#windowticks-windowtween-and-windowtweendone">#</a></h3>
+<p><code>windowTicks() -&gt; i64</code></p>
+<p><code>windowTween(startTicks: i64, durationMs: i64) -&gt; f64</code></p>
+<p><code>windowTweenDone(startTicks: i64, durationMs: i64) -&gt; i64</code></p>
+<p><code>windowTicks</code> is a millisecond clock.  It starts at 0 when the runtime
+first uses the window system — when the first window opens, or at the
+first call to <code>windowTicks</code>, whichever is earlier (measured: a program
+that waited 300 ms and then called it read 0) — so its value is useful
+only as a difference between two readings.</p>
+<p><code>windowTween</code> is the fraction of a span of time that has passed: 0 until
+<code>startTicks</code>, rising in a straight line to 1 at <code>startTicks + durationMs</code>, and 1 after.  <code>windowTweenDone</code> is 1 once the span is over
+and 0 before.  A <code>durationMs</code> of 0 or less is over at once.  Feed the
+fraction to an easing function and <code>lerp</code> (Chapter 60) for eased motion.
+Started now with no duration, and started 10 seconds in the future:</p>
+<p><img src="/docs/manual/diagrams/69-tweens.svg" alt="tweens: windowTween and windowTweenDone from windowTicks with 0; then from windowTicks &#43; 10000 with 500; each printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+1
+0
+0
+</code></pre><p>Together: a progress bar that fills over 400 ms, redrawn by a 100 ms
+frame timer, which closes its window when the span is over.  The first
+frame stores the time in a cell and starts the timer:</p>
+<p><img src="/docs/manual/diagrams/69-progress.svg" alt="progress: cellGet 2; when it is 0, startClock; windowTween over 400 ms from the stored start; drawBar; when windowTweenDone, finish" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-start-clock.svg" alt="startClock: windowTicks into cell 2; requestFrameEvery 100" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-finish.svg" alt="finish: stopFrameTimer; println &ldquo;the bar is full&rdquo;; windowRequestClose" loading="lazy">
+</p>
+<pre tabindex="0"><code>the bar is full
+</code></pre><p><img src="/docs/manual/shots/69-timed.png" alt="The last frame: the bar full width" loading="lazy">
+</p>
+<p>The window is opened as in <code>reactiveApp</code>, with the title <code>&quot;Timed&quot;</code>;
+<code>drawBar</code> fills the window and draws a rectangle <code>300 × t</code> points wide.</p>
+<hr>
+<h2 id="repainting">Repainting<a hidden class="anchor" aria-hidden="true" href="#repainting">#</a></h2>
+<h3 id="invalidatewindow-and-wasinvalidated"><code>invalidateWindow</code> and <code>wasInvalidated</code><a hidden class="anchor" aria-hidden="true" href="#invalidatewindow-and-wasinvalidated">#</a></h3>
+<p><code>invalidateWindow(window: Window)</code> · <code>invalidateWindow(handle: i64)</code></p>
+<p><code>wasInvalidated(window: Window) -&gt; boolean</code> · <code>wasInvalidated(handle: i64) -&gt; boolean</code></p>
+<p>Each window has a &ldquo;needs repainting&rdquo; mark.  <code>invalidateWindow</code> sets it;
+the event-driven loops (<code>runReactiveApp</code>, <code>runWindow</code>) repaint a window
+whose mark is set.  Input, a resize and the window being uncovered set it
+too, so a program calls <code>invalidateWindow</code> itself when something else —
+another window, another thread, the result of a request — changes what
+the window shows.  <code>invalidate()</code> does the same for the current window.</p>
+<p><code>wasInvalidated</code> reads the mark and clears it.  It answers <code>true</code> for a
+window that has never been painted, so a loop always paints the first
+frame, and always <code>true</code> for the handle 0.  The mark is kept by the
+handle&rsquo;s value, so it works on any number:</p>
+<p><img src="/docs/manual/diagrams/69-invalidation.svg" alt="invalidation: wasInvalidated 5 twice; invalidateWindow 5; wasInvalidated 5; printed together; then wasInvalidated 0 printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>true false true
+true
+</code></pre><hr>
+<h2 id="keyboard-focus-and-propagation">Keyboard focus and propagation<a hidden class="anchor" aria-hidden="true" href="#keyboard-focus-and-propagation">#</a></h2>
+<p>These are the registries the widgets use (Chapter 75): a focusable view
+registers its region and its key handler each time it is painted, and
+the loops move focus on a click and give each key press to the focused
+handler.  They are per window, kept for the current window — or, with no
+window current, in one shared set, which is how the examples here run
+without a window.</p>
+<h3 id="windowfocusregister-windowfocussetat-windowfocusis-and-windowfocusfirekey"><code>windowFocusRegister</code>, <code>windowFocusSetAt</code>, <code>windowFocusIs</code> and <code>windowFocusFireKey</code><a hidden class="anchor" aria-hidden="true" href="#windowfocusregister-windowfocussetat-windowfocusis-and-windowfocusfirekey">#</a></h3>
+<p><code>windowFocusRegister(x: i64, y: i64, w: i64, h: i64, onKey: Callback)</code></p>
+<p><code>windowFocusRegister(x: f64, y: f64, w: f64, h: f64, onKey: Callback)</code></p>
+<p><code>windowFocusSetAt(mx: i64, my: i64)</code></p>
+<p><code>windowFocusIs(x: i64, y: i64, w: i64, h: i64) -&gt; boolean</code></p>
+<p><code>windowFocusIs(x: f64, y: f64, w: f64, h: f64) -&gt; boolean</code></p>
+<p><code>windowFocusFireKey()</code></p>
+<p><code>windowFocusRegister</code> adds a region and the closure to run when a key is
+pressed while it has the focus; the closure takes no inputs and reads the
+key itself (Chapter 73).  The <code>f64</code> forms drop the fractions.  At most
+1024 regions are kept per paint.</p>
+<p><code>windowFocusSetAt</code> is a click at a point: the focus goes to the region
+registered last among those containing it, or nowhere when none does.
+When the focus moves to a different region, text typed but not yet read
+is discarded, so it cannot land in the wrong field.  <code>windowFocusIs</code> asks
+whether the focus is on exactly this region — the region, not the
+closure, is what identifies a field, since each paint makes its closures
+anew.  <code>windowFocusFireKey</code> runs the focused region&rsquo;s closure; the loops
+call it on each key press:</p>
+<p><img src="/docs/manual/diagrams/69-focus.svg" alt="focusRegistry: windowFocusRegister 10, 10, 100, 20 with {fieldKey()}; windowFocusIs printed; windowFocusSetAt 50, 15; windowFocusIs printed; windowFocusFireKey" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+true
+a key for the field
+</code></pre><h3 id="windowfocused-and-windowfocusclear"><code>windowFocused</code> and <code>windowFocusClear</code><a hidden class="anchor" aria-hidden="true" href="#windowfocused-and-windowfocusclear">#</a></h3>
+<p><code>windowFocused() -&gt; Callback</code></p>
+<p><code>windowFocusClear()</code></p>
+<p><code>windowFocused</code> answers the focused region&rsquo;s closure — the empty closure,
+which does nothing when invoked, when nothing has the focus.
+<code>windowFocusClear</code> empties the list of regions; the loops call it before
+each paint.  It leaves the focus where it was: focus lasts from frame to
+frame, and only the next <code>windowFocusSetAt</code> moves it.  After a clear, a
+click finds no region and takes the focus away:</p>
+<p><img src="/docs/manual/diagrams/69-focus-sticky.svg" alt="focusSticky: windowFocusClear; windowFocusIs printed; windowFocused invoked; windowFocusSetAt 50, 15; windowFocusIs printed; windowFocusFireKey" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+a key for the field
+false
+</code></pre><h3 id="windowstoppropagation"><code>windowStopPropagation</code><a hidden class="anchor" aria-hidden="true" href="#windowstoppropagation">#</a></h3>
+<p><code>windowStopPropagation()</code></p>
+<p>Called from a click handler, stops the click from reaching any more
+handlers.  It matters when a click is delivered to every region under
+the point — <code>windowHitTestFireBubble</code> goes from the innermost region out,
+and <code>windowHitTestFireCapture</code> from the outermost in (Chapter 73).  The
+loops&rsquo; own click dispatch fires only the topmost region&rsquo;s handler, so
+there is nothing for it to stop there.  Here the inner region&rsquo;s handler
+stops the bubbling walk, so the outer one is not reached; the capture
+walk reaches the outer one first, and stopping at the inner one, which
+is last, changes nothing:</p>
+<p><img src="/docs/manual/diagrams/69-stop-propagation.svg" alt="inner: println &ldquo;inner&rdquo;; windowStopPropagation" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/69-propagation.svg" alt="propagation: a 200-point region with {outer()}, then a 100-point region inside it with {inner()}; windowHitTestFireBubble and windowHitTestFireCapture at 50, 50, each count printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>inner
+1
+outer
+inner
+2
+</code></pre><hr>
+<h2 id="other-window-calls">Other window calls<a hidden class="anchor" aria-hidden="true" href="#other-window-calls">#</a></h2>
+<h3 id="windowpaintscene"><code>windowPaintScene</code><a hidden class="anchor" aria-hidden="true" href="#windowpaintscene">#</a></h3>
+<p><code>windowPaintScene(window: Window, scene: Scene)</code></p>
+<p><code>windowPaintScene(window: Window, scene_key: i64)</code></p>
+<p><code>windowPaintScene(window: i64, scene_key: i64)</code></p>
+<p>Draws a scene — a tree of nodes that lay themselves out (Chapter 72) —
+into the window, starting from its top-left corner, and resets the
+scene&rsquo;s own list of tappable regions.  The scene is not used up: it can
+be painted again.  Chapter 30 shows one at work.</p>
+<h3 id="windowpop"><code>windowPop</code><a hidden class="anchor" aria-hidden="true" href="#windowpop">#</a></h3>
+<p><code>windowPop(window: Window)</code> · <code>windowPop(handle: i64)</code></p>
+<p>Undoes the most recent of the window&rsquo;s pushes — a rotation, translation
+or scale, a clip, a layer or a filter (Chapter 70) — so the draw calls
+after it are drawn as they were before that push.</p>
+<h3 id="windowopenfolderdialog"><code>windowOpenFolderDialog</code><a hidden class="anchor" aria-hidden="true" href="#windowopenfolderdialog">#</a></h3>
+<p><code>windowOpenFolderDialog(window: Window, defaultPath: String)</code></p>
+<p><code>windowOpenFolderDialog(handle: i64, defaultPath: String)</code></p>
+<p>Shows the system&rsquo;s choose-a-folder dialog over the window, starting at
+<code>defaultPath</code> (or the system&rsquo;s choice when it is empty), and returns at
+once.  The answer arrives later, the way the file dialogs&rsquo; does
+(Chapter 73): <code>windowDialogStatus()</code> is 1 while the dialog is showing and
+2 when the answer is ready, and <code>windowDialogResult()</code> then gives the
+chosen folder&rsquo;s path — <code>&quot;&quot;</code> when the user cancelled — and resets the
+status to 0.  It exists because an LQ project is a folder, which a file
+dialog cannot choose.  A call while a dialog is already showing, or for
+the handle 0, does nothing.  Only a person can answer a dialog, so this
+is described from the runtime source.</p>
+<hr>
+<h2 id="key-codes">Key codes<a hidden class="anchor" aria-hidden="true" href="#key-codes">#</a></h2>
+<h3 id="key_a-to-key_z-key_0-to-key_9-and-the-named-keys"><code>KEY_A</code> to <code>KEY_Z</code>, <code>KEY_0</code> to <code>KEY_9</code>, and the named keys<a hidden class="anchor" aria-hidden="true" href="#key_a-to-key_z-key_0-to-key_9-and-the-named-keys">#</a></h3>
+<p><code>KEY_A() -&gt; i64</code>, and the same shape for every constant below.</p>
+<p>Constants for the keys, in the numbering the keyboard calls take and
+answer (Chapter 73) — a key&rsquo;s position on a US keyboard, whatever the
+layout prints on it.  The letters run in alphabetical order, and the
+digits from 1 to 9, then 0:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Constant</th>
+          <th>Value</th>
+          <th>Constant</th>
+          <th>Value</th>
+          <th>Constant</th>
+          <th>Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>KEY_A</code></td>
+          <td>4</td>
+          <td><code>KEY_B</code></td>
+          <td>5</td>
+          <td><code>KEY_C</code></td>
+          <td>6</td>
+      </tr>
+      <tr>
+          <td><code>KEY_D</code></td>
+          <td>7</td>
+          <td><code>KEY_E</code></td>
+          <td>8</td>
+          <td><code>KEY_F</code></td>
+          <td>9</td>
+      </tr>
+      <tr>
+          <td><code>KEY_G</code></td>
+          <td>10</td>
+          <td><code>KEY_H</code></td>
+          <td>11</td>
+          <td><code>KEY_I</code></td>
+          <td>12</td>
+      </tr>
+      <tr>
+          <td><code>KEY_J</code></td>
+          <td>13</td>
+          <td><code>KEY_K</code></td>
+          <td>14</td>
+          <td><code>KEY_L</code></td>
+          <td>15</td>
+      </tr>
+      <tr>
+          <td><code>KEY_M</code></td>
+          <td>16</td>
+          <td><code>KEY_N</code></td>
+          <td>17</td>
+          <td><code>KEY_O</code></td>
+          <td>18</td>
+      </tr>
+      <tr>
+          <td><code>KEY_P</code></td>
+          <td>19</td>
+          <td><code>KEY_Q</code></td>
+          <td>20</td>
+          <td><code>KEY_R</code></td>
+          <td>21</td>
+      </tr>
+      <tr>
+          <td><code>KEY_S</code></td>
+          <td>22</td>
+          <td><code>KEY_T</code></td>
+          <td>23</td>
+          <td><code>KEY_U</code></td>
+          <td>24</td>
+      </tr>
+      <tr>
+          <td><code>KEY_V</code></td>
+          <td>25</td>
+          <td><code>KEY_W</code></td>
+          <td>26</td>
+          <td><code>KEY_X</code></td>
+          <td>27</td>
+      </tr>
+      <tr>
+          <td><code>KEY_Y</code></td>
+          <td>28</td>
+          <td><code>KEY_Z</code></td>
+          <td>29</td>
+          <td><code>KEY_1</code></td>
+          <td>30</td>
+      </tr>
+      <tr>
+          <td><code>KEY_2</code></td>
+          <td>31</td>
+          <td><code>KEY_3</code></td>
+          <td>32</td>
+          <td><code>KEY_4</code></td>
+          <td>33</td>
+      </tr>
+      <tr>
+          <td><code>KEY_5</code></td>
+          <td>34</td>
+          <td><code>KEY_6</code></td>
+          <td>35</td>
+          <td><code>KEY_7</code></td>
+          <td>36</td>
+      </tr>
+      <tr>
+          <td><code>KEY_8</code></td>
+          <td>37</td>
+          <td><code>KEY_9</code></td>
+          <td>38</td>
+          <td><code>KEY_0</code></td>
+          <td>39</td>
+      </tr>
+      <tr>
+          <td><code>KEY_RETURN</code></td>
+          <td>40</td>
+          <td><code>KEY_ESCAPE</code></td>
+          <td>41</td>
+          <td><code>KEY_BACKSPACE</code></td>
+          <td>42</td>
+      </tr>
+      <tr>
+          <td><code>KEY_TAB</code></td>
+          <td>43</td>
+          <td><code>KEY_SPACE</code></td>
+          <td>44</td>
+          <td><code>KEY_COMMA</code></td>
+          <td>54</td>
+      </tr>
+      <tr>
+          <td><code>KEY_PERIOD</code></td>
+          <td>55</td>
+          <td><code>KEY_SLASH</code></td>
+          <td>56</td>
+          <td><code>KEY_INSERT</code></td>
+          <td>73</td>
+      </tr>
+      <tr>
+          <td><code>KEY_HOME</code></td>
+          <td>74</td>
+          <td><code>KEY_PAGEUP</code></td>
+          <td>75</td>
+          <td><code>KEY_DELETE</code></td>
+          <td>76</td>
+      </tr>
+      <tr>
+          <td><code>KEY_END</code></td>
+          <td>77</td>
+          <td><code>KEY_PAGEDOWN</code></td>
+          <td>78</td>
+          <td><code>KEY_RIGHT</code></td>
+          <td>79</td>
+      </tr>
+      <tr>
+          <td><code>KEY_LEFT</code></td>
+          <td>80</td>
+          <td><code>KEY_DOWN</code></td>
+          <td>81</td>
+          <td><code>KEY_UP</code></td>
+          <td>82</td>
+      </tr>
+  </tbody>
+</table>
+<p><img src="/docs/manual/diagrams/69-key-codes.svg" alt="keyCodes: KEY_A, KEY_Z, KEY_1, KEY_0, KEY_RETURN, KEY_ESCAPE and KEY_LEFT in two printed lines" loading="lazy">
+</p>
+<pre tabindex="0"><code>A=4 Z=29 1=30 0=39
+RETURN=40 ESCAPE=41 LEFT=80
+</code></pre><hr>
+<h2 id="running-a-window-without-a-person">Running a window without a person<a hidden class="anchor" aria-hidden="true" href="#running-a-window-without-a-person">#</a></h2>
+<p>Two environment variables let a windowed program run where nobody is
+watching — a test, a screenshot.  <code>LQ_INPUT_SCRIPT=&lt;file&gt;</code> replaces the
+mouse and keyboard with a script, one event per line, each stamped with
+the frame it happens on:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Line</th>
+          <th>Effect</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>2 move 300 200</code></td>
+          <td>the pointer moves to 300, 200</td>
+      </tr>
+      <tr>
+          <td><code>3 down</code>, <code>4 up</code></td>
+          <td>the mouse button goes down, up</td>
+      </tr>
+      <tr>
+          <td><code>5 scroll -3</code>, <code>5 scroll 0 4</code></td>
+          <td>the wheel turns: down, then across</td>
+      </tr>
+      <tr>
+          <td><code>6 key 42</code></td>
+          <td>the key with that code is held for one frame</td>
+      </tr>
+      <tr>
+          <td><code>7 text hello</code></td>
+          <td>text typed</td>
+      </tr>
+      <tr>
+          <td><code>8 mods 1</code></td>
+          <td>modifiers held from now on: 1 Shift, 2 Control, 4 Option, 8 Command</td>
+      </tr>
+      <tr>
+          <td><code>9 menu 3</code></td>
+          <td>the menu item with that tag is chosen</td>
+      </tr>
+      <tr>
+          <td><code>10 window 1</code></td>
+          <td>the lines after it act on the second window open</td>
+      </tr>
+      <tr>
+          <td><code>11 close</code></td>
+          <td>the window is asked to close</td>
+      </tr>
+  </tbody>
+</table>
+<p>Frames count from 0 across the whole run.  Under a script the loops do
+not wait for input, and a key from the script does not close a window as
+Escape does.  <code>LQ_FRAME_DUMP=&lt;file.png&gt;</code> saves each frame as it is
+presented, so the file holds the last one; with <code>LQ_FRAME_DUMP_AT=&lt;n&gt;</code>
+only the <code>n</code>th present of the run is saved.  The screenshots in this
+chapter are made that way, with a script holding only a comment.</p>
+<hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>openAndRunWindow(title: String, width: i64, height: i64)</code> — a window
+filled with dark blue-green (31, 59, 77) every frame until it is
+closed; a check, written in C, that a window opens, presents and
+closes.  No library method uses it.</li>
+<li><code>openInteractiveWindow(title: String, width: i64, height: i64)</code> — a
+window whose colour follows the pointer (red from its <code>x</code>, green from
+its <code>y</code>, blue the inverse of red) until it is closed; the same check
+for input reaching the loop.</li>
+<li><code>openInteractiveCallbackWindow(title: String, width: i64, height: i64)</code>
+— runs a frame closure written in C through <code>openWindowWithFrame</code>; a
+check of that loop&rsquo;s closure dispatch.</li>
+</ul>
+<hr>
+<p>The windowed examples are the methods of <code>tests/projects/LibWindows</code>, run
+in order; the others are the methods of
+<code>tests/projects/LibWindowsHeadless</code>, whose output the test suite checks.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

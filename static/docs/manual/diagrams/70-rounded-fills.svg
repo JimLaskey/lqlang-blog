@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="279" viewBox="0 0 780 279">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 471 46 C 471 146, 67.40 34, 67.40 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 97 102 C 97 122, 102.80 114, 102.80 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 189 102 C 189 122, 138.20 114, 138.20 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 311 102 C 311 148.56, 173.60 87.44, 173.60 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 390 102 C 390 162.66, 209 73.34, 209 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 481 102 C 481 180.79, 244.40 55.21, 244.40 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 557 102 C 557 194.08, 279.80 41.92, 279.80 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 649 102 C 649 202, 315.20 34, 315.20 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 741 102 C 741 202, 350.60 34, 350.60 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 471 46 C 471 127.76, 324.75 164.24, 324.75 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 315 214 C 315 236.00, 373.50 224.00, 373.50 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 422 214 C 422 234, 422.25 226, 422.25 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 523 214 C 523 234.15, 471 225.85, 471 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 615 214 C 615 247.16, 519.75 212.84, 519.75 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 707 214 C 707 260.91, 568.50 199.09, 568.50 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 617 158 C 617 187.04, 617.25 216.96, 617.25 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="471,32 464,46 478,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="471" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="67" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 67 102 L 127 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="97" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">20</text>
+  <circle cx="97" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="159" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 159 102 L 219 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="189" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">150</text>
+  <circle cx="189" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="281" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 281 102 L 341 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="311" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">100</text>
+  <circle cx="311" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="360" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 360 102 L 420 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="390" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">80</text>
+  <circle cx="390" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="451" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 451 102 L 511 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="481" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">16</text>
+  <circle cx="481" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="527" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 527 102 L 587 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="557" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">220</text>
+  <circle cx="557" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="619" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 619 102 L 679 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="649" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">38</text>
+  <circle cx="649" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="711" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 711 102 L 771 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="741" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">38</text>
+  <circle cx="741" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="134" width="354" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="209" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowFillRoundedRect(window, x, y, w, h, radius, r, g, b)</text>
+  <circle cx="67.40" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="102.80" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="138.20" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="173.60" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="209" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="244.40" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="279.80" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="315.20" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="350.60" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="285" y="190" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 285 214 L 345 214" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="315" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">145</text>
+  <circle cx="315" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="392" y="190" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 392 214 L 452 214" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="422" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">150</text>
+  <circle cx="422" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="493" y="190" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 493 214 L 553 214" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="523" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">100</text>
+  <circle cx="523" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="585" y="190" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 585 214 L 645 214" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="615" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">80</text>
+  <circle cx="615" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="677" y="190" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 677 214 L 737 214" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="707" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">16</text>
+  <circle cx="707" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="565.50" y="134" width="103" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="617" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">color(TEAL())</text>
+  <circle cx="617" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="276" y="246" width="390" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="471" y="262" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowFillRoundedRectC(window, x2, y2, w2, h2, radius2, teal)</text>
+  <circle cx="324.75" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="373.50" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="422.25" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="471" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="519.75" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="568.50" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="617.25" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

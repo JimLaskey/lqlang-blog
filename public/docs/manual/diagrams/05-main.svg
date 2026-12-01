@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="233" viewBox="0 0 470 233">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 196 56 C 196 76, 196 68, 196 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 341 56 C 341 76, 341 68, 341 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 417 56 C 417 76, 401 68, 401 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 341 112 C 341 132, 348.83 124, 348.83 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 401 112 C 401 132, 393.17 124, 393.17 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 371 168 C 371 188, 371 180, 371 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="88" width="78" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="71" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">rectangle</text>
+    </g>
+    <g>
+  <rect x="166" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 166 56 L 226 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="196" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">5</text>
+  <circle cx="196" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="142.50" y="88" width="107" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="196" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">rectangle(five)</text>
+  <circle cx="196" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="311" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 311 56 L 371 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="341" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">17</text>
+  <circle cx="341" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="387" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 387 56 L 447 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="417" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">5</text>
+  <circle cx="417" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="281" y="88" width="180" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="371" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">divmod(seventeen, divisor)</text>
+  <circle cx="341" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="401" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="341" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="401" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="304.50" y="144" width="133" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 304.50 144 L 437.50 144" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 304.50 168 L 437.50 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="371" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;17 = 5 * \{q} + \{r}&quot;</text>
+  <circle cx="348.83" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="393.17" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="371" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="341" y="200" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="371" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <circle cx="371" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

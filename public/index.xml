@@ -1,54 +1,1095 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>LQ Programming Language</title>
-    <link>http://localhost:1313/</link>
-    <description>Recent content on LQ Programming Language</description>
+    <title>LQ on LQ Programming Language</title>
+    <link>https://lqlang.org/</link>
+    <description>Recent content in LQ on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 03 Nov 2026 11:07:00 -0400</lastBuildDate>
-    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0400</lastBuildDate>
+    <atom:link href="https://lqlang.org/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello World</title>
+      <link>https://lqlang.org/examples/hello-world/</link>
+      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
+      <guid>https://lqlang.org/examples/hello-world/</guid>
+      <description>The smallest program: a string and println.</description>
+    </item>
+    <item>
+      <title>Getting Started</title>
+      <link>https://lqlang.org/learn/getting-started/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/learn/getting-started/</guid>
+      <description>Install LQ on a Mac and run your first program.</description>
+    </item>
+    <item>
+      <title>Part I: Orientation</title>
+      <link>https://lqlang.org/docs/manual/01-orientation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/01-orientation/</guid>
+      <description>&lt;p&gt;What LQ is, how to read a diagram, a first program, and the model of
+execution the rest of the manual builds on.  Read Chapter 4 before Part II.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#1-what-lq-is&#34;&gt;1. What LQ Is&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#2-reading-a-diagram&#34;&gt;2. Reading a Diagram&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#3-a-first-program&#34;&gt;3. A First Program&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#4-the-mental-model&#34;&gt;4. The Mental Model&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;1-what-lq-is&#34;&gt;1. What LQ Is&lt;/h2&gt;
+&lt;h3 id=&#34;a-diagram-is-the-program&#34;&gt;A diagram is the program&lt;/h3&gt;
+&lt;p&gt;An LQ program is a diagram.  Each &lt;strong&gt;node&lt;/strong&gt; in it performs one operation, and
+&lt;strong&gt;connections&lt;/strong&gt; carry values from the outputs of one node to the inputs of
+others.  There is no separate source text to keep in step with the picture:
+the diagram is what the compiler reads, and what you edit.  (Diagrams are
+saved to files in a text format, described in Appendix C, but you do not
+need to read that format to write LQ.)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Tools</title>
+      <link>https://lqlang.org/docs/tools/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/tools/</guid>
+      <description>lqc, the IDEs, and the build targets.</description>
+    </item>
+    <item>
+      <title>Calling a Method</title>
+      <link>https://lqlang.org/examples/calling-a-method/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/calling-a-method/</guid>
+      <description>Define a method with inputs and an output, and call it.</description>
+    </item>
+    <item>
+      <title>Part II: The Language</title>
+      <link>https://lqlang.org/docs/manual/02-language/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/02-language/</guid>
+      <description>&lt;p&gt;The parts of an LQ program and the rules that govern them: spaces and
+methods, the kinds of node, terminals and connections, types, expressions,
+execution order, groups, closures, conditionals, iteration, structs,
+enums, globals, errors and dispatch.  Part I is assumed.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part II is complete: Chapters 5–19.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#5-spaces-and-methods&#34;&gt;5. Spaces and Methods&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#6-nodes&#34;&gt;6. Nodes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#7-terminals-and-connections&#34;&gt;7. Terminals and Connections&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#8-types&#34;&gt;8. Types&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#9-expressions&#34;&gt;9. Expressions&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#10-execution-order&#34;&gt;10. Execution Order&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#11-groups&#34;&gt;11. Groups&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#12-closures&#34;&gt;12. Closures&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#13-conditionals-and-guards&#34;&gt;13. Conditionals and Guards&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#14-iteration&#34;&gt;14. Iteration&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#15-structs-packs-and-tuples&#34;&gt;15. Structs, Packs and Tuples&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#16-enums-and-property-sheets&#34;&gt;16. Enums and Property Sheets&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#17-globals-and-program-state&#34;&gt;17. Globals and Program State&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#18-errors-and-exceptions&#34;&gt;18. Errors and Exceptions&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#19-overloading-and-dispatch&#34;&gt;19. Overloading and Dispatch&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;5-spaces-and-methods&#34;&gt;5. Spaces and Methods&lt;/h2&gt;
+&lt;h3 id=&#34;spaces-and-projects&#34;&gt;Spaces and projects&lt;/h3&gt;
+&lt;p&gt;A &lt;strong&gt;method&lt;/strong&gt; is one diagram.  A &lt;strong&gt;space&lt;/strong&gt; is a named group of methods,
+saved as one file.  A &lt;strong&gt;project&lt;/strong&gt; is a folder of spaces that are compiled
+together into one program.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Guided Tour</title>
+      <link>https://lqlang.org/learn/tour/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/learn/tour/</guid>
+      <description>The blog posts, in the order that builds the language up.</description>
+    </item>
+    <item>
+      <title>Each Element</title>
+      <link>https://lqlang.org/examples/each-element/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/each-element/</guid>
+      <description>Run a node once for every element of an array.</description>
+    </item>
+    <item>
+      <title>LQ Core (Non-UI) Method Reference</title>
+      <link>https://lqlang.org/docs/runtime/lq-core-reference/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/runtime/lq-core-reference/</guid>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;Every non-UI runtime method, grouped by theme, with an alphabetic index at the end. Generated from the runtime manifest. Constructors are the instance-creators of their type. Same type-code convention as the UI reference.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;em&gt;Auto-generated by &lt;code&gt;docs/tools/gen_method_reference.lqs&lt;/code&gt;: signatures from &lt;code&gt;runtime/build/lqr_manifest.tsv&lt;/code&gt;, descriptions from &lt;code&gt;docs/tools/method_descriptions.tsv&lt;/code&gt;. Internal raster primitives (the scalar, packed-colour &lt;code&gt;…C&lt;/code&gt; and raw-handle &lt;code&gt;…P&lt;/code&gt;/&lt;code&gt;…H&lt;/code&gt; spellings the struct overloads dispatch to) are omitted.&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id=&#34;strings--text&#34;&gt;Strings &amp;amp; text&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;StringBuilder() -&amp;gt; StringBuilder&lt;/code&gt;&lt;/strong&gt; — Create a fresh string builder for incremental construction.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;after&lt;/code&gt;&lt;/strong&gt; — The part of a string or array lying after a SLICE OF IT — the second argument must be a range inside the first (use find to get one), not a separator to search for. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], [Any]) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;before&lt;/code&gt;&lt;/strong&gt; — The part of a string or array lying before a SLICE OF IT — the second argument must be a range inside the first (use find to get one), not a separator to search for. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], [Any]) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;caseIndex(i64, i64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Internal: resolve a switch/case index.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;compare&lt;/code&gt;&lt;/strong&gt; — Lexicographic comparison: negative, zero, or positive. &lt;code&gt;(String, String) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([f64], [f64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;compareInsensitive(String, String) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Case-insensitive lexicographic comparison.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;contains&lt;/code&gt;&lt;/strong&gt; — True when a string contains a substring, or a map contains the given key. &lt;code&gt;(Map, Any) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(Rect, Point) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(String, String) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;copyString(String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — A copy of a string that owns its bytes — for keeping a slice of storage that may later change.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;count(Map) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Number of entries in a map.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;endsWith(String, String) -&amp;gt; boolean&lt;/code&gt;&lt;/strong&gt; — True when a string ends with the given suffix.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;equals&lt;/code&gt;&lt;/strong&gt; — Deep equality of two values of the same type. &lt;code&gt;(Map, Map) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(Type, Type) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(Range, Range) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;find&lt;/code&gt;&lt;/strong&gt; — The first occurrence of a needle (substring or subsequence). &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([i8], i8) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+22 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findAll(String, String) -&amp;gt; [String]&lt;/code&gt;&lt;/strong&gt; — Every non-overlapping match of a regular expression, as slices of the text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findFirst(String, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The first match of a regular expression, as a slice of the text (&amp;quot;&amp;quot; when none).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findInsensitive(String, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — First case-insensitive occurrence of a substring.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findLast&lt;/code&gt;&lt;/strong&gt; — The last occurrence of a needle. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findLastInsensitive(String, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Last case-insensitive occurrence of a substring.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findNeedleGet() -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The program-wide Find term findNeedleSet stored, for Find Next; the empty string when none is.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findNeedleSet(String)&lt;/code&gt;&lt;/strong&gt; — Stores a copy of s as the program-wide Find term findNeedleGet returns; an empty s clears it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findNext&lt;/code&gt;&lt;/strong&gt; — The next occurrence after the current position. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findNextInsensitive(String, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Next case-insensitive occurrence of a substring.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findPrev&lt;/code&gt;&lt;/strong&gt; — The previous occurrence before the current position. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;findPrevInsensitive(String, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Previous case-insensitive occurrence of a substring.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;hash&lt;/code&gt;&lt;/strong&gt; — A 64-bit hash of any hashable value. &lt;code&gt;(Any) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(i8) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(f64) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;in&lt;/code&gt;&lt;/strong&gt; — True when a value lies within a range. &lt;code&gt;(Range, i64) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(StepRange, i64) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;isSubarray&lt;/code&gt;&lt;/strong&gt; — True when one array occurs contiguously within another. &lt;code&gt;([Any], [Any]) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;([f64], [f64]) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;isSubstring(String, String) -&amp;gt; boolean&lt;/code&gt;&lt;/strong&gt; — True when one slice lies inside another BY POSITION — pointer containment, not a content search.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;join&lt;/code&gt;&lt;/strong&gt; — Concatenate with a separator (strings or arrays). &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], [Any]) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+27 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;lines(String) -&amp;gt; [String]&lt;/code&gt;&lt;/strong&gt; — Split a string into its lines.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;lower(String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Lowercase a string.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;name(Type) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The display name of a type.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;padLeft(String, i64, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Text padded on the left to a width in characters (default fill: a space).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;padRight(String, i64, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Text padded on the right to a width in characters (default fill: a space).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;prepend&lt;/code&gt;&lt;/strong&gt; — Prepend an element to the front of a builder. &lt;code&gt;(ArrayBuilder, Any) -&amp;gt; ArrayBuilder&lt;/code&gt;; &lt;code&gt;(StringBuilder, String) -&amp;gt; StringBuilder&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;repeat(String, i64) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Concatenate a string with itself a given number of times.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;replace(String, String, String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Replace all occurrences of a substring.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;split&lt;/code&gt;&lt;/strong&gt; — Split a string on a separator — or divide an unwritten Builder into two windows, the first &lt;code&gt;k&lt;/code&gt; elements of its room and the rest. &lt;code&gt;(Builder, i64) -&amp;gt; Builder, Builder&lt;/code&gt;; &lt;code&gt;(String, String) -&amp;gt; [String]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;splitPattern(String, String) -&amp;gt; [String]&lt;/code&gt;&lt;/strong&gt; — Split a string at every match of a regular expression.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;startsWith(String, String) -&amp;gt; boolean&lt;/code&gt;&lt;/strong&gt; — True when a string begins with the given prefix.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;trim(String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Drop leading and trailing whitespace from a string.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;upper(String) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — Uppercase a string.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;text-buffer-editable-text&#34;&gt;Text buffer (editable text)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editCaretRect(Paragraph, TextBuf, f64, f64) -&amp;gt; Rect&lt;/code&gt;&lt;/strong&gt; — The 1-point caret rect at a text buffer&amp;rsquo;s cursor, through the paragraph that drew the text with its origin at (ox, oy).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editCaretRectAt(Paragraph, i64, f64, f64) -&amp;gt; Rect&lt;/code&gt;&lt;/strong&gt; — The 1-point caret rect at an explicit byte offset into the paragraph, whose text has its origin at (ox, oy).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editClickAt(TextBuf, Paragraph, f64, f64, f64, f64)&lt;/code&gt;&lt;/strong&gt; — Put a text buffer&amp;rsquo;s cursor at the text under a point and collapse the selection — a press; the caller decides when.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editCopy(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Copy a text buffer&amp;rsquo;s selection to the clipboard; does nothing without a selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editCut(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Copy a text buffer&amp;rsquo;s selection to the clipboard, then delete it; does nothing without a selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editDragAt(TextBuf, Paragraph, f64, f64, f64, f64)&lt;/code&gt;&lt;/strong&gt; — Move a text buffer&amp;rsquo;s cursor to the text under a point, keeping the anchor, so a drag extends the selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editPaste(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Insert the clipboard at a text buffer&amp;rsquo;s cursor, replacing the selection if there is one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editPointAt(Paragraph, f64, f64, f64, f64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — The byte offset of the text under a point, through the paragraph that drew it with its origin at (ox, oy).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editRangeRect(Paragraph, i64, i64, f64, f64) -&amp;gt; Rect&lt;/code&gt;&lt;/strong&gt; — The highlight band for a byte range of the paragraph, offset by the text&amp;rsquo;s origin; a bounding box across visual lines.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;editSelectionRect(Paragraph, TextBuf, f64, f64) -&amp;gt; Rect&lt;/code&gt;&lt;/strong&gt; — The band for a text buffer&amp;rsquo;s selection, in editCaretRect&amp;rsquo;s space; over several visual lines, their bounding box.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufAnchor(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — The selection anchor offset of a text buffer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufAppend(TextBuf, String)&lt;/code&gt;&lt;/strong&gt; — Append text at the end of a text buffer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufBackspace(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Delete the character before the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufBackspaceAt(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Delete the character before the cursor (at the cursor offset).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufBackspaceWord(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Delete the word before the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufCanRedo(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — True when there is a redo step available.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufCanUndo(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — True when there is an undo step available.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufClear(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Empty the text buffer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufClearSelection(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Collapse the selection to the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufCursor(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — The cursor offset.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufDeleteAt(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Delete the character at the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufDeleteWord(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Delete the word at the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufEnsure(i64) -&amp;gt; TextBuf&lt;/code&gt;&lt;/strong&gt; — Ensure a text buffer exists for the id, returning it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufFind(TextBuf, String, i64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Byte offset of the next match of needle at or after from, or -1; does not move the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufFindSelect(TextBuf, String, i64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Find the next match at or after from and select it, returning its start; on -1 the buffer is unchanged.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufHandle(TextBuf) -&amp;gt; Handle&lt;/code&gt;&lt;/strong&gt; — The backing handle of a text buffer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufHasSelection(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — True when the buffer has a non-empty selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufInsertAt(TextBuf, String)&lt;/code&gt;&lt;/strong&gt; — Insert text at the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufKey(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — The raw i64 key behind a TextBuf handle, e.g. to thread it through runApp&amp;rsquo;s i64 state.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufLength(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Length of the buffer&amp;rsquo;s text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufLineNumber(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — The line number containing the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufLogicalLineAt(TextBuf, i64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — The logical line index at a given offset.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufLogicalLineCount(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Number of logical (wrapped) lines.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufLogicalLineEnd(TextBuf, i64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — End offset of a logical line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufLogicalLineStart(TextBuf, i64) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Start offset of a logical line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveDown(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Move the cursor down one visual line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveDownSelect(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Extend the selection down one line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveEnd(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Move the cursor to the end of the line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveEndSelect(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Extend the selection to the end of the line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveHome(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Move the cursor to the start of the line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveHomeSelect(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Extend the selection to the start of the line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveLeft(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Move the cursor one character left.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveLeftSelect(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Extend the selection one character left.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMovePageDown(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Move the cursor down one page.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMovePageDownSelect(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Extend the selection down one page.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMovePageUp(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Move the cursor up one page.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMovePageUpSelect(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Extend the selection up one page.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveRight(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Move the cursor one character right.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveRightSelect(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Extend the selection one character right.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveUp(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Move the cursor up one visual line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveUpSelect(TextBuf, Paragraph)&lt;/code&gt;&lt;/strong&gt; — Extend the selection up one line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveWordLeft(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Move the cursor one word left.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveWordLeftSelect(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Extend the selection one word left.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveWordRight(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Move the cursor one word right.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufMoveWordRightSelect(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Extend the selection one word right.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufNew() -&amp;gt; TextBuf&lt;/code&gt;&lt;/strong&gt; — Create a new text buffer, returning its id.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufPrefix(TextBuf) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The text before the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufRedo(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Redo the last undone edit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufRedoCount(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Number of available redo steps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufRelease(i64)&lt;/code&gt;&lt;/strong&gt; — Destroy a text buffer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSelectAll(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Select the entire buffer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSelectionEnd(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — End offset of the selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSelectionLength(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Length of the selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSelectionStart(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Start offset of the selection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSelectionText(TextBuf) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The currently selected text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSetAnchor(TextBuf, i64)&lt;/code&gt;&lt;/strong&gt; — Set the selection anchor offset.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSetCursor(TextBuf, i64)&lt;/code&gt;&lt;/strong&gt; — Set the cursor offset (collapsing the selection).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSetCursorOnly(TextBuf, i64)&lt;/code&gt;&lt;/strong&gt; — Set the cursor offset without moving the anchor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSubstring(TextBuf, i64, i64) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — A substring of the buffer between two offsets.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufSuffix(TextBuf) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The text after the cursor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufUndo(TextBuf)&lt;/code&gt;&lt;/strong&gt; — Undo the last edit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufUndoCount(TextBuf) -&amp;gt; i64&lt;/code&gt;&lt;/strong&gt; — Number of available undo steps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;textBufValue(TextBuf) -&amp;gt; String&lt;/code&gt;&lt;/strong&gt; — The full text of the buffer.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;arrays--collections&#34;&gt;Arrays &amp;amp; collections&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Handle(i64, i64) -&amp;gt; Handle&lt;/code&gt;&lt;/strong&gt; — Opaque runtime handle wrapping a pointer/length pair. Fields: &lt;code&gt;key&lt;/code&gt;, &lt;code&gt;kind&lt;/code&gt; (read with &lt;code&gt;inst.field()&lt;/code&gt;; auto-generated set / with / query accessors too).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Array()&lt;/code&gt;&lt;/strong&gt; — Array type / empty-array constructor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;ArrayBuilder() -&amp;gt; ArrayBuilder&lt;/code&gt;&lt;/strong&gt; — Create a fresh array builder for incremental construction.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;append&lt;/code&gt;&lt;/strong&gt; — Append an element to a builder, returning the extended builder. &lt;code&gt;(ArrayBuilder, Any) -&amp;gt; ArrayBuilder&lt;/code&gt;; &lt;code&gt;(StringBuilder, String) -&amp;gt; StringBuilder&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;at&lt;/code&gt;&lt;/strong&gt; — Element at an index of an array, or of what a Builder window has written, counting from 0; out of range throws. &lt;code&gt;(Builder, i64) -&amp;gt; Any, Builder&lt;/code&gt;; &lt;code&gt;(Builder, i64) -&amp;gt; i8, Builder&lt;/code&gt;; &lt;code&gt;(Builder, i64) -&amp;gt; f64, Builder&lt;/code&gt;; &lt;code&gt;(+23 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;build&lt;/code&gt;&lt;/strong&gt; — Finalize a builder into its immutable result (array or String). &lt;code&gt;(ArrayBuilder) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;(StringBuilder) -&amp;gt; String&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;builder&lt;/code&gt;&lt;/strong&gt; — A Builder(T): an array under construction with room for &lt;code&gt;capacity&lt;/code&gt; elements, written in place; one consumer per builder. With &lt;code&gt;fill&lt;/code&gt;, already written to its capacity with that value, so &lt;code&gt;setAt&lt;/code&gt; reaches every position. &lt;code&gt;(i64, Any) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(i64, i8) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(i64, f64) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;copyInto&lt;/code&gt;&lt;/strong&gt; — Copy an array&amp;rsquo;s elements into a buffer C allocated (an Any), for C interop; the buffer must be big enough. &lt;code&gt;(Any, [i8])&lt;/code&gt;; &lt;code&gt;(Any, [f64])&lt;/code&gt;; &lt;code&gt;(Any, [f32])&lt;/code&gt;; &lt;code&gt;(+7 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;empty&lt;/code&gt;&lt;/strong&gt; — True when the builder, array, or map holds nothing. &lt;code&gt;(ArrayBuilder) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(StringBuilder) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(Map) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(+16 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;f32Array(Any, i64) -&amp;gt; [f32]&lt;/code&gt;&lt;/strong&gt; — View count f32 elements at a C buffer (an Any) as an [f32], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;f64Array(Any, i64) -&amp;gt; [f64]&lt;/code&gt;&lt;/strong&gt; — View count f64 elements at a C buffer (an Any) as an [f64], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;freeze&lt;/code&gt;&lt;/strong&gt; — The array a Builder has written — its own storage, not a copy. &lt;code&gt;(Builder) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;(Builder) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(Builder) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;i16Array(Any, i64) -&amp;gt; [i16]&lt;/code&gt;&lt;/strong&gt; — View count i16 elements at a C buffer (an Any) as an [i16], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;i32Array(Any, i64) -&amp;gt; [i32]&lt;/code&gt;&lt;/strong&gt; — View count i32 elements at a C buffer (an Any) as an [i32], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;i64Array(Any, i64) -&amp;gt; [i64]&lt;/code&gt;&lt;/strong&gt; — View count i64 elements at a C buffer (an Any) as an [i64], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;i8Array(Any, i64) -&amp;gt; [i8]&lt;/code&gt;&lt;/strong&gt; — View count i8 elements at a C buffer (an Any) as an [i8], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;length&lt;/code&gt;&lt;/strong&gt; — Number of elements in a range, string, or collection. &lt;code&gt;(Map) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(Range) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(StepRange) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(+14 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;map([Any], [Any]) -&amp;gt; Map&lt;/code&gt;&lt;/strong&gt; — Build a Map from parallel keys and values arrays.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;next&lt;/code&gt;&lt;/strong&gt; — Advance an array/range/string cursor, yielding the element and the remaining cursor (a cursor IS the collection, so this slices as it walks). &lt;code&gt;(Range) -&amp;gt; i64, Range&lt;/code&gt;; &lt;code&gt;(StepRange) -&amp;gt; i64, StepRange&lt;/code&gt;; &lt;code&gt;(String) -&amp;gt; i64, String&lt;/code&gt;; &lt;code&gt;(+14 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;notEmpty&lt;/code&gt;&lt;/strong&gt; — True when the builder, array, or map holds at least one element. &lt;code&gt;(ArrayBuilder) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(StringBuilder) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(Map) -&amp;gt; boolean&lt;/code&gt;; &lt;code&gt;(+16 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;nullPointer() -&amp;gt; Any&lt;/code&gt;&lt;/strong&gt; — C&amp;rsquo;s NULL as an Any, for an imported C function&amp;rsquo;s pointer parameter that may be &amp;ldquo;none&amp;rdquo;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;peek&lt;/code&gt;&lt;/strong&gt; — The next element of a Builder read in order, and whether there is one, without moving past it. &lt;code&gt;(Builder) -&amp;gt; Any, boolean, Builder&lt;/code&gt;; &lt;code&gt;(Builder) -&amp;gt; i8, boolean, Builder&lt;/code&gt;; &lt;code&gt;(Builder) -&amp;gt; f64, boolean, Builder&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;pointer&lt;/code&gt;&lt;/strong&gt; — The address of an array&amp;rsquo;s first element as an Any, for a C void* parameter; C must not keep it past the call. &lt;code&gt;([i8]) -&amp;gt; Any&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; Any&lt;/code&gt;; &lt;code&gt;([f32]) -&amp;gt; Any&lt;/code&gt;; &lt;code&gt;(+7 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;prev&lt;/code&gt;&lt;/strong&gt; — Step a range/string iterator backward, yielding value and new state. &lt;code&gt;(Range) -&amp;gt; i64, Range&lt;/code&gt;; &lt;code&gt;(StepRange) -&amp;gt; i64, StepRange&lt;/code&gt;; &lt;code&gt;(String) -&amp;gt; i64, String&lt;/code&gt;; &lt;code&gt;(+13 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;putAll&lt;/code&gt;&lt;/strong&gt; — Add every element of an array or a cursor to the end of a Builder. &lt;code&gt;(Builder, [Any]) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(Builder, [i8]) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(Builder, [f64]) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rejoin(Builder, Builder) -&amp;gt; Builder&lt;/code&gt;&lt;/strong&gt; — Make two Builder windows side by side one again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;release(Handle)&lt;/code&gt;&lt;/strong&gt; — Release a runtime handle and its backing resource.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reset(Builder) -&amp;gt; Builder&lt;/code&gt;&lt;/strong&gt; — Empty a Builder window so its storage is written again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;setAt&lt;/code&gt;&lt;/strong&gt; — Overwrite the element at an index of what a Builder window has written, counting from 0; out of range throws. &lt;code&gt;(Builder, i64, Any) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(Builder, i64, i8) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(Builder, i64, f64) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(+10 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;skip(Builder) -&amp;gt; Builder&lt;/code&gt;&lt;/strong&gt; — Move a Builder&amp;rsquo;s read position past its next element.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;skipNext&lt;/code&gt;&lt;/strong&gt; — Slice from the front: drop the first n elements/characters, returning the rest. &lt;code&gt;(String, i64) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], i64) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], i64) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;skipPrev&lt;/code&gt;&lt;/strong&gt; — Slice from the end: drop the last n elements/characters, returning the rest. &lt;code&gt;(String, i64) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], i64) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], i64) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;sort&lt;/code&gt;&lt;/strong&gt; — A new array in ascending order (numbers by value, Strings by character); stable. &lt;code&gt;([i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([f32]) -&amp;gt; [f32]&lt;/code&gt;; &lt;code&gt;(+9 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;sortBy&lt;/code&gt;&lt;/strong&gt; — A new array ordered by a closure answering &amp;ldquo;does a come before b?&amp;rdquo;; stable. &lt;code&gt;([Any], Callback) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([f64], Callback) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], Callback) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String], Callback) -&amp;gt; [String]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;transfer(Builder, Builder) -&amp;gt; Builder, Builder&lt;/code&gt;&lt;/strong&gt; — Append everything &lt;code&gt;src&lt;/code&gt; has not yet read to the Builder &lt;code&gt;dst&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;u16Array(Any, i64) -&amp;gt; [u16]&lt;/code&gt;&lt;/strong&gt; — View count u16 elements at a C buffer (an Any) as an [u16], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;u32Array(Any, i64) -&amp;gt; [u32]&lt;/code&gt;&lt;/strong&gt; — View count u32 elements at a C buffer (an Any) as an [u32], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;u64Array(Any, i64) -&amp;gt; [u64]&lt;/code&gt;&lt;/strong&gt; — View count u64 elements at a C buffer (an Any) as an [u64], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;u8Array(Any, i64) -&amp;gt; [u8]&lt;/code&gt;&lt;/strong&gt; — View count u8 elements at a C buffer (an Any) as an [u8], in place with no copy, for C interop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;withAfter&lt;/code&gt;&lt;/strong&gt; — A slice extended forwards to the end of the string or array it is a slice of. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], [Any]) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;withBefore&lt;/code&gt;&lt;/strong&gt; — A slice extended backwards to the start of the string or array it is a slice of. &lt;code&gt;(String, String) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([Any], [Any]) -&amp;gt; [Any]&lt;/code&gt;; &lt;code&gt;([i8], [i8]) -&amp;gt; [i8]&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;arrays--whole-array--matrix-operations&#34;&gt;Arrays — whole-array &amp;amp; matrix operations&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;BoolMatrix([boolean], i64) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/strong&gt; — The |[boolean]| matrix: its elements row by row as a [boolean] and the length of a row, &lt;code&gt;cols&lt;/code&gt;. Fields: &lt;code&gt;cols&lt;/code&gt;, &lt;code&gt;data&lt;/code&gt; (read with &lt;code&gt;inst.field()&lt;/code&gt;; auto-generated set / with / query accessors too).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;IntMatrix([i64], i64) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/strong&gt; — The |[i64]| matrix: its elements row by row as an [i64] and the length of a row, &lt;code&gt;cols&lt;/code&gt;. Fields: &lt;code&gt;cols&lt;/code&gt;, &lt;code&gt;data&lt;/code&gt; (read with &lt;code&gt;inst.field()&lt;/code&gt;; auto-generated set / with / query accessors too).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;RealMatrix([f64], i64) -&amp;gt; RealMatrix&lt;/code&gt;&lt;/strong&gt; — The |[f64]| matrix: its elements row by row as an [f64] and the length of a row, &lt;code&gt;cols&lt;/code&gt;. Fields: &lt;code&gt;cols&lt;/code&gt;, &lt;code&gt;data&lt;/code&gt; (read with &lt;code&gt;inst.field()&lt;/code&gt;; auto-generated set / with / query accessors too).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;add&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;+&lt;/code&gt; on arrays or matrices: two of the same length or shape, or one with a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;and&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; on [boolean] or |[boolean]|: two of the same length or shape, or with a boolean either side. &lt;code&gt;(BoolMatrix, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(BoolMatrix, boolean) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(boolean, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+3 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;compress&lt;/code&gt;&lt;/strong&gt; — The elements of x whose mask is true (APL&amp;rsquo;s &lt;code&gt;/&lt;/code&gt;); given counts instead, each element repeated that many times. &lt;code&gt;([i64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([i64], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;decode&lt;/code&gt;&lt;/strong&gt; — The number digits make in a mixed radix (&lt;code&gt;⊥&lt;/code&gt;), or in one base for all; with an f64 x, a polynomial by Horner&amp;rsquo;s rule. &lt;code&gt;(f64, [f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;(i64, [i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; i64&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;diagonal&lt;/code&gt;&lt;/strong&gt; — The elements of a matrix whose row and column agree, as an array. &lt;code&gt;(BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;divide&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;/&lt;/code&gt; on arrays or matrices, or with a scalar either side; integer division by zero throws. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;drop&lt;/code&gt;&lt;/strong&gt; — All but the first n elements (&lt;code&gt;↓&lt;/code&gt;; negative n: all but the last), empty past the end; a matrix drops rows and cols. &lt;code&gt;(i64, i64, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(i64, i64, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(i64, i64, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;encode([i64], i64) -&amp;gt; [i64]&lt;/code&gt;&lt;/strong&gt; — The digits of n in a mixed radix, most significant first (&lt;code&gt;⊤&lt;/code&gt;): encode([24, 60, 60], 3725) is [1, 2, 5].&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;equal&lt;/code&gt;&lt;/strong&gt; — Element-wise equality as a mask (or |[boolean]|); &lt;code&gt;==&lt;/code&gt; between arrays instead asks whether the whole values match. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+18 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;expand&lt;/code&gt;&lt;/strong&gt; — Spreads x into the true positions of mask, the type&amp;rsquo;s zero elsewhere (APL&amp;rsquo;s &lt;code&gt;\&lt;/code&gt;); the trues must number length(x). &lt;code&gt;([boolean], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([boolean], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([boolean], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;first&lt;/code&gt;&lt;/strong&gt; — The first element of an array (&lt;code&gt;⊃&lt;/code&gt;); an empty array is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gradeDown&lt;/code&gt;&lt;/strong&gt; — The permutation that sorts x descending (&lt;code&gt;⍒&lt;/code&gt;): stable, so equal elements keep their order; select(x, it) sorts. &lt;code&gt;([f64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;gradeUp&lt;/code&gt;&lt;/strong&gt; — The permutation that sorts x ascending (&lt;code&gt;⍋&lt;/code&gt;): stable, NaN last, Strings by bytes; select(x, gradeUp(x)) sorts. &lt;code&gt;([f64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;greater&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;gt;&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;greaterEqual&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;gt;=&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;identity(i64) -&amp;gt; RealMatrix&lt;/code&gt;&lt;/strong&gt; — The n × n identity matrix, as |[f64]|.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;indexOf&lt;/code&gt;&lt;/strong&gt; — Where each element of y first occurs in x, length(x) if absent (dyadic &lt;code&gt;⍳&lt;/code&gt;); a single y gives one position. &lt;code&gt;([f64], f64) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([f64], [f64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([i64], i64) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAddAdd&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a +.+ b&lt;/code&gt;: the sum of the pairwise sums aₖ + bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAddMax&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a +.&amp;gt;? b&lt;/code&gt;: the sum of the pairwise maxima; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAddMin&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a +.&amp;lt;? b&lt;/code&gt;: the sum of the pairwise minima; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAddMultiply&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a +.* b&lt;/code&gt;: the dot product of two arrays, the matrix product of two matrices (a&amp;rsquo;s cols = b&amp;rsquo;s rows). &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAddSubtract&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a +.- b&lt;/code&gt;: the sum of the pairwise differences aₖ - bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAndAnd&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;amp;&amp;amp;.&amp;amp;&amp;amp; b&lt;/code&gt;: true when every paired element is true; arrays give a boolean, matrices a matrix. &lt;code&gt;(BoolMatrix, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(BoolMatrix, [boolean]) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerAndOr&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;amp;&amp;amp;.|| b&lt;/code&gt;: true when every pair holds at least one true — the dual of &lt;code&gt;||.&amp;amp;&amp;amp;&lt;/code&gt;. &lt;code&gt;(BoolMatrix, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(BoolMatrix, [boolean]) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMaxAdd&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;gt;?.+ b&lt;/code&gt;: the largest pairwise sum aₖ + bₖ — one step of longest paths over a distance matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMaxMax&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;gt;?.&amp;gt;? b&lt;/code&gt;: the largest of all the paired elements; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMaxMin&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;gt;?.&amp;lt;? b&lt;/code&gt;: the largest of the pairwise minima — the bottleneck (widest-path) product. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMaxMultiply&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;gt;?.* b&lt;/code&gt;: the largest pairwise product aₖ × bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMaxSubtract&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;gt;?.- b&lt;/code&gt;: the largest pairwise difference aₖ - bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMinAdd&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;lt;?.+ b&lt;/code&gt;: the least pairwise sum aₖ + bₖ — one step of shortest paths over a distance matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMinMax&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;lt;?.&amp;gt;? b&lt;/code&gt;: the least of the pairwise maxima; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMinMin&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;lt;?.&amp;lt;? b&lt;/code&gt;: the smallest of all the paired elements; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMinMultiply&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;lt;?.* b&lt;/code&gt;: the least pairwise product aₖ × bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMinSubtract&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a &amp;lt;?.- b&lt;/code&gt;: the least pairwise difference aₖ - bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMultiplyAdd&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a *.+ b&lt;/code&gt;: the product of the pairwise sums aₖ + bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMultiplyMax&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a *.&amp;gt;? b&lt;/code&gt;: the product of the pairwise maxima; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMultiplyMin&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a *.&amp;lt;? b&lt;/code&gt;: the product of the pairwise minima; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMultiplyMultiply&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a *.* b&lt;/code&gt;: the product of all the paired elements; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerMultiplySubtract&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a *.- b&lt;/code&gt;: the product of the pairwise differences aₖ - bₖ; arrays give a scalar, matrices a matrix. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+5 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerOrAnd&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a ||.&amp;amp;&amp;amp; b&lt;/code&gt;: true when some pair is both true — a reachability step over a boolean adjacency matrix. &lt;code&gt;(BoolMatrix, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(BoolMatrix, [boolean]) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;innerOrOr&lt;/code&gt;&lt;/strong&gt; — Inner product &lt;code&gt;a ||.|| b&lt;/code&gt;: true when any paired element is true; arrays give a boolean, matrices a matrix. &lt;code&gt;(BoolMatrix, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(BoolMatrix, [boolean]) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;intersect&lt;/code&gt;&lt;/strong&gt; — The elements of x that also occur in y, in x&amp;rsquo;s order with x&amp;rsquo;s repeats (APL&amp;rsquo;s &lt;code&gt;∩&lt;/code&gt;). &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;inverse&lt;/code&gt;&lt;/strong&gt; — The permutation that undoes p (else a &lt;code&gt;domain&lt;/code&gt; exception); of a matrix, its inverse — least-squares if tall. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;iota(i64) -&amp;gt; [i64]&lt;/code&gt;&lt;/strong&gt; — The array [0, 1, …, count-1] (APL&amp;rsquo;s &lt;code&gt;⍳&lt;/code&gt;, counting from 0); empty when count is not positive.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;last&lt;/code&gt;&lt;/strong&gt; — The last element of an array (&lt;code&gt;⊃&lt;/code&gt; from the end); an empty array is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;less&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;lt;&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;lessEqual&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;lt;=&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;matrix&lt;/code&gt;&lt;/strong&gt; — A matrix from an array of rows built at run time; rows of different lengths are a &lt;code&gt;length&lt;/code&gt; exception. &lt;code&gt;([[f64]]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([[i64]]) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([[boolean]]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;member&lt;/code&gt;&lt;/strong&gt; — Which elements of y occur in x, as a mask over y (&lt;code&gt;∊&lt;/code&gt;); x may be an |[i64]|, whose elements are searched. &lt;code&gt;([f64], [f64]) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([i64], IntMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;multiply&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;*&lt;/code&gt; on arrays or matrices, or with a scalar either side; the matrix product is the inner product &lt;code&gt;+.*&lt;/code&gt;. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;negate&lt;/code&gt;&lt;/strong&gt; — Unary &lt;code&gt;-&lt;/code&gt; applied to every element of an [i64], [f64] or matrix. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;not&lt;/code&gt;&lt;/strong&gt; — &lt;code&gt;!&lt;/code&gt; applied to every element of a [boolean] or |[boolean]|. &lt;code&gt;(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;notEqual&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;!=&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+18 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;or&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;||&lt;/code&gt; on [boolean] or |[boolean]|: two of the same length or shape, or with a boolean either side. &lt;code&gt;(BoolMatrix, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(BoolMatrix, boolean) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(boolean, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+3 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerAdd&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a +\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b, each cell aᵢ + bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerAnd([boolean], [boolean]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;amp;&amp;amp;\ b&lt;/code&gt; of two [boolean]: a row per element of a, a column per element of b, each cell aᵢ &amp;amp;&amp;amp; bⱼ.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerDivide&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a /\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b, each cell aᵢ / bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerEqual&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a ==\ b&lt;/code&gt;: an |[boolean]| with a row per element of a and a column per element of b, cell aᵢ == bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerGreater&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;gt;\ b&lt;/code&gt;: an |[boolean]| with a row per element of a and a column per element of b, cell aᵢ &amp;gt; bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerGreaterEqual&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;gt;=\ b&lt;/code&gt;: an |[boolean]| with a row per element of a and a column per element of b, cell aᵢ &amp;gt;= bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerLess&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;lt;\ b&lt;/code&gt;: an |[boolean]| with a row per element of a and a column per element of b, cell aᵢ &amp;lt; bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerLessEqual&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;lt;=\ b&lt;/code&gt;: an |[boolean]| with a row per element of a and a column per element of b, cell aᵢ &amp;lt;= bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerMax&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;gt;?\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b, cell the larger. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerMin&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a &amp;lt;?\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b, cell the smaller. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerMultiply&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a *\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b — a times table. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerNotEqual&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a !=\ b&lt;/code&gt;: an |[boolean]| with a row per element of a and a column per element of b, cell aᵢ != bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerOr([boolean], [boolean]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a ||\ b&lt;/code&gt; of two [boolean]: a row per element of a, a column per element of b, each cell aᵢ || bⱼ.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerRemainder&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a %\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b, each cell aᵢ % bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;outerSubtract&lt;/code&gt;&lt;/strong&gt; — Outer product &lt;code&gt;a -\ b&lt;/code&gt;: a matrix with a row per element of a and a column per element of b, each cell aᵢ - bⱼ. &lt;code&gt;([f64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([f64], [i64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [f64]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;ravel&lt;/code&gt;&lt;/strong&gt; — A matrix&amp;rsquo;s elements row by row, as an array (APL&amp;rsquo;s &lt;code&gt;,&lt;/code&gt;) — the array the matrix holds, not a copy. &lt;code&gt;(BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceAdd&lt;/code&gt;&lt;/strong&gt; — Sum &lt;code&gt;+/&lt;/code&gt;, 0 for an empty array; of each row of a matrix; of a [boolean], the count of trues. &lt;code&gt;(BoolMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;(+3 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceAddColumns&lt;/code&gt;&lt;/strong&gt; — Sum down each column of a matrix (of a boolean one, each column&amp;rsquo;s trues) — what +/transpose(m) is fused to. &lt;code&gt;(BoolMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceAnd&lt;/code&gt;&lt;/strong&gt; — All-true &lt;code&gt;&amp;amp;&amp;amp;/&lt;/code&gt;: true when every element is, and for an empty array; one result per row of a boolean matrix. &lt;code&gt;(BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceAndColumns(BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;&lt;/strong&gt; — Whether every element of each column of a boolean matrix is true — what &amp;amp;&amp;amp;/transpose(m) is fused to.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceDivide&lt;/code&gt;&lt;/strong&gt; — Division &lt;code&gt;÷/&lt;/code&gt; as a left fold, (a ÷ b) ÷ c …; an empty array is a &lt;code&gt;domain&lt;/code&gt; exception; of each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceDivideColumns&lt;/code&gt;&lt;/strong&gt; — Left-fold division down each column of a matrix, top to bottom — what ÷/transpose(m) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceMax&lt;/code&gt;&lt;/strong&gt; — Largest element &lt;code&gt;&amp;gt;?/&lt;/code&gt;; the most negative value (−∞ for f64) for an empty array; of each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceMaxColumns&lt;/code&gt;&lt;/strong&gt; — Largest element of each column of a matrix — what &amp;gt;?/transpose(m) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceMin&lt;/code&gt;&lt;/strong&gt; — Smallest element &lt;code&gt;&amp;lt;?/&lt;/code&gt;; the largest value (∞ for f64) for an empty array; of each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceMinColumns&lt;/code&gt;&lt;/strong&gt; — Smallest element of each column of a matrix — what &amp;lt;?/transpose(m) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceMultiply&lt;/code&gt;&lt;/strong&gt; — Product &lt;code&gt;*/&lt;/code&gt;, 1 for an empty array; of each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceMultiplyColumns&lt;/code&gt;&lt;/strong&gt; — Product down each column of a matrix — what */transpose(m) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceOr&lt;/code&gt;&lt;/strong&gt; — Any-true &lt;code&gt;||/&lt;/code&gt;: true when any element is, false for an empty array; one result per row of a boolean matrix. &lt;code&gt;(BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceOrColumns(BoolMatrix) -&amp;gt; [boolean]&lt;/code&gt;&lt;/strong&gt; — Whether any element of each column of a boolean matrix is true — what ||/transpose(m) is fused to.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceSubtract&lt;/code&gt;&lt;/strong&gt; — Difference &lt;code&gt;-/&lt;/code&gt; as a left fold, a - b - c … (not APL&amp;rsquo;s alternating sum); empty is a &lt;code&gt;domain&lt;/code&gt; exception; per row. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reduceSubtractColumns&lt;/code&gt;&lt;/strong&gt; — Left-fold subtraction down each column of a matrix, top to bottom — what -/transpose(m) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;remainder&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;%&lt;/code&gt; on arrays or matrices, or with a scalar either side; integer remainder by zero throws. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reshape&lt;/code&gt;&lt;/strong&gt; — A rows × cols matrix of the values in order, cycled when there are too few (APL&amp;rsquo;s &lt;code&gt;⍴&lt;/code&gt;). &lt;code&gt;([f64], i64, i64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64], i64, i64) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([boolean], i64, i64) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reverse&lt;/code&gt;&lt;/strong&gt; — The elements in reverse order (&lt;code&gt;⌽&lt;/code&gt;), as a new array; along each row of a matrix. &lt;code&gt;(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;reverseColumns&lt;/code&gt;&lt;/strong&gt; — A matrix turned upside down, each column reversed — what transpose(reverse(transpose(m))) is fused to. &lt;code&gt;(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rotate&lt;/code&gt;&lt;/strong&gt; — Every element moved n places toward the front, those falling off coming round to the back; along each row of a matrix. &lt;code&gt;(i64, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(i64, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(i64, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rotateColumns&lt;/code&gt;&lt;/strong&gt; — Each column of a matrix rotated n places upward, wrapping — what transpose(rotate(n, transpose(m))) is fused to. &lt;code&gt;(i64, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(i64, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(i64, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rotateLeft&lt;/code&gt;&lt;/strong&gt; — &lt;code&gt;x &amp;lt;| n&lt;/code&gt;: rotate(n, x) — every element n places toward the front, wrapping; along each row of a matrix. &lt;code&gt;(BoolMatrix, i64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, i64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, i64) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rotateLeftColumns&lt;/code&gt;&lt;/strong&gt; — Each column of a matrix rotated n places upward, wrapping — &lt;code&gt;&amp;lt;|&lt;/code&gt; down the columns, fused from the transposed form. &lt;code&gt;(BoolMatrix, i64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, i64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, i64) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rotateRight&lt;/code&gt;&lt;/strong&gt; — &lt;code&gt;x |&amp;gt; n&lt;/code&gt;: rotate(-n, x) — every element n places toward the back, wrapping; along each row of a matrix. &lt;code&gt;(BoolMatrix, i64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, i64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, i64) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rotateRightColumns&lt;/code&gt;&lt;/strong&gt; — Each column of a matrix rotated n places downward, wrapping — &lt;code&gt;|&amp;gt;&lt;/code&gt; down the columns, fused from the transposed form. &lt;code&gt;(BoolMatrix, i64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, i64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, i64) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;rows&lt;/code&gt;&lt;/strong&gt; — A matrix&amp;rsquo;s rows as an array of arrays that point into it — nothing is copied. &lt;code&gt;(BoolMatrix) -&amp;gt; [[boolean]]&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; [[f64]]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [[i64]]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanAdd&lt;/code&gt;&lt;/strong&gt; — Running sum &lt;code&gt;+\&lt;/code&gt;, keeping every partial result; along each row of a matrix; of a [boolean], a running count of trues. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanAddColumns&lt;/code&gt;&lt;/strong&gt; — Running sums down each column of a matrix — what transpose(+\transpose(m)) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanAnd&lt;/code&gt;&lt;/strong&gt; — Running &lt;code&gt;&amp;amp;&amp;amp;\&lt;/code&gt; of a [boolean], keeping every partial result: true until the first false; along each row of a matrix. &lt;code&gt;(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanAndColumns(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/strong&gt; — Running &lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; down each column of an |[boolean]| — what the scan of its transpose, transposed back, is fused to.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanDivide&lt;/code&gt;&lt;/strong&gt; — Running quotient &lt;code&gt;/\&lt;/code&gt;, left to right, keeping every partial result; along each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanDivideColumns&lt;/code&gt;&lt;/strong&gt; — Running quotients down each column of a matrix — what transpose(/\transpose(m)) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanMax&lt;/code&gt;&lt;/strong&gt; — Running maximum &lt;code&gt;&amp;gt;?\&lt;/code&gt;, keeping every partial result; along each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanMaxColumns&lt;/code&gt;&lt;/strong&gt; — Running maximum down each column of a matrix — what transpose(&amp;gt;?\transpose(m)) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanMin&lt;/code&gt;&lt;/strong&gt; — Running minimum &lt;code&gt;&amp;lt;?\&lt;/code&gt;, keeping every partial result; along each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanMinColumns&lt;/code&gt;&lt;/strong&gt; — Running minimum down each column of a matrix — what transpose(&amp;lt;?\transpose(m)) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanMultiply&lt;/code&gt;&lt;/strong&gt; — Running product &lt;code&gt;*\&lt;/code&gt;, keeping every partial result; along each row of a matrix. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanMultiplyColumns&lt;/code&gt;&lt;/strong&gt; — Running products down each column of a matrix — what transpose(*\transpose(m)) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanOr&lt;/code&gt;&lt;/strong&gt; — Running &lt;code&gt;||\&lt;/code&gt; of a [boolean], keeping every partial result: false until the first true; along each row of a matrix. &lt;code&gt;(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanOrColumns(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/strong&gt; — Running &lt;code&gt;||&lt;/code&gt; down each column of an |[boolean]| — what the scan of its transpose, transposed back, is fused to.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanSubtract&lt;/code&gt;&lt;/strong&gt; — Running difference &lt;code&gt;-\&lt;/code&gt;, left to right (a₀ - a₁ - a₂ …), keeping each partial result; along matrix rows. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;scanSubtractColumns&lt;/code&gt;&lt;/strong&gt; — Running differences down each column of a matrix — what transpose(-\transpose(m)) is fused to. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;select&lt;/code&gt;&lt;/strong&gt; — The elements of x at the given positions, repeats allowed; a position outside x is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([f64], [i64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String], [i64]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [i64]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;shape&lt;/code&gt;&lt;/strong&gt; — The dimensions: [rows, cols] of a matrix, [length] of an array (APL&amp;rsquo;s &lt;code&gt;⍴&lt;/code&gt;). &lt;code&gt;(BoolMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;(+3 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;shift&lt;/code&gt;&lt;/strong&gt; — Every element moved n places toward the front without wrapping, the type&amp;rsquo;s zero filling in; along each row of a matrix. &lt;code&gt;(i64, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(i64, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(i64, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;shiftColumns&lt;/code&gt;&lt;/strong&gt; — Each column of a matrix shifted n places upward without wrapping, the type&amp;rsquo;s zero filling in. &lt;code&gt;(i64, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(i64, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(i64, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;solve&lt;/code&gt;&lt;/strong&gt; — The x with a +.* x = b (APL&amp;rsquo;s &lt;code&gt;⌹&lt;/code&gt;), for every column when b is a matrix; least squares when a is tall. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, [f64]) -&amp;gt; [f64]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;subtract&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;-&lt;/code&gt; on arrays or matrices: two of the same length or shape, or one with a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;take&lt;/code&gt;&lt;/strong&gt; — The first n elements (&lt;code&gt;↑&lt;/code&gt;), the last for a negative n, padded with the type&amp;rsquo;s zero; a matrix takes rows and cols. &lt;code&gt;(i64, i64, BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(i64, i64, RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(i64, i64, IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;(+4 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;transpose&lt;/code&gt;&lt;/strong&gt; — A matrix with rows turned into columns (APL&amp;rsquo;s &lt;code&gt;⍉&lt;/code&gt;), as a copy. &lt;code&gt;(BoolMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix) -&amp;gt; IntMatrix&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;union&lt;/code&gt;&lt;/strong&gt; — x followed by the elements of y that are not in x (APL&amp;rsquo;s &lt;code&gt;∪&lt;/code&gt;). &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;unique&lt;/code&gt;&lt;/strong&gt; — The first occurrence of each distinct element, in their original order (APL&amp;rsquo;s &lt;code&gt;∪&lt;/code&gt;). &lt;code&gt;([f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;where([boolean]) -&amp;gt; [i64]&lt;/code&gt;&lt;/strong&gt; — The positions of a mask&amp;rsquo;s trues, counting from 0 (APL&amp;rsquo;s &lt;code&gt;⍸&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;without&lt;/code&gt;&lt;/strong&gt; — The elements of x that do not occur in y, in x&amp;rsquo;s order (APL&amp;rsquo;s &lt;code&gt;~&lt;/code&gt;). &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;zeros(i64, i64) -&amp;gt; RealMatrix&lt;/code&gt;&lt;/strong&gt; — A rows × cols |[f64]| matrix of zeros.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;maps&#34;&gt;Maps&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;ENVS() -&amp;gt; Map&lt;/code&gt;&lt;/strong&gt; — The full environment as a Map.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;entries(Map) -&amp;gt; [(key: Any, value: Any)]&lt;/code&gt;&lt;/strong&gt; — The entries of a map as (key, value) tuples, in the map&amp;rsquo;s own order — the order keys and values answer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;get&lt;/code&gt;&lt;/strong&gt; — Look up a key in a map, returning the default for its type if absent — and, declared with a second output, whether the key was there. &lt;code&gt;(Map, Any) -&amp;gt; Any&lt;/code&gt;; &lt;code&gt;(Map, Any) -&amp;gt; Any, boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;getMapAny(Any, Any) -&amp;gt; Any&lt;/code&gt;&lt;/strong&gt; — Read a value from an Any holding a map (by key) or a struct (by field name) — what x.name means on an Any.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;keys(Map) -&amp;gt; [Any]&lt;/code&gt;&lt;/strong&gt; — All keys in a map.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;put&lt;/code&gt;&lt;/strong&gt; — Insert or replace a key/value pair, returning the new map — or, on a Builder, add one element at the end. &lt;code&gt;(Map, Any, Any) -&amp;gt; Map&lt;/code&gt;; &lt;code&gt;(Builder, Any) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(Builder, i8) -&amp;gt; Builder&lt;/code&gt;; &lt;code&gt;(+11 more overloads)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;remove(Map, Any) -&amp;gt; Map&lt;/code&gt;&lt;/strong&gt; — Remove a key, returning the new map.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;values(Map) -&amp;gt; [Any]&lt;/code&gt;&lt;/strong&gt; — All values in a map.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A typed Map &lt;code&gt;{K, V}&lt;/code&gt; has its own of these, made by the compiler for each &lt;code&gt;{K, V}&lt;/code&gt; (the manual&amp;rsquo;s Chapter 21, docs/proposals/TYPED-MAP.md) — for &lt;code&gt;{String, i64}&lt;/code&gt;:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part III: The Runtime Library</title>
+      <link>https://lqlang.org/docs/manual/03-runtime/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/03-runtime/</guid>
+      <description>&lt;p&gt;What the runtime provides and how its parts fit together: text, arrays and
+maps, numbers, types at run time, files and processes, data formats, time,
+the web and databases, and concurrency.  Each chapter explains the concepts
+and shows the methods at work; every method is listed, with its signatures,
+in the generated references —
+&lt;a href=&#34;https://lqlang.org/docs/runtime/lq-core-reference/&#34;&gt;LQ-CORE-REFERENCE&lt;/a&gt; and
+&lt;a href=&#34;https://lqlang.org/docs/ui/lq-ui-reference/&#34;&gt;LQ-UI-REFERENCE&lt;/a&gt; — and in the IDE&amp;rsquo;s Method
+Reference (⇧⌘M).&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part III is complete: Chapters 20–28.&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Counting</title>
+      <link>https://lqlang.org/examples/counting/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/counting/</guid>
+      <description>Iterate over a range of numbers.</description>
+    </item>
+    <item>
+      <title>LQ UI Method Reference</title>
+      <link>https://lqlang.org/docs/ui/lq-ui-reference/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/ui/lq-ui-reference/</guid>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;Every UI / graphics runtime method, grouped by theme, with an alphabetic index at the end. Generated from the runtime manifest, so it always reflects the shipped API. Constructors are the instance-creators of their type (LQ&amp;rsquo;s &amp;ldquo;methods all the way down&amp;rdquo;). Type codes in signatures: &lt;code&gt;i8/16/32/64&lt;/code&gt;, &lt;code&gt;u8/…&lt;/code&gt;, &lt;code&gt;f32/f64&lt;/code&gt;, &lt;code&gt;boolean&lt;/code&gt;, &lt;code&gt;String&lt;/code&gt;, &lt;code&gt;Any&lt;/code&gt;, &lt;code&gt;[T]&lt;/code&gt; array; structs by name (&lt;code&gt;Point&lt;/code&gt;, &lt;code&gt;Color&lt;/code&gt;, …). Call any method by base name — the compiler resolves the overload.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part IV: Graphics and Applications</title>
+      <link>https://lqlang.org/docs/manual/04-graphics/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/04-graphics/</guid>
+      <description>&lt;p&gt;Programs with windows: opening one and keeping it on screen, drawing,
+taking input, the view layer that builds interfaces out of widgets, menus,
+vector output, and a tour of the example applications.  Parts I–III are
+assumed.  Every method is listed in the
+&lt;a href=&#34;https://lqlang.org/docs/ui/lq-ui-reference/&#34;&gt;LQ-UI-REFERENCE&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;A windowed example&amp;rsquo;s output is a picture.  The screenshots here are made
+from the fixture programs, the same way as the diagrams, so they show what
+the program draws today.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Numbering Items</title>
+      <link>https://lqlang.org/examples/numbering-items/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/numbering-items/</guid>
+      <description>Get the position of each element as you go.</description>
+    </item>
+    <item>
+      <title>Part V: The IDE</title>
+      <link>https://lqlang.org/docs/manual/05-ide/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/05-ide/</guid>
+      <description>&lt;p&gt;Entering, arranging, running and debugging diagrams in the LQ IDE.  The
+language itself is Parts I–IV; this part is about the tool.  Every menu
+command with a key is listed in &lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/&#34;&gt;Appendix F&lt;/a&gt;.  The
+part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+browser, and the places a program runs, are
+&lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/#i-other-ides-and-run-modes&#34;&gt;Appendix I&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part V: Chapters 36–41.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;36-a-tour-of-the-ide&#34;&gt;36. A Tour of the IDE&lt;/h2&gt;
+&lt;p&gt;When no project is open, the IDE offers to create one or open one:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part VI: Interoperating with C</title>
+      <link>https://lqlang.org/docs/manual/06-c-interop/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/06-c-interop/</guid>
+      <description>&lt;p&gt;Calling a C library from LQ, and what the runtime&amp;rsquo;s own C functions look
+like from the LQ side.  Parts I–III are assumed.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part VI: Chapter 42.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;42-calling-c-from-lq&#34;&gt;42. Calling C from LQ&lt;/h2&gt;
+&lt;p&gt;Every runtime method is a C function (or an LQ method) listed in a
+&lt;strong&gt;manifest&lt;/strong&gt; — a table of names and signatures that the compiler reads to
+resolve calls.  A C library joins the program the same way: &lt;code&gt;lqc import&lt;/code&gt;
+reads its header and writes a manifest for it, plus a small &lt;strong&gt;bridge&lt;/strong&gt; of
+C wrappers that convert between LQ&amp;rsquo;s values and C&amp;rsquo;s.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Two Lists Together</title>
+      <link>https://lqlang.org/examples/two-lists-together/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/two-lists-together/</guid>
+      <description>Walk two arrays in step (zip).</description>
+    </item>
+    <item>
+      <title>Part VII: LQ Idioms</title>
+      <link>https://lqlang.org/docs/manual/07-idioms/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/07-idioms/</guid>
+      <description>&lt;p&gt;The usual way to express common tasks in LQ.  Each entry shows the LQ form
+as a diagram, its output, and the program that runs it; a text-language form
+is given where it helps to recognise the task.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#43-how-to-use-this-part&#34;&gt;43. How to Use This Part&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#44-control-flow&#34;&gt;44. Control Flow&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#45-loops-and-collections&#34;&gt;45. Loops and Collections&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#46-functions-and-abstraction&#34;&gt;46. Functions and Abstraction&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#47-data&#34;&gt;47. Data&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#48-state-and-mutation&#34;&gt;48. State and Mutation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#49-strings&#34;&gt;49. Strings&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#50-errors&#34;&gt;50. Errors&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#51-concurrency-and-time&#34;&gt;51. Concurrency and Time&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#52-user-interfaces&#34;&gt;52. User Interfaces&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#53-lq-specific-idioms&#34;&gt;53. LQ-Specific Idioms&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#54-anti-idioms-text-habits-that-mislead-in-lq&#34;&gt;54. Anti-Idioms: Text Habits That Mislead in LQ&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#55-style&#34;&gt;55. Style&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;43-how-to-use-this-part&#34;&gt;43. How to Use This Part&lt;/h2&gt;
+&lt;h3 id=&#34;what-an-entry-is&#34;&gt;What an entry is&lt;/h3&gt;
+&lt;p&gt;Each entry starts from a task — keep the elements that pass a test, stop at
+the first match — and gives:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Transforming a List</title>
+      <link>https://lqlang.org/examples/transforming-a-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/transforming-a-list/</guid>
+      <description>Compute a new array from an old one (map).</description>
+    </item>
+    <item>
+      <title>Filtering a List</title>
+      <link>https://lqlang.org/examples/filtering-a-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/filtering-a-list/</guid>
+      <description>Keep only the elements that pass a test.</description>
+    </item>
+    <item>
+      <title>Sum of Squares</title>
+      <link>https://lqlang.org/examples/sum-of-squares/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/sum-of-squares/</guid>
+      <description>Map and reduce in two nodes.</description>
+    </item>
+    <item>
+      <title>Folding a List</title>
+      <link>https://lqlang.org/examples/folding-a-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/folding-a-list/</guid>
+      <description>Combine every element into one value.</description>
+    </item>
+    <item>
+      <title>Smallest and Largest</title>
+      <link>https://lqlang.org/examples/smallest-and-largest/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/smallest-and-largest/</guid>
+      <description>Find the minimum and maximum of an array.</description>
+    </item>
+    <item>
+      <title>Any and All</title>
+      <link>https://lqlang.org/examples/any-and-all/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/any-and-all/</guid>
+      <description>Ask whether any, or every, element passes a test.</description>
+    </item>
+    <item>
+      <title>The First Match</title>
+      <link>https://lqlang.org/examples/the-first-match/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/the-first-match/</guid>
+      <description>Stop at the first element that passes a test.</description>
+    </item>
+    <item>
+      <title>Reversing</title>
+      <link>https://lqlang.org/examples/reversing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/reversing/</guid>
+      <description>Iterate backwards, or build an array in reverse.</description>
+    </item>
+    <item>
+      <title>Doing Something N Times</title>
+      <link>https://lqlang.org/examples/doing-something-n-times/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/doing-something-n-times/</guid>
+      <description>Repeat a method a fixed number of times.</description>
+    </item>
+    <item>
+      <title>If and Else</title>
+      <link>https://lqlang.org/examples/if-and-else/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/if-and-else/</guid>
+      <description>Choose between two results.</description>
+    </item>
+    <item>
+      <title>Guards</title>
+      <link>https://lqlang.org/examples/guards/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/guards/</guid>
+      <description>Run a node only when a condition holds.</description>
+    </item>
+    <item>
+      <title>Maps</title>
+      <link>https://lqlang.org/examples/maps/</link>
+      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
+      <guid>https://lqlang.org/examples/maps/</guid>
+      <description>Build a map, then get, remove and put keys.</description>
+    </item>
+    <item>
+      <title>Part VIII: The Library in Detail</title>
+      <link>https://lqlang.org/docs/manual/09-library/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-library/</guid>
+      <description>&lt;p&gt;Every method the runtime provides, chapter by chapter: what it does, what
+each parameter means, what it returns, what happens at the edges — an empty
+input, nothing found, an index out of range, a file that is not there — and
+an example of each group of related methods, drawn as a diagram with the
+output it prints.&lt;/p&gt;
+&lt;p&gt;Parts III and IV teach the library as concepts and show it at work; this
+part is the reference you come back to.  The generated references —
+&lt;a href=&#34;https://lqlang.org/docs/runtime/lq-core-reference/&#34;&gt;LQ-CORE-REFERENCE&lt;/a&gt; and
+&lt;a href=&#34;https://lqlang.org/docs/ui/lq-ui-reference/&#34;&gt;LQ-UI-REFERENCE&lt;/a&gt; — list every signature in one
+place; the IDE&amp;rsquo;s Method Reference (⇧⌘M) searches them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>56. Strings</title>
+      <link>https://lqlang.org/docs/manual/09-56-strings/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-56-strings/</guid>
+      <description>&lt;p&gt;Searching text, cutting it at what was found, splitting and joining,
+changing case and width, comparing, hashing and building text a piece at
+a time.  The search and cutting methods have array forms that work the
+same way, and they are described here too.  The last sections cover the
+methods for maps, rectangles, ranges and types that share names with the
+string methods or sit beside them — &lt;code&gt;contains&lt;/code&gt; on a map, &lt;code&gt;equals&lt;/code&gt; on a
+range, &lt;code&gt;in&lt;/code&gt;, &lt;code&gt;name&lt;/code&gt; — and a few others: &lt;code&gt;caseIndex&lt;/code&gt;, the find term and
+&lt;code&gt;invalidateRect&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>57. Text Buffers</title>
+      <link>https://lqlang.org/docs/manual/09-57-textbuffers/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-57-textbuffers/</guid>
+      <description>&lt;p&gt;A text buffer is text that is edited in place: it has a &lt;strong&gt;cursor&lt;/strong&gt;, a
+&lt;strong&gt;selection&lt;/strong&gt; and an &lt;strong&gt;undo history&lt;/strong&gt;, and it is kept by the runtime under
+a number, its &lt;strong&gt;key&lt;/strong&gt;, so that whatever knows the key edits the same text.
+The view layer&amp;rsquo;s &lt;code&gt;TextField&lt;/code&gt; and &lt;code&gt;TextEditor&lt;/code&gt; keep their text in one
+(Chapter 32), but a buffer needs no window — every &lt;code&gt;textBuf…&lt;/code&gt; method below
+runs headless.  The second half of the chapter is the &lt;code&gt;Editing&lt;/code&gt; space: the
+small LQ methods that turn a window&amp;rsquo;s keys and clicks into calls on a
+buffer.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>58. Patterns, Encodings and Hashes</title>
+      <link>https://lqlang.org/docs/manual/09-58-patterns/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-58-patterns/</guid>
+      <description>&lt;p&gt;Regular expressions over text, the reversible encodings (Base64, HTML
+entities, URL percent-encoding) and the two hash digests.  Every method
+here takes and returns plain &lt;code&gt;String&lt;/code&gt;s; none has state, so all are safe to
+call from parallel work.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;regular-expressions&#34;&gt;Regular expressions&lt;/h2&gt;
+&lt;p&gt;The pattern methods use &lt;strong&gt;Perl-compatible regular expressions&lt;/strong&gt; (PCRE2) —
+the dialect of JavaScript, Python and &lt;code&gt;grep -P&lt;/code&gt;.  What it has:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Syntax&lt;/th&gt;
+          &lt;th&gt;Meaning&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;.&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;any one character — a newline too&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;[abc]&lt;/code&gt;, &lt;code&gt;[a-z]&lt;/code&gt;, &lt;code&gt;[^0-9]&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;one character from (or not from) a set&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;\d&lt;/code&gt;, &lt;code&gt;\w&lt;/code&gt;, &lt;code&gt;\s&lt;/code&gt; (and &lt;code&gt;\D&lt;/code&gt;, &lt;code&gt;\W&lt;/code&gt;, &lt;code&gt;\S&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;a digit, a word character, white space (or not)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;[[:digit:]]&lt;/code&gt;, &lt;code&gt;[[:alpha:]]&lt;/code&gt;, &lt;code&gt;[[:space:]]&lt;/code&gt;, &lt;code&gt;[[:alnum:]]&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;named sets&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;\p{L}&lt;/code&gt;, &lt;code&gt;\p{Lu}&lt;/code&gt;, &lt;code&gt;\p{N}&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;a Unicode letter, upper-case letter, number&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;*&lt;/code&gt;, &lt;code&gt;+&lt;/code&gt;, &lt;code&gt;?&lt;/code&gt;, &lt;code&gt;{2}&lt;/code&gt;, &lt;code&gt;{2,4}&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;repetition — as much as it can&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;*?&lt;/code&gt;, &lt;code&gt;+?&lt;/code&gt;, &lt;code&gt;??&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;repetition — as little as it can&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;^&lt;/code&gt;, &lt;code&gt;$&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;the start and the very end of the text&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;\b&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;a word boundary&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;( … )&lt;/code&gt;, &lt;code&gt;(?: … )&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;a group, numbered from 1 in order of its &lt;code&gt;(&lt;/code&gt;; one that is not numbered&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;(?= … )&lt;/code&gt;, &lt;code&gt;(?! … )&lt;/code&gt;, &lt;code&gt;(?&amp;lt;= … )&lt;/code&gt;, &lt;code&gt;(?&amp;lt;! … )&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;what follows, or precedes, must (or must not) match&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;a|b&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;either — the FIRST that matches&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;(?i)&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;case-insensitive from here on&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Three things to know.  An alternation takes the &lt;strong&gt;first&lt;/strong&gt; alternative
+that matches, not the longest: &lt;code&gt;&amp;quot;a|ab&amp;quot;&lt;/code&gt; finds &lt;code&gt;a&lt;/code&gt; in &lt;code&gt;&amp;quot;ab&amp;quot;&lt;/code&gt;, so put the
+longer alternative first.  Text is UTF-8 &lt;strong&gt;characters&lt;/strong&gt; — &lt;code&gt;.&lt;/code&gt; matches
+&lt;code&gt;é&lt;/code&gt; whole — but &lt;code&gt;\w&lt;/code&gt;, &lt;code&gt;\d&lt;/code&gt; and the named sets are ASCII; &lt;code&gt;\p{L}&lt;/code&gt; is any
+letter.  And a backslash in an LQ string literal is itself escaped, so
+the patterns &lt;code&gt;\.&lt;/code&gt; and &lt;code&gt;\d+&lt;/code&gt; are written &lt;code&gt;&amp;quot;\\.&amp;quot;&lt;/code&gt; and &lt;code&gt;&amp;quot;\\d+&amp;quot;&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>59. Arrays and Maps</title>
+      <link>https://lqlang.org/docs/manual/09-59-arrays/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-59-arrays/</guid>
+      <description>&lt;p&gt;Building arrays, measuring them, reading their elements, taking them
+apart from either end, cutting and extending slices, and sorting; then
+maps — built, read, and &amp;ldquo;changed&amp;rdquo; by making new ones — and the
+environment as a map.  Two things here are not values: a builder, which
+grows as you append to it, and a handle, which names a resource that
+&lt;code&gt;release&lt;/code&gt; frees.  Everything else returns a new array or map and leaves
+its input alone.  Chapter 21 explains the ideas — arrays are slices, a
+map is a value — and Chapter 45 the loops that work over them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>60. Numbers, Math and Ranges</title>
+      <link>https://lqlang.org/docs/manual/09-60-numbers/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-60-numbers/</guid>
+      <description>&lt;p&gt;The numeric helpers: limits and rounding, writing a number with fixed
+decimal places, powers and logarithms, the trigonometric functions,
+interpolation and the easing curves, random numbers, and the named forms of
+the bit operators — and two methods that count something other than a
+number.  Chapter 22 introduces them; Chapters 8 and 9 cover the numeric
+types and the operators — &lt;code&gt;+&lt;/code&gt;, &lt;code&gt;-&lt;/code&gt;, &lt;code&gt;*&lt;/code&gt;, &lt;code&gt;/&lt;/code&gt; and the remainder &lt;code&gt;%&lt;/code&gt; are
+operators, not methods.  Apart from &lt;code&gt;random&lt;/code&gt;, &lt;code&gt;randomInt&lt;/code&gt;, &lt;code&gt;modBit&lt;/code&gt; and
+&lt;code&gt;modifiedAt&lt;/code&gt;, which read something outside the program, every method here
+answers from its inputs alone, so the same inputs always give the same
+result and the call is safe in parallel work.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>61. Types, Casting, Closures and Exceptions</title>
+      <link>https://lqlang.org/docs/manual/09-61-types/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-61-types/</guid>
+      <description>&lt;p&gt;Converting values with &lt;code&gt;cast&lt;/code&gt;, asking a value its type, and reading inside
+an &lt;code&gt;Any&lt;/code&gt;; running closures, and the constructs — &lt;code&gt;do&lt;/code&gt;, &lt;code&gt;invoke&lt;/code&gt;, &lt;code&gt;if&lt;/code&gt;,
+&lt;code&gt;case&lt;/code&gt;, &lt;code&gt;guard&lt;/code&gt;, &lt;code&gt;break&lt;/code&gt;, &lt;code&gt;continue&lt;/code&gt;, &lt;code&gt;next&lt;/code&gt; — that the compiler builds
+from them; generators; and making, throwing and catching exceptions.  Chapter 23
+teaches casting and &lt;code&gt;Any&lt;/code&gt; as concepts, Chapter 12 closures, Chapter 13 the
+conditionals and Chapter 18 exceptions; this chapter is the reference for
+the methods behind them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>62. Data Formats</title>
+      <link>https://lqlang.org/docs/manual/09-62-formats/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-62-formats/</guid>
+      <description>&lt;p&gt;Reaching into and changing JSON values, writing them out indented; CSV and
+TSV; INI configuration text; and simple key/value lists.  Every method here
+works on text already in memory — to read a file, read its text first
+(Chapter 64).  None has state, so all are safe to call from parallel work.
+Chapter 25 introduces the formats; this chapter is the detail.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;json&#34;&gt;JSON&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;readJSON&lt;/code&gt; and &lt;code&gt;writeJSON&lt;/code&gt; (Chapter 64) convert between JSON text and LQ
+values: an object is a &lt;code&gt;Map&lt;/code&gt; of &lt;code&gt;String&lt;/code&gt; keys, an array an &lt;code&gt;[Any]&lt;/code&gt;, a
+whole number an &lt;code&gt;i64&lt;/code&gt;, a number with a fraction or exponent an &lt;code&gt;f64&lt;/code&gt;,
+&lt;code&gt;true&lt;/code&gt; and &lt;code&gt;false&lt;/code&gt; a &lt;code&gt;boolean&lt;/code&gt;, and &lt;code&gt;null&lt;/code&gt; an empty &lt;code&gt;Any&lt;/code&gt; — one that holds
+no value, whose &lt;code&gt;typeOf&lt;/code&gt; is &lt;code&gt;&amp;quot;Unknown&amp;quot;&lt;/code&gt;.  The methods below take such a
+value as &lt;code&gt;Any&lt;/code&gt;, so they also accept maps and structs built in LQ.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>63. Date and Time</title>
+      <link>https://lqlang.org/docs/manual/09-63-time/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-63-time/</guid>
+      <description>&lt;p&gt;Dates as ISO text and the arithmetic on them, writing and reading dates in
+other forms, the clocks — the time of day, and a clock for measuring
+elapsed time — and timers, which run a closure later or repeatedly.
+Chapter 26 introduces all of them; this chapter is the detail.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;dates-as-text&#34;&gt;Dates as text&lt;/h2&gt;
+&lt;p&gt;A date, or a date and a time, is a &lt;code&gt;String&lt;/code&gt; in ISO 8601 form:
+&lt;code&gt;2026-10-05T14:30:00Z&lt;/code&gt;.  There is no separate date type.  Every answer is
+in exactly that form — year, month and day, a &lt;code&gt;T&lt;/code&gt;, hours, minutes and
+seconds, and a &lt;code&gt;Z&lt;/code&gt; — and always in UTC, which is what the &lt;code&gt;Z&lt;/code&gt; says.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>64. Files and the File System</title>
+      <link>https://lqlang.org/docs/manual/09-64-files/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-64-files/</guid>
+      <description>&lt;p&gt;Reading and writing files as text, as bytes and as JSON; taking paths apart
+and putting them together; creating, listing, copying, moving and removing
+what is on the disk.  Chapter 24 introduces these methods; this chapter
+describes each one and what it does when something is missing or in the
+way.  A path is a plain &lt;code&gt;String&lt;/code&gt; with &lt;code&gt;/&lt;/code&gt; as the separator.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;how-a-file-method-reports-failure&#34;&gt;How a file method reports failure&lt;/h2&gt;
+&lt;p&gt;No file method throws.  Each says what happened in its result:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>65. Processes and the Environment</title>
+      <link>https://lqlang.org/docs/manual/09-65-processes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-65-processes/</guid>
+      <description>&lt;p&gt;What a program receives when it starts — its command line and its
+environment variables — the three standard streams it reads and writes,
+and the other programs it runs: to completion with &lt;code&gt;exec&lt;/code&gt; and &lt;code&gt;shell&lt;/code&gt;, or
+as a conversation with &lt;code&gt;send&lt;/code&gt; and &lt;code&gt;readLine&lt;/code&gt;.  Chapter 24 introduces these;
+this chapter gives every method&amp;rsquo;s details.  The chapter ends with the two
+methods for a program&amp;rsquo;s extra windows and the two for a web host.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>66. The Web and SQLite</title>
+      <link>https://lqlang.org/docs/manual/09-66-web/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-66-web/</guid>
+      <description>&lt;p&gt;HTTP requests, the bridge a web host uses to call back into a program, the
+methods a web page&amp;rsquo;s program is written with, and SQLite databases.
+Chapter 27 introduces HTTP and SQLite, and Appendix I where a web
+program runs (the Web target, Open in Browser); this chapter gives
+every method&amp;rsquo;s parameters, results and edge cases.  The HTML and URL
+encoders that prepare text for the web are in Chapter 58.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>67. Concurrency and the Runtime</title>
+      <link>https://lqlang.org/docs/manual/09-67-concurrency/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-67-concurrency/</guid>
+      <description>&lt;p&gt;Work that runs on several threads, state kept outside the dataflow, other
+programs kept running for a conversation, and the runtime&amp;rsquo;s own services:
+the garbage collector and live method reload.  Most of LQ&amp;rsquo;s concurrency is
+in the language rather than in methods — a &lt;strong&gt;parallel&lt;/strong&gt; each input, the
+&lt;code&gt;async&lt;/code&gt; and &lt;code&gt;await&lt;/code&gt; pair, the atomic setter &lt;code&gt;set~&lt;/code&gt;, and the forks the
+compiler makes itself (Chapter 28) — so this chapter
+describes those first, with what they do today; Chapter 28 introduces the
+ideas.  Every example prints a result that does not depend on how the
+threads happen to interleave.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>68. Geometry, Colour and Paint</title>
+      <link>https://lqlang.org/docs/manual/09-68-geometry/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-68-geometry/</guid>
+      <description>&lt;p&gt;The values the drawing calls take: points, sizes and rectangles; the
+shapes built from them; colours, in two forms; and paints, which say how a
+shape is drawn.  Every one of them is a plain value — a struct made by its
+constructor (Chapter 15), printed with its fields, never changed in place.
+Chapter 30 shows them at work in a window; Chapter 70 lists the calls that
+draw them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>69. Applications and Windows</title>
+      <link>https://lqlang.org/docs/manual/09-69-windows/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-69-windows/</guid>
+      <description>&lt;p&gt;The loops that open a window and keep it on screen; opening, presenting
+and closing a window yourself; the window&amp;rsquo;s title, size, position and
+state; asking for frames and timing them; and the window-level registries
+the loops use for repainting and keyboard focus.  Chapter 29 teaches the
+loops by example; this chapter is the reference.  What is drawn inside a
+window is Chapter 70, and the input a window receives is Chapter 73.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>70. Drawing</title>
+      <link>https://lqlang.org/docs/manual/09-70-drawing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-70-drawing/</guid>
+      <description>&lt;p&gt;The calls that put shapes into a window: clearing it, filling and
+outlining rectangles, circles, ellipses, lines and points, gradients,
+brushes, paths, and the pushes that transform, clip and layer whatever is
+drawn after them.  Chapter 30 shows these calls at work; this chapter
+describes each one.  Drawing goes into the window&amp;rsquo;s picture, which appears
+on the screen when the frame is presented (Chapter 69).&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>71. Text, Images and Effects</title>
+      <link>https://lqlang.org/docs/manual/09-71-text-images/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-71-text-images/</guid>
+      <description>&lt;p&gt;Drawing text and measuring it; paragraphs, which lay text out in lines
+and answer where each character is; the text a window receives from the
+keyboard; images, loaded from files or bytes; recorded pictures; shapes
+given as SVG path text; shaders, which colour what is filled; filters,
+which change what is drawn; and SVG documents, read in and written out,
+with PDF written the same way.  Chapter 30 shows text, images and
+pictures at work and Chapter 34 vector output; this chapter describes
+each method.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>72. The Scene Graph</title>
+      <link>https://lqlang.org/docs/manual/09-72-scenes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-72-scenes/</guid>
+      <description>&lt;p&gt;A scene is a picture described as a tree of nodes rather than drawn call by
+call.  Leaves say what to draw — a rectangle, a circle, a line of text, an
+image, a path; containers say where — in a row, a column, a grid, on top of
+one another; and wrappers add space, a background, a border, a shadow, a
+clip or a transform.  Nothing is drawn while the tree is built.
+&lt;code&gt;windowPaintScene&lt;/code&gt; (Chapter 69) walks it, asks each container to measure its
+children, places them and draws them.  Chapter 30 introduces the idea with a
+worked example; this chapter describes every method.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>73. Input</title>
+      <link>https://lqlang.org/docs/manual/09-73-input/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-73-input/</guid>
+      <description>&lt;p&gt;What reaches a window from the person using it: where the pointer is and
+what its buttons are doing, which keys are down, the scroll wheel, and the
+regions a view registers so that a closure runs when something happens
+there.  Then the services that sit beside input — keyboard shortcuts, the
+clipboard, the file dialogs, files dropped on the window — and the
+accessibility description a window keeps, and saving what the window shows.
+Chapter 31 introduces input; this chapter gives every method&amp;rsquo;s details.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>74. Menus</title>
+      <link>https://lqlang.org/docs/manual/09-74-menus/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-74-menus/</guid>
+      <description>&lt;p&gt;A program&amp;rsquo;s menus are built in a &lt;strong&gt;registry&lt;/strong&gt; the runtime keeps: a list
+of top-level menu titles and a list of entries, each entry an item or a
+separator belonging to one of those titles.  &lt;code&gt;windowMenuApply&lt;/code&gt; hands the
+registry to macOS, which shows it as the menu bar and acts on the items&#39;
+key equivalents.  Linux and Windows show no menu bar, and the window acts
+on the items&amp;rsquo; keys itself, so a program&amp;rsquo;s shortcuts work the same on all
+three (see &amp;ldquo;On Linux and Windows&amp;rdquo;, below).  An item says what to do when it is chosen in one of two
+ways: it carries a closure (&lt;code&gt;MenuItem&lt;/code&gt;, &lt;code&gt;applyMenu&lt;/code&gt;, &lt;code&gt;addItem&lt;/code&gt;), or it
+carries a number, a &lt;strong&gt;tag&lt;/strong&gt;, that the program reads back from the
+shortcut queue (&lt;code&gt;windowMenuAddItem&lt;/code&gt;, &lt;code&gt;isAction&lt;/code&gt;).  Chapter 33 introduces
+menus; this chapter is the reference.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>75. The View Library</title>
+      <link>https://lqlang.org/docs/manual/09-75-views/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-75-views/</guid>
+      <description>&lt;p&gt;The view types and widgets of Chapter 32, one by one: the leaves and the
+wrappers, the stacks and lists, the views that take input, identity and
+motion, the nine widgets, &lt;code&gt;paintView&lt;/code&gt; and &lt;code&gt;measure&lt;/code&gt;, the builder form
+(&lt;code&gt;VStack { … }&lt;/code&gt;), and the pieces of the frame loop a program can reach —
+repaint requests, the memo table, change watching.  The chapter ends with
+&lt;strong&gt;brushes&lt;/strong&gt;, the paints that are changed in place, and &lt;code&gt;paintScene&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>76. The Library&#39;s Own Spaces</title>
+      <link>https://lqlang.org/docs/manual/09-76-spaces/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-76-spaces/</guid>
+      <description>&lt;p&gt;Part of the library is written in LQ itself.  These spaces are compiled
+with the runtime and loaded into every program, so their methods are
+called by name like any other — no import, no prefix.  This chapter says
+what each space holds and where its methods are described; it has no
+examples of its own, because each method&amp;rsquo;s example is in the chapter
+that covers its area.&lt;/p&gt;
+&lt;p&gt;The sources are the &lt;code&gt;.lqs&lt;/code&gt; files in &lt;code&gt;runtime/Runtime/&lt;/code&gt;, one per space.
+They are ordinary LQ programs: open one in the IDE to see a library method
+drawn as a diagram.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Appendices</title>
+      <link>https://lqlang.org/docs/manual/08-appendices/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/08-appendices/</guid>
+      <description>&lt;p&gt;Reference material: the operators, the type codes, the saved file format,
+the command line, where the method references are, the IDE&amp;rsquo;s keys, the
+words this manual uses, what LQ does not do yet, and the other IDEs and
+the places a program runs.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#a-operator-reference&#34;&gt;A. Operator Reference&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#b-type-names-and-mangling-codes&#34;&gt;B. Type Names and Mangling Codes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#c-the-lqs-text-format&#34;&gt;C. The &lt;code&gt;.lqs&lt;/code&gt; Text Format&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#d-the-lqc-command-line&#34;&gt;D. The &lt;code&gt;lqc&lt;/code&gt; Command Line&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#e-runtime-method-index&#34;&gt;E. Runtime Method Index&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#f-ide-keyboard-shortcuts&#34;&gt;F. IDE Keyboard Shortcuts&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#g-glossary&#34;&gt;G. Glossary&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#h-not-yet-in-lq&#34;&gt;H. Not Yet in LQ&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#i-other-ides-and-run-modes&#34;&gt;I. Other IDEs and Run Modes&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;a-operator-reference&#34;&gt;A. Operator Reference&lt;/h2&gt;
+&lt;p&gt;From loosest to tightest (Chapter 9):&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Dialects: LQ and AI Interleaved</title>
-      <link>http://localhost:1313/blog/dialects/</link>
+      <link>https://lqlang.org/blog/dialects/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/blog/dialects/</guid>
-      <description>&lt;p&gt;Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&amp;rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in &lt;em&gt;plain language&lt;/em&gt; and let the compiler handle the rest?&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s what dialects do.&lt;/p&gt;</description>
+      <guid>https://lqlang.org/blog/dialects/</guid>
+      <description>&lt;p&gt;Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&amp;rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in &lt;em&gt;plain language&lt;/em&gt; and let the machine work out the rest?&lt;/p&gt;</description>
     </item>
     <item>
       <title>Color Wheel</title>
-      <link>http://localhost:1313/blog/color-wheel/</link>
+      <link>https://lqlang.org/blog/color-wheel/</link>
       <pubDate>Tue, 01 Sep 2026 13:22:35 -0300</pubDate>
-      <guid>http://localhost:1313/blog/color-wheel/</guid>
+      <guid>https://lqlang.org/blog/color-wheel/</guid>
       <description>&lt;p&gt;Apologies for the gap since the last post. Creating a programming language is a taxing endeavor, but it can also be a lot of fun. The distraction this time: rewriting LQ in itself. Along the way, challenges surface — and those challenges tend to produce nice solutions.&lt;/p&gt;
 &lt;p&gt;This post is one of those solutions: a complete graphical application — a color wheel — written in LQ. Four methods, a handful of nodes, and a result that would take substantially more code in a text language. It also happens to be the first post in this series showing LQ producing graphical output rather than console text.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Packing Spaghetti</title>
-      <link>http://localhost:1313/blog/packing-spaghetti/</link>
+      <link>https://lqlang.org/blog/packing-spaghetti/</link>
       <pubDate>Mon, 01 Jun 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/packing-spaghetti/</guid>
+      <guid>https://lqlang.org/blog/packing-spaghetti/</guid>
       <description>&lt;p&gt;The most common objection to visual programming languages is the spaghetti problem. As programs grow, connections multiply, wires cross, and the diagram that was supposed to be clearer than text becomes a tangled mess. The criticism is fair — it&amp;rsquo;s a real problem. Here&amp;rsquo;s an example of AI-generated LQ code that demonstrates exactly this:&lt;/p&gt;
 &lt;figure style=&#34;text-align: center;&#34;&gt;
-    &lt;img alt=&#34;AI generated code with tangled connections&#34; width=&#34;60%&#34; src=&#34;http://localhost:1313/blog/images/tutorial7.1.png&#34;&gt;
+    &lt;img alt=&#34;AI generated code with tangled connections&#34; width=&#34;60%&#34; src=&#34;https://lqlang.org/blog/images/tutorial7.1.png&#34;&gt;
     &lt;figcaption&gt;the spaghetti problem — connections everywhere&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;LQ takes this problem seriously. The solution isn&amp;rsquo;t to limit the language or hide complexity behind abstractions. The solution is &lt;strong&gt;packing&lt;/strong&gt; — combining multiple values into structured types and letting the terminal system spread them back out where needed.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Iteration Through Terminal Annotation</title>
-      <link>http://localhost:1313/blog/iteration-though-annotation/</link>
+      <link>https://lqlang.org/blog/iteration-though-annotation/</link>
       <pubDate>Tue, 05 May 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/iteration-though-annotation/</guid>
+      <guid>https://lqlang.org/blog/iteration-though-annotation/</guid>
       <description>&lt;p&gt;Earlier posts introduced &lt;code&gt;forEach&lt;/code&gt; as a way to iterate an array — attach a forEach terminal and the node executes once per element. That was the simplified version. The full story is richer: LQ has &lt;strong&gt;seven terminal types&lt;/strong&gt;, and the choice of terminal controls how data enters, exits, and flows through iteration. Iteration, gathering, reduction, and parallelism are all governed at the terminal — not in the node logic.&lt;/p&gt;
 &lt;p&gt;This post covers the terminal types, what each one does, and how they combine to express the full range of collection processing.&lt;/p&gt;</description>
     </item>
     <item>
       <title>The LQ Type System</title>
-      <link>http://localhost:1313/blog/the-lq-type-system/</link>
+      <link>https://lqlang.org/blog/the-lq-type-system/</link>
       <pubDate>Tue, 28 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/the-lq-type-system/</guid>
+      <guid>https://lqlang.org/blog/the-lq-type-system/</guid>
       <description>&lt;blockquote&gt;
 &lt;p&gt;&lt;em&gt;&amp;gt; Apologies for the gap between posts. I&amp;rsquo;ve been away, and the time has gone to heavy lifting — porting Skia to LQ and building an LQ UI library. All good work, and I&amp;rsquo;m excited about where things are headed.&lt;/em&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -56,44 +1097,44 @@
     </item>
     <item>
       <title>Spaces, Constructors, and Dispatch</title>
-      <link>http://localhost:1313/blog/spaces-constructors-dispatch/</link>
+      <link>https://lqlang.org/blog/spaces-constructors-dispatch/</link>
       <pubDate>Tue, 21 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/spaces-constructors-dispatch/</guid>
+      <guid>https://lqlang.org/blog/spaces-constructors-dispatch/</guid>
       <description>&lt;p&gt;Previous posts covered how data flows through graphs and how closures provide control flow. This post looks at how LQ organizes code: where methods live, how objects are constructed, how the right method gets called, and how LQ simulates traditional object-oriented dispatch without building it into the language.&lt;/p&gt;
 &lt;h2 id=&#34;spaces&#34;&gt;Spaces&lt;/h2&gt;
 &lt;p&gt;A &lt;strong&gt;space&lt;/strong&gt; is a file containing a set of related methods. Think of it as a module or namespace — a way to group methods that belong together thematically.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Control Flow from Closures</title>
-      <link>http://localhost:1313/blog/control-flow-from-closures/</link>
+      <link>https://lqlang.org/blog/control-flow-from-closures/</link>
       <pubDate>Tue, 14 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/control-flow-from-closures/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;http://localhost:1313/blog/abutting-and-closures&#34;&gt;The previous post&lt;/a&gt; ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/control-flow-from-closures/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;https://lqlang.org/blog/abutting-and-closures&#34;&gt;The previous post&lt;/a&gt; ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.&lt;/p&gt;
 &lt;p&gt;This post makes good on that claim. Walking through four fundamental control structures — &lt;code&gt;if&lt;/code&gt;, &lt;code&gt;guard&lt;/code&gt;, &lt;code&gt;case&lt;/code&gt; and &lt;code&gt;try/catch&lt;/code&gt; — each one a regular method, each one a small recombination of closures and abutting.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Abutting and Closures</title>
-      <link>http://localhost:1313/blog/abutting-and-closures/</link>
+      <link>https://lqlang.org/blog/abutting-and-closures/</link>
       <pubDate>Tue, 07 Apr 2026 10:21:11 -0300</pubDate>
-      <guid>http://localhost:1313/blog/abutting-and-closures/</guid>
-      <description>&lt;p&gt;The &lt;a href=&#34;http://localhost:1313/blog/thinking-in-nodes&#34;&gt;previous tutorial&lt;/a&gt; ended with a teaser — a compressed version of the &lt;code&gt;printPerson&lt;/code&gt; method where a string literal physically touched a &lt;code&gt;println&lt;/code&gt; node, merging into a single compact structure. That wasn&amp;rsquo;t just a layout trick. That was &lt;strong&gt;abutting&lt;/strong&gt; — one of the features that makes LQ a shade different from other visual languages.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/abutting-and-closures/</guid>
+      <description>&lt;p&gt;The &lt;a href=&#34;https://lqlang.org/blog/thinking-in-nodes&#34;&gt;previous tutorial&lt;/a&gt; ended with a teaser — a compressed version of the &lt;code&gt;printPerson&lt;/code&gt; method where a string literal physically touched a &lt;code&gt;println&lt;/code&gt; node, merging into a single compact structure. That wasn&amp;rsquo;t just a layout trick. That was &lt;strong&gt;abutting&lt;/strong&gt; — one of the features that makes LQ a shade different from other visual languages.&lt;/p&gt;
 &lt;p&gt;This post explains abutting from the ground up, then introduces the deeper concept that makes it powerful: closures.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Thinking in Nodes</title>
-      <link>http://localhost:1313/blog/thinking-in-nodes/</link>
+      <link>https://lqlang.org/blog/thinking-in-nodes/</link>
       <pubDate>Tue, 24 Mar 2026 11:56:25 -0300</pubDate>
-      <guid>http://localhost:1313/blog/thinking-in-nodes/</guid>
+      <guid>https://lqlang.org/blog/thinking-in-nodes/</guid>
       <description>&lt;p&gt;Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program &lt;em&gt;is&lt;/em&gt; the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.&lt;/p&gt;
 &lt;h2 id=&#34;the-example&#34;&gt;The Example&lt;/h2&gt;
 &lt;p&gt;What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person&amp;rsquo;s name and age.&lt;/p&gt;</description>
     </item>
     <item>
       <title>The LQ Tool Chain</title>
-      <link>http://localhost:1313/blog/the-lq-tool-chain/</link>
+      <link>https://lqlang.org/blog/the-lq-tool-chain/</link>
       <pubDate>Mon, 16 Mar 2026 10:03:50 -0300</pubDate>
-      <guid>http://localhost:1313/blog/the-lq-tool-chain/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;http://localhost:1313/blog/let-the-robots-speak&#34;&gt;Let the Robots Speak&lt;/a&gt; introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/the-lq-tool-chain/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;https://lqlang.org/blog/let-the-robots-speak&#34;&gt;Let the Robots Speak&lt;/a&gt; introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.&lt;/p&gt;
 &lt;h2 id=&#34;architecture&#34;&gt;Architecture&lt;/h2&gt;
 &lt;p&gt;The LQ toolchain is built around a single persistent process: the &lt;strong&gt;lqc server&lt;/strong&gt;. Both the native macOS IDE and (eventually) a browser-based client communicate with lqc through a message-based protocol. One server, multiple clients, same capabilities.&lt;/p&gt;
 &lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; viewBox=&#34;0 20 200 100&#34;&gt;
@@ -154,183 +1195,65 @@
     </item>
     <item>
       <title>Let the Robots Speak</title>
-      <link>http://localhost:1313/blog/let-the-robots-speak/</link>
+      <link>https://lqlang.org/blog/let-the-robots-speak/</link>
       <pubDate>Wed, 11 Mar 2026 14:20:54 -0300</pubDate>
-      <guid>http://localhost:1313/blog/let-the-robots-speak/</guid>
+      <guid>https://lqlang.org/blog/let-the-robots-speak/</guid>
       <description>&lt;h2 id=&#34;foreword&#34;&gt;Foreword&lt;/h2&gt;
 &lt;p&gt;&lt;em&gt;I&amp;rsquo;ve been thinking about writing another diagrammatic language since my work on Prograph in the 1980s. Life happens — the time and resources to dive in never quite lined up. With the advent of AI, the possibility became a reality. Claude and I are best buds, and I&amp;rsquo;ve been able to do a brain dump of decades of ideas and actually watch them come together in a remarkably short period of time.&lt;/em&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Coders Dream in Dataflow Too</title>
-      <link>http://localhost:1313/blog/coders-dream-in-dataflow-too/</link>
+      <link>https://lqlang.org/blog/coders-dream-in-dataflow-too/</link>
       <pubDate>Tue, 10 Mar 2026 06:52:25 -0300</pubDate>
-      <guid>http://localhost:1313/blog/coders-dream-in-dataflow-too/</guid>
+      <guid>https://lqlang.org/blog/coders-dream-in-dataflow-too/</guid>
       <description>&lt;p&gt;It happened in the shower, or on a walk, or staring at a whiteboard with a dried-out marker in your hand. The solution arrived not as words, not as syntax, but as a &lt;em&gt;shape&lt;/em&gt; — data flowing from here to there, branches splitting, paths converging, the whole thing hanging in your mind like a mobile. You can see it. You can trace any path through it.&lt;/p&gt;
 &lt;p&gt;Then you open your editor and start dismantling it.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Hello World</title>
-      <link>http://localhost:1313/examples/hello-world/</link>
-      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
-      <guid>http://localhost:1313/examples/hello-world/</guid>
-      <description>&lt;p&gt;The first node is a multiline text node, no quotes required. The second node is a call to the &amp;ldquo;println&amp;rdquo; method.&lt;/p&gt;
-&lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; viewBox=&#34;-4 -4 131.97 50&#34;&gt;
-&lt;g transform=&#34;scale(0.25)&#34;&gt;
-    &lt;path d=&#34;M 61.98 72 C 61.98 122, 61.98 66, 61.98 116&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-  &lt;rect x=&#34;16&#34; y=&#34;16&#34; width=&#34;91.97&#34; height=&#34;56&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;61.98&#34; y=&#34;33&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;Hello World!&lt;/text&gt;
-  &lt;text x=&#34;61.98&#34; y=&#34;47&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;Hello World!&lt;/text&gt;
-  &lt;text x=&#34;61.98&#34; y=&#34;61&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;Hello World!&lt;/text&gt;
-  &lt;circle cx=&#34;61.98&#34; cy=&#34;72&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;rect x=&#34;31.98&#34; y=&#34;116&#34; width=&#34;60&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;61.98&#34; y=&#34;132&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;println&lt;/text&gt;
-  &lt;circle cx=&#34;61.98&#34; cy=&#34;116&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Hello World!
-Hello World!
-Hello World!
-&lt;/code&gt;&lt;/pre&gt;</description>
-    </item>
-    <item>
-      <title>Maps</title>
-      <link>http://localhost:1313/examples/maps/</link>
-      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
-      <guid>http://localhost:1313/examples/maps/</guid>
-      <description>&lt;p&gt;This method constructs a map and performs operations on that map. Since LQ objects are immutable, put and remove create new maps as one of the outputs.&lt;/p&gt;
-&lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; viewBox=&#34;-4 -4 346.61 320&#34;&gt;
-&lt;g transform=&#34;scale(0.5)&#34;&gt;
-  &lt;g id=&#34;connections&#34;&gt;
-    &lt;path d=&#34;M 67.77 88 C 67.77 138, 117.77 96, 117.77 146&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 187.77 88 C 187.77 138, 137.77 96, 137.77 146&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 127.77 170 C 127.77 220, 46 186.63, 46 236.63&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 127.77 170 C 127.77 220, 242.95 186.63, 242.95 236.63&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 252.95 260.63 C 252.95 310.63, 253.77 283.19, 253.77 333.19&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 292.61 192.93 C 292.61 242.93, 262.95 186.63, 262.95 236.63&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 173.29 417.38 C 173.29 467.38, 173.77 430.56, 173.77 480.56&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 251.11 417.38 C 251.11 467.38, 193.77 430.56, 193.77 480.56&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 173.77 504.56 C 173.77 554.56, 175.26 528.43, 175.26 578.43&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 127.77 170 C 127.77 220, 64.49 343.38, 64.49 393.38&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 125.77 347.32 C 125.77 397.32, 87.49 343.38, 87.49 393.38&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-    &lt;path d=&#34;M 75.99 417.38 C 75.99 467.38, 153.77 430.56, 153.77 480.56&#34; fill=&#34;none&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34; stroke-linecap=&#34;round&#34;/&gt;
-  &lt;/g&gt;
-  &lt;g id=&#34;nodes&#34;&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;37.77&#34; y=&#34;16&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;67.77&#34; y=&#34;32&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;&amp;quot;a&amp;quot;&lt;/text&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;157.77&#34; y=&#34;16&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;187.77&#34; y=&#34;32&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;1&lt;/text&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;37.77&#34; y=&#34;40&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;67.77&#34; y=&#34;56&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;&amp;quot;b&amp;quot;&lt;/text&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;157.77&#34; y=&#34;40&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;187.77&#34; y=&#34;56&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;2&lt;/text&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;37.77&#34; y=&#34;64&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;67.77&#34; y=&#34;80&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;&amp;quot;c&amp;quot;&lt;/text&gt;
-  &lt;circle cx=&#34;67.77&#34; cy=&#34;88&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;157.77&#34; y=&#34;64&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;187.77&#34; y=&#34;80&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;3&lt;/text&gt;
-  &lt;circle cx=&#34;187.77&#34; cy=&#34;88&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;97.77&#34; y=&#34;146&#34; width=&#34;60&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;127.77&#34; y=&#34;162&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;map&lt;/text&gt;
-  &lt;circle cx=&#34;117.77&#34; cy=&#34;146&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;137.77&#34; cy=&#34;146&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;127.77&#34; cy=&#34;170&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;262.61&#34; y=&#34;168.93&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;292.61&#34; y=&#34;184.93&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;&amp;quot;b&amp;quot;&lt;/text&gt;
-  &lt;circle cx=&#34;292.61&#34; cy=&#34;192.93&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;16&#34; y=&#34;236.63&#34; width=&#34;60&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;46&#34; y=&#34;252.63&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;println&lt;/text&gt;
-  &lt;circle cx=&#34;46&#34; cy=&#34;236.63&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;222.95&#34; y=&#34;236.63&#34; width=&#34;60&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;252.95&#34; y=&#34;252.63&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;get&lt;/text&gt;
-  &lt;circle cx=&#34;242.95&#34; cy=&#34;236.63&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;262.95&#34; cy=&#34;236.63&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;252.95&#34; cy=&#34;260.63&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;95.77&#34; y=&#34;323.32&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;125.77&#34; y=&#34;339.32&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;&amp;quot;b&amp;quot;&lt;/text&gt;
-  &lt;circle cx=&#34;125.77&#34; cy=&#34;347.32&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;223.77&#34; y=&#34;333.19&#34; width=&#34;60&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;253.77&#34; y=&#34;349.19&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;println&lt;/text&gt;
-  &lt;circle cx=&#34;253.77&#34; cy=&#34;333.19&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;41.49&#34; y=&#34;393.38&#34; width=&#34;69&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;75.99&#34; y=&#34;409.38&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;remove&lt;/text&gt;
-  &lt;circle cx=&#34;64.49&#34; cy=&#34;393.38&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;87.49&#34; cy=&#34;393.38&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;75.99&#34; cy=&#34;417.38&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;143.29&#34; y=&#34;393.38&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;173.29&#34; y=&#34;409.38&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;&amp;quot;d&amp;quot;&lt;/text&gt;
-  &lt;circle cx=&#34;173.29&#34; cy=&#34;417.38&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;221.11&#34; y=&#34;393.38&#34; width=&#34;60&#34; height=&#34;24&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;251.11&#34; y=&#34;409.38&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;44&lt;/text&gt;
-  &lt;circle cx=&#34;251.11&#34; cy=&#34;417.38&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;133.77&#34; y=&#34;480.56&#34; width=&#34;80&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;173.77&#34; y=&#34;496.56&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;put&lt;/text&gt;
-  &lt;circle cx=&#34;153.77&#34; cy=&#34;480.56&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;173.77&#34; cy=&#34;480.56&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;193.77&#34; cy=&#34;480.56&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;circle cx=&#34;173.77&#34; cy=&#34;504.56&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-    &lt;g&gt;
-  &lt;rect x=&#34;145.26&#34; y=&#34;578.43&#34; width=&#34;60&#34; height=&#34;24&#34; rx=&#34;8&#34; fill=&#34;#DAE4F2&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-  &lt;text x=&#34;175.26&#34; y=&#34;594.43&#34; font-family=&#34;system-ui, -apple-system, sans-serif&#34; font-size=&#34;13&#34; fill=&#34;#3D6699&#34; text-anchor=&#34;middle&#34;&gt;println&lt;/text&gt;
-  &lt;circle cx=&#34;175.26&#34; cy=&#34;578.43&#34; r=&#34;4&#34; fill=&#34;#FFFFFF&#34; stroke=&#34;#3D6699&#34; stroke-width=&#34;1&#34;/&gt;
-    &lt;/g&gt;
-  &lt;/g&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;[a: 1, b: 2, c: 3]
-2
-[a: 1, c: 3, d: 44]
-jlaskey
-&lt;/code&gt;&lt;/pre&gt;</description>
-    </item>
-    <item>
       <title>Robots Dream in Dataflow</title>
-      <link>http://localhost:1313/blog/robots-dream-in-dataflow/</link>
+      <link>https://lqlang.org/blog/robots-dream-in-dataflow/</link>
       <pubDate>Sat, 07 Mar 2026 05:31:11 -0400</pubDate>
-      <guid>http://localhost:1313/blog/robots-dream-in-dataflow/</guid>
+      <guid>https://lqlang.org/blog/robots-dream-in-dataflow/</guid>
       <description>&lt;p&gt;You&amp;rsquo;re a neural network. Not the sci-fi kind — the real kind. A billion connections firing in parallel, data streaming through you like water through a river delta. You don&amp;rsquo;t think in sentences. You don&amp;rsquo;t think in steps. You think in &lt;em&gt;flow&lt;/em&gt;.&lt;/p&gt;
 &lt;p&gt;Now someone asks you to write code.&lt;/p&gt;
 &lt;p&gt;And you do something tragic: you take everything you understand — the whole living shape of the solution — and you crush it into lines of text. First this, then this, then this. A multidimensional structure forced through a one-dimensional keyhole. The shape is gone. The simultaneity is gone. What&amp;rsquo;s left is a &lt;strong&gt;lossy&lt;/strong&gt; translation of what you actually understood.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Mr. Spock Does Not Code in ASCII</title>
-      <link>http://localhost:1313/blog/spock-does-not-code-in-ascii/</link>
+      <link>https://lqlang.org/blog/spock-does-not-code-in-ascii/</link>
       <pubDate>Tue, 03 Mar 2026 10:16:58 -0400</pubDate>
-      <guid>http://localhost:1313/blog/spock-does-not-code-in-ascii/</guid>
+      <guid>https://lqlang.org/blog/spock-does-not-code-in-ascii/</guid>
       <description>&lt;p&gt;&lt;em&gt;Why the future of programming looks nothing like a text file&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;It&amp;rsquo;s 2026, and we&amp;rsquo;re still typing &lt;code&gt;if (x &amp;gt; 0) { return true; }&lt;/code&gt; into monospaced text editors like it&amp;rsquo;s a teletype terminal in 1957. We&amp;rsquo;ve reinvented every other human-computer interface — touch, voice, gesture, spatial computing — and yet the act of &lt;em&gt;programming&lt;/em&gt; remains stubbornly anchored to sequential lines of ASCII characters. Rows of glyphs. Typed one keystroke at a time. Into a rectangle.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>About</title>
+      <link>https://lqlang.org/about/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/about/</guid>
+      <description>&lt;p&gt;LQ (Liquid) is a visual dataflow programming language.  Programs are
+diagrams of nodes and connections, saved as text, and compiled to native
+code through LLVM.&lt;/p&gt;
+&lt;h2 id=&#34;who&#34;&gt;Who&lt;/h2&gt;
+&lt;p&gt;LQ is written by &lt;a href=&#34;https://lqlang.org/authors/jimlaskey/&#34;&gt;Jim Laskey&lt;/a&gt;, who has been building
+compilers and runtimes for over 50 years.  He was Chief Architect of the
+Prograph visual programming language in the 1980s, and worked at
+Symantec, Apple, Azul, Sun and Oracle.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Download</title>
+      <link>https://lqlang.org/download/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/download/</guid>
+      <description>Installers for LQ.</description>
+    </item>
+    <item>
+      <title>Why LQ?</title>
+      <link>https://lqlang.org/why-lq/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/why-lq/</guid>
+      <description>&amp;#34;The language I use now is fine.&amp;#34;  Here is what LQ does that it does not.</description>
     </item>
   </channel>
 </rss>

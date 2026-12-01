@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="333" height="575" viewBox="0 0 333 575">
+  <g transform="translate(-31 -12)">
+  <g id="connections">
+    <path d="M 197 56 C 197 83.89, 160 104.11, 160 132" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 160 156 C 160 186.16, 135.33 213.84, 135.33 244" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 160 212 C 160 232, 184.67 224, 184.67 244" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 269 324 C 269 344, 269 336, 269 356" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 197 434 C 197 454, 197 446, 197 466" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 197 490 C 197 510, 197 502, 197 522" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="167" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 167 56 L 227 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="197" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">-2</text>
+  <circle cx="197" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+    </g>
+    <g>
+  <rect x="51.50" y="88" width="291" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="197" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">try</text>
+    </g>
+    <g>
+  <rect x="51.50" y="112" width="291" height="288" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="51.50" y="400" width="291" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="128" y="132" width="64" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="160" y="148" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">qty &gt; 0</text>
+  <circle cx="160" cy="132" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="160" cy="156" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="71.50" y="188" width="177" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 71.50 212 L 248.50 212" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="160" y="204" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;quantity must be positive&quot;</text>
+  <circle cx="160" cy="212" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="86" y="244" width="148" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="160" y="260" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">require(positive, why)</text>
+  <circle cx="135.33" cy="244" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="184.67" cy="244" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="216" y="300" width="106" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 216 324 L 322 324" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="269" y="316" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;order placed&quot;</text>
+  <circle cx="269" cy="324" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="224" y="356" width="90" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="269" y="372" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(fine)</text>
+  <circle cx="269" cy="356" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="197,420 190,434 204,434" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="197" cy="434" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="102" y="466" width="190" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 102 466 L 292 466" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 102 490 L 292 490" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="197" y="482" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;\{e.category}: \{e.message}&quot;</text>
+  <circle cx="197" cy="466" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="197" cy="490" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="152.50" y="522" width="89" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="197" y="538" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(line)</text>
+  <circle cx="197" cy="522" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

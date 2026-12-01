@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>The LQ Tool Chain | LQ Programming Language</title>
 <meta name="keywords" content="programming, coding, ai, claude, dataflow, languages, visual-programming, parallelism, future-of-code, programming-languages, howto, LLM">
 <meta name="description" content="Let the Robots Speak introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.
@@ -60,16 +60,16 @@ The LQ toolchain is built around a single persistent process: the lqc server. Bo
 
 The lqc server handles three categories of work: language services, compilation, and runtime.">
 <meta name="author" content="Jim Laskey">
-<link rel="canonical" href="http://localhost:1313/blog/the-lq-tool-chain/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.67f688410aaec10fa7185cf97a2cdbf26b1cd35cffc042a39b8c88cc67bc6817.css" integrity="sha256-Z/aIQQquwQ&#43;nGFz5eizb8msc01z/wEKjm4yIzGe8aBc=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://lqlang.org/blog/the-lq-tool-chain/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/blog/the-lq-tool-chain/">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/the-lq-tool-chain/">
 <noscript>
     <style>
         #theme-toggle,
@@ -121,13 +121,138 @@ The lqc server handles three categories of work: language services, compilation,
         document.querySelector("html").dataset.theme = 'light';
     }
 
+</script><meta property="og:url" content="https://lqlang.org/blog/the-lq-tool-chain/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="The LQ Tool Chain">
+  <meta property="og:description" content="Let the Robots Speak introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.
+Architecture The LQ toolchain is built around a single persistent process: the lqc server. Both the native macOS IDE and (eventually) a browser-based client communicate with lqc through a message-based protocol. One server, multiple clients, same capabilities.
+IDE Native MacOS AI Agent MCP Browser (pending) lqc server Language Service Autocomplete Verify Compiler Compile, Build, Bundle Runtime Run Debug LLVM Native Code Generation LLDB Debug Engine The lqc server handles three categories of work: language services, compilation, and runtime.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-03-16T10:03:50-03:00">
+    <meta property="article:modified_time" content="2026-03-16T10:03:50-03:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Coding">
+    <meta property="article:tag" content="Ai">
+    <meta property="article:tag" content="Claude">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The LQ Tool Chain">
+<meta name="twitter:description" content="Let the Robots Speak introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.
+Architecture
+The LQ toolchain is built around a single persistent process: the lqc server. Both the native macOS IDE and (eventually) a browser-based client communicate with lqc through a message-based protocol. One server, multiple clients, same capabilities.
+
+  
+  
+  
+  
+    
+    
+    
+    
+    
+  
+  
+  
+  IDE
+  Native MacOS
+  
+  AI Agent
+  MCP
+  
+  Browser
+  (pending)
+  
+  
+  lqc server
+  
+  
+  Language Service
+  Autocomplete
+  Verify
+  
+  
+  Compiler
+  Compile, Build, Bundle
+  
+  
+  Runtime
+  Run
+  Debug
+  
+  
+  LLVM
+  Native Code Generation
+  
+  
+  LLDB
+  Debug Engine
+  
+
+The lqc server handles three categories of work: language services, compilation, and runtime.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ Tool Chain",
+      "item": "https://lqlang.org/blog/the-lq-tool-chain/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The LQ Tool Chain",
+  "name": "The LQ Tool Chain",
+  "description": "Let the Robots Speak introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.\nArchitecture The LQ toolchain is built around a single persistent process: the lqc server. Both the native macOS IDE and (eventually) a browser-based client communicate with lqc through a message-based protocol. One server, multiple clients, same capabilities.\nIDE Native MacOS AI Agent MCP Browser (pending) lqc server Language Service Autocomplete Verify Compiler Compile, Build, Bundle Runtime Run Debug LLVM Native Code Generation LLDB Debug Engine The lqc server handles three categories of work: language services, compilation, and runtime.\n",
+  "keywords": [
+    "programming", "coding", "ai", "claude", "dataflow", "languages", "visual-programming", "parallelism", "future-of-code", "programming-languages", "howto", "LLM"
+  ],
+  "articleBody": "Let the Robots Speak introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.\nArchitecture The LQ toolchain is built around a single persistent process: the lqc server. Both the native macOS IDE and (eventually) a browser-based client communicate with lqc through a message-based protocol. One server, multiple clients, same capabilities.\nIDE Native MacOS AI Agent MCP Browser (pending) lqc server Language Service Autocomplete Verify Compiler Compile, Build, Bundle Runtime Run Debug LLVM Native Code Generation LLDB Debug Engine The lqc server handles three categories of work: language services, compilation, and runtime.\nLanguage Services The language service is the real-time layer — the part that responds while the developer (or agent) is still editing.\nAutocomplete examines the current graph context — the types flowing through nearby connections, the available methods on those types — and suggests completions. Because LQ programs are typed graphs rather than text files, completions are structurally constrained. The system doesn’t guess what token might come next in a stream of characters. Instead, the system knows what types arrive at a terminal and offers only the methods that accept those types.\nVerification runs continuously in the background, checking the graph for type mismatches, disconnected terminals, unreachable closures, and structural/expression errors. Diagnostics are reported with node and terminal IDs, so the IDE can highlight exactly where the problem is — not a line number, but a specific node in the graph.\nCompiler When the graph is ready to build, the compiler takes over.\nCompilation translates the LQ graph into LLVM IR. This is where the dataflow semantics become concrete: independent branches in the graph map to parallel execution paths, data dependencies become explicit in the IR, and the type system is fully resolved. LLVM then handles optimization and native code generation for the target platform.\nBuilding links compiled modules into executables or libraries. Because the code generation and libraries are all in LLVM bitcode, optimization (ex. inlining) can span compile units.\nBundling packages the result for deployment — whether that’s a standalone binary, a library, or an agent-consumable artifact.\nThe choice of LLVM is deliberate. LQ programs compile to the same native code that C, C++, Rust, and Swift produce. No interpreter. No VM. No runtime overhead from the visual representation — the graph is a compile-time construct that dissolves into efficient machine code.\nRuntime Running an LQ program launches the compiled binary under the server’s supervision, with the ability to stream output and status back to the IDE.\nDebugging uses LLDB — the same debug engine behind Xcode and the LLVM project. Breakpoints, stepping, variable inspection — all mapped back to nodes and connections in the graph rather than lines in a text file. When execution pauses, the IDE highlights the active node and shows data values on the connections flowing into and out of it.\nThis is one of the advantages of a graph-based representation for debugging. A text debugger shows a call stack — a linear trace through nested function calls. An LQ debugger shows the topology — which branches are active, which are waiting, where data has flowed and where it hasn’t. The state of the program is visible as the state of the graph.\nOne Server, Any Client The lqc server doesn’t care what’s on the other end of the message protocol. Today that’s a native macOS IDE built in SwiftUI. Tomorrow it could be a browser-based editor, a command-line tool, or an AI agent sending messages programmatically.\nThis is the same pattern that made LSP (Language Server Protocol) successful — decouple the language intelligence from the editor. The difference is that LQ’s protocol is richer than LSP because the language is richer than text. Verify doesn’t return squiggly underlines on a line range — it returns diagnostics on specific nodes and terminals. Autocomplete doesn’t suggest text insertions — it suggests typed method invocations with compatible signatures.\nThe protocol is the contract. The client is interchangeable.\nWhat’s Next Upcoming posts will dig deeper into specific layers — the type system, how closures work in a dataflow graph, the agent serialization format that lets AI write LQ programs directly, and how control flow emerges from combining simple visual primitives.\nThe toolchain is the foundation. Everything else builds on top of it.\n",
+  "wordCount" : "724",
+  "inLanguage": "en",
+  "datePublished": "2026-03-16T10:03:50-03:00",
+  "dateModified": "2026-03-16T10:03:50-03:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/the-lq-tool-chain/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
 </script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -153,19 +278,56 @@ The lqc server handles three categories of work: language services, compilation,
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/blog/" title="Blog">
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
                     <span>Blog</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/examples/" title="Examples">
-                    <span>Examples</span>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
                 </a>
             </li>
         </ul>
     </nav>
 </header>
-<main class="main">
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
 
 <div class="post-with-sidebar">
 <article class="post-single">
@@ -174,7 +336,7 @@ The lqc server handles three categories of work: language services, compilation,
     <h1 class="post-title entry-hint-parent">
       The LQ Tool Chain
     </h1>
-    <div class="post-meta"><span title='2026-03-16 10:03:50 -0300 ADT'>March 16, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+    <div class="post-meta"><span title='2026-03-16 10:03:50 -0300 -0300'>March 16, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
 
 </div>
   </header> 
@@ -263,25 +425,25 @@ The lqc server handles three categories of work: language services, compilation,
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/programming/">Programming</a></li>
-      <li><a href="http://localhost:1313/tags/coding/">Coding</a></li>
-      <li><a href="http://localhost:1313/tags/ai/">Ai</a></li>
-      <li><a href="http://localhost:1313/tags/claude/">Claude</a></li>
-      <li><a href="http://localhost:1313/tags/dataflow/">Dataflow</a></li>
-      <li><a href="http://localhost:1313/tags/languages/">Languages</a></li>
-      <li><a href="http://localhost:1313/tags/visual-programming/">Visual-Programming</a></li>
-      <li><a href="http://localhost:1313/tags/parallelism/">Parallelism</a></li>
-      <li><a href="http://localhost:1313/tags/future-of-code/">Future-of-Code</a></li>
-      <li><a href="http://localhost:1313/tags/programming-languages/">Programming-Languages</a></li>
-      <li><a href="http://localhost:1313/tags/howto/">Howto</a></li>
-      <li><a href="http://localhost:1313/tags/llm/">LLM</a></li>
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/coding/">Coding</a></li>
+      <li><a href="https://lqlang.org/tags/ai/">Ai</a></li>
+      <li><a href="https://lqlang.org/tags/claude/">Claude</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/parallelism/">Parallelism</a></li>
+      <li><a href="https://lqlang.org/tags/future-of-code/">Future-of-Code</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+      <li><a href="https://lqlang.org/tags/llm/">LLM</a></li>
     </ul>
   </footer>
 </article>
 <aside class="author-aside">
   <h3>About the Author</h3>
   <div class="author-name">
-    <a href="http://localhost:1313/authors/jimlaskey/">Jim Laskey</a>
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
   </div>
   <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
 </div>
@@ -294,7 +456,7 @@ The lqc server handles three categories of work: language services, compilation,
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">LQ Programming Language</a></span> · 
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
 
     <span>
         Powered by

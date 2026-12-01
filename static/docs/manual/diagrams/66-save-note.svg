@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="663" height="223" viewBox="0 0 663 223">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 471 46 C 471 66, 471 58, 471 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 471 102 C 471 189.98, 219.33 102.02, 219.33 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 149 158 C 149 198.88, 268.67 149.12, 268.67 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 471 102 C 471 141.92, 388 150.08, 388 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 402 158 C 402 178, 426 170, 426 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 604 156 C 604 203.54, 464 142.46, 464 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 471 102 C 471 148.49, 581 143.51, 581 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="471,32 464,46 478,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="471" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="418.50" y="78" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="471" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbOpen(path)</text>
+  <circle cx="471" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="471" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="134" width="234" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 158 L 266 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="149" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;CREATE TABLE notes (text TEXT)&quot;</text>
+  <circle cx="149" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="170" y="190" width="148" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="244" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbExecute(db, make)</text>
+  <circle cx="219.33" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="268.67" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="244" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="290" y="134" width="224" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 290 158 L 514 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="402" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;INSERT INTO notes VALUES (?)&quot;</text>
+  <circle cx="402" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="554.50" y="134" width="99" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="554.50" y="134" width="99" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="556.50" y="149.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;kept on disk&quot;</text>
+  <circle cx="604" cy="156" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="350" y="190" width="152" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="426" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbInsert(db, add, row)</text>
+  <circle cx="388" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="426" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="464" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="426" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="533.50" y="190" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="581" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbClose(db)</text>
+  <circle cx="581" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

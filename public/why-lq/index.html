@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Why LQ? | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="&#34;The language I use now is fine.&#34;  Here is what LQ does that it does not.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/why-lq/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/why-lq/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/why-lq/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Why LQ?">
+  <meta property="og:description" content="&#34;The language I use now is fine.&#34;  Here is what LQ does that it does not.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why LQ?">
+<meta name="twitter:description" content="&#34;The language I use now is fine.&#34;  Here is what LQ does that it does not.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Why LQ?",
+      "item": "https://lqlang.org/why-lq/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why LQ?",
+  "name": "Why LQ?",
+  "description": "\"The language I use now is fine.\"  Here is what LQ does that it does not.",
+  "keywords": [
+    
+  ],
+  "articleBody": "Every claim on this page is backed by a program in the LQ test suite or a measurement in the LQ documentation. Today means it runs now. Anything on the Roadmap is a written design, not yet built, and is labelled that way.\n“My language is fine, but…” “My language is fine, but…” What LQ does Parallel code is hard The compiler forks independent work across cores, gated by size, with no threads or locks to write. A forked merge sort runs 3.4× faster than the sequential one. GPUs need a second language Write gpu above a closure where you would write do, and its body becomes a Metal kernel with the same answers as on the CPU. Anything that can’t run on the GPU is a compile error, never a silent fallback to the CPU. Shared mutable state Arrays and maps are values. A fold updates in place when nothing else reads the value, so a ping-pong sort runs 2.2× faster in a quarter of the memory. “Visual means toy” LQ compiles to native code through LLVM with ThinLTO, and its loops vectorise. “You can’t diff a diagram” Programs are saved as .lqs text, written in execution order. git diff works. Lock-in lqc import brings in C libraries. Targets include macOS, iPad, and WebAssembly packaged in a single HTML file. Hidden evaluation order A diagram reads top to bottom, left to right, in the order it runs. “AI writes my code now” Then it should write it somewhere you can see it. A node can be a sentence, and the AI’s answer is stored beside it as an ordinary LQ graph. See Dialects. Generators, exceptions yield makes a closure a coroutine, and try sits above two closures. User interfaces Every event handler is a closure that captures locals, drawn with SDL3 and Skia. Dialects: say it in English, compile it as LQ Most AI coding tools produce a wall of text that you then have to read, trust and maintain. LQ takes a different route: AI works at the level of a single node, inside a graph you can see.\nA dialect is another way of writing a node. The first dialect is natural language. A natural node is a pill on the canvas that says what it does in plain words, such as “open a database in memory” or “add each person to the people table”. Its inputs and outputs are ordinary typed terminals that you add and name, wired to the rest of the graph like any other node.\nHow it works (today) The sentence stays the source. While you edit, the IDE asks Claude to resolve each natural node, meaning to write the LQ that does what the sentence says, given the types on its terminals. That resolution is saved in the .lqs file beside the sentence and hidden on the canvas. The compiler never calls a model. lqc compiles the stored resolution like any other closure. Builds are repeatable and work offline, and the program carries no AI at run time. The resolution is checked. It must match the node’s terminals by name, order and type, or it is an error. Errors and debugger stops inside a resolution land on the sentence they came from. Change the sentence and it is resolved again. Retype a terminal and the resolution no longer fits, so it is redone. From the command line, lqc natural --resolve does the same. Mix freely. Natural nodes and LQ nodes share connections, types and the compiler. Write a sentence where intent is clearer than implementation, and LQ where precision matters. Replace one with the other as the program matures. Any language. The sentence can be in French as easily as in English, and compiles to the same native code. Why this matters for AI Text code generated by AI arrives as one long block, and you have to review all of it. In LQ the unit of generation is one node with typed inputs and outputs. You can see the specification (the sentence), the contract (the terminals), and the implementation (the resolution) side by side, and the compiler holds all three to account. The AI writes the part; the graph keeps the whole.\nRead more in Dialects: LQ and AI Interleaved.\nA neural network is a dataflow graph, and so is LQ TensorFlow and PyTorch build a dataflow graph of tensor operations and drive it from Python. In LQ there is no separate graph: the program is the graph, drawn, and compiled to native code.\nArrays and matrices as values (today) Whole-array arithmetic. w * xs + b - ys works element by element over an array, with no loop and no map. Scalar functions such as sqrt accept arrays too. A matrix type. |[f64]|, along with |[i64]| and |[boolean]|, is written as a table and printed as a grid. It has shape, transpose, reshape, identity, fill, rows, ravel and diagonal. Reductions and scans. +/v is a sum, \u003e?/v a maximum, and +\\v a running sum. +/m reduces each row of a matrix. Inner and outer products. a +.* b is the dot product of two arrays, matrix × vector, or matrix × matrix. a *\\ b is the table of every pair. Linear algebra. solve and inverse use Householder QR, and give a least-squares fit when the matrix is tall. Fused column operations. +/transpose(m) sums the columns where they lie, without copying the matrix to turn it. Reproducible random numbers. Philox4x32-10, seeded. randomAt(key, i) is pure, so a GPU kernel draws the same numbers the CPU does. HelloTensor: TensorFlow’s “hello world” in pure LQ (today) One neuron learns y = 2x - 1 from six points. In Keras:\nmodel = Sequential([Dense(units=1, input_shape=[1])]) model.compile(optimizer='sgd', loss='mean_squared_error') model.fit(xs, ys, epochs=500) In LQ, fit folds step over the epochs, and the gradient is written as its formula, with no loops:\nerr: w * xs + b - ys dw: 2.0 * +/(err * xs) / n db: 2.0 * +/err / n next: model - rate * g Output:\nlearned y = 1.99732 x + -0.991686 The same model also runs through TensorFlow’s own C API, called from LQ, so LQ can work alongside the tools you already use.\nNext: the compiler does the calculus (roadmap) A planned gradient construct would differentiate LQ’s own graph automatically, so the author no longer writes the gradient by hand. See the Roadmap for the milestones.\nWhere to go next Get started: install LQ and run a program. The guided tour: the ideas behind LQ, one post at a time. Mr. Spock Does Not Code in ASCII: the longer argument for leaving text behind. ",
+  "wordCount" : "1105",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/why-lq/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span class="active">Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Why LQ?
+    </h1>
+    <div class="post-description">
+      &#34;The language I use now is fine.&#34;  Here is what LQ does that it does not.
+    </div>
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#my-language-is-fine-but" aria-label="&ldquo;My language is fine, but…&rdquo;">&ldquo;My language is fine, but…&rdquo;</a></li>
+                <li>
+                    <a href="#dialects-say-it-in-english-compile-it-as-lq" aria-label="Dialects: say it in English, compile it as LQ">Dialects: say it in English, compile it as LQ</a><ul>
+                        
+                <li>
+                    <a href="#how-it-works-today" aria-label="How it works (today)">How it works (today)</a></li>
+                <li>
+                    <a href="#why-this-matters-for-ai" aria-label="Why this matters for AI">Why this matters for AI</a></li></ul>
+                </li>
+                <li>
+                    <a href="#a-neural-network-is-a-dataflow-graph-and-so-is-lq" aria-label="A neural network is a dataflow graph, and so is LQ">A neural network is a dataflow graph, and so is LQ</a><ul>
+                        
+                <li>
+                    <a href="#arrays-and-matrices-as-values-today" aria-label="Arrays and matrices as values (today)">Arrays and matrices as values (today)</a></li>
+                <li>
+                    <a href="#hellotensor-tensorflows-hello-world-in-pure-lq-today" aria-label="HelloTensor: TensorFlow&rsquo;s &ldquo;hello world&rdquo; in pure LQ (today)">HelloTensor: TensorFlow&rsquo;s &ldquo;hello world&rdquo; in pure LQ (today)</a></li>
+                <li>
+                    <a href="#next-the-compiler-does-the-calculus-roadmap" aria-label="Next: the compiler does the calculus (roadmap)">Next: the compiler does the calculus (roadmap)</a></li></ul>
+                </li>
+                <li>
+                    <a href="#where-to-go-next" aria-label="Where to go next">Where to go next</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><p>Every claim on this page is backed by a program in the LQ test suite or a
+measurement in the LQ documentation.  <strong>Today</strong> means it runs now.
+Anything on the <a href="/roadmap/">Roadmap</a> is a written design, not yet built,
+and is labelled that way.</p>
+<h2 id="my-language-is-fine-but">&ldquo;My language is fine, but…&rdquo;<a hidden class="anchor" aria-hidden="true" href="#my-language-is-fine-but">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>&ldquo;My language is fine, but…&rdquo;</th>
+          <th>What LQ does</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Parallel code is hard</strong></td>
+          <td>The compiler forks independent work across cores, gated by size, with no threads or locks to write.  A forked merge sort runs 3.4× faster than the sequential one.</td>
+      </tr>
+      <tr>
+          <td><strong>GPUs need a second language</strong></td>
+          <td>Write <code>gpu</code> above a closure where you would write <code>do</code>, and its body becomes a Metal kernel with the same answers as on the CPU.  Anything that can&rsquo;t run on the GPU is a compile error, never a silent fallback to the CPU.</td>
+      </tr>
+      <tr>
+          <td><strong>Shared mutable state</strong></td>
+          <td>Arrays and maps are values.  A fold updates in place when nothing else reads the value, so a ping-pong sort runs 2.2× faster in a quarter of the memory.</td>
+      </tr>
+      <tr>
+          <td><strong>&ldquo;Visual means toy&rdquo;</strong></td>
+          <td>LQ compiles to native code through LLVM with ThinLTO, and its loops vectorise.</td>
+      </tr>
+      <tr>
+          <td><strong>&ldquo;You can&rsquo;t diff a diagram&rdquo;</strong></td>
+          <td>Programs are saved as <code>.lqs</code> text, written in execution order.  <code>git diff</code> works.</td>
+      </tr>
+      <tr>
+          <td><strong>Lock-in</strong></td>
+          <td><code>lqc import</code> brings in C libraries.  Targets include macOS, iPad, and WebAssembly packaged in a single HTML file.</td>
+      </tr>
+      <tr>
+          <td><strong>Hidden evaluation order</strong></td>
+          <td>A diagram reads top to bottom, left to right, in the order it runs.</td>
+      </tr>
+      <tr>
+          <td><strong>&ldquo;AI writes my code now&rdquo;</strong></td>
+          <td>Then it should write it somewhere you can see it.  A node can be a sentence, and the AI&rsquo;s answer is stored beside it as an ordinary LQ graph.  See <a href="#dialects-say-it-in-english-compile-it-as-lq">Dialects</a>.</td>
+      </tr>
+      <tr>
+          <td><strong>Generators, exceptions</strong></td>
+          <td><code>yield</code> makes a closure a coroutine, and <code>try</code> sits above two closures.</td>
+      </tr>
+      <tr>
+          <td><strong>User interfaces</strong></td>
+          <td>Every event handler is a closure that captures locals, drawn with SDL3 and Skia.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="dialects-say-it-in-english-compile-it-as-lq">Dialects: say it in English, compile it as LQ<a hidden class="anchor" aria-hidden="true" href="#dialects-say-it-in-english-compile-it-as-lq">#</a></h2>
+<p>Most AI coding tools produce a wall of text that you then have to read,
+trust and maintain.  LQ takes a different route: AI works at the level of
+a single <strong>node</strong>, inside a graph you can see.</p>
+<p>A <strong>dialect</strong> is another way of writing a node.  The first dialect is
+natural language.  A <strong>natural node</strong> is a pill on the canvas that says
+what it does in plain words, such as <em>&ldquo;open a database in memory&rdquo;</em> or
+<em>&ldquo;add each person to the people table&rdquo;</em>.  Its inputs and outputs are
+ordinary typed terminals that you add and name, wired to the rest of the
+graph like any other node.</p>
+<h3 id="how-it-works-today">How it works (today)<a hidden class="anchor" aria-hidden="true" href="#how-it-works-today">#</a></h3>
+<ul>
+<li><strong>The sentence stays the source.</strong>  While you edit, the IDE asks Claude
+to <em>resolve</em> each natural node, meaning to write the LQ that does what
+the sentence says, given the types on its terminals.  That resolution is
+saved in the <code>.lqs</code> file beside the sentence and hidden on the canvas.</li>
+<li><strong>The compiler never calls a model.</strong>  <code>lqc</code> compiles the stored
+resolution like any other closure.  Builds are repeatable and work
+offline, and the program carries no AI at run time.</li>
+<li><strong>The resolution is checked.</strong>  It must match the node&rsquo;s terminals by
+name, order and type, or it is an error.  Errors and debugger stops
+inside a resolution land on the sentence they came from.</li>
+<li><strong>Change the sentence and it is resolved again.</strong>  Retype a terminal and
+the resolution no longer fits, so it is redone.  From the command line,
+<code>lqc natural --resolve</code> does the same.</li>
+<li><strong>Mix freely.</strong>  Natural nodes and LQ nodes share connections, types and
+the compiler.  Write a sentence where intent is clearer than
+implementation, and LQ where precision matters.  Replace one with the
+other as the program matures.</li>
+<li><strong>Any language.</strong>  The sentence can be in French as easily as in English,
+and compiles to the same native code.</li>
+</ul>
+<h3 id="why-this-matters-for-ai">Why this matters for AI<a hidden class="anchor" aria-hidden="true" href="#why-this-matters-for-ai">#</a></h3>
+<p>Text code generated by AI arrives as one long block, and you have to
+review all of it.  In LQ the unit of generation is one node with typed
+inputs and outputs.  You can see the specification (the sentence), the
+contract (the terminals), and the implementation (the resolution) side by
+side, and the compiler holds all three to account.  The AI writes the
+part; the graph keeps the whole.</p>
+<p>Read more in <a href="/blog/dialects/">Dialects: LQ and AI Interleaved</a>.</p>
+<h2 id="a-neural-network-is-a-dataflow-graph-and-so-is-lq">A neural network is a dataflow graph, and so is LQ<a hidden class="anchor" aria-hidden="true" href="#a-neural-network-is-a-dataflow-graph-and-so-is-lq">#</a></h2>
+<p>TensorFlow and PyTorch build a dataflow graph of tensor operations and
+drive it from Python.  In LQ there is no separate graph: <strong>the program is
+the graph</strong>, drawn, and compiled to native code.</p>
+<h3 id="arrays-and-matrices-as-values-today">Arrays and matrices as values (today)<a hidden class="anchor" aria-hidden="true" href="#arrays-and-matrices-as-values-today">#</a></h3>
+<ul>
+<li><strong>Whole-array arithmetic.</strong>  <code>w * xs + b - ys</code> works element by element
+over an array, with no loop and no <code>map</code>.  Scalar functions such as
+<code>sqrt</code> accept arrays too.</li>
+<li><strong>A matrix type.</strong>  <code>|[f64]|</code>, along with <code>|[i64]|</code> and <code>|[boolean]|</code>, is
+written as a table and printed as a grid.  It has <code>shape</code>, <code>transpose</code>,
+<code>reshape</code>, <code>identity</code>, <code>fill</code>, <code>rows</code>, <code>ravel</code> and <code>diagonal</code>.</li>
+<li><strong>Reductions and scans.</strong>  <code>+/v</code> is a sum, <code>&gt;?/v</code> a maximum, and <code>+\v</code> a
+running sum.  <code>+/m</code> reduces each row of a matrix.</li>
+<li><strong>Inner and outer products.</strong>  <code>a +.* b</code> is the dot product of two
+arrays, matrix × vector, or matrix × matrix.  <code>a *\ b</code> is the table of
+every pair.</li>
+<li><strong>Linear algebra.</strong>  <code>solve</code> and <code>inverse</code> use Householder QR, and give
+a least-squares fit when the matrix is tall.</li>
+<li><strong>Fused column operations.</strong>  <code>+/transpose(m)</code> sums the columns where
+they lie, without copying the matrix to turn it.</li>
+<li><strong>Reproducible random numbers.</strong>  Philox4x32-10, seeded.
+<code>randomAt(key, i)</code> is pure, so a GPU kernel draws the same numbers the
+CPU does.</li>
+</ul>
+<h3 id="hellotensor-tensorflows-hello-world-in-pure-lq-today">HelloTensor: TensorFlow&rsquo;s &ldquo;hello world&rdquo; in pure LQ (today)<a hidden class="anchor" aria-hidden="true" href="#hellotensor-tensorflows-hello-world-in-pure-lq-today">#</a></h3>
+<p>One neuron learns <code>y = 2x - 1</code> from six points.  In Keras:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>model <span style="color:#f92672">=</span> Sequential([Dense(units<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>, input_shape<span style="color:#f92672">=</span>[<span style="color:#ae81ff">1</span>])])
+</span></span><span style="display:flex;"><span>model<span style="color:#f92672">.</span>compile(optimizer<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;sgd&#39;</span>, loss<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;mean_squared_error&#39;</span>)
+</span></span><span style="display:flex;"><span>model<span style="color:#f92672">.</span>fit(xs, ys, epochs<span style="color:#f92672">=</span><span style="color:#ae81ff">500</span>)
+</span></span></code></pre></div><p>In LQ, <code>fit</code> folds <code>step</code> over the epochs, and the gradient is written as
+its formula, with no loops:</p>
+<pre tabindex="0"><code>err: w * xs + b - ys
+dw:  2.0 * +/(err * xs) / n
+db:  2.0 * +/err / n
+next: model - rate * g
+</code></pre><p>Output:</p>
+<pre tabindex="0"><code>learned y = 1.99732 x + -0.991686
+</code></pre><p>The same model also runs through TensorFlow&rsquo;s own C API, called from LQ,
+so LQ can work alongside the tools you already use.</p>
+<h3 id="next-the-compiler-does-the-calculus-roadmap">Next: the compiler does the calculus (roadmap)<a hidden class="anchor" aria-hidden="true" href="#next-the-compiler-does-the-calculus-roadmap">#</a></h3>
+<p>A planned <code>gradient</code> construct would differentiate LQ&rsquo;s own graph
+automatically, so the author no longer writes the gradient by hand.  See
+the <a href="/roadmap/">Roadmap</a> for the milestones.</p>
+<h2 id="where-to-go-next">Where to go next<a hidden class="anchor" aria-hidden="true" href="#where-to-go-next">#</a></h2>
+<ul>
+<li><a href="/learn/getting-started/">Get started</a>: install LQ and run a program.</li>
+<li><a href="/learn/tour/">The guided tour</a>: the ideas behind LQ, one post at a time.</li>
+<li><a href="/blog/spock-does-not-code-in-ascii/">Mr. Spock Does Not Code in ASCII</a>:
+the longer argument for leaving text behind.</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

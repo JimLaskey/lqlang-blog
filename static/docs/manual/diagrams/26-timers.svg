@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="955" height="190" viewBox="0 0 955 190">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 110 56 C 110 76, 110 81, 110 101" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 653 56 C 653 76, 653 81, 653 101" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 854 56 C 854 76, 854 81, 854 101" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 854 125 C 854 145, 854 137, 854 157" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="164.50" y="32.50" width="407" height="37" fill="#FFFFFF" stroke="none"/>
+  <text x="168.50" y="49.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">Armed&#160;before&#160;the&#160;loop&#160;starts:&#160;a&#160;repeat,&#160;a&#160;one-shot&#160;and&#160;a&#160;cancelled</text>
+  <text x="168.50" y="62.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">one-shot.</text>
+    </g>
+    <g>
+  <rect x="80" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 80 56 L 140 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="110" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">30</text>
+  <circle cx="110" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="101" width="156" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="110" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">runEvery(thirty, {tick()})</text>
+  <circle cx="110" cy="101" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="623" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 623 56 L 683 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="653" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">400</text>
+  <circle cx="653" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="576" y="101" width="154" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="653" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">runAfter(four, {once()})</text>
+  <circle cx="653" cy="101" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="824" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 824 56 L 884 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="854" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">100</text>
+  <circle cx="854" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="762" y="101" width="184" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="854" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">runAfter(hundred, {never()})</text>
+  <circle cx="854" cy="101" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="854" cy="125" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="779" y="157" width="150" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="854" y="173" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">cancelTimer(doomed)</text>
+  <circle cx="854" cy="157" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

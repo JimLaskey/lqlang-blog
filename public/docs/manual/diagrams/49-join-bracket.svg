@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="397" height="219" viewBox="0 0 397 219">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 72 98 C 72 127.17, 154.40 100.83, 154.40 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 196 56 C 196 80.42, 196.80 105.58, 196.80 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 266 56 C 266 81.97, 239.20 104.03, 239.20 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 358 56 C 358 91.10, 281.60 94.90, 281.60 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 218 154 C 218 174, 218 166, 218 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="32" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;to&quot;</text>
+  <rect x="32" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;be&quot;</text>
+  <rect x="32" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;or&quot;</text>
+  <circle cx="72" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="166" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 166 56 L 226 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="196" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;, &quot;</text>
+  <circle cx="196" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="236" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 236 56 L 296 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="266" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;[&quot;</text>
+  <circle cx="266" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="328" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 328 56 L 388 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="358" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;]&quot;</text>
+  <circle cx="358" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="112" y="130" width="212" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="218" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">join(words, comma, open, close)</text>
+  <circle cx="154.40" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="196.80" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="239.20" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="281.60" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="218" cy="154" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="155" y="186" width="126" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="218" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(bracketed)</text>
+  <circle cx="218" cy="186" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

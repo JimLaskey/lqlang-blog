@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="774" height="301" viewBox="0 0 774 301">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 675 164 C 675 184, 645 176, 645 196" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 675 56 C 675 103.25, 705 148.75, 705 196" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="134.50" y="32" width="421" height="76" fill="#FFFFFF" stroke="none"/>
+  <text x="138.50" y="49" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">Chapter&#160;73&#160;of&#160;the&#160;User&#160;Manual:&#160;input.&#160;&#160;One&#160;window&#160;of&#160;examples:&#160;the</text>
+  <text x="138.50" y="62" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">pointer&#160;and&#160;the&#160;keys&#160;read&#160;as&#160;the&#160;view&#160;draws,&#160;the&#160;four&#160;kinds&#160;of&#160;region,</text>
+  <text x="138.50" y="75" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">shortcuts,&#160;the&#160;clipboard,&#160;dropped&#160;files,&#160;a&#160;file&#160;dialog,&#160;saving&#160;the</text>
+  <text x="138.50" y="88" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">window,&#160;and&#160;accessibility.&#160;&#160;Each&#160;example&#160;prints&#160;what&#160;reached&#160;it;&#160;the</text>
+  <text x="138.50" y="101" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">manual&#160;says&#160;which&#160;action&#160;produced&#160;each&#160;line.</text>
+    </g>
+    <g>
+  <rect x="32" y="32" width="78" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="71" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">bindKeys</text>
+    </g>
+    <g>
+  <rect x="643.50" y="140" width="63" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 643.50 164 L 706.50 164" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="675" y="156" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;Input&quot;</text>
+  <circle cx="675" cy="164" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="609.50" y="32" width="131" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="675" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">Size(620.0, 290.0)</text>
+  <circle cx="675" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+    </g>
+    <g>
+  <rect x="585" y="196" width="180" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="675" y="212" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">runReactiveApp</text>
+  <circle cx="645" cy="196" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="705" cy="196" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="585" y="220" width="180" height="72" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="645" y="244" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="675" y="260" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">panel</text>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Examples on LQ Programming Language</title>
+    <link>https://lqlang.org/tags/examples/</link>
+    <description>Recent content in Examples on LQ Programming Language</description>
+    <generator>Hugo -- 0.157.0</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 07 Mar 2026 12:35:51 -0400</lastBuildDate>
+    <atom:link href="https://lqlang.org/tags/examples/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello World</title>
+      <link>https://lqlang.org/examples/hello-world/</link>
+      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
+      <guid>https://lqlang.org/examples/hello-world/</guid>
+      <description>The smallest program: a string and println.</description>
+    </item>
+    <item>
+      <title>Calling a Method</title>
+      <link>https://lqlang.org/examples/calling-a-method/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/calling-a-method/</guid>
+      <description>Define a method with inputs and an output, and call it.</description>
+    </item>
+    <item>
+      <title>Each Element</title>
+      <link>https://lqlang.org/examples/each-element/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/each-element/</guid>
+      <description>Run a node once for every element of an array.</description>
+    </item>
+    <item>
+      <title>Counting</title>
+      <link>https://lqlang.org/examples/counting/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/counting/</guid>
+      <description>Iterate over a range of numbers.</description>
+    </item>
+    <item>
+      <title>Numbering Items</title>
+      <link>https://lqlang.org/examples/numbering-items/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/numbering-items/</guid>
+      <description>Get the position of each element as you go.</description>
+    </item>
+    <item>
+      <title>Two Lists Together</title>
+      <link>https://lqlang.org/examples/two-lists-together/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/two-lists-together/</guid>
+      <description>Walk two arrays in step (zip).</description>
+    </item>
+    <item>
+      <title>Transforming a List</title>
+      <link>https://lqlang.org/examples/transforming-a-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/transforming-a-list/</guid>
+      <description>Compute a new array from an old one (map).</description>
+    </item>
+    <item>
+      <title>Filtering a List</title>
+      <link>https://lqlang.org/examples/filtering-a-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/filtering-a-list/</guid>
+      <description>Keep only the elements that pass a test.</description>
+    </item>
+    <item>
+      <title>Sum of Squares</title>
+      <link>https://lqlang.org/examples/sum-of-squares/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/sum-of-squares/</guid>
+      <description>Map and reduce in two nodes.</description>
+    </item>
+    <item>
+      <title>Folding a List</title>
+      <link>https://lqlang.org/examples/folding-a-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/folding-a-list/</guid>
+      <description>Combine every element into one value.</description>
+    </item>
+    <item>
+      <title>Smallest and Largest</title>
+      <link>https://lqlang.org/examples/smallest-and-largest/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/smallest-and-largest/</guid>
+      <description>Find the minimum and maximum of an array.</description>
+    </item>
+    <item>
+      <title>Any and All</title>
+      <link>https://lqlang.org/examples/any-and-all/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/any-and-all/</guid>
+      <description>Ask whether any, or every, element passes a test.</description>
+    </item>
+    <item>
+      <title>The First Match</title>
+      <link>https://lqlang.org/examples/the-first-match/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/the-first-match/</guid>
+      <description>Stop at the first element that passes a test.</description>
+    </item>
+    <item>
+      <title>Reversing</title>
+      <link>https://lqlang.org/examples/reversing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/reversing/</guid>
+      <description>Iterate backwards, or build an array in reverse.</description>
+    </item>
+    <item>
+      <title>Doing Something N Times</title>
+      <link>https://lqlang.org/examples/doing-something-n-times/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/doing-something-n-times/</guid>
+      <description>Repeat a method a fixed number of times.</description>
+    </item>
+    <item>
+      <title>If and Else</title>
+      <link>https://lqlang.org/examples/if-and-else/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/if-and-else/</guid>
+      <description>Choose between two results.</description>
+    </item>
+    <item>
+      <title>Guards</title>
+      <link>https://lqlang.org/examples/guards/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/examples/guards/</guid>
+      <description>Run a node only when a condition holds.</description>
+    </item>
+    <item>
+      <title>Maps</title>
+      <link>https://lqlang.org/examples/maps/</link>
+      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
+      <guid>https://lqlang.org/examples/maps/</guid>
+      <description>Build a map, then get, remove and put keys.</description>
+    </item>
+  </channel>
+</rss>

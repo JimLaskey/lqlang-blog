@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="157" viewBox="0 0 128 157">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 76 46 C 76 66, 76 58, 76 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 76 102 C 76 122, 76 114, 76 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="76,32 69,46 83,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="76" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="78" width="87" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="76" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">{x -&gt; x + n}</text>
+  <circle cx="76" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="76" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="76,148 69,134 83,134" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="76" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

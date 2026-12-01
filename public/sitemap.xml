@@ -2,127 +2,251 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/tags/ai/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/</loc>
   </url><url>
-    <loc>http://localhost:1313/blog/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/examples/hello-world/</loc>
+    <lastmod>2026-03-07T12:35:51-04:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/claude/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/learn/getting-started/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/coding/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/01-orientation/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/dataflow/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/tools/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/dialects/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/examples/calling-a-method/</loc>
   </url><url>
-    <loc>http://localhost:1313/blog/dialects/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/02-language/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/future-of-code/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/learn/tour/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/howto/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/examples/each-element/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/languages/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/runtime/lq-core-reference/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/llm/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/03-runtime/</loc>
   </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/examples/counting/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/natural-language/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/ui/lq-ui-reference/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/programming/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/04-graphics/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/programming-languages/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/examples/numbering-items/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/05-ide/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/visual-programming/</loc>
-    <lastmod>2026-11-03T11:07:00-04:00</lastmod>
+    <loc>https://lqlang.org/docs/manual/06-c-interop/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/closures/</loc>
+    <loc>https://lqlang.org/examples/two-lists-together/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/07-idioms/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/transforming-a-list/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/filtering-a-list/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/sum-of-squares/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/folding-a-list/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/smallest-and-largest/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/any-and-all/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/the-first-match/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/reversing/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/doing-something-n-times/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/if-and-else/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/guards/</loc>
+  </url><url>
+    <loc>https://lqlang.org/examples/maps/</loc>
+    <lastmod>2026-03-07T12:35:51-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-library/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-56-strings/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-57-textbuffers/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-58-patterns/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-59-arrays/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-60-numbers/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-61-types/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-62-formats/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-63-time/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-64-files/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-65-processes/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-66-web/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-67-concurrency/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-68-geometry/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-69-windows/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-70-drawing/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-71-text-images/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-72-scenes/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-73-input/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-74-menus/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-75-views/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/09-76-spaces/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/manual/08-appendices/</loc>
+  </url><url>
+    <loc>https://lqlang.org/tags/ai/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/blog/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/claude/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/coding/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/dataflow/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/dialects/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/blog/dialects/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/future-of-code/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/howto/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/languages/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/llm/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/natural-language/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/programming/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/programming-languages/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/visual-programming/</loc>
+    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/closures/</loc>
     <lastmod>2026-09-01T13:22:35-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/color-wheel/</loc>
+    <loc>https://lqlang.org/blog/color-wheel/</loc>
     <lastmod>2026-09-01T13:22:35-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/control-flow/</loc>
+    <loc>https://lqlang.org/tags/control-flow/</loc>
     <lastmod>2026-09-01T13:22:35-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/packing-spaghetti/</loc>
+    <loc>https://lqlang.org/blog/packing-spaghetti/</loc>
     <lastmod>2026-06-01T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/iteration/</loc>
+    <loc>https://lqlang.org/tags/iteration/</loc>
     <lastmod>2026-05-05T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/iteration-though-annotation/</loc>
+    <loc>https://lqlang.org/blog/iteration-though-annotation/</loc>
     <lastmod>2026-05-05T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/parallelism/</loc>
+    <loc>https://lqlang.org/tags/parallelism/</loc>
     <lastmod>2026-05-05T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/the-lq-type-system/</loc>
+    <loc>https://lqlang.org/blog/the-lq-type-system/</loc>
     <lastmod>2026-04-28T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/types/</loc>
+    <loc>https://lqlang.org/tags/types/</loc>
     <lastmod>2026-04-28T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/spaces-constructors-dispatch/</loc>
+    <loc>https://lqlang.org/blog/spaces-constructors-dispatch/</loc>
     <lastmod>2026-04-21T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/control-flow-from-closures/</loc>
+    <loc>https://lqlang.org/blog/control-flow-from-closures/</loc>
     <lastmod>2026-04-14T10:00:00-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/abutting-and-closures/</loc>
+    <loc>https://lqlang.org/blog/abutting-and-closures/</loc>
     <lastmod>2026-04-07T10:21:11-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/thinking-in-nodes/</loc>
+    <loc>https://lqlang.org/blog/thinking-in-nodes/</loc>
     <lastmod>2026-03-24T11:56:25-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/the-lq-tool-chain/</loc>
+    <loc>https://lqlang.org/blog/the-lq-tool-chain/</loc>
     <lastmod>2026-03-16T10:03:50-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/let-the-robots-speak/</loc>
+    <loc>https://lqlang.org/blog/let-the-robots-speak/</loc>
     <lastmod>2026-03-11T14:20:54-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/coders-dream-in-dataflow-too/</loc>
+    <loc>https://lqlang.org/blog/coders-dream-in-dataflow-too/</loc>
     <lastmod>2026-03-10T06:52:25-03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/examples/</loc>
+    <loc>https://lqlang.org/tags/basics/</loc>
     <lastmod>2026-03-07T12:35:51-04:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/examples/hello-world/</loc>
+    <loc>https://lqlang.org/examples/</loc>
     <lastmod>2026-03-07T12:35:51-04:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/manifesto/</loc>
+    <loc>https://lqlang.org/tags/examples/</loc>
     <lastmod>2026-03-07T12:35:51-04:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/examples/maps/</loc>
-    <lastmod>2026-03-07T12:35:51-04:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/blog/robots-dream-in-dataflow/</loc>
+    <loc>https://lqlang.org/tags/manifesto/</loc>
     <lastmod>2026-03-07T05:31:11-04:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blog/spock-does-not-code-in-ascii/</loc>
+    <loc>https://lqlang.org/blog/robots-dream-in-dataflow/</loc>
+    <lastmod>2026-03-07T05:31:11-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/blog/spock-does-not-code-in-ascii/</loc>
     <lastmod>2026-03-03T10:16:58-04:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/authors/jimlaskey/</loc>
+    <loc>https://lqlang.org/authors/jimlaskey/</loc>
   </url><url>
-    <loc>http://localhost:1313/authors/</loc>
+    <loc>https://lqlang.org/about/</loc>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>https://lqlang.org/authors/</loc>
+  </url><url>
+    <loc>https://lqlang.org/categories/</loc>
+  </url><url>
+    <loc>https://lqlang.org/docs/</loc>
+  </url><url>
+    <loc>https://lqlang.org/download/</loc>
+  </url><url>
+    <loc>https://lqlang.org/learn/</loc>
+  </url><url>
+    <loc>https://lqlang.org/roadmap/</loc>
+  </url><url>
+    <loc>https://lqlang.org/talks/</loc>
+  </url><url>
+    <loc>https://lqlang.org/why-lq/</loc>
   </url>
 </urlset>

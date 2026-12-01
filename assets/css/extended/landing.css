@@ -1,0 +1,241 @@
+/* Landing page */
+
+.lq-hero {
+    padding: calc(var(--gap) * 2) 0 var(--gap);
+}
+
+.lq-hero-title {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.lq-hero-tagline {
+    font-size: 20px;
+    color: var(--secondary);
+    margin-bottom: var(--gap);
+}
+
+.lq-hero-body svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.lq-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--gap);
+}
+
+.lq-button {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--primary);
+    background: var(--entry);
+    font-weight: 500;
+}
+
+.lq-button:hover {
+    border-color: var(--primary);
+}
+
+.lq-button-primary {
+    background: var(--primary);
+    color: var(--theme);
+    border-color: var(--primary);
+}
+
+.lq-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--gap);
+    margin: calc(var(--gap) * 1.5) 0;
+}
+
+.lq-card {
+    display: block;
+    padding: var(--gap);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    transition: transform 0.1s;
+}
+
+.lq-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.lq-card h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.lq-card p {
+    color: var(--secondary);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.lq-recent h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.lq-recent ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+.lq-recent li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lq-recent-date {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+/* Section lists (Learn, Docs, Roadmap, Talks) */
+
+.doc-list {
+    padding-left: 20px;
+    margin-top: var(--gap);
+}
+
+.doc-list li {
+    margin: 6px 0;
+}
+
+.doc-list-description {
+    color: var(--secondary);
+}
+
+@media (max-width: 700px) {
+    .post-with-sidebar {
+        flex-direction: column;
+    }
+    .author-aside {
+        width: auto;
+        position: static;
+    }
+}
+
+.lq-diagram {
+    margin: var(--gap) 0;
+}
+
+/* Example pages */
+
+.lq-example-diagram {
+    margin: 12px 0 var(--gap);
+    overflow-x: auto;
+}
+
+.lq-example-diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-content details {
+    margin: var(--gap) 0;
+}
+
+.post-content details summary {
+    cursor: pointer;
+    color: var(--secondary);
+}
+
+.lq-example-diagram img,
+.lq-diagram img {
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+/* Corner graph: a faint LQ dataflow diagram in the upper left of every page.
+   Drawn on its own layer: the theme's `background` shorthand on list pages
+   would otherwise reset (and, in dark mode, tile) a body background image. */
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 56px;
+    left: 8px;
+    width: 256px;
+    height: 196px;
+    background: url("/images/corner-graph.svg") no-repeat left top / contain;
+    pointer-events: none;
+    z-index: -1;
+}
+
+:root[data-theme="dark"] body::before {
+    background-image: url("/images/corner-graph-dark.svg");
+}
+
+@media (max-width: 900px) {
+    body::before {
+        top: 60px;
+        left: 4px;
+        width: 150px;
+        height: 125px;
+    }
+}
+
+@media (max-width: 600px) {
+    body::before {
+        display: none;
+    }
+}
+
+/* Experimental-work notice, under the header on every page */
+
+.lq-notice {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: 4px auto 0;
+    padding: 8px var(--gap);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #2F5280;
+    background: #EEF3F9;
+    border: 1px solid #D3DFEE;
+    border-radius: var(--radius);
+}
+
+.lq-notice-label {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.lq-notice-text p {
+    margin: 0;
+}
+
+:root[data-theme="dark"] .lq-notice {
+    color: #B7CCE6;
+    background: #1F2B3A;
+    border-color: #2C3D52;
+}
+
+@media (max-width: 600px) {
+    .lq-notice {
+        margin: 4px var(--gap) 0;
+        flex-direction: column;
+        gap: 2px;
+    }
+}

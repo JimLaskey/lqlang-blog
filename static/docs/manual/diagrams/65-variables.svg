@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="365" viewBox="0 0 728 365">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 62 56 C 62 126.19, 268.25 37.81, 268.25 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 224 76 C 224 105.05, 306 78.95, 306 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 447 54 C 447 92.45, 343.75 69.55, 343.75 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 268.25 132 C 268.25 163.60, 306 188.40, 306 220" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 644 188 C 644 250.61, 457 157.39, 457 220" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 457 244 C 457 264, 457 256, 457 276" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 457 300 C 457 320, 457 312, 457 332" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 56 L 92 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="62" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;sh&quot;</text>
+  <circle cx="62" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="124" y="32" width="200" height="44" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="124" y="32" width="200" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="126" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;-c&quot;</text>
+  <rect x="124" y="54" width="200" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="126" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;echo \&quot;$LQ_MANUAL_SIZE\&quot;&quot;</text>
+  <circle cx="224" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="356.50" y="32" width="181" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="356.50" y="32" width="181" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="358.50" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;LQ_MANUAL_SIZE=large&quot;</text>
+  <circle cx="447" cy="54" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="230.50" y="108" width="151" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="306" y="124" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">exec(prog, args, vars)</text>
+  <circle cx="268.25" cy="108" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="306" cy="108" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="343.75" cy="108" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="268.25" cy="132" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="306" cy="132" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="343.75" cy="132" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="276" y="220" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="306" y="236" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">print</text>
+  <circle cx="306" cy="220" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="569.50" y="164" width="149" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 569.50 188 L 718.50 188" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="644" y="180" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;LQ_MANUAL_SIZE&quot;</text>
+  <circle cx="644" cy="188" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="413.50" y="220" width="87" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="457" y="236" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">env(name)</text>
+  <circle cx="457" cy="220" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="457" cy="244" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="409.50" y="276" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="457" y="292" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">length(here)</text>
+  <circle cx="457" cy="276" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="457" cy="300" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="419" y="332" width="76" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="457" y="348" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(n)</text>
+  <circle cx="457" cy="332" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

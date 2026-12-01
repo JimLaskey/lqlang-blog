@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="249" viewBox="0 0 313 249">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 138 56 C 138 83.21, 214 60.79, 214 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 62 112 C 62 168.89, 199.50 159.11, 199.50 216" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 214 184 C 214 204, 228.50 196, 228.50 216" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="32,98 42,88 82,88 92,98 92,102 82,112 42,112 32,102" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="62" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">global</text>
+  <circle cx="62" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="107.50" y="32" width="61" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 107.50 56 L 168.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="138" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">60000</text>
+  <circle cx="138" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+    </g>
+    <g>
+  <polygon points="170.50,226 180.50,216 257.50,216 257.50,216 257.50,240 257.50,240 180.50,240 170.50,230" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="214" y="232" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">FOREVER</text>
+  <circle cx="199.50" cy="216" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="228.50" cy="216" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="214" cy="240" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="124" y="88" width="180" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="214" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">runEvery</text>
+  <circle cx="214" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="214" cy="184" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="124" y="112" width="180" height="72" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="184" y="136" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="214" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">never</text>
+    </g>
+  </g>
+  </g>
+</svg>

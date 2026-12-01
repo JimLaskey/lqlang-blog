@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="65" viewBox="0 0 570 65">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="62" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">early</text>
+    </g>
+    <g>
+  <rect x="124.50" y="32" width="69" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="159" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">settings</text>
+    </g>
+    <g>
+  <rect x="225" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="255" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">bump</text>
+    </g>
+    <g>
+  <rect x="317" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="347" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">bump</text>
+    </g>
+    <g>
+  <rect x="409" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="439" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">bump</text>
+    </g>
+    <g>
+  <rect x="501" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="531" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">report</text>
+    </g>
+  </g>
+  </g>
+</svg>

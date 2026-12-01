@@ -1,5 +1,5 @@
 {{- $authorName := .Params.author | default site.Params.author }}
-{{- if $authorName }}
+{{- if and $authorName (not (.Param "hideAuthor")) }}
 {{- $authorPage := false }}
 {{- with site.GetPage "section" "authors" }}
   {{- range .Pages }}

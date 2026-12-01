@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="275" viewBox="0 0 214 275">
+  <g transform="translate(18 -8)">
+  <g id="connections">
+    <path d="M 60 52 C 60 72.12, 100 77.88, 100 98" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 40 192 C 40 222.45, 120 207.55, 120 238" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="30" y="28" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 30 52 L 90 52" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="60" y="44" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;first&quot;</text>
+  <circle cx="60" cy="52" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="55" y="98" width="90" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="100" y="114" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(first)</text>
+  <circle cx="100" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="2" y="168" width="76" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 2 192 L 78 192" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="40" y="184" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;second&quot;</text>
+  <circle cx="40" cy="192" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="65" y="238" width="110" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="120" y="254" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(second)</text>
+  <circle cx="120" cy="238" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

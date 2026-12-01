@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="478" height="335" viewBox="0 0 478 335">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 65 46 C 65 66, 65 58, 65 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 158 102 C 158 122, 146 114, 146 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 146 158 C 146 187.00, 64.17 161.00, 64.17 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 65 102 C 65 132.77, 95.83 159.23, 95.83 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 146 158 C 146 245.43, 409 102.57, 409 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 409 214 C 409 234, 409 226, 409 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 65 102 C 65 184.11, 213 219.89, 213 302" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="65,32 58,46 72,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="65" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="34.50" y="78" width="61" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="65" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">n == 3</text>
+  <circle cx="65" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="65" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="128,88 138,78 178,78 188,88 188,92 178,102 138,102 128,92" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="158" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">global</text>
+  <circle cx="158" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="110,134 110,134 172,134 182,144 182,148 172,158 110,158 110,158" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="146" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">TICKER</text>
+  <circle cx="146" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="146" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="190" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="80" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">cancelTimer</text>
+  <circle cx="64.17" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="90.83,185 100.83,185 95.83,195" fill="#3D6699" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="348.50" y="190" width="121" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="409" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">timerValid(ticker)</text>
+  <circle cx="409" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="409" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="356.50" y="246" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="409" y="262" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(armed)</text>
+  <circle cx="409" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="176.50" y="302" width="73" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="213" y="318" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">oneShot</text>
+  <polygon points="208,297 218,297 213,307" fill="#3D6699" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -2,26 +2,26 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Closures on LQ Programming Language</title>
-    <link>http://localhost:1313/tags/closures/</link>
+    <link>https://lqlang.org/tags/closures/</link>
     <description>Recent content in Closures on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Sep 2026 13:22:35 -0300</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/closures/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://lqlang.org/tags/closures/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Color Wheel</title>
-      <link>http://localhost:1313/blog/color-wheel/</link>
+      <link>https://lqlang.org/blog/color-wheel/</link>
       <pubDate>Tue, 01 Sep 2026 13:22:35 -0300</pubDate>
-      <guid>http://localhost:1313/blog/color-wheel/</guid>
+      <guid>https://lqlang.org/blog/color-wheel/</guid>
       <description>&lt;p&gt;Apologies for the gap since the last post. Creating a programming language is a taxing endeavor, but it can also be a lot of fun. The distraction this time: rewriting LQ in itself. Along the way, challenges surface — and those challenges tend to produce nice solutions.&lt;/p&gt;
 &lt;p&gt;This post is one of those solutions: a complete graphical application — a color wheel — written in LQ. Four methods, a handful of nodes, and a result that would take substantially more code in a text language. It also happens to be the first post in this series showing LQ producing graphical output rather than console text.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Control Flow from Closures</title>
-      <link>http://localhost:1313/blog/control-flow-from-closures/</link>
+      <link>https://lqlang.org/blog/control-flow-from-closures/</link>
       <pubDate>Tue, 14 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/control-flow-from-closures/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;http://localhost:1313/blog/abutting-and-closures&#34;&gt;The previous post&lt;/a&gt; ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/control-flow-from-closures/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;https://lqlang.org/blog/abutting-and-closures&#34;&gt;The previous post&lt;/a&gt; ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.&lt;/p&gt;
 &lt;p&gt;This post makes good on that claim. Walking through four fundamental control structures — &lt;code&gt;if&lt;/code&gt;, &lt;code&gt;guard&lt;/code&gt;, &lt;code&gt;case&lt;/code&gt; and &lt;code&gt;try/catch&lt;/code&gt; — each one a regular method, each one a small recombination of closures and abutting.&lt;/p&gt;</description>
     </item>
   </channel>

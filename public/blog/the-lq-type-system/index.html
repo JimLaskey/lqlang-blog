@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>The LQ Type System | LQ Programming Language</title>
 <meta name="keywords" content="programming, coding, ai, claude, dataflow, languages, visual-programming, future-of-code, programming-languages, howto, LLM, types">
 <meta name="description" content="
@@ -12,16 +12,16 @@
 
 LQ is statically typed with value semantics and immutability by default. There are no classes and no inheritance — every type is a constructor. &ldquo;Methods all the way down.&rdquo; A value is built by calling its type name, and &ldquo;mutation&rdquo; means producing a new value, never writing in place. An Any type provides a typed escape hatch when dynamic dispatch is needed.">
 <meta name="author" content="Jim Laskey">
-<link rel="canonical" href="http://localhost:1313/blog/the-lq-type-system/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.67f688410aaec10fa7185cf97a2cdbf26b1cd35cffc042a39b8c88cc67bc6817.css" integrity="sha256-Z/aIQQquwQ&#43;nGFz5eizb8msc01z/wEKjm4yIzGe8aBc=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://lqlang.org/blog/the-lq-type-system/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/blog/the-lq-type-system/">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/the-lq-type-system/">
 <noscript>
     <style>
         #theme-toggle,
@@ -73,13 +73,89 @@ LQ is statically typed with value semantics and immutability by default. There a
         document.querySelector("html").dataset.theme = 'light';
     }
 
+</script><meta property="og:url" content="https://lqlang.org/blog/the-lq-type-system/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="The LQ Type System">
+  <meta property="og:description" content=" &gt; Apologies for the gap between posts. I’ve been away, and the time has gone to heavy lifting — porting Skia to LQ and building an LQ UI library. All good work, and I’m excited about where things are headed.
+LQ is statically typed with value semantics and immutability by default. There are no classes and no inheritance — every type is a constructor. “Methods all the way down.” A value is built by calling its type name, and “mutation” means producing a new value, never writing in place. An Any type provides a typed escape hatch when dynamic dispatch is needed.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-04-28T10:00:00-03:00">
+    <meta property="article:modified_time" content="2026-04-28T10:00:00-03:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Coding">
+    <meta property="article:tag" content="Ai">
+    <meta property="article:tag" content="Claude">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The LQ Type System">
+<meta name="twitter:description" content="
+&gt; Apologies for the gap between posts. I&rsquo;ve been away, and the time has gone to heavy lifting — porting Skia to LQ and building an LQ UI library. All good work, and I&rsquo;m excited about where things are headed.
+
+LQ is statically typed with value semantics and immutability by default. There are no classes and no inheritance — every type is a constructor. &ldquo;Methods all the way down.&rdquo; A value is built by calling its type name, and &ldquo;mutation&rdquo; means producing a new value, never writing in place. An Any type provides a typed escape hatch when dynamic dispatch is needed.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ Type System",
+      "item": "https://lqlang.org/blog/the-lq-type-system/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The LQ Type System",
+  "name": "The LQ Type System",
+  "description": " \u0026gt; Apologies for the gap between posts. I\u0026rsquo;ve been away, and the time has gone to heavy lifting — porting Skia to LQ and building an LQ UI library. All good work, and I\u0026rsquo;m excited about where things are headed.\nLQ is statically typed with value semantics and immutability by default. There are no classes and no inheritance — every type is a constructor. \u0026ldquo;Methods all the way down.\u0026rdquo; A value is built by calling its type name, and \u0026ldquo;mutation\u0026rdquo; means producing a new value, never writing in place. An Any type provides a typed escape hatch when dynamic dispatch is needed.\n",
+  "keywords": [
+    "programming", "coding", "ai", "claude", "dataflow", "languages", "visual-programming", "future-of-code", "programming-languages", "howto", "LLM", "types"
+  ],
+  "articleBody": " \u003e Apologies for the gap between posts. I’ve been away, and the time has gone to heavy lifting — porting Skia to LQ and building an LQ UI library. All good work, and I’m excited about where things are headed.\nLQ is statically typed with value semantics and immutability by default. There are no classes and no inheritance — every type is a constructor. “Methods all the way down.” A value is built by calling its type name, and “mutation” means producing a new value, never writing in place. An Any type provides a typed escape hatch when dynamic dispatch is needed.\nThis post walks through the core types, what makes each one interesting, and shows real LQ programs that exercise them.\nThe geometry and graphics types — Point, Size, Rect, Color, Paint, View, and others — are a separate layer built on top of these primitives.\nIntegers Four widths, signed and unsigned: i8/u8, i16/u16, i32/u32, i64/u64. The default integer is i64.\nOne design choice worth calling out: signedness is operator-driven, not type-driven. Operators assume signed semantics by default. Prefix with # to get unsigned behavior for the operations where it actually matters — comparisons (#\u003c, #\u003c=, #\u003e, #\u003e=), division and modulo (#/, #%), and right shift (#\u003e\u003e). The common signed case stays clean. Exact control is there when needed.\nThe difference matters. -1 in binary is all ones — under signed comparison it’s negative, under unsigned comparison it’s the largest possible value:\nsame value, different answer — \u003c 0 vs #\u003c 0 Signed true and unsigned false Only comparison, division/modulo, and right-shift have # forms — the operations where signedness actually changes the result.\nFloats IEEE-754: f32 (single) and f64 (double). The default is f64. All geometry and coordinate types in the UI layer use f64 as well.\nBoolean boolean, with values true and false.\nArray Array syntax is [ElementType] — [i64], [String], [[i32]] for nested arrays.\nThe elegant part: arrays and cursors are unified. A cursor is simply an array that spans a sub-range of the same backing buffer. Slicing doesn’t copy — it just narrows the window.\nThis makes cursor operations cheap and composable:\nnext / prev — first or last element plus the cursor advanced or retreated by one find(x) — cursor positioned at the first match before / after — elements before or after the cursor in the original array withBefore / withAfter — those elements plus the cursor empty — true when the range is exhausted The operations that reach outside the cursor (before, after, withBefore, withAfter) take the original array as an explicit argument. And because everything is immutable, array “edits” produce new arrays through construction and cursor recombination rather than mutation.\ncursor slicing — find then withBefore over an array [apple, blueberry] find locates \"blueberry\", withBefore returns the cursor plus everything before it — a fresh view over the same backing buffer, never a copy.\nString Strings are UTF-8 encoded and immutable. Because of the internal representation, strings share the cursor and slice operations with arrays — slicing a string is pointer arithmetic, not copying. Since the encoding is UTF-8, cursor operations like next and prev may advance multiple bytes and return a codepoint integer value.\nTypical operations include join, split, replace, upper, lower, trim, find, contains, length, and substring. String interpolation literals (\"Result: \\{x}\") format values directly.\nstring slicing — same cursor algebra as arrays apple blueberry The same find and withBefore pattern as arrays, applied to a string. No copying — just new windows over the same buffer.\nMap Maps are hash-based with copy-on-write semantics. A missing key returns the default value for the type — no null, no exception.\nMaps are constructed with map(keysArray, valuesArray) or, in the IDE, via a table node set to Map, StringMap, or Enum. (StringMap keys are unquoted identifiers; Enum is a Map of named constants.)\nbuilding and reading a Map — get and put 2.99 [cherry: 2.99, date: 10, blueberry: 3.7, apple: 1.25] get reads a value. put produces a new map with the added entry, leaving the original untouched. Immutability by default — the pattern that runs through every LQ type.\nRange and StepRange A Range is a half-open interval. Two literal forms:\n1..10 is exclusive — the set 1 through 9 1...10 is inclusive — the set 1 through 10 A Range displays in its inclusive form, so 1..10 prints as 1...9.\nexclusive vs inclusive — two literal forms, one element apart Exclusive 1...9 and inclusive 1...10 StepRange adds a stride — supporting positive and negative steps. A step of zero yields an empty range.\nClosure A closure is a first-class value — behavior packaged as data, as covered in Abutting and Closures. Closures and callbacks share the same representation, so a block of dataflow can be passed wherever a function is expected.\na closure value — invoke spreads inputs and gathers the result [30] The framed subgraph is the closure — here (a, b) → a + b. invoke spreads the array [10, 20] into the parameters and collects the output.\nAny Any is the one type that carries runtime type information. Boxing wraps a concrete value into Any; unboxing extracts it. typeOf returns the type as a value.\nType identity is efficient — each type has a unique layout descriptor, so typeOf(x) == \"Color\" compiles down to a pointer comparison, not a string match.\nAny and typeOf — runtime type identity The structure Color(r: 255, g: 255, b: 127, a: 255) is of type Color Any is what makes heterogeneous collections, generic runtime dispatch, and reflective checks possible — without giving up static typing everywhere else.\nVoid Void is the no-value type — the result of println, side-effecting calls, and similar operations. Never required to be written explicitly.\nType Coercion When two different types meet as operands of a binary operator, LQ promotes both to a common type — mixing i32 and i64 resolves to i64, mixing i64 and f64 resolves to f64 — rather than raising an error. Any participates when one side is dynamic.\nJust Values Every type in LQ follows the same principles: constructed by calling its name, immutable by default, modified by producing new values. Arrays, strings, maps, ranges, closures — each one is a value that flows through the graph. No reference semantics. No hidden mutation.\nNext With core types covered, upcoming posts will cover how these types fold into the language; forEach, reduction and gathering.\n",
+  "wordCount" : "1073",
+  "inLanguage": "en",
+  "datePublished": "2026-04-28T10:00:00-03:00",
+  "dateModified": "2026-04-28T10:00:00-03:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/the-lq-type-system/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
 </script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -105,19 +181,56 @@ LQ is statically typed with value semantics and immutability by default. There a
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/blog/" title="Blog">
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
                     <span>Blog</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/examples/" title="Examples">
-                    <span>Examples</span>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
                 </a>
             </li>
         </ul>
     </nav>
 </header>
-<main class="main">
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
 
 <div class="post-with-sidebar">
 <article class="post-single">
@@ -126,7 +239,7 @@ LQ is statically typed with value semantics and immutability by default. There a
     <h1 class="post-title entry-hint-parent">
       The LQ Type System
     </h1>
-    <div class="post-meta"><span title='2026-04-28 10:00:00 -0300 ADT'>April 28, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+    <div class="post-meta"><span title='2026-04-28 10:00:00 -0300 -0300'>April 28, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
 
 </div>
   </header> 
@@ -233,25 +346,25 @@ LQ is statically typed with value semantics and immutability by default. There a
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/programming/">Programming</a></li>
-      <li><a href="http://localhost:1313/tags/coding/">Coding</a></li>
-      <li><a href="http://localhost:1313/tags/ai/">Ai</a></li>
-      <li><a href="http://localhost:1313/tags/claude/">Claude</a></li>
-      <li><a href="http://localhost:1313/tags/dataflow/">Dataflow</a></li>
-      <li><a href="http://localhost:1313/tags/languages/">Languages</a></li>
-      <li><a href="http://localhost:1313/tags/visual-programming/">Visual-Programming</a></li>
-      <li><a href="http://localhost:1313/tags/future-of-code/">Future-of-Code</a></li>
-      <li><a href="http://localhost:1313/tags/programming-languages/">Programming-Languages</a></li>
-      <li><a href="http://localhost:1313/tags/howto/">Howto</a></li>
-      <li><a href="http://localhost:1313/tags/llm/">LLM</a></li>
-      <li><a href="http://localhost:1313/tags/types/">Types</a></li>
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/coding/">Coding</a></li>
+      <li><a href="https://lqlang.org/tags/ai/">Ai</a></li>
+      <li><a href="https://lqlang.org/tags/claude/">Claude</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/future-of-code/">Future-of-Code</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+      <li><a href="https://lqlang.org/tags/llm/">LLM</a></li>
+      <li><a href="https://lqlang.org/tags/types/">Types</a></li>
     </ul>
   </footer>
 </article>
 <aside class="author-aside">
   <h3>About the Author</h3>
   <div class="author-name">
-    <a href="http://localhost:1313/authors/jimlaskey/">Jim Laskey</a>
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
   </div>
   <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
 </div>
@@ -264,7 +377,7 @@ LQ is statically typed with value semantics and immutability by default. There a
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">LQ Programming Language</a></span> · 
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
 
     <span>
         Powered by

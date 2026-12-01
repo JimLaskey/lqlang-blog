@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="311" height="219" viewBox="0 0 311 219">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 116 98 C 116 118.48, 169.17 109.52, 169.17 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 267 56 C 267 86.26, 212.83 99.74, 212.83 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 191 154 C 191 174, 191 166, 191 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="168" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="32" y="32" width="88" height="22" fill="#DAE4F2" fill-opacity="0.5" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start" font-weight="bold">key: String</text>
+  <rect x="120" y="32" width="80" height="22" fill="#DAE4F2" fill-opacity="0.5" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="122" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start" font-weight="bold">value: i64</text>
+  <rect x="32" y="54" width="88" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Ada&quot;</text>
+  <rect x="120" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="122" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">36</text>
+  <rect x="32" y="76" width="88" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Grace&quot;</text>
+  <rect x="120" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="122" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">85</text>
+  <circle cx="116" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="232.50" y="32" width="69" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 232.50 56 L 301.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="267" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;Grace&quot;</text>
+  <circle cx="267" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="125.50" y="130" width="131" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="191" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">get(byName, who)</text>
+  <circle cx="169.17" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="212.83" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="191" cy="154" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="146" y="186" width="90" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="191" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(age)</text>
+  <circle cx="191" cy="186" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

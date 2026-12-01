@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="173" height="167" viewBox="0 0 173 167">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 76 102 C 76 122, 76 114, 76 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 120 46 C 120 75.04, 120 104.96, 120 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="120,32 113,46 127,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="120" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="46" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 46 102 L 106 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="76" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">1</text>
+  <circle cx="76" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="134" width="132" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="98" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">cellSet(key, which)</text>
+  <circle cx="76" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="120" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>67. Concurrency and the Runtime | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Work that runs on several threads, state kept outside the dataflow, other
+programs kept running for a conversation, and the runtime&rsquo;s own services:
+the garbage collector and live method reload.  Most of LQ&rsquo;s concurrency is
+in the language rather than in methods — a parallel each input, the
+async and await pair, the atomic setter set~, and the forks the
+compiler makes itself (Chapter 28) — so this chapter
+describes those first, with what they do today; Chapter 28 introduces the
+ideas.  Every example prints a result that does not depend on how the
+threads happen to interleave.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-67-concurrency/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-67-concurrency/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-67-concurrency/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="67. Concurrency and the Runtime">
+  <meta property="og:description" content="Work that runs on several threads, state kept outside the dataflow, other programs kept running for a conversation, and the runtime’s own services: the garbage collector and live method reload. Most of LQ’s concurrency is in the language rather than in methods — a parallel each input, the async and await pair, the atomic setter set~, and the forks the compiler makes itself (Chapter 28) — so this chapter describes those first, with what they do today; Chapter 28 introduces the ideas. Every example prints a result that does not depend on how the threads happen to interleave.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="67. Concurrency and the Runtime">
+<meta name="twitter:description" content="Work that runs on several threads, state kept outside the dataflow, other
+programs kept running for a conversation, and the runtime&rsquo;s own services:
+the garbage collector and live method reload.  Most of LQ&rsquo;s concurrency is
+in the language rather than in methods — a parallel each input, the
+async and await pair, the atomic setter set~, and the forks the
+compiler makes itself (Chapter 28) — so this chapter
+describes those first, with what they do today; Chapter 28 introduces the
+ideas.  Every example prints a result that does not depend on how the
+threads happen to interleave.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "67. Concurrency and the Runtime",
+      "item": "https://lqlang.org/docs/manual/09-67-concurrency/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "67. Concurrency and the Runtime",
+  "name": "67. Concurrency and the Runtime",
+  "description": "Work that runs on several threads, state kept outside the dataflow, other programs kept running for a conversation, and the runtime\u0026rsquo;s own services: the garbage collector and live method reload. Most of LQ\u0026rsquo;s concurrency is in the language rather than in methods — a parallel each input, the async and await pair, the atomic setter set~, and the forks the compiler makes itself (Chapter 28) — so this chapter describes those first, with what they do today; Chapter 28 introduces the ideas. Every example prints a result that does not depend on how the threads happen to interleave.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Work that runs on several threads, state kept outside the dataflow, other programs kept running for a conversation, and the runtime’s own services: the garbage collector and live method reload. Most of LQ’s concurrency is in the language rather than in methods — a parallel each input, the async and await pair, the atomic setter set~, and the forks the compiler makes itself (Chapter 28) — so this chapter describes those first, with what they do today; Chapter 28 introduces the ideas. Every example prints a result that does not depend on how the threads happen to interleave.\nPart VIII · Contents of the manual\nWork on several threads The runtime keeps a pool of worker threads, one per processor core, started the first time a program asks for one. A parallel loop and an async closure both hand their work to that pool, and so does a call the compiler forks: one of two independent calls to a method whose work grows with its input, when the arrays it is handed hold at least 4,096 elements (LQ_FORK_MIN= sets another size, 0 forks at every level) and the pool has a thread to spare. Values never change once made (Chapter 28), so a value can be read from any number of threads without locking; only a global that several threads update needs care, and set~ provides it.\nParallel each An each input marked parallel (Chapter 14) lets the runs of the node happen at the same time. The output is still collected in order: the element at position i of the result comes from the element at position i of the input, whichever run finished first:\n[1, 4, 9, 16, 25, 36, 49, 64] The runtime divides the array into one block of consecutive elements per worker thread; the calling thread takes the last block itself and then waits for the others. An array of fewer than 1,000 elements is not worth dividing and runs on the calling thread — with the same result, so the loop above is correct at any size. Here 2,000 odd numbers are squared in parallel and the squares summed:\n10666666000 Parallelism is a request, declined in two cases, each with a warning from the compiler, and the loop then runs one element at a time with the same answer:\nthe body has side effects — printing, writing a file, setting a global, writing a cell — because their order would change from run to run; the input is a range or a string rather than an array. To run over a range in parallel, first collect it into an array, as parallelSplit does with 2 * i + 1. async and await async is a header above a closure (Chapter 11). When the group runs, the closure is handed to a worker thread at once and async’s output is a Future. await, given the future, waits until the closure has finished and answers the closure’s output. Between the two the method carries on: here two sums run at the same time, and the method waits for both:\n500500 2001000 The closure captures what it reads from the method around it — here the ranges low and high — as values taken when the task starts (Chapter 12). Each future is awaited once, in the place its result is needed; the order of the two awaits fixes the order of the lines printed, whatever order the tasks finish in.\nAn exception thrown inside the closure is not lost on the worker thread: it is kept with the task and thrown again by await, on the thread that waits. So a try around the call that awaits catches it like any other (Chapter 18):\ncaught outOfRange: at([i64], 5) — index out of range (length 3) An exception nobody catches ends the program at the await, as it would have without the thread.\nThe atomic setter set~ A normal setter on a global (Chapter 17) reads the old value and writes a new one in two steps, and another thread can change the global in between; one of the two updates is then lost. The atomic setter set~ sits above a closure that is given the field’s current value as its input and returns the new value. The store happens only if the field still holds the value the closure was given; if another thread changed it in the meantime, the closure runs again with the fresh value. So no update is lost, and the closure should do nothing but compute — it may run more than once.\naddTo adds its input to the global total; addRange calls it for every number in a range:\nTwo tasks add the numbers 1 to 50 and 51 to 100 at the same time, and the total is read after both have been awaited:\n5050 A field nobody has set yet reads as 0, which is what a parameter old: i64 = 0 on the closure’s input says. The other in-place setter, set!, has no such protection; it is for state only one thread touches.\nCells A cell is one i64 kept by the runtime under a number you choose — the key. Cells are how the view library’s widgets keep a selection, a scroll offset or an open tab without owning a global (Chapters 31 and 32): the widget is given the key, and anything else that knows the key can read or change the same value. Cells belong to the whole program: every method, closure and window sees the same cells.\ncellGet, cellSet and cellBump cellGet(key: i64) -\u003e i64\ncellSet(key: i64, value: i64)\ncellBump(key: i64, delta: i64) -\u003e i64\ncellSet stores value under key, replacing what was there. cellGet answers what is stored under key. cellBump adds delta — which may be negative — to the value under key, stores the sum, and answers the new value, so a handler can nudge a scroll offset in one call:\n40 42 A key that has never been set reads as 0, and so does cellBump’s starting point. Key 0 is reserved to mean “no cell”: cellSet with key 0 stores nothing, cellGet(0) is always 0, and cellBump(0, d) answers d without keeping it — so a widget given no key reads a constant 0 instead of sharing state with every other unkeyed widget. Any other number, negative ones included, is a key; the runtime has room for 256 of them.\n0 0 Cells are for state that one thread — normally the one drawing the window — reads and writes. They have no locking: two tasks bumping the same cell at the same time lose updates. The compiler treats every cell method as a side effect, so a parallel each input feeding one runs sequentially (with the warning above). For a count that several threads update, use a global and set~.\nOther programs exec and shell (Chapter 65) run a program to completion and hand back everything it printed. spawn starts one and leaves it running, so a program can hold a conversation with it — the shape of a compiler server or a debugger, which answer one request at a time and keep their state in between.\nspawn spawn(command: String, args: [String], errorFile: String, env: [String]) -\u003e i64\nStarts command with the arguments args and answers a handle for the running child. The command is looked up on the PATH, as a shell would; the arguments reach it exactly as given, one element each, with no shell in between to interpret quotes or ;. The child’s standard input and standard output are connected to the program. Its standard error is the program’s own, with \"\", unless errorFile names a file, which then holds what the child writes there, in place of anything it held before. Each NAME=value of env is added to the environment it inherits, for it alone (exec, Chapter 65); [] adds nothing. Neither has a default, as exec’s have none.\nThe conversation is carried on with four methods described in Chapter 65: send(child, line) writes a line to the child’s input, readLine(child) waits for one line of its output and answers it without the newline, alive(child) says whether it is still running, and closeProcess(child) closes both directions, waits for the child to end and answers its exit status. Here the child is a shell loop that answers each line it reads:\ngot one got two true 0 The child is still running after the second answer — it is waiting for a third line — until closeProcess closes its input, which ends its loop.\nA command that cannot be started is still a running child for a moment: spawn answers a handle, the child fails to start the program and ends with exit status 127 (the shell’s “command not found”), readLine answers the empty string, and closeProcess answers the 127:\ntrue 0 127 spawn answers 0 only when the runtime cannot create the child at all (no pipes or no process left, or an errorFile it cannot write). So the test for “did it work” is the status closeProcess answers, or a reply the program expects; an empty readLine means the child closed its output or ended — alive tells the two apart.\nTwo cautions. readLine waits until the child writes a whole line, so a child that never answers holds the program up. And many programs keep their output in a buffer when it goes to a pipe rather than a terminal, and write it only when the buffer fills or they end: tr, for one, never answers a single line, and a conversation with it waits forever. Talk to programs that write each answer as they go — a shell loop, or a server built for line-at-a-time requests.\nA handle is a plain number and nothing ends the child when the handle is no longer used: call closeProcess for every child you spawn.\nThe runtime itself gcCollect gcCollect()\nMemory is reclaimed by a garbage collector (Chapter 28): a value nothing can reach any more is freed on its own, the next time the collector runs. gcCollect runs a full collection now, then runs any clean-up the runtime has registered for the values it freed — closing the resources behind handles a program has dropped — so that clean-up happens before the next node rather than at some later allocation. Values the program can still reach are untouched:\nstill here A program rarely needs it: for a test that checks clean-up happened, or a long-running program that has just let go of a large amount of data. In a runtime built without the collector it does nothing.\nreloadMethod reloadMethod(dylibPath: String, site: String) -\u003e i64\nSwaps a newly compiled version of one method into the running program: live edit-and-continue. dylibPath is a loadable image holding the new method, and site is the method’s mangled name (Appendix B) — greet$LR for greet(n: i64). The answer is 1 when the new version is installed and 0 when it is not; on 0 the program keeps running the version it had, and a line on standard error says why.\nFrom then on, every call of that method runs the new version. A call already in progress finishes in the version it started in, and the image is never unloaded, so nothing still running loses its code. Reloading the same method again replaces the previous replacement: the newest version wins.\nThree things have to line up, which is why the IDE drives it rather than a program:\nThe program must be built with reload guards: lqc build --reload puts a check at the start of every method that asks whether a newer version has been loaded. A debug session (Chapter 40) builds with the guards on. In a program built without them reloadMethod still loads the image and answers 1, but no method looks for it, so nothing changes. The image comes from lqc reload --method -o , which compiles that one method from the current source. Everything it calls binds to the running program’s own methods when it is loaded, so the new body works with the program’s existing state. The signature must not change. The mangled name encodes the signature, so an edited method with a different signature is a different symbol: reloadMethod finds no site in the image, answers 0 and leaves the old body running — it cannot swap in a method that takes different arguments. lqc reload with --expect refuses such an edit when compiling, with a message that says the signature changed. In the IDE, the debugger does all of this. While the program is stopped at a breakpoint, saving the space recompiles the method you are looking at with lqc reload … --expect, and the debugger calls the same loader in the stopped program. The console reports “reloaded — continue to run the new body”, or the reason the reload was refused (most often a changed signature, which needs a restart). Continue, and the next call of the method runs what you just wrote. Saving while the program is running, not stopped, reloads nothing.\nA complete reload cannot be shown as an example here: it needs a program built with guards, an image compiled from an edited copy of its source, and the edit undone again. The suite does exactly that with tests/projects/LiveReload (run with RELOAD=1), which prints version A before the reload and version B after it. What a headless example can show is the answer when there is no image — 0, with lq: no reload image at missing.dylib on standard error:\n0 The examples are the methods of tests/projects/LibConcurrency, run in order; Chapter 28’s examples are in tests/projects/ManualConcurrency.\n",
+  "wordCount" : "2283",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-67-concurrency/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      67. Concurrency and the Runtime
+    </h1>
+  </header> 
+  <div class="post-content"><p>Work that runs on several threads, state kept outside the dataflow, other
+programs kept running for a conversation, and the runtime&rsquo;s own services:
+the garbage collector and live method reload.  Most of LQ&rsquo;s concurrency is
+in the language rather than in methods — a <strong>parallel</strong> each input, the
+<code>async</code> and <code>await</code> pair, the atomic setter <code>set~</code>, and the forks the
+compiler makes itself (Chapter 28) — so this chapter
+describes those first, with what they do today; Chapter 28 introduces the
+ideas.  Every example prints a result that does not depend on how the
+threads happen to interleave.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="work-on-several-threads">Work on several threads<a hidden class="anchor" aria-hidden="true" href="#work-on-several-threads">#</a></h2>
+<p>The runtime keeps a pool of worker threads, one per processor core,
+started the first time a program asks for one.  A parallel loop and an
+<code>async</code> closure both hand their work to that pool, and so does a call the
+compiler forks: one of two independent calls to a method whose work grows
+with its input, when the arrays it is handed hold at least 4,096 elements
+(<code>LQ_FORK_MIN=&lt;n&gt;</code> sets another size, <code>0</code> forks at every level) and the
+pool has a thread to spare.  Values never change
+once made (Chapter 28), so a value can be read from any number of threads
+without locking; only a global that several threads update needs care,
+and <code>set~</code> provides it.</p>
+<h3 id="parallel-each">Parallel each<a hidden class="anchor" aria-hidden="true" href="#parallel-each">#</a></h3>
+<p>An each input marked <strong>parallel</strong> (Chapter 14) lets the runs of the node
+happen at the same time.  The output is still collected <strong>in order</strong>: the
+element at position <em>i</em> of the result comes from the element at position
+<em>i</em> of the input, whichever run finished first:</p>
+<p><img src="/docs/manual/diagrams/67-parallel-squares.svg" alt="v * v over [1..8] through a parallel each input" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 4, 9, 16, 25, 36, 49, 64]
+</code></pre><p>The runtime divides the array into one block of consecutive elements per
+worker thread; the calling thread takes the last block itself and then
+waits for the others.  An array of fewer than 1,000 elements is not worth
+dividing and runs on the calling thread — with the same result, so the
+loop above is correct at any size.  Here 2,000 odd numbers are squared in
+parallel and the squares summed:</p>
+<p><img src="/docs/manual/diagrams/67-parallel-split.svg" alt="2 * i &#43; 1 over 0..2000, squared through a parallel each input, summed by a reduce" loading="lazy">
+</p>
+<pre tabindex="0"><code>10666666000
+</code></pre><p>Parallelism is a request, declined in two cases, each with a warning from
+the compiler, and the loop then runs one element at a time with the same
+answer:</p>
+<ul>
+<li><strong>the body has side effects</strong> — printing, writing a file, setting a
+global, writing a cell — because their order would change from run to
+run;</li>
+<li><strong>the input is a range or a string</strong> rather than an array.  To run over
+a range in parallel, first collect it into an array, as <code>parallelSplit</code>
+does with <code>2 * i + 1</code>.</li>
+</ul>
+<h3 id="async-and-await"><code>async</code> and <code>await</code><a hidden class="anchor" aria-hidden="true" href="#async-and-await">#</a></h3>
+<p><code>async</code> is a header above a closure (Chapter 11).  When the group runs,
+the closure is handed to a worker thread at once and <code>async</code>&rsquo;s output is a
+<code>Future</code>.  <code>await</code>, given the future, waits until the closure has finished
+and answers the closure&rsquo;s output.  Between the two the method carries on:
+here two sums run at the same time, and the method waits for both:</p>
+<p><img src="/docs/manual/diagrams/67-two-tasks.svg" alt="two ranges made, two async closures calling sumOf on them, both awaited and printed" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/67-sum-of.svg" alt="sumOf: a reduce adding every element of a Range" loading="lazy">
+</p>
+<pre tabindex="0"><code>500500
+2001000
+</code></pre><p>The closure <strong>captures</strong> what it reads from the method around it — here
+the ranges <code>low</code> and <code>high</code> — as values taken when the task starts
+(Chapter 12).  Each future is awaited once, in the place its result is
+needed; the order of the two <code>await</code>s fixes the order of the lines
+printed, whatever order the tasks finish in.</p>
+<p>An exception thrown inside the closure is not lost on the worker thread:
+it is kept with the task and thrown again by <code>await</code>, on the thread that
+waits.  So a <code>try</code> around the call that awaits catches it like any other
+(Chapter 18):</p>
+<p><img src="/docs/manual/diagrams/67-bad-task.svg" alt="badTask: an async closure reading index 5 of a three-element array; await its future" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/67-task-failure.svg" alt="taskFailure: try badTask and print its result; the catch closure prints the exception" loading="lazy">
+</p>
+<pre tabindex="0"><code>caught outOfRange: at([i64], 5) — index out of range (length 3)
+</code></pre><p>An exception nobody catches ends the program at the <code>await</code>, as it would
+have without the thread.</p>
+<h3 id="the-atomic-setter-set">The atomic setter <code>set~</code><a hidden class="anchor" aria-hidden="true" href="#the-atomic-setter-set">#</a></h3>
+<p>A normal setter on a global (Chapter 17) reads the old value and writes a
+new one in two steps, and another thread can change the global in
+between; one of the two updates is then lost.  The atomic setter <code>set~</code>
+sits above a closure that is given the field&rsquo;s current value as its input
+and returns the new value.  The store happens only if the field still
+holds the value the closure was given; if another thread changed it in the
+meantime, the closure runs again with the fresh value.  So no update is
+lost, and the closure should do nothing but compute — it may run more
+than once.</p>
+<p><code>addTo</code> adds its input to the global <code>total</code>; <code>addRange</code> calls it for
+every number in a range:</p>
+<p><img src="/docs/manual/diagrams/67-add-to.svg" alt="addTo: set~ total above a closure turning old into old &#43; v" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/67-add-range.svg" alt="addRange: addTo for each number of lo..hi" loading="lazy">
+</p>
+<p>Two tasks add the numbers 1 to 50 and 51 to 100 at the same time, and the
+total is read after both have been awaited:</p>
+<p><img src="/docs/manual/diagrams/67-shared-total.svg" alt="sharedTotal: two async closures calling addRange 1..51 and 51..101, both awaited, then total printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>5050
+</code></pre><p>A field nobody has set yet reads as 0, which is what a parameter <code>old: i64 = 0</code>
+on the closure&rsquo;s input says.  The other in-place setter, <code>set!</code>, has no
+such protection; it is for state only one thread touches.</p>
+<hr>
+<h2 id="cells">Cells<a hidden class="anchor" aria-hidden="true" href="#cells">#</a></h2>
+<p>A <strong>cell</strong> is one <code>i64</code> kept by the runtime under a number you choose —
+the key.  Cells are how the view library&rsquo;s widgets keep a selection, a
+scroll offset or an open tab without owning a global (Chapters 31 and
+32): the widget is given the key, and anything else that knows the key
+can read or change the same value.  Cells belong to the whole program:
+every method, closure and window sees the same cells.</p>
+<h3 id="cellget-cellset-and-cellbump"><code>cellGet</code>, <code>cellSet</code> and <code>cellBump</code><a hidden class="anchor" aria-hidden="true" href="#cellget-cellset-and-cellbump">#</a></h3>
+<p><code>cellGet(key: i64) -&gt; i64</code></p>
+<p><code>cellSet(key: i64, value: i64)</code></p>
+<p><code>cellBump(key: i64, delta: i64) -&gt; i64</code></p>
+<p><code>cellSet</code> stores <code>value</code> under <code>key</code>, replacing what was there.  <code>cellGet</code>
+answers what is stored under <code>key</code>.  <code>cellBump</code> adds <code>delta</code> — which may
+be negative — to the value under <code>key</code>, stores the sum, and answers the
+<strong>new</strong> value, so a handler can nudge a scroll offset in one call:</p>
+<p><img src="/docs/manual/diagrams/67-cells.svg" alt="cells: cellSet 7 to 40, cellGet 7, cellBump 7 by 2" loading="lazy">
+</p>
+<pre tabindex="0"><code>40
+42
+</code></pre><p>A key that has never been set reads as 0, and so does <code>cellBump</code>&rsquo;s
+starting point.  Key <strong>0</strong> is reserved to mean &ldquo;no cell&rdquo;: <code>cellSet</code> with
+key 0 stores nothing, <code>cellGet(0)</code> is always 0, and <code>cellBump(0, d)</code>
+answers <code>d</code> without keeping it — so a widget given no key reads a
+constant 0 instead of sharing state with every other unkeyed widget.
+Any other number, negative ones included, is a key; the runtime has room
+for 256 of them.</p>
+<p><img src="/docs/manual/diagrams/67-cell-edges.svg" alt="cellEdges: cellGet 99 never set; cellSet key 0 to 5, then cellGet 0" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+0
+</code></pre><p>Cells are for state that one thread — normally the one drawing the
+window — reads and writes.  They have no locking: two tasks bumping the
+same cell at the same time lose updates.  The compiler treats every cell
+method as a side effect, so a parallel each input feeding one runs
+sequentially (with the warning above).  For a count that several threads
+update, use a global and <code>set~</code>.</p>
+<hr>
+<h2 id="other-programs">Other programs<a hidden class="anchor" aria-hidden="true" href="#other-programs">#</a></h2>
+<p><code>exec</code> and <code>shell</code> (Chapter 65) run a program to completion and hand back
+everything it printed.  <code>spawn</code> starts one and leaves it running, so a
+program can hold a conversation with it — the shape of a compiler server
+or a debugger, which answer one request at a time and keep their state in
+between.</p>
+<h3 id="spawn"><code>spawn</code><a hidden class="anchor" aria-hidden="true" href="#spawn">#</a></h3>
+<p><code>spawn(command: String, args: [String], errorFile: String, env: [String]) -&gt; i64</code></p>
+<p>Starts <code>command</code> with the arguments <code>args</code> and answers a <strong>handle</strong> for
+the running child.  The command is looked up on the <code>PATH</code>, as a shell
+would; the arguments reach it exactly as given, one element each, with no
+shell in between to interpret quotes or <code>;</code>.  The child&rsquo;s standard input
+and standard output are connected to the program.  Its standard error is
+the program&rsquo;s own, with <code>&quot;&quot;</code>, unless <code>errorFile</code> names a file, which then holds
+what the child writes there, in place of anything it held before.  Each
+<code>NAME=value</code> of <code>env</code> is added to the environment it inherits, for it alone
+(<code>exec</code>, Chapter 65); <code>[]</code> adds nothing.  Neither has a default, as <code>exec</code>&rsquo;s have
+none.</p>
+<p>The conversation is carried on with four methods described in Chapter 65:
+<code>send(child, line)</code> writes a line to the child&rsquo;s input, <code>readLine(child)</code>
+waits for one line of its output and answers it without the newline,
+<code>alive(child)</code> says whether it is still running, and
+<code>closeProcess(child)</code> closes both directions, waits for the child to end
+and answers its exit status.  Here the child is a shell loop that answers
+each line it reads:</p>
+<p><img src="/docs/manual/diagrams/67-conversation.svg" alt="spawn sh -c with a read loop; send &ldquo;one&rdquo;, readLine; send &ldquo;two&rdquo;, readLine; alive; closeProcess" loading="lazy">
+</p>
+<pre tabindex="0"><code>got one
+got two
+true
+0
+</code></pre><p>The child is still running after the second answer — it is waiting for
+a third line — until <code>closeProcess</code> closes its input, which ends its
+loop.</p>
+<p>A command that cannot be started is still a running child for a moment:
+<code>spawn</code> answers a handle, the child fails to start the program and ends
+with exit status <strong>127</strong> (the shell&rsquo;s &ldquo;command not found&rdquo;), <code>readLine</code>
+answers the empty string, and <code>closeProcess</code> answers the 127:</p>
+<p><img src="/docs/manual/diagrams/67-missing-program.svg" alt="spawn &ldquo;no-such-program&rdquo;; the handle is not 0; readLine&rsquo;s length; closeProcess" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+0
+127
+</code></pre><p><code>spawn</code> answers <strong>0</strong> only when the runtime cannot create the child at
+all (no pipes or no process left, or an <code>errorFile</code> it cannot write).  So the test for &ldquo;did it work&rdquo; is the
+status <code>closeProcess</code> answers, or a reply the program expects; an empty
+<code>readLine</code> means the child closed its output or ended — <code>alive</code> tells the
+two apart.</p>
+<p>Two cautions.  <code>readLine</code> <strong>waits</strong> until the child writes a whole line,
+so a child that never answers holds the program up.  And many programs
+keep their output in a buffer when it goes to a pipe rather than a
+terminal, and write it only when the buffer fills or they end: <code>tr</code>, for
+one, never answers a single line, and a conversation with it waits
+forever.  Talk to programs that write each answer as they go — a shell
+loop, or a server built for line-at-a-time requests.</p>
+<p>A handle is a plain number and nothing ends the child when the handle is
+no longer used: call <code>closeProcess</code> for every child you <code>spawn</code>.</p>
+<hr>
+<h2 id="the-runtime-itself">The runtime itself<a hidden class="anchor" aria-hidden="true" href="#the-runtime-itself">#</a></h2>
+<h3 id="gccollect"><code>gcCollect</code><a hidden class="anchor" aria-hidden="true" href="#gccollect">#</a></h3>
+<p><code>gcCollect()</code></p>
+<p>Memory is reclaimed by a garbage collector (Chapter 28): a value nothing
+can reach any more is freed on its own, the next time the collector runs.
+<code>gcCollect</code> runs a full collection now, then runs any clean-up the runtime
+has registered for the values it freed — closing the resources behind
+handles a program has dropped — so that clean-up happens before the next
+node rather than at some later allocation.  Values the program can still
+reach are untouched:</p>
+<p><img src="/docs/manual/diagrams/67-collecting.svg" alt="collecting: join &ldquo;still&rdquo; and &ldquo;here&rdquo;, gcCollect, then print the joined text" loading="lazy">
+</p>
+<pre tabindex="0"><code>still here
+</code></pre><p>A program rarely needs it: for a test that checks clean-up happened, or a
+long-running program that has just let go of a large amount of data.  In
+a runtime built without the collector it does nothing.</p>
+<h3 id="reloadmethod"><code>reloadMethod</code><a hidden class="anchor" aria-hidden="true" href="#reloadmethod">#</a></h3>
+<p><code>reloadMethod(dylibPath: String, site: String) -&gt; i64</code></p>
+<p>Swaps a newly compiled version of one method into the <strong>running</strong>
+program: live edit-and-continue.  <code>dylibPath</code> is a loadable image holding
+the new method, and <code>site</code> is the method&rsquo;s mangled name (Appendix B) —
+<code>greet$LR</code> for <code>greet(n: i64)</code>.  The answer is 1 when the new version is
+installed and 0 when it is not; on 0 the program keeps running the
+version it had, and a line on standard error says why.</p>
+<p>From then on, every <strong>call</strong> of that method runs the new version.  A call
+already in progress finishes in the version it started in, and the image
+is never unloaded, so nothing still running loses its code.  Reloading
+the same method again replaces the previous replacement: the newest
+version wins.</p>
+<p>Three things have to line up, which is why the IDE drives it rather than
+a program:</p>
+<ul>
+<li>The program must be built with <strong>reload guards</strong>: <code>lqc build &lt;project&gt; --reload</code> puts a check at the start of every method that asks whether a
+newer version has been loaded.  A debug session (Chapter 40) builds with
+the guards on.  In a program built without them <code>reloadMethod</code> still
+loads the image and answers 1, but no method looks for it, so nothing
+changes.</li>
+<li>The image comes from <code>lqc reload &lt;project&gt; --method &lt;name&gt; -o &lt;file.dylib&gt;</code>, which compiles that one method from the current source.
+Everything it calls binds to the running program&rsquo;s own methods when it
+is loaded, so the new body works with the program&rsquo;s existing state.</li>
+<li>The <strong>signature must not change.</strong>  The mangled name encodes the
+signature, so an edited method with a different signature is a
+different symbol: <code>reloadMethod</code> finds no <code>site</code> in the image, answers
+0 and leaves the old body running — it cannot swap in a method that
+takes different arguments.  <code>lqc reload</code> with <code>--expect &lt;site&gt;</code> refuses
+such an edit when compiling, with a message that says the signature
+changed.</li>
+</ul>
+<p><strong>In the IDE</strong>, the debugger does all of this.  While the program is
+stopped at a breakpoint, saving the space recompiles the method you are
+looking at with <code>lqc reload … --expect</code>, and the debugger calls the same
+loader in the stopped program.  The console reports &ldquo;reloaded — continue
+to run the new body&rdquo;, or the reason the reload was refused (most often a
+changed signature, which needs a restart).  Continue, and the next call
+of the method runs what you just wrote.  Saving while the program is
+running, not stopped, reloads nothing.</p>
+<p>A complete reload cannot be shown as an example here: it needs a
+program built with guards, an image compiled from an edited copy of its
+source, and the edit undone again.  The suite does exactly that with
+<code>tests/projects/LiveReload</code> (run with <code>RELOAD=1</code>), which prints
+<code>version A</code> before the reload and <code>version B</code> after it.  What a headless
+example can show is the answer when there is no image — 0, with
+<code>lq: no reload image at missing.dylib</code> on standard error:</p>
+<p><img src="/docs/manual/diagrams/67-reloading.svg" alt="reloading: reloadMethod &ldquo;missing.dylib&rdquo;, &ldquo;sumOf$5RangeRL&rdquo;; print the answer" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+</code></pre><hr>
+<p>The examples are the methods of <code>tests/projects/LibConcurrency</code>, run in
+order; Chapter 28&rsquo;s examples are in <code>tests/projects/ManualConcurrency</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

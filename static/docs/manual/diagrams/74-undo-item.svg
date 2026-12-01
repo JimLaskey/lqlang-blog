@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="365" height="223" viewBox="0 0 365 223">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 109 46 C 109 93.52, 109.33 142.48, 109.33 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 65 158 C 65 190.66, 158.67 157.34, 158.67 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 154 102 C 154 136.07, 208 155.93, 208 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 257 102 C 257 131.04, 257.33 160.96, 257.33 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 306 158 C 306 178, 306.67 170, 306.67 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="109,32 102,46 116,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="109" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="134" width="65" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 158 L 97.50 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="65" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;Undo&quot;</text>
+  <circle cx="65" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="121" y="78" width="66" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="154" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">KEY_Z</text>
+  <circle cx="154" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="227" y="78" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="257" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">CMD</text>
+  <circle cx="257" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="276" y="134" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 276 158 L 336 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="306" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">4</text>
+  <circle cx="306" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="60" y="190" width="296" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="208" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowMenuAddItem(title, label, key, cmd, tag)</text>
+  <circle cx="109.33" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="158.67" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="208" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="257.33" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="306.67" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

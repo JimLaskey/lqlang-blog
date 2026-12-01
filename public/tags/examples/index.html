@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Examples | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/tags/examples/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://lqlang.org/tags/examples/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/tags/examples/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/tags/examples/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Examples">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Examples">
+<meta name="twitter:description" content="">
+
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main"> 
+<header class="page-header">
+  <h1>
+    Examples
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hello World
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+print(&#34;Hello, World!&#34;) In LQ:
+Two nodes. The first is a string literal; its value leaves through the output at its bottom. The connection carries that value to the input of println, which prints it. The diagram reads top to bottom, in the order it runs.
+Output:
+Hello, World! </p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-07 12:35:51 -0400 -0400'>March 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Hello World" href="https://lqlang.org/examples/hello-world/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Calling a Method
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>main
+area
+main passes a width and a height to area, then prints the result using string interpolation: \{a} inside a string literal is replaced by the value arriving at the terminal named a.
+area is a method of its own. Its two input parameters sit at the top, its output parameter at the bottom, and the multiplication between them. Calling a method you wrote looks exactly like calling one from the runtime library.
+...</p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Calling a Method" href="https://lqlang.org/examples/calling-a-method/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Each Element
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+for color in colors: print(color) In LQ:
+There is no loop node. The input of println is marked each, so println runs once per element of the table above it, in order.
+Output:
+red green blue </p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Each Element" href="https://lqlang.org/examples/each-element/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Counting
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+for i in range(3): print(&#34;step &#34; &#43; i) In LQ:
+A range is a collection like any other, so counting is iterating a range. 0..3 stops before 3; 0...3 includes it. The string literal runs once per number, and its each output passes each line on to println.
+Output:
+step 0 step 1 step 2 </p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Counting" href="https://lqlang.org/examples/counting/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Numbering Items
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+for i, name in enumerate(names): print(i &#43; &#34;: &#34; &#43; name) In LQ:
+There is no index variable to ask for. When the position matters, iterate a range of the array’s length alongside the array itself. Two each inputs on one node move in step.
+Output:
+0: ada 1: grace 2: barbara </p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Numbering Items" href="https://lqlang.org/examples/numbering-items/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Two Lists Together
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+for name, score in zip(names, scores): print(name &#43; &#34;: &#34; &#43; score) In LQ:
+Two each inputs on one node iterate in step: the first run gets the first element of each, the second run the second. The loop ends when the shorter array runs out.
+Output:
+ada: 91 grace: 87 </p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Two Lists Together" href="https://lqlang.org/examples/two-lists-together/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Transforming a List
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+withTax = [p * 110 / 100 for p in prices] In LQ:
+An each input and an each output on the same node is a map. The expression runs once per price, and the output gathers the results into a new array, one element per run, in order. The original array is unchanged: arrays in LQ are values.
+Output:
+[132, 49, 330] </p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Transforming a List" href="https://lqlang.org/examples/transforming-a-list/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Filtering a List
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+warm = [t for t in temps if t &gt; 0] In LQ:
+main
+aboveZero
+The test lives in a small method, aboveZero, whose body runs once per element. The output of t &lt;= 0 is marked continue: when it is true, that run’s outputs are dropped, so the element never reaches the each output in main.
+...</p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Filtering a List" href="https://lqlang.org/examples/filtering-a-list/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Sum of Squares
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+sum(n * n for n in range(1, 6)) In LQ:
+The first node squares each number in the range 1...5 (the three dots include the 5). The second node adds them up. Its right-hand input is marked reduce: it starts with the 0 connected to it, and on each run receives what the output produced on the previous run. After the last run, the output carries the total.
+...</p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Sum of Squares" href="https://lqlang.org/examples/sum-of-squares/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Folding a List
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In a text language you might write:
+product = 1 for x in xs: product = product * x In LQ:
+The same shape as the sum of squares, with * and a starting value of 1. The reduce input is seeded with 1; each run multiplies the running value by the next element.
+Output:
+120 </p>
+  </div>
+  <footer class="entry-footer"><span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Folding a List" href="https://lqlang.org/examples/folding-a-list/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="https://lqlang.org/tags/examples/page/2/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

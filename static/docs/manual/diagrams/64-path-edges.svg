@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="197" viewBox="0 0 440 197">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 227 76 C 227 123.07, 88 60.93, 88 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 227 76 C 227 96, 227 88, 227 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 227 76 C 227 124.04, 369 59.96, 369 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 88 132 C 88 152, 88 144, 88 164" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 227 132 C 227 152, 228 144, 228 164" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 369 132 C 369 152, 369 144, 369 164" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="185.50" y="32" width="83" height="44" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="185.50" y="32" width="83" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="187.50" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Makefile&quot;</text>
+  <rect x="185.50" y="54" width="83" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="187.50" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;notes.md&quot;</text>
+  <circle cx="227" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="36" y="108" width="104" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="88" y="124" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">pathParent(n)</text>
+  <polygon points="82,108 94,105 94,111 82,111" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="82,129 94,129 94,135 82,132" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="179" y="108" width="96" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="227" y="124" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">pathStem(n)</text>
+  <polygon points="221,108 233,105 233,111 221,111" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="221,129 233,129 233,135 221,132" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="307.50" y="108" width="123" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="369" y="124" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">pathExtension(n)</text>
+  <polygon points="363,108 375,105 375,111 363,111" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="363,129 375,129 375,135 363,132" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="164" width="112" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="88" y="180" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(parents)</text>
+  <circle cx="88" cy="164" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="176.50" y="164" width="103" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="228" y="180" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(stems)</text>
+  <circle cx="228" cy="164" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="323" y="164" width="92" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="369" y="180" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(exts)</text>
+  <circle cx="369" cy="164" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

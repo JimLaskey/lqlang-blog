@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="121" viewBox="0 0 468 121">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 79 56 C 79 76, 79 68, 79 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 250 56 C 250 76, 250 68, 250 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 409 56 C 409 76, 409 68, 409 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="36.50" y="32" width="85" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 36.50 56 L 121.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="79" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;checking&quot;</text>
+  <circle cx="79" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="88" width="94" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="79" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(start)</text>
+  <circle cx="79" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="154" y="32" width="192" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 154 56 L 346 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="250" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;warning: nothing to check\n&quot;</text>
+  <circle cx="250" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="197" y="88" width="106" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="250" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">error(warning)</text>
+  <circle cx="250" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="377.50" y="32" width="63" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 377.50 56 L 440.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="409" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;done&quot;</text>
+  <circle cx="409" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="359.50" y="88" width="99" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="409" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(finish)</text>
+  <circle cx="409" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

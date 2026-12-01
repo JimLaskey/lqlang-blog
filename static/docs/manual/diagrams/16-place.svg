@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="147" height="145" viewBox="0 0 147 145">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 39 46 C 39 66, 65 58, 65 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 85 46 C 85 66, 85 58, 85 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 131 46 C 131 66, 105 58, 105 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 85 90 C 85 110, 85 102, 85 122" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="39,32 32,46 46,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="39" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="85,32 78,46 92,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="85" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="131,32 124,46 138,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="131" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="45,78 125,78 117,90 53,90" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="65" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="85" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="105" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="85" cy="90" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="85,136 78,122 92,122" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="85" cy="122" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359" height="177" viewBox="0 0 359 177">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 114 56 C 114 76, 114 68, 114 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 289 56 C 289 76, 288 68, 288 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 288 112 C 288 132, 288 124, 288 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32.50" y="32" width="163" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 56 L 195.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="114" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;document.title = \&quot;LQ\&quot;&quot;</text>
+  <circle cx="114" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="70" y="88" width="88" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="114" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">eval(script)</text>
+  <circle cx="114" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="227.50" y="32" width="123" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 227.50 56 L 350.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="289" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;document.body&quot;</text>
+  <circle cx="289" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="235.50" y="88" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="288" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">evalRef(body)</text>
+  <circle cx="288" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="288" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="246" y="144" width="84" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="288" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(ref)</text>
+  <circle cx="288" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

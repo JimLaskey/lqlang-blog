@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="331" height="519" viewBox="0 0 331 519">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 164 296 C 164 326.28, 250 297.72, 250 328" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 164 296 C 164 351.41, 77.67 384.59, 77.67 440" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 62 408 C 62 430.10, 120.83 417.90, 120.83 440" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 164 408 C 164 428, 164 420, 164 440" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 292 408 C 292 437.92, 207.17 410.08, 207.17 440" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 250 352 C 250 381.04, 250.33 410.96, 250.33 440" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 164 464 C 164 484, 164 476, 164 496" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="123" y="32" width="82" height="264" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="123" y="32" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Ada&quot;</text>
+  <rect x="123" y="54" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Grace&quot;</text>
+  <rect x="123" y="76" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Edsger&quot;</text>
+  <rect x="123" y="98" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="113.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Barbara&quot;</text>
+  <rect x="123" y="120" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="135.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Donald&quot;</text>
+  <rect x="123" y="142" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="157.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Niklaus&quot;</text>
+  <rect x="123" y="164" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="179.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Frances&quot;</text>
+  <rect x="123" y="186" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="201.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;John&quot;</text>
+  <rect x="123" y="208" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="223.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Alan&quot;</text>
+  <rect x="123" y="230" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="245.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Margaret&quot;</text>
+  <rect x="123" y="252" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="267.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Dennis&quot;</text>
+  <rect x="123" y="274" width="82" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="125" y="289.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;Ken&quot;</text>
+  <circle cx="164" cy="296" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="384" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 408 L 92 408" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="62" y="400" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">24</text>
+  <circle cx="62" cy="408" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="134" y="384" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 134 408 L 194 408" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="164" y="400" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">8</text>
+  <circle cx="164" cy="408" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="262" y="384" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 262 408 L 322 408" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="292" y="400" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">9</text>
+  <circle cx="292" cy="408" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="191" y="328" width="118" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="250" y="344" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">{picked(names)}</text>
+  <circle cx="250" cy="328" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="250" cy="352" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="34.50" y="440" width="259" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="164" y="456" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">SelectList(names, rowH, sel, scroll, said)</text>
+  <circle cx="77.67" cy="440" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="120.83" cy="440" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="164" cy="440" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="207.17" cy="440" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="250.33" cy="440" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="164" cy="464" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="164,510 157,496 171,496" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="164" cy="496" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

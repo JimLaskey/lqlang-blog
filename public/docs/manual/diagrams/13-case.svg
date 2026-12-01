@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="267" height="177" viewBox="0 0 267 177">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 145 56 C 145 76, 145 68, 145 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 145 112 C 145 132, 145 124, 145 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="115" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 115 56 L 175 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="145" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">1</text>
+  <circle cx="145" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="88" width="226" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="145" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">case(day, {&quot;Sun&quot;}, {&quot;Mon&quot;}, {&quot;Tue&quot;})</text>
+  <circle cx="145" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="145" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="94.50" y="144" width="101" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="145" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(name)</text>
+  <circle cx="145" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

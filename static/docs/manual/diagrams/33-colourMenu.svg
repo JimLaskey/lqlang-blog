@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="177" viewBox="0 0 196 177">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 84 112 C 84 132, 84.17 124, 84.17 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 135 56 C 135 85.04, 135.83 114.96, 135.83 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="48" y="88" width="72" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 48 112 L 120 112" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="84" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;Colour&quot;</text>
+  <circle cx="84" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="89" y="32" width="92" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="135" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">colourItems</text>
+  <circle cx="135" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="144" width="155" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="110" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">applyMenu(title, items)</text>
+  <circle cx="84.17" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="135.83" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

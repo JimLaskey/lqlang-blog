@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="247" height="273" viewBox="0 0 247 273">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 86 76 C 86 96, 86 88, 86 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 185 76 C 185 96, 185 88, 185 108" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 135 152 C 135 172, 135 164, 135 184" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 135 208 C 135 228, 135 220, 135 240" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="206" height="120" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="135" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="98.50" y="184" width="73" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="135" y="200" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">upper(c)</text>
+  <polygon points="129,184 141,181 141,187 129,187" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="129,205 141,205 141,211 129,208" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="93.50" y="240" width="83" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="135" y="256" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(up)</text>
+  <circle cx="135" cy="240" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="56" y="52" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 56 76 L 116 76" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="86" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;red&quot;</text>
+  <circle cx="86" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52.50" y="108" width="67" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="86" y="124" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">yield(a)</text>
+  <circle cx="86" cy="108" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="151.50" y="52" width="67" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 151.50 76 L 218.50 76" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="185" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;green&quot;</text>
+  <circle cx="185" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="151.50" y="108" width="67" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="185" y="124" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">yield(b)</text>
+  <circle cx="185" cy="108" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

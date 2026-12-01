@@ -2,143 +2,157 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on LQ Programming Language</title>
-    <link>http://localhost:1313/tags/</link>
+    <link>https://lqlang.org/tags/</link>
     <description>Recent content in Tags on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 03 Nov 2026 11:07:00 -0400</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0400</lastBuildDate>
+    <atom:link href="https://lqlang.org/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Ai</title>
-      <link>http://localhost:1313/tags/ai/</link>
+      <link>https://lqlang.org/tags/ai/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/ai/</guid>
+      <guid>https://lqlang.org/tags/ai/</guid>
       <description></description>
     </item>
     <item>
       <title>Claude</title>
-      <link>http://localhost:1313/tags/claude/</link>
+      <link>https://lqlang.org/tags/claude/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/claude/</guid>
+      <guid>https://lqlang.org/tags/claude/</guid>
       <description></description>
     </item>
     <item>
       <title>Coding</title>
-      <link>http://localhost:1313/tags/coding/</link>
+      <link>https://lqlang.org/tags/coding/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/coding/</guid>
+      <guid>https://lqlang.org/tags/coding/</guid>
       <description></description>
     </item>
     <item>
       <title>Dataflow</title>
-      <link>http://localhost:1313/tags/dataflow/</link>
+      <link>https://lqlang.org/tags/dataflow/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/dataflow/</guid>
+      <guid>https://lqlang.org/tags/dataflow/</guid>
       <description></description>
     </item>
     <item>
       <title>Dialects</title>
-      <link>http://localhost:1313/tags/dialects/</link>
+      <link>https://lqlang.org/tags/dialects/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/dialects/</guid>
+      <guid>https://lqlang.org/tags/dialects/</guid>
       <description></description>
     </item>
     <item>
       <title>Future-of-Code</title>
-      <link>http://localhost:1313/tags/future-of-code/</link>
+      <link>https://lqlang.org/tags/future-of-code/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/future-of-code/</guid>
+      <guid>https://lqlang.org/tags/future-of-code/</guid>
       <description></description>
     </item>
     <item>
       <title>Howto</title>
-      <link>http://localhost:1313/tags/howto/</link>
+      <link>https://lqlang.org/tags/howto/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/howto/</guid>
+      <guid>https://lqlang.org/tags/howto/</guid>
       <description></description>
     </item>
     <item>
       <title>Languages</title>
-      <link>http://localhost:1313/tags/languages/</link>
+      <link>https://lqlang.org/tags/languages/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/languages/</guid>
+      <guid>https://lqlang.org/tags/languages/</guid>
       <description></description>
     </item>
     <item>
       <title>LLM</title>
-      <link>http://localhost:1313/tags/llm/</link>
+      <link>https://lqlang.org/tags/llm/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/llm/</guid>
+      <guid>https://lqlang.org/tags/llm/</guid>
       <description></description>
     </item>
     <item>
       <title>Natural-Language</title>
-      <link>http://localhost:1313/tags/natural-language/</link>
+      <link>https://lqlang.org/tags/natural-language/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/natural-language/</guid>
+      <guid>https://lqlang.org/tags/natural-language/</guid>
       <description></description>
     </item>
     <item>
       <title>Programming</title>
-      <link>http://localhost:1313/tags/programming/</link>
+      <link>https://lqlang.org/tags/programming/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/programming/</guid>
+      <guid>https://lqlang.org/tags/programming/</guid>
       <description></description>
     </item>
     <item>
       <title>Programming-Languages</title>
-      <link>http://localhost:1313/tags/programming-languages/</link>
+      <link>https://lqlang.org/tags/programming-languages/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/programming-languages/</guid>
+      <guid>https://lqlang.org/tags/programming-languages/</guid>
       <description></description>
     </item>
     <item>
       <title>Visual-Programming</title>
-      <link>http://localhost:1313/tags/visual-programming/</link>
+      <link>https://lqlang.org/tags/visual-programming/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/tags/visual-programming/</guid>
+      <guid>https://lqlang.org/tags/visual-programming/</guid>
       <description></description>
     </item>
     <item>
       <title>Closures</title>
-      <link>http://localhost:1313/tags/closures/</link>
+      <link>https://lqlang.org/tags/closures/</link>
       <pubDate>Tue, 01 Sep 2026 13:22:35 -0300</pubDate>
-      <guid>http://localhost:1313/tags/closures/</guid>
+      <guid>https://lqlang.org/tags/closures/</guid>
       <description></description>
     </item>
     <item>
       <title>Control-Flow</title>
-      <link>http://localhost:1313/tags/control-flow/</link>
+      <link>https://lqlang.org/tags/control-flow/</link>
       <pubDate>Tue, 01 Sep 2026 13:22:35 -0300</pubDate>
-      <guid>http://localhost:1313/tags/control-flow/</guid>
+      <guid>https://lqlang.org/tags/control-flow/</guid>
       <description></description>
     </item>
     <item>
       <title>Iteration</title>
-      <link>http://localhost:1313/tags/iteration/</link>
+      <link>https://lqlang.org/tags/iteration/</link>
       <pubDate>Tue, 05 May 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/tags/iteration/</guid>
+      <guid>https://lqlang.org/tags/iteration/</guid>
       <description></description>
     </item>
     <item>
       <title>Parallelism</title>
-      <link>http://localhost:1313/tags/parallelism/</link>
+      <link>https://lqlang.org/tags/parallelism/</link>
       <pubDate>Tue, 05 May 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/tags/parallelism/</guid>
+      <guid>https://lqlang.org/tags/parallelism/</guid>
       <description></description>
     </item>
     <item>
       <title>Types</title>
-      <link>http://localhost:1313/tags/types/</link>
+      <link>https://lqlang.org/tags/types/</link>
       <pubDate>Tue, 28 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/tags/types/</guid>
+      <guid>https://lqlang.org/tags/types/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Basics</title>
+      <link>https://lqlang.org/tags/basics/</link>
+      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
+      <guid>https://lqlang.org/tags/basics/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Examples</title>
+      <link>https://lqlang.org/tags/examples/</link>
+      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
+      <guid>https://lqlang.org/tags/examples/</guid>
       <description></description>
     </item>
     <item>
       <title>Manifesto</title>
-      <link>http://localhost:1313/tags/manifesto/</link>
-      <pubDate>Sat, 07 Mar 2026 12:35:51 -0400</pubDate>
-      <guid>http://localhost:1313/tags/manifesto/</guid>
+      <link>https://lqlang.org/tags/manifesto/</link>
+      <pubDate>Sat, 07 Mar 2026 05:31:11 -0400</pubDate>
+      <guid>https://lqlang.org/tags/manifesto/</guid>
       <description></description>
     </item>
   </channel>

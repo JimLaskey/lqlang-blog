@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>57. Text Buffers | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="A text buffer is text that is edited in place: it has a cursor, a
+selection and an undo history, and it is kept by the runtime under
+a number, its key, so that whatever knows the key edits the same text.
+The view layer&rsquo;s TextField and TextEditor keep their text in one
+(Chapter 32), but a buffer needs no window — every textBuf… method below
+runs headless.  The second half of the chapter is the Editing space: the
+small LQ methods that turn a window&rsquo;s keys and clicks into calls on a
+buffer.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-57-textbuffers/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-57-textbuffers/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-57-textbuffers/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="57. Text Buffers">
+  <meta property="og:description" content="A text buffer is text that is edited in place: it has a cursor, a selection and an undo history, and it is kept by the runtime under a number, its key, so that whatever knows the key edits the same text. The view layer’s TextField and TextEditor keep their text in one (Chapter 32), but a buffer needs no window — every textBuf… method below runs headless. The second half of the chapter is the Editing space: the small LQ methods that turn a window’s keys and clicks into calls on a buffer.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="57. Text Buffers">
+<meta name="twitter:description" content="A text buffer is text that is edited in place: it has a cursor, a
+selection and an undo history, and it is kept by the runtime under
+a number, its key, so that whatever knows the key edits the same text.
+The view layer&rsquo;s TextField and TextEditor keep their text in one
+(Chapter 32), but a buffer needs no window — every textBuf… method below
+runs headless.  The second half of the chapter is the Editing space: the
+small LQ methods that turn a window&rsquo;s keys and clicks into calls on a
+buffer.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "57. Text Buffers",
+      "item": "https://lqlang.org/docs/manual/09-57-textbuffers/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "57. Text Buffers",
+  "name": "57. Text Buffers",
+  "description": "A text buffer is text that is edited in place: it has a cursor, a selection and an undo history, and it is kept by the runtime under a number, its key, so that whatever knows the key edits the same text. The view layer\u0026rsquo;s TextField and TextEditor keep their text in one (Chapter 32), but a buffer needs no window — every textBuf… method below runs headless. The second half of the chapter is the Editing space: the small LQ methods that turn a window\u0026rsquo;s keys and clicks into calls on a buffer.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "A text buffer is text that is edited in place: it has a cursor, a selection and an undo history, and it is kept by the runtime under a number, its key, so that whatever knows the key edits the same text. The view layer’s TextField and TextEditor keep their text in one (Chapter 32), but a buffer needs no window — every textBuf… method below runs headless. The second half of the chapter is the Editing space: the small LQ methods that turn a window’s keys and clicks into calls on a buffer.\nPart VIII · Contents of the manual\nBuffers and keys A TextBuf value is a key into a table the runtime keeps; it is not the text itself. Two values with the same key are the same buffer, and a change made through one is seen through the other. The calls on one buffer run in the order they are written (Chapter 10) — every example in this chapter is a sequence of such calls.\nThe textBuf… methods name their buffer parameter key (the terminal the IDE shows) — the vertical moves name it tb_key — and the Editing methods name it buf.\nOffsets — the cursor, the selection’s ends, a line’s start — are byte offsets into the text’s UTF-8, from 0 to the length. An offset passed in is clamped to that range, but it is not moved to a character boundary: pass offsets that came from the buffer itself (its cursor, a search, a line start). The methods that move by character step over a whole character, however many bytes it takes.\nThe table grows as buffers are made; there is no limit on how many are open at once. A buffer that has been released does nothing: every change to it is ignored, a read of its text answers the empty string, a search answers -1, textBufLineNumber answers 1 and every other read answers 0.\ntextBufNew, textBufEnsure and textBufKey textBufNew() -\u003e TextBuf\ntextBufEnsure(key: i64) -\u003e TextBuf\ntextBufKey(key: TextBuf) -\u003e i64\ntextBufNew makes an empty buffer under a fresh key. The runtime’s own keys start at a very large number, so they never collide with small keys a program chooses.\ntextBufEnsure(key) is the buffer with that key: it returns it if it exists, and creates it empty under that same key if not. This is the binding a widget uses — TextField on key 1 and a program reading textBufEnsure(1) see one string (Chapter 32). Any non-zero key works, negative ones included. textBufEnsure(0) is the exception: 0 means “no buffer yet”, and it makes a new one under a fresh key, as textBufNew does.\ntextBufKey answers the key as an i64, for storing where only a number fits — the state threaded through runApp, or a cell (Chapter 32). Pass it back to textBufEnsure to get the buffer again:\nshared 7 textBufRelease and textBufHandle textBufRelease(key: i64)\ntextBufHandle(key: TextBuf) -\u003e Handle\ntextBufRelease removes the buffer with that key — note that it takes the key as an i64, so a TextBuf from textBufNew is released through textBufKey. Its text, cursor and history are gone; textBufEnsure with the same key afterwards makes a new, empty buffer. Releasing a key that has no buffer does nothing.\n5 0 textBufHandle wraps the buffer in a Handle: when the handle is no longer reachable, the garbage collector releases the buffer, and release(handle) (Chapter 59) releases it at once. Keep the handle reachable for as long as the buffer is used.\nReading the text textBufValue and textBufLength textBufValue(key: TextBuf) -\u003e String\ntextBufLength(key: TextBuf) -\u003e i64\ntextBufValue is the whole text; textBufLength is its length in bytes, so a character outside ASCII counts for more than one:\ncafé 5 An empty buffer’s value is the empty string and its length 0.\nA value changes with its buffer textBufValue does not copy: the string it returns is a view of the buffer’s own storage, so a later edit to the buffer changes the string that was read before it. The same holds for every method in this chapter that returns text — textBufPrefix, textBufSuffix, textBufSubstring and textBufSelectionText. To keep the text as it is now, take a copy with copyString (Chapter 56):\nsouth north Interpolating the value into another string, or trimming it, does not make a copy either; only copyString does.\ntextBufPrefix, textBufSuffix and textBufSubstring textBufPrefix(key: TextBuf) -\u003e String\ntextBufSuffix(key: TextBuf) -\u003e String\ntextBufSubstring(key: TextBuf, start: i64, end: i64) -\u003e String\ntextBufPrefix is the text before the cursor, textBufSuffix the text from the cursor to the end. textBufSubstring is the text from byte start up to, not including, byte end:\ndrag \u0026drop drop textBufSubstring clamps both offsets to the text — a negative one is 0, one past the end is the length — and answers the empty string when end is not after start. With the cursor at 0 the prefix is empty; at the end the suffix is.\nThe cursor The cursor is a byte offset between 0 and the length: where typing goes. A second offset, the anchor, marks the other end of the selection — the text between the anchor and the cursor, whichever comes first. When the two are equal there is no selection. A new buffer, and every insertion, leaves both at the same place.\ntextBufCursor, textBufMoveLeft, textBufMoveRight, textBufMoveWordLeft, textBufMoveWordRight, textBufMoveHome and textBufMoveEnd textBufCursor(key: TextBuf) -\u003e i64\ntextBufMoveLeft(key: TextBuf)\ntextBufMoveRight(key: TextBuf)\ntextBufMoveWordLeft(key: TextBuf)\ntextBufMoveWordRight(key: TextBuf)\ntextBufMoveHome(key: TextBuf)\ntextBufMoveEnd(key: TextBuf)\ntextBufCursor is the cursor’s offset. The moves change it:\ntextBufMoveLeft and textBufMoveRight step one character, over all of its bytes. At the start (or the end) they do nothing. textBufMoveWordLeft goes to the start of the word before the cursor, skipping any separators first; textBufMoveWordRight goes past the rest of the current word and the separators after it, to the start of the next word, or to the end. A word is a run of letters, digits and _; every character outside ASCII counts as a letter. Anything else — spaces, punctuation — separates words. textBufMoveHome goes to offset 0 and textBufMoveEnd to the end of the whole text, not of the current line — in a buffer of several lines, Home goes to the top. To go to the start of a line, set the cursor to textBufLogicalLineStart (below). 12 11 5 Each move collapses the selection. With a selection, textBufMoveLeft puts the cursor at the selection’s start and textBufMoveRight at its end, without stepping further; the word moves collapse to that end and then step one word from there.\ntextBufMoveUp, textBufMoveDown, textBufMovePageUp and textBufMovePageDown textBufMoveUp(tb_key: TextBuf, para_key: Paragraph)\ntextBufMoveDown(tb_key: TextBuf, para_key: Paragraph)\ntextBufMovePageUp(tb_key: TextBuf, para_key: Paragraph)\ntextBufMovePageDown(tb_key: TextBuf, para_key: Paragraph)\nUp and down are about visual lines — a long line wrapped to the width it is drawn at is several lines on screen — so these take the Paragraph the text is laid out in (Chapter 71). It must be laid out from the buffer’s current text; the examples use paragraphFor, a helper in the fixture that calls paragraphBuild at 20 points, 400 wide.\nThe cursor moves to the character nearest the same horizontal position on the line above or below; the page moves step 10 lines. Above the first line the cursor goes to 0; below the last, to the end of the text. A line too short for the column puts the cursor at its end, and the column is not remembered: the next move starts from where the cursor landed. Here the cursor starts in alpine after alp (offset 9); down puts it at the end of al (15), and down again after al in alto (18), not after alt:\n15 18 From offset 9, textBufMoveUp would put the cursor after alp in alpha, at 3. Like the other moves, these collapse a selection first — up from its start, down from its end.\nThe selection textBufSetCursor, textBufSetCursorOnly, textBufSetAnchor and textBufAnchor textBufSetCursor(key: TextBuf, byte_offset: i64)\ntextBufSetCursorOnly(key: TextBuf, byte_offset: i64)\ntextBufSetAnchor(key: TextBuf, byte_offset: i64)\ntextBufAnchor(key: TextBuf) -\u003e i64\ntextBufSetCursor puts the cursor and the anchor at the offset — what a click does: it places the cursor and drops any selection. textBufSetCursorOnly moves the cursor and leaves the anchor — what a drag does: the selection runs from where the press was to where the pointer is now. textBufSetAnchor moves the anchor and leaves the cursor. textBufAnchor reads the anchor. All three setters clamp the offset to the text.\nThe anchor may come after the cursor; the selection is still the text between them, and its start is the smaller of the two:\n7 4 two textBufSelectionStart, textBufSelectionEnd, textBufSelectionLength, textBufSelectionText and textBufHasSelection textBufSelectionStart(key: TextBuf) -\u003e i64\ntextBufSelectionEnd(key: TextBuf) -\u003e i64\ntextBufSelectionLength(key: TextBuf) -\u003e i64\ntextBufSelectionText(key: TextBuf) -\u003e String\ntextBufHasSelection(key: TextBuf) -\u003e i64\nThe selection’s start and end offsets (start never after end), its length in bytes, and its text. textBufHasSelection is 1 when the selection is not empty and 0 when it is — an i64, so compare it (!= 0) to use it as a condition. With no selection, the start and end are both the cursor, the length is 0 and the text is empty. The examples above and below read them.\ntextBufMoveLeftSelect, textBufMoveRightSelect, textBufMoveWordLeftSelect, textBufMoveWordRightSelect, textBufMoveHomeSelect, textBufMoveEndSelect, textBufMoveUpSelect, textBufMoveDownSelect, textBufMovePageUpSelect and textBufMovePageDownSelect textBufMoveLeftSelect(key: TextBuf)\ntextBufMoveRightSelect(key: TextBuf)\ntextBufMoveWordLeftSelect(key: TextBuf)\ntextBufMoveWordRightSelect(key: TextBuf)\ntextBufMoveHomeSelect(key: TextBuf)\ntextBufMoveEndSelect(key: TextBuf)\ntextBufMoveUpSelect(tb_key: TextBuf, para_key: Paragraph)\ntextBufMoveDownSelect(tb_key: TextBuf, para_key: Paragraph)\ntextBufMovePageUpSelect(tb_key: TextBuf, para_key: Paragraph)\ntextBufMovePageDownSelect(tb_key: TextBuf, para_key: Paragraph)\nThe Shift-arrow keys. Each steps the cursor as the move without Select does — a character, a word, to an end of the text, a line or ten — always from the cursor, and leaves the anchor where it is, so the selection grows or shrinks. With no selection, the anchor is where the cursor was, so the first extending move starts a selection there. A plain move afterwards collapses it:\nthree two three 4 textBufSelectAll and textBufClearSelection textBufSelectAll(key: TextBuf)\ntextBufClearSelection(key: TextBuf)\ntextBufSelectAll puts the anchor at 0 and the cursor at the end. textBufClearSelection moves the anchor to the cursor, leaving the cursor where it is.\nEditing The editing methods change the text and record the change for undo (below). Those that work at the cursor treat a selection the way an editor does: typing or deleting with text selected replaces or removes the selection.\ntextBufInsertAt textBufInsertAt(key: TextBuf, s: String)\nInserts s at the cursor and moves the cursor to the end of what was inserted. With a selection, the selection is removed first and s takes its place. Inserting the empty string does nothing — not even an undo step. Here a cursor of 4 and a cursor-only move to 9 select brown, which red replaces:\nthe brown fox the red fox textBufBackspaceAt and textBufDeleteAt textBufBackspaceAt(key: TextBuf)\ntextBufDeleteAt(key: TextBuf)\nThe Backspace and Delete keys. textBufBackspaceAt removes the character before the cursor and moves the cursor back over it; textBufDeleteAt removes the character after the cursor and leaves the cursor where it is. A character is removed whole, however many bytes it takes. With a selection, either one removes the selection instead. At the start (Backspace) or the end (Delete), with no selection, they do nothing.\none-two-thre ne-two-thre textBufBackspaceWord and textBufDeleteWord textBufBackspaceWord(key: TextBuf)\ntextBufDeleteWord(key: TextBuf)\nThe Option-Backspace and Option-Delete forms, using the word rule of the word moves. textBufBackspaceWord removes from the cursor back to where textBufMoveWordLeft would go — the separators just before the cursor and the word before them. textBufDeleteWord removes from the cursor to where textBufMoveWordRight would go — the rest of the word the cursor is in, if any, and the separators after it. With a selection, either one removes the selection instead.\none-two- two- textBufAppend, textBufBackspace and textBufClear textBufAppend(key: TextBuf, s: String)\ntextBufBackspace(key: TextBuf)\ntextBufClear(key: TextBuf)\ntextBufAppend adds s at the end of the text, wherever the cursor is, and does not move the cursor. textBufBackspace removes the last character of the text, again regardless of the cursor — except that a cursor or anchor that was at the end stays at the new end. They are for a buffer used as an accumulating log rather than edited at a cursor — use textBufInsertAt and textBufBackspaceAt for that. textBufClear empties the buffer and puts the cursor and anchor at 0.\nTwo appends leave the cursor at 0, so an insertion afterwards lands in front:\n\" at the cursor; print; clear, print the length\" loading=\"lazy\"\u003e \u003e log line 0 Searching textBufFind textBufFind(key: TextBuf, needle: String, from: i64) -\u003e i64\nThe byte offset of the first occurrence of needle that starts at or after byte from, or -1 when there is none. The match is exact — bytes for bytes, case included; it is not a pattern. A negative from searches from the start; an empty needle is never found. It reads the buffer and does not move the cursor. To find every occurrence, search again from one past the last match:\n0 8 -1 textBufFindSelect textBufFindSelect(key: TextBuf, needle: String, from: i64) -\u003e i64\nFinds as textBufFind does and, when it finds, selects the match: the anchor at its start, the cursor at its end — what Find Next does in an editor. It answers the match’s offset. When there is no match it answers -1 and leaves the cursor and selection as they were. It does not wrap around: on -1, search again from 0 to continue from the top.\n4 two Lines A logical line is text between newlines — not the lines a paragraph wraps it into (for those, see the vertical moves above). Lines are numbered from 1. An empty buffer has one line, and a newline at the very end starts one more, empty line.\ntextBufLogicalLineCount, textBufLineNumber and textBufLogicalLineAt textBufLogicalLineCount(key: TextBuf) -\u003e i64\ntextBufLineNumber(key: TextBuf) -\u003e i64\ntextBufLogicalLineAt(key: TextBuf, byte_offset: i64) -\u003e i64\nThe number of lines; the number of the line the cursor is on; and the number of the line holding byte byte_offset (clamped to the text). A newline belongs to the line it ends. After the insertion the cursor is at the end, on line 3; byte 7 is in beta:\n3 3 2 textBufLogicalLineStart and textBufLogicalLineEnd textBufLogicalLineStart(key: TextBuf, line: i64) -\u003e i64\ntextBufLogicalLineEnd(key: TextBuf, line: i64) -\u003e i64\nThe offset where line line starts, and the offset where it ends — the offset of its newline, or of the end of the text for the last line — so textBufSubstring between the two is the line without its newline:\n6 10 beta Past the last line, both answer the length of the text. For line 1 or below, textBufLogicalLineStart answers 0; textBufLogicalLineEnd of a line below 1 answers the length.\nUndo and redo textBufUndo, textBufRedo, textBufCanUndo, textBufCanRedo, textBufUndoCount and textBufRedoCount textBufUndo(key: TextBuf)\ntextBufRedo(key: TextBuf)\ntextBufCanUndo(key: TextBuf) -\u003e i64\ntextBufCanRedo(key: TextBuf) -\u003e i64\ntextBufUndoCount(key: TextBuf) -\u003e i64\ntextBufRedoCount(key: TextBuf) -\u003e i64\nEvery change to the text is recorded, so textBufUndo can put the text back as it was before it — cursor and selection included — and textBufRedo can re-apply what was undone. Both do nothing when there is nothing to undo or redo. textBufUndoCount and textBufRedoCount say how many steps are available; textBufCanUndo and textBufCanRedo are 1 when there is at least one and 0 when there is none.\nWhat counts as one step is what an editor’s Undo takes back at once:\nInsertions at the cursor one after another are one step, so typing a word letter by letter undoes in one go. Backspaces one after another are one step too. Any move of the cursor or the selection — the moves, textBufSetCursor, textBufSetAnchor, textBufSelectAll, textBufClearSelection, textBufFindSelect — ends the run, so the next edit starts a new step. (textBufSetCursorOnly does not.) Typing over a selection starts a new step, and the typing that follows joins it. Removing a selection is a step of its own, and so is each textBufDeleteAt, word deletion, textBufAppend, textBufBackspace and textBufClear. An edit that changes nothing — Backspace at the start, Delete at the end, clearing an empty buffer — records nothing. A new edit after an undo discards what could have been redone. The history keeps the 64 most recent steps; older ones are dropped. Here two insertions make one step, the move home ends it, and the \u003e is a second:\n2 abc \u003eabc The key handlers: the Editing space The textBuf… methods say what an edit does; the Editing space (runtime/Runtime/Editing.lqs, Chapter 76) says which key does it, and where a click puts the cursor. These are LQ methods built from the ones above, and the widgets are built from them: TextField’s focus handler calls editTyped, editErase, editHomeEnd, editSelectAllKey, editClipboardKeys and editUndoKeys; TextEditor’s adds editNewline, editHoriz and editVert (Chapter 32). A program that paints its own scene can call them the same way.\nEach key rule is a separate method because different editors want different keys: a one-line field leaves the arrow keys to the application, and only a multi-line editor wants Return to insert a newline. Choose the ones you need.\nThe key methods take the window’s handle and read its keyboard as it is now — whether a key is held (windowKeyDown), not whether it has just gone down (Chapter 31). They are meant to run in a focus handler (windowFocusRegister, Chapter 31), which runs once for each key event while its region has the focus: there, a key that is held is the key that was just pressed. Called on every frame instead, they would repeat the edit for as long as the key is held.\nNone of the key methods can run without a window; the click methods at the end take a paragraph and coordinates, and run anywhere.\neditShift and editCmd editShift(window: i64) -\u003e boolean\neditCmd(window: i64) -\u003e boolean\ntrue while Shift (editShift) or Command (editCmd) is held, read from windowKeyMods (Chapter 73). The other key methods use them to choose between moving and extending, and to recognise Command shortcuts.\neditTyped editTyped(window: i64, buf: TextBuf)\nTakes the text typed into the window since it was last read (windowTextBuffer, Chapter 71) and inserts it at the cursor with textBufInsertAt — replacing the selection, if there is one. Reading the typed text consumes it: a second reader in the same frame gets the empty string. Nothing typed, nothing inserted. Return, Backspace and the other control keys do not arrive as typed text; the methods below handle them.\neditNewline editNewline(window: i64, buf: TextBuf)\nWhile Return is held, inserts a newline at the cursor. A one-line field does not call it (a TextField runs its onSubmit closure on Return instead).\neditErase editErase(window: i64, buf: TextBuf)\nBackspace calls textBufBackspaceAt and Delete calls textBufDeleteAt — so either one removes the selection when there is one. There is no word deletion on a key here; call textBufBackspaceWord and textBufDeleteWord yourself to bind them.\neditHoriz and editHomeEnd editHoriz(window: i64, buf: TextBuf)\neditHomeEnd(window: i64, buf: TextBuf)\neditHoriz: Left and Right move the cursor one character (textBufMoveLeft, textBufMoveRight), or with Shift held extend the selection (textBufMoveLeftSelect, textBufMoveRightSelect). editHomeEnd: Home and End, the same way, with textBufMoveHome, textBufMoveEnd and their extending forms — so they go to the start and end of the whole text. Other modifiers are not consulted: Option-Left moves one character, not one word.\neditVert editVert(window: i64, buf: TextBuf, para: Paragraph)\nUp and Down move by one visual line (textBufMoveUp, textBufMoveDown), or with Shift held extend the selection. para must be the paragraph the text is drawn with, laid out from the buffer’s current text — TextEditor builds it with cachedParagraph and the same text, size and width as its paint, so both get the same layout.\neditSelectAllKey editSelectAllKey(window: i64, buf: TextBuf)\nCommand-A selects the whole text (textBufSelectAll). It gives a one-line field, which has no arrow keys, a way to make a selection for the clipboard keys.\neditUndoKeys editUndoKeys(window: i64, buf: TextBuf)\nCommand-Z undoes (textBufUndo); Command-Shift-Z redoes (textBufRedo).\nThis method, like editSelectAllKey and editClipboardKeys, does nothing when the key press matched a shortcut on the application’s menu (Chapter 74; it asks windowShortcutClaimed, Chapter 73). So an application whose Edit menu has Undo on Command-Z undoes in its document only, not in a text field as well.\neditCopy, editCut and editPaste editCopy(buf: TextBuf)\neditCut(buf: TextBuf)\neditPaste(buf: TextBuf)\nThe clipboard operations, without a key: call them from a menu item or a button. editCopy puts the selected text on the clipboard (windowClipboardSet, Chapter 73); with no selection it does nothing and the clipboard keeps what it had. editCut copies the selection and then removes it; with no selection it does nothing. editPaste inserts the clipboard’s text at the cursor with textBufInsertAt, replacing the selection; an empty clipboard inserts nothing.\neditClipboardKeys editClipboardKeys(window: i64, buf: TextBuf)\nCommand-X, Command-C and Command-V call editCut, editCopy and editPaste — unless the press matched a menu shortcut, as for editUndoKeys.\neditPointAt editPointAt(para: Paragraph, ox: f64, oy: f64, x: f64, y: f64) -\u003e i64\nThe byte offset in the text under the point (x, y), for text laid out in para and drawn with its top-left corner at (ox, oy) — the same origin the caret is placed with (editCaretRect, Chapter 68), so one pair of numbers serves both. A point to the right of a line gives the end of that line; above the text, offset 0; below it, the end of the text.\nHere the text is drawn at (10, 10) in 20-point lines, so y = 40 is on the second line, and x = 1000 is past its end — the offset of the newline after two:\n7 editClickAt and editDragAt editClickAt(buf: TextBuf, para: Paragraph, ox: f64, oy: f64, x: f64, y: f64)\neditDragAt(buf: TextBuf, para: Paragraph, ox: f64, oy: f64, x: f64, y: f64)\nThe mouse. editClickAt is a press: it puts the cursor at the offset under the point and drops any selection (textBufSetCursor). editDragAt is the pointer moving with the button held: it moves only the cursor (textBufSetCursorOnly), so the selection runs from the press to the pointer. Neither decides whether to act — the caller tests that the point is inside the text’s box and that the button was pressed or is held (Chapter 31), and calls the one that applies.\nA press at the start of the second line and a drag past its end select the line:\ntwo The examples are the methods of tests/projects/LibTextBuffers, run in order. The undo, selection, word, line and vertical-motion rules are also pinned by tests/projects/TextBufUndo, TextBufSelect, TextBufWord and TextBufMultiline, and the view behaviour of textBufValue by TextBufAlias.\n",
+  "wordCount" : "3718",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-57-textbuffers/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      57. Text Buffers
+    </h1>
+  </header> 
+  <div class="post-content"><p>A text buffer is text that is edited in place: it has a <strong>cursor</strong>, a
+<strong>selection</strong> and an <strong>undo history</strong>, and it is kept by the runtime under
+a number, its <strong>key</strong>, so that whatever knows the key edits the same text.
+The view layer&rsquo;s <code>TextField</code> and <code>TextEditor</code> keep their text in one
+(Chapter 32), but a buffer needs no window — every <code>textBuf…</code> method below
+runs headless.  The second half of the chapter is the <code>Editing</code> space: the
+small LQ methods that turn a window&rsquo;s keys and clicks into calls on a
+buffer.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="buffers-and-keys">Buffers and keys<a hidden class="anchor" aria-hidden="true" href="#buffers-and-keys">#</a></h2>
+<p>A <code>TextBuf</code> value is a key into a table the runtime keeps; it is not the
+text itself.  Two values with the same key are the same buffer, and a
+change made through one is seen through the other.  The calls on one
+buffer run in the order they are written (Chapter 10) — every example in
+this chapter is a sequence of such calls.</p>
+<p>The <code>textBuf…</code> methods name their buffer parameter <code>key</code> (the terminal
+the IDE shows) — the vertical moves name it <code>tb_key</code> — and the <code>Editing</code>
+methods name it <code>buf</code>.</p>
+<p>Offsets — the cursor, the selection&rsquo;s ends, a line&rsquo;s start — are <strong>byte</strong>
+offsets into the text&rsquo;s UTF-8, from 0 to the length.  An offset passed in
+is clamped to that range, but it is not moved to a character boundary:
+pass offsets that came from the buffer itself (its cursor, a search, a
+line start).  The methods that move by character step over a whole
+character, however many bytes it takes.</p>
+<p>The table grows as buffers are made; there is no limit on how many are
+open at once.  A buffer that has been released does nothing: every
+change to it is ignored, a read of its text answers the empty string, a
+search answers <code>-1</code>, <code>textBufLineNumber</code> answers 1 and every other read
+answers 0.</p>
+<h3 id="textbufnew-textbufensure-and-textbufkey"><code>textBufNew</code>, <code>textBufEnsure</code> and <code>textBufKey</code><a hidden class="anchor" aria-hidden="true" href="#textbufnew-textbufensure-and-textbufkey">#</a></h3>
+<p><code>textBufNew() -&gt; TextBuf</code></p>
+<p><code>textBufEnsure(key: i64) -&gt; TextBuf</code></p>
+<p><code>textBufKey(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufNew</code> makes an empty buffer under a fresh key.  The runtime&rsquo;s own
+keys start at a very large number, so they never collide with small keys
+a program chooses.</p>
+<p><code>textBufEnsure(key)</code> is the buffer <strong>with that key</strong>: it returns it if it
+exists, and creates it empty under that same key if not.  This is the
+binding a widget uses — <code>TextField</code> on key 1 and a program reading
+<code>textBufEnsure(1)</code> see one string (Chapter 32).  Any non-zero key works,
+negative ones included.  <code>textBufEnsure(0)</code> is the exception: 0 means &ldquo;no
+buffer yet&rdquo;, and it makes a new one under a fresh key, as <code>textBufNew</code>
+does.</p>
+<p><code>textBufKey</code> answers the key as an <code>i64</code>, for storing where only a number
+fits — the state threaded through <code>runApp</code>, or a cell (Chapter 32).  Pass
+it back to <code>textBufEnsure</code> to get the buffer again:</p>
+<p><img src="/docs/manual/diagrams/57-keys.svg" alt="textBufEnsure 7, insert &ldquo;shared&rdquo;; textBufEnsure 7 again, read its value and its key" loading="lazy">
+</p>
+<pre tabindex="0"><code>shared
+7
+</code></pre><h3 id="textbufrelease-and-textbufhandle"><code>textBufRelease</code> and <code>textBufHandle</code><a hidden class="anchor" aria-hidden="true" href="#textbufrelease-and-textbufhandle">#</a></h3>
+<p><code>textBufRelease(key: i64)</code></p>
+<p><code>textBufHandle(key: TextBuf) -&gt; Handle</code></p>
+<p><code>textBufRelease</code> removes the buffer with that key — note that it takes the
+key as an <code>i64</code>, so a <code>TextBuf</code> from <code>textBufNew</code> is released through
+<code>textBufKey</code>.  Its text, cursor and history are gone; <code>textBufEnsure</code> with
+the same key afterwards makes a new, empty buffer.  Releasing a key that
+has no buffer does nothing.</p>
+<p><img src="/docs/manual/diagrams/57-releasing.svg" alt="textBufEnsure 9, insert &ldquo;draft&rdquo;, its length; textBufRelease 9, then the length of textBufEnsure 9" loading="lazy">
+</p>
+<pre tabindex="0"><code>5
+0
+</code></pre><p><code>textBufHandle</code> wraps the buffer in a <code>Handle</code>: when the handle is no
+longer reachable, the garbage collector releases the buffer, and
+<code>release(handle)</code> (Chapter 59) releases it at once.  Keep the handle
+reachable for as long as the buffer is used.</p>
+<hr>
+<h2 id="reading-the-text">Reading the text<a hidden class="anchor" aria-hidden="true" href="#reading-the-text">#</a></h2>
+<h3 id="textbufvalue-and-textbuflength"><code>textBufValue</code> and <code>textBufLength</code><a hidden class="anchor" aria-hidden="true" href="#textbufvalue-and-textbuflength">#</a></h3>
+<p><code>textBufValue(key: TextBuf) -&gt; String</code></p>
+<p><code>textBufLength(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufValue</code> is the whole text; <code>textBufLength</code> is its length in
+<strong>bytes</strong>, so a character outside ASCII counts for more than one:</p>
+<p><img src="/docs/manual/diagrams/57-reading.svg" alt="insert &ldquo;café&rdquo;; its value and its length" loading="lazy">
+</p>
+<pre tabindex="0"><code>café
+5
+</code></pre><p>An empty buffer&rsquo;s value is the empty string and its length 0.</p>
+<h3 id="a-value-changes-with-its-buffer">A value changes with its buffer<a hidden class="anchor" aria-hidden="true" href="#a-value-changes-with-its-buffer">#</a></h3>
+<p><code>textBufValue</code> does not copy: the string it returns is a <strong>view</strong> of the
+buffer&rsquo;s own storage, so a later edit to the buffer changes the string
+that was read before it.  The same holds for every method in this chapter
+that returns text — <code>textBufPrefix</code>, <code>textBufSuffix</code>, <code>textBufSubstring</code>
+and <code>textBufSelectionText</code>.  To keep the text as it is now, take a copy
+with <code>copyString</code> (Chapter 56):</p>
+<p><img src="/docs/manual/diagrams/57-keeping.svg" alt="insert &ldquo;north&rdquo;; hold its value and a copyString of it; clear the buffer and insert &ldquo;south&rdquo;; print both" loading="lazy">
+</p>
+<pre tabindex="0"><code>south
+north
+</code></pre><p>Interpolating the value into another string, or trimming it, does not
+make a copy either; only <code>copyString</code> does.</p>
+<h3 id="textbufprefix-textbufsuffix-and-textbufsubstring"><code>textBufPrefix</code>, <code>textBufSuffix</code> and <code>textBufSubstring</code><a hidden class="anchor" aria-hidden="true" href="#textbufprefix-textbufsuffix-and-textbufsubstring">#</a></h3>
+<p><code>textBufPrefix(key: TextBuf) -&gt; String</code></p>
+<p><code>textBufSuffix(key: TextBuf) -&gt; String</code></p>
+<p><code>textBufSubstring(key: TextBuf, start: i64, end: i64) -&gt; String</code></p>
+<p><code>textBufPrefix</code> is the text before the cursor, <code>textBufSuffix</code> the text
+from the cursor to the end.  <code>textBufSubstring</code> is the text from byte
+<code>start</code> up to, not including, byte <code>end</code>:</p>
+<p><img src="/docs/manual/diagrams/57-slices.svg" alt="insert &ldquo;drag&amp;drop&rdquo;, cursor to 4; the prefix, the suffix, and bytes 5 to 9" loading="lazy">
+</p>
+<pre tabindex="0"><code>drag
+&amp;drop
+drop
+</code></pre><p><code>textBufSubstring</code> clamps both offsets to the text — a negative one is 0,
+one past the end is the length — and answers the empty string when <code>end</code>
+is not after <code>start</code>.  With the cursor at 0 the prefix is empty; at the end
+the suffix is.</p>
+<hr>
+<h2 id="the-cursor">The cursor<a hidden class="anchor" aria-hidden="true" href="#the-cursor">#</a></h2>
+<p>The cursor is a byte offset between 0 and the length: where typing goes.
+A second offset, the <strong>anchor</strong>, marks the other end of the selection —
+the text between the anchor and the cursor, whichever comes first.  When
+the two are equal there is no selection.  A new buffer, and every
+insertion, leaves both at the same place.</p>
+<h3 id="textbufcursor-textbufmoveleft-textbufmoveright-textbufmovewordleft-textbufmovewordright-textbufmovehome-and-textbufmoveend"><code>textBufCursor</code>, <code>textBufMoveLeft</code>, <code>textBufMoveRight</code>, <code>textBufMoveWordLeft</code>, <code>textBufMoveWordRight</code>, <code>textBufMoveHome</code> and <code>textBufMoveEnd</code><a hidden class="anchor" aria-hidden="true" href="#textbufcursor-textbufmoveleft-textbufmoveright-textbufmovewordleft-textbufmovewordright-textbufmovehome-and-textbufmoveend">#</a></h3>
+<p><code>textBufCursor(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufMoveLeft(key: TextBuf)</code></p>
+<p><code>textBufMoveRight(key: TextBuf)</code></p>
+<p><code>textBufMoveWordLeft(key: TextBuf)</code></p>
+<p><code>textBufMoveWordRight(key: TextBuf)</code></p>
+<p><code>textBufMoveHome(key: TextBuf)</code></p>
+<p><code>textBufMoveEnd(key: TextBuf)</code></p>
+<p><code>textBufCursor</code> is the cursor&rsquo;s offset.  The moves change it:</p>
+<ul>
+<li><code>textBufMoveLeft</code> and <code>textBufMoveRight</code> step one character, over all
+of its bytes.  At the start (or the end) they do nothing.</li>
+<li><code>textBufMoveWordLeft</code> goes to the start of the word before the cursor,
+skipping any separators first; <code>textBufMoveWordRight</code> goes past the rest
+of the current word and the separators after it, to the start of the
+next word, or to the end.  A <strong>word</strong> is a run of letters, digits and
+<code>_</code>; every character outside ASCII counts as a letter.  Anything else —
+spaces, punctuation — separates words.</li>
+<li><code>textBufMoveHome</code> goes to offset 0 and <code>textBufMoveEnd</code> to the end of
+the <strong>whole text</strong>, not of the current line — in a buffer of several
+lines, Home goes to the top.  To go to the start of a line, set the
+cursor to <code>textBufLogicalLineStart</code> (below).</li>
+</ul>
+<p><img src="/docs/manual/diagrams/57-moving.svg" alt="insert &ldquo;red, green; blue&rdquo;; word left, print the cursor; left, print it; home then word right, print it" loading="lazy">
+</p>
+<pre tabindex="0"><code>12
+11
+5
+</code></pre><p>Each move <strong>collapses</strong> the selection.  With a selection, <code>textBufMoveLeft</code>
+puts the cursor at the selection&rsquo;s start and <code>textBufMoveRight</code> at its end,
+without stepping further; the word moves collapse to that end and then
+step one word from there.</p>
+<h3 id="textbufmoveup-textbufmovedown-textbufmovepageup-and-textbufmovepagedown"><code>textBufMoveUp</code>, <code>textBufMoveDown</code>, <code>textBufMovePageUp</code> and <code>textBufMovePageDown</code><a hidden class="anchor" aria-hidden="true" href="#textbufmoveup-textbufmovedown-textbufmovepageup-and-textbufmovepagedown">#</a></h3>
+<p><code>textBufMoveUp(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p><code>textBufMoveDown(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p><code>textBufMovePageUp(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p><code>textBufMovePageDown(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p>Up and down are about <strong>visual</strong> lines — a long line wrapped to the width
+it is drawn at is several lines on screen — so these take the
+<code>Paragraph</code> the text is laid out in (Chapter 71).  It must be laid out
+from the buffer&rsquo;s current text; the examples use <code>paragraphFor</code>, a
+helper in the fixture that calls <code>paragraphBuild</code> at 20 points, 400 wide.</p>
+<p>The cursor moves to the character nearest the same horizontal position on
+the line above or below; the page moves step <strong>10</strong> lines.  Above the
+first line the cursor goes to 0; below the last, to the end of the text.
+A line too short for the column puts the cursor at its end, and the
+column is not remembered: the next move starts from where the cursor
+landed.  Here the cursor starts in <code>alpine</code> after <code>alp</code> (offset 9); down
+puts it at the end of <code>al</code> (15), and down again after <code>al</code> in <code>alto</code>
+(18), not after <code>alt</code>:</p>
+<p><img src="/docs/manual/diagrams/57-vertical.svg" alt="insert four lines, lay them out, cursor to 9; down, print the cursor; down, print it" loading="lazy">
+</p>
+<pre tabindex="0"><code>15
+18
+</code></pre><p>From offset 9, <code>textBufMoveUp</code> would put the cursor after <code>alp</code> in
+<code>alpha</code>, at 3.  Like the other moves, these collapse a selection first —
+up from its start, down from its end.</p>
+<hr>
+<h2 id="the-selection">The selection<a hidden class="anchor" aria-hidden="true" href="#the-selection">#</a></h2>
+<h3 id="textbufsetcursor-textbufsetcursoronly-textbufsetanchor-and-textbufanchor"><code>textBufSetCursor</code>, <code>textBufSetCursorOnly</code>, <code>textBufSetAnchor</code> and <code>textBufAnchor</code><a hidden class="anchor" aria-hidden="true" href="#textbufsetcursor-textbufsetcursoronly-textbufsetanchor-and-textbufanchor">#</a></h3>
+<p><code>textBufSetCursor(key: TextBuf, byte_offset: i64)</code></p>
+<p><code>textBufSetCursorOnly(key: TextBuf, byte_offset: i64)</code></p>
+<p><code>textBufSetAnchor(key: TextBuf, byte_offset: i64)</code></p>
+<p><code>textBufAnchor(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufSetCursor</code> puts the cursor <strong>and</strong> the anchor at the offset —
+what a click does: it places the cursor and drops any selection.
+<code>textBufSetCursorOnly</code> moves the cursor and leaves the anchor — what a
+drag does: the selection runs from where the press was to where the
+pointer is now.  <code>textBufSetAnchor</code> moves the anchor and leaves the
+cursor.  <code>textBufAnchor</code> reads the anchor.  All three setters clamp the
+offset to the text.</p>
+<p>The anchor may come after the cursor; the selection is still the text
+between them, and its start is the smaller of the two:</p>
+<p><img src="/docs/manual/diagrams/57-anchoring.svg" alt="insert &ldquo;one two three&rdquo;; set the cursor to 7, then the cursor only to 4; print the anchor, the selection&rsquo;s start and its text" loading="lazy">
+</p>
+<pre tabindex="0"><code>7
+4
+two
+</code></pre><h3 id="textbufselectionstart-textbufselectionend-textbufselectionlength-textbufselectiontext-and-textbufhasselection"><code>textBufSelectionStart</code>, <code>textBufSelectionEnd</code>, <code>textBufSelectionLength</code>, <code>textBufSelectionText</code> and <code>textBufHasSelection</code><a hidden class="anchor" aria-hidden="true" href="#textbufselectionstart-textbufselectionend-textbufselectionlength-textbufselectiontext-and-textbufhasselection">#</a></h3>
+<p><code>textBufSelectionStart(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufSelectionEnd(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufSelectionLength(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufSelectionText(key: TextBuf) -&gt; String</code></p>
+<p><code>textBufHasSelection(key: TextBuf) -&gt; i64</code></p>
+<p>The selection&rsquo;s start and end offsets (start never after end), its length
+in bytes, and its text.  <code>textBufHasSelection</code> is <code>1</code> when the selection
+is not empty and <code>0</code> when it is — an <code>i64</code>, so compare it (<code>!= 0</code>) to use
+it as a condition.  With no selection, the start and end are both the
+cursor, the length is 0 and the text is empty.  The examples above and
+below read them.</p>
+<h3 id="textbufmoveleftselect-textbufmoverightselect-textbufmovewordleftselect-textbufmovewordrightselect-textbufmovehomeselect-textbufmoveendselect-textbufmoveupselect-textbufmovedownselect-textbufmovepageupselect-and-textbufmovepagedownselect"><code>textBufMoveLeftSelect</code>, <code>textBufMoveRightSelect</code>, <code>textBufMoveWordLeftSelect</code>, <code>textBufMoveWordRightSelect</code>, <code>textBufMoveHomeSelect</code>, <code>textBufMoveEndSelect</code>, <code>textBufMoveUpSelect</code>, <code>textBufMoveDownSelect</code>, <code>textBufMovePageUpSelect</code> and <code>textBufMovePageDownSelect</code><a hidden class="anchor" aria-hidden="true" href="#textbufmoveleftselect-textbufmoverightselect-textbufmovewordleftselect-textbufmovewordrightselect-textbufmovehomeselect-textbufmoveendselect-textbufmoveupselect-textbufmovedownselect-textbufmovepageupselect-and-textbufmovepagedownselect">#</a></h3>
+<p><code>textBufMoveLeftSelect(key: TextBuf)</code></p>
+<p><code>textBufMoveRightSelect(key: TextBuf)</code></p>
+<p><code>textBufMoveWordLeftSelect(key: TextBuf)</code></p>
+<p><code>textBufMoveWordRightSelect(key: TextBuf)</code></p>
+<p><code>textBufMoveHomeSelect(key: TextBuf)</code></p>
+<p><code>textBufMoveEndSelect(key: TextBuf)</code></p>
+<p><code>textBufMoveUpSelect(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p><code>textBufMoveDownSelect(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p><code>textBufMovePageUpSelect(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p><code>textBufMovePageDownSelect(tb_key: TextBuf, para_key: Paragraph)</code></p>
+<p>The Shift-arrow keys.  Each steps the cursor as the move without <code>Select</code>
+does — a character, a word, to an end of the text, a line or ten — always
+from the cursor, and leaves the anchor where it is, so the selection grows
+or shrinks.  With no selection, the anchor is where the cursor was, so the
+first extending move starts a selection there.  A plain move afterwards
+collapses it:</p>
+<p><img src="/docs/manual/diagrams/57-selecting.svg" alt="insert &ldquo;one two three&rdquo;; word left extending twice, printing the selection each time; then left, printing the cursor" loading="lazy">
+</p>
+<pre tabindex="0"><code>three
+two three
+4
+</code></pre><h3 id="textbufselectall-and-textbufclearselection"><code>textBufSelectAll</code> and <code>textBufClearSelection</code><a hidden class="anchor" aria-hidden="true" href="#textbufselectall-and-textbufclearselection">#</a></h3>
+<p><code>textBufSelectAll(key: TextBuf)</code></p>
+<p><code>textBufClearSelection(key: TextBuf)</code></p>
+<p><code>textBufSelectAll</code> puts the anchor at 0 and the cursor at the end.
+<code>textBufClearSelection</code> moves the anchor to the cursor, leaving the
+cursor where it is.</p>
+<hr>
+<h2 id="editing">Editing<a hidden class="anchor" aria-hidden="true" href="#editing">#</a></h2>
+<p>The editing methods change the text and record the change for undo
+(below).  Those that work <strong>at the cursor</strong> treat a selection the way an
+editor does: typing or deleting with text selected replaces or removes the
+selection.</p>
+<h3 id="textbufinsertat"><code>textBufInsertAt</code><a hidden class="anchor" aria-hidden="true" href="#textbufinsertat">#</a></h3>
+<p><code>textBufInsertAt(key: TextBuf, s: String)</code></p>
+<p>Inserts <code>s</code> at the cursor and moves the cursor to the end of what was
+inserted.  With a selection, the selection is removed first and <code>s</code> takes
+its place.  Inserting the empty string does nothing — not even an undo
+step.  Here a cursor of 4 and a cursor-only move to 9 select <code>brown</code>,
+which <code>red</code> replaces:</p>
+<p><img src="/docs/manual/diagrams/57-inserting.svg" alt="insert &ldquo;brown fox&rdquo;, go home, insert &ldquo;the &ldquo;; select bytes 4 to 9 and insert &ldquo;red&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>the brown fox
+the red fox
+</code></pre><h3 id="textbufbackspaceat-and-textbufdeleteat"><code>textBufBackspaceAt</code> and <code>textBufDeleteAt</code><a hidden class="anchor" aria-hidden="true" href="#textbufbackspaceat-and-textbufdeleteat">#</a></h3>
+<p><code>textBufBackspaceAt(key: TextBuf)</code></p>
+<p><code>textBufDeleteAt(key: TextBuf)</code></p>
+<p>The Backspace and Delete keys.  <code>textBufBackspaceAt</code> removes the
+character before the cursor and moves the cursor back over it;
+<code>textBufDeleteAt</code> removes the character after the cursor and leaves the
+cursor where it is.  A character is removed whole, however many bytes it
+takes.  With a selection, either one removes the selection instead.  At
+the start (Backspace) or the end (Delete), with no selection, they do
+nothing.</p>
+<p><img src="/docs/manual/diagrams/57-deleting.svg" alt="insert &ldquo;one-two-three&rdquo;; backspace, print; home, delete, print" loading="lazy">
+</p>
+<pre tabindex="0"><code>one-two-thre
+ne-two-thre
+</code></pre><h3 id="textbufbackspaceword-and-textbufdeleteword"><code>textBufBackspaceWord</code> and <code>textBufDeleteWord</code><a hidden class="anchor" aria-hidden="true" href="#textbufbackspaceword-and-textbufdeleteword">#</a></h3>
+<p><code>textBufBackspaceWord(key: TextBuf)</code></p>
+<p><code>textBufDeleteWord(key: TextBuf)</code></p>
+<p>The Option-Backspace and Option-Delete forms, using the word rule of the
+word moves.  <code>textBufBackspaceWord</code> removes from the cursor back to where
+<code>textBufMoveWordLeft</code> would go — the separators just before the cursor and
+the word before them.  <code>textBufDeleteWord</code> removes from the cursor to
+where <code>textBufMoveWordRight</code> would go — the rest of the word the cursor
+is in, if any, and the separators after it.  With a selection, either one removes the selection
+instead.</p>
+<p><img src="/docs/manual/diagrams/57-deleting-words.svg" alt="insert &ldquo;one-two-three&rdquo;; backspace a word, print; home, delete a word, print" loading="lazy">
+</p>
+<pre tabindex="0"><code>one-two-
+two-
+</code></pre><h3 id="textbufappend-textbufbackspace-and-textbufclear"><code>textBufAppend</code>, <code>textBufBackspace</code> and <code>textBufClear</code><a hidden class="anchor" aria-hidden="true" href="#textbufappend-textbufbackspace-and-textbufclear">#</a></h3>
+<p><code>textBufAppend(key: TextBuf, s: String)</code></p>
+<p><code>textBufBackspace(key: TextBuf)</code></p>
+<p><code>textBufClear(key: TextBuf)</code></p>
+<p><code>textBufAppend</code> adds <code>s</code> at the <strong>end</strong> of the text, wherever the cursor
+is, and does not move the cursor.  <code>textBufBackspace</code> removes the <strong>last</strong>
+character of the text, again regardless of the cursor — except that a
+cursor or anchor that was at the end stays at the new end.  They are for a
+buffer used as an accumulating log rather than edited at a cursor — use
+<code>textBufInsertAt</code> and <code>textBufBackspaceAt</code> for that.  <code>textBufClear</code>
+empties the buffer and puts the cursor and anchor at 0.</p>
+<p>Two appends leave the cursor at 0, so an insertion afterwards lands in
+front:</p>
+<p><img src="/docs/manual/diagrams/57-appending.svg" alt="append &ldquo;log&rdquo; and &quot; line&rdquo;; insert &ldquo;&gt; &quot; at the cursor; print; clear, print the length" loading="lazy">
+</p>
+<pre tabindex="0"><code>&gt; log line
+0
+</code></pre><hr>
+<h2 id="searching">Searching<a hidden class="anchor" aria-hidden="true" href="#searching">#</a></h2>
+<h3 id="textbuffind"><code>textBufFind</code><a hidden class="anchor" aria-hidden="true" href="#textbuffind">#</a></h3>
+<p><code>textBufFind(key: TextBuf, needle: String, from: i64) -&gt; i64</code></p>
+<p>The byte offset of the first occurrence of <code>needle</code> that starts at or
+after byte <code>from</code>, or <code>-1</code> when there is none.  The match is exact — bytes
+for bytes, case included; it is not a pattern.  A negative <code>from</code> searches
+from the start; an empty <code>needle</code> is never found.  It reads the buffer and
+does not move the cursor.  To find every occurrence, search again from one
+past the last match:</p>
+<p><img src="/docs/manual/diagrams/57-finding.svg" alt="insert &ldquo;one two one&rdquo;; find &ldquo;one&rdquo; from 0 and from 1, and &ldquo;six&rdquo; from 0" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+8
+-1
+</code></pre><h3 id="textbuffindselect"><code>textBufFindSelect</code><a hidden class="anchor" aria-hidden="true" href="#textbuffindselect">#</a></h3>
+<p><code>textBufFindSelect(key: TextBuf, needle: String, from: i64) -&gt; i64</code></p>
+<p>Finds as <code>textBufFind</code> does and, when it finds, <strong>selects</strong> the match: the
+anchor at its start, the cursor at its end — what Find Next does in an
+editor.  It answers the match&rsquo;s offset.  When there is no match it answers
+<code>-1</code> and leaves the cursor and selection as they were.  It does not wrap
+around: on <code>-1</code>, search again from 0 to continue from the top.</p>
+<p><img src="/docs/manual/diagrams/57-finding-select.svg" alt="insert &ldquo;one two one&rdquo;; find and select &ldquo;two&rdquo; from 0; print the offset and the selection" loading="lazy">
+</p>
+<pre tabindex="0"><code>4
+two
+</code></pre><hr>
+<h2 id="lines">Lines<a hidden class="anchor" aria-hidden="true" href="#lines">#</a></h2>
+<p>A <strong>logical</strong> line is text between newlines — not the lines a paragraph
+wraps it into (for those, see the vertical moves above).  Lines are
+numbered from <strong>1</strong>.  An empty buffer has one line, and a newline at the
+very end starts one more, empty line.</p>
+<h3 id="textbuflogicallinecount-textbuflinenumber-and-textbuflogicallineat"><code>textBufLogicalLineCount</code>, <code>textBufLineNumber</code> and <code>textBufLogicalLineAt</code><a hidden class="anchor" aria-hidden="true" href="#textbuflogicallinecount-textbuflinenumber-and-textbuflogicallineat">#</a></h3>
+<p><code>textBufLogicalLineCount(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufLineNumber(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufLogicalLineAt(key: TextBuf, byte_offset: i64) -&gt; i64</code></p>
+<p>The number of lines; the number of the line the cursor is on; and the
+number of the line holding byte <code>byte_offset</code> (clamped to the text).  A
+newline belongs to the line it ends.  After the insertion the cursor is at
+the end, on line 3; byte 7 is in <code>beta</code>:</p>
+<p><img src="/docs/manual/diagrams/57-lines.svg" alt="insert &ldquo;alpha\nbeta\ngamma&rdquo;; the line count, the cursor&rsquo;s line, the line of byte 7" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+3
+2
+</code></pre><h3 id="textbuflogicallinestart-and-textbuflogicallineend"><code>textBufLogicalLineStart</code> and <code>textBufLogicalLineEnd</code><a hidden class="anchor" aria-hidden="true" href="#textbuflogicallinestart-and-textbuflogicallineend">#</a></h3>
+<p><code>textBufLogicalLineStart(key: TextBuf, line: i64) -&gt; i64</code></p>
+<p><code>textBufLogicalLineEnd(key: TextBuf, line: i64) -&gt; i64</code></p>
+<p>The offset where line <code>line</code> starts, and the offset where it ends — the
+offset of its newline, or of the end of the text for the last line — so
+<code>textBufSubstring</code> between the two is the line without its newline:</p>
+<p><img src="/docs/manual/diagrams/57-line-span.svg" alt="insert &ldquo;alpha\nbeta\ngamma&rdquo;; the start and end of line 2, and the text between" loading="lazy">
+</p>
+<pre tabindex="0"><code>6
+10
+beta
+</code></pre><p>Past the last line, both answer the length of the text.  For line 1 or
+below, <code>textBufLogicalLineStart</code> answers 0; <code>textBufLogicalLineEnd</code> of a
+line below 1 answers the length.</p>
+<hr>
+<h2 id="undo-and-redo">Undo and redo<a hidden class="anchor" aria-hidden="true" href="#undo-and-redo">#</a></h2>
+<h3 id="textbufundo-textbufredo-textbufcanundo-textbufcanredo-textbufundocount-and-textbufredocount"><code>textBufUndo</code>, <code>textBufRedo</code>, <code>textBufCanUndo</code>, <code>textBufCanRedo</code>, <code>textBufUndoCount</code> and <code>textBufRedoCount</code><a hidden class="anchor" aria-hidden="true" href="#textbufundo-textbufredo-textbufcanundo-textbufcanredo-textbufundocount-and-textbufredocount">#</a></h3>
+<p><code>textBufUndo(key: TextBuf)</code></p>
+<p><code>textBufRedo(key: TextBuf)</code></p>
+<p><code>textBufCanUndo(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufCanRedo(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufUndoCount(key: TextBuf) -&gt; i64</code></p>
+<p><code>textBufRedoCount(key: TextBuf) -&gt; i64</code></p>
+<p>Every change to the text is recorded, so <code>textBufUndo</code> can put the text
+back as it was before it — cursor and selection included — and
+<code>textBufRedo</code> can re-apply what was undone.  Both do nothing when there is
+nothing to undo or redo.  <code>textBufUndoCount</code> and <code>textBufRedoCount</code> say how
+many steps are available; <code>textBufCanUndo</code> and <code>textBufCanRedo</code> are <code>1</code>
+when there is at least one and <code>0</code> when there is none.</p>
+<p>What counts as <strong>one step</strong> is what an editor&rsquo;s Undo takes back at once:</p>
+<ul>
+<li>Insertions at the cursor one after another are one step, so typing a
+word letter by letter undoes in one go.  Backspaces one after another
+are one step too.</li>
+<li>Any move of the cursor or the selection — the moves, <code>textBufSetCursor</code>,
+<code>textBufSetAnchor</code>, <code>textBufSelectAll</code>, <code>textBufClearSelection</code>,
+<code>textBufFindSelect</code> — ends the run, so the next edit starts a new step.
+(<code>textBufSetCursorOnly</code> does not.)</li>
+<li>Typing over a selection starts a new step, and the typing that follows
+joins it.  Removing a selection is a step of its own, and so is each
+<code>textBufDeleteAt</code>, word deletion, <code>textBufAppend</code>, <code>textBufBackspace</code>
+and <code>textBufClear</code>.</li>
+<li>An edit that changes nothing — Backspace at the start, Delete at the
+end, clearing an empty buffer — records nothing.</li>
+</ul>
+<p>A new edit after an undo discards what could have been redone.  The
+history keeps the <strong>64</strong> most recent steps; older ones are dropped.  Here
+two insertions make one step, the move home ends it, and the <code>&gt;</code> is a
+second:</p>
+<p><img src="/docs/manual/diagrams/57-undoing.svg" alt="insert &ldquo;ab&rdquo; then &ldquo;c&rdquo;, go home, insert &ldquo;&gt;&rdquo;; print the undo count; undo, print; redo, print" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+abc
+&gt;abc
+</code></pre><hr>
+<h2 id="the-key-handlers-the-editing-space">The key handlers: the <code>Editing</code> space<a hidden class="anchor" aria-hidden="true" href="#the-key-handlers-the-editing-space">#</a></h2>
+<p>The <code>textBuf…</code> methods say <em>what</em> an edit does; the <code>Editing</code> space
+(<code>runtime/Runtime/Editing.lqs</code>, Chapter 76) says <em>which key</em> does it, and
+where a click puts the cursor.  These are LQ methods built from the ones
+above, and the widgets are built from them: <code>TextField</code>&rsquo;s focus handler
+calls <code>editTyped</code>, <code>editErase</code>, <code>editHomeEnd</code>, <code>editSelectAllKey</code>,
+<code>editClipboardKeys</code> and <code>editUndoKeys</code>; <code>TextEditor</code>&rsquo;s adds <code>editNewline</code>,
+<code>editHoriz</code> and <code>editVert</code> (Chapter 32).  A program that paints its own
+scene can call them the same way.</p>
+<p>Each key rule is a separate method because different editors want
+different keys: a one-line field leaves the arrow keys to the application,
+and only a multi-line editor wants Return to insert a newline.  Choose the
+ones you need.</p>
+<p>The key methods take the window&rsquo;s handle and read its keyboard as it is
+<strong>now</strong> — whether a key is held (<code>windowKeyDown</code>), not whether it has just
+gone down (Chapter 31).  They are meant to run in a <strong>focus handler</strong>
+(<code>windowFocusRegister</code>, Chapter 31), which runs once for each key event
+while its region has the focus: there, a key that is held is the key that
+was just pressed.  Called on every frame instead, they would repeat the
+edit for as long as the key is held.</p>
+<p>None of the key methods can run without a window; the click methods at the
+end take a paragraph and coordinates, and run anywhere.</p>
+<h3 id="editshift-and-editcmd"><code>editShift</code> and <code>editCmd</code><a hidden class="anchor" aria-hidden="true" href="#editshift-and-editcmd">#</a></h3>
+<p><code>editShift(window: i64) -&gt; boolean</code></p>
+<p><code>editCmd(window: i64) -&gt; boolean</code></p>
+<p><code>true</code> while Shift (<code>editShift</code>) or Command (<code>editCmd</code>) is held, read
+from <code>windowKeyMods</code> (Chapter 73).  The other key methods use them to
+choose between moving and extending, and to recognise Command shortcuts.</p>
+<h3 id="edittyped"><code>editTyped</code><a hidden class="anchor" aria-hidden="true" href="#edittyped">#</a></h3>
+<p><code>editTyped(window: i64, buf: TextBuf)</code></p>
+<p>Takes the text typed into the window since it was last read
+(<code>windowTextBuffer</code>, Chapter 71) and inserts it at the cursor with
+<code>textBufInsertAt</code> — replacing the selection, if there is one.  Reading
+the typed text consumes it: a second reader in the same frame gets the
+empty string.
+Nothing typed, nothing inserted.  Return, Backspace and the other control
+keys do not arrive as typed text; the methods below handle them.</p>
+<h3 id="editnewline"><code>editNewline</code><a hidden class="anchor" aria-hidden="true" href="#editnewline">#</a></h3>
+<p><code>editNewline(window: i64, buf: TextBuf)</code></p>
+<p>While Return is held, inserts a newline at the cursor.  A one-line field
+does not call it (a <code>TextField</code> runs its <code>onSubmit</code> closure on Return
+instead).</p>
+<h3 id="editerase"><code>editErase</code><a hidden class="anchor" aria-hidden="true" href="#editerase">#</a></h3>
+<p><code>editErase(window: i64, buf: TextBuf)</code></p>
+<p>Backspace calls <code>textBufBackspaceAt</code> and Delete calls <code>textBufDeleteAt</code> —
+so either one removes the selection when there is one.  There is no word
+deletion on a key here; call <code>textBufBackspaceWord</code> and
+<code>textBufDeleteWord</code> yourself to bind them.</p>
+<h3 id="edithoriz-and-edithomeend"><code>editHoriz</code> and <code>editHomeEnd</code><a hidden class="anchor" aria-hidden="true" href="#edithoriz-and-edithomeend">#</a></h3>
+<p><code>editHoriz(window: i64, buf: TextBuf)</code></p>
+<p><code>editHomeEnd(window: i64, buf: TextBuf)</code></p>
+<p><code>editHoriz</code>: Left and Right move the cursor one character
+(<code>textBufMoveLeft</code>, <code>textBufMoveRight</code>), or with Shift held extend the
+selection (<code>textBufMoveLeftSelect</code>, <code>textBufMoveRightSelect</code>).
+<code>editHomeEnd</code>: Home and End, the same way, with <code>textBufMoveHome</code>,
+<code>textBufMoveEnd</code> and their extending forms — so they go to the start and
+end of the whole text.  Other modifiers are not consulted: Option-Left
+moves one character, not one word.</p>
+<h3 id="editvert"><code>editVert</code><a hidden class="anchor" aria-hidden="true" href="#editvert">#</a></h3>
+<p><code>editVert(window: i64, buf: TextBuf, para: Paragraph)</code></p>
+<p>Up and Down move by one visual line (<code>textBufMoveUp</code>, <code>textBufMoveDown</code>),
+or with Shift held extend the selection.  <code>para</code> must be the paragraph the
+text is drawn with, laid out from the buffer&rsquo;s current text — <code>TextEditor</code>
+builds it with <code>cachedParagraph</code> and the same text, size and width as its
+paint, so both get the same layout.</p>
+<h3 id="editselectallkey"><code>editSelectAllKey</code><a hidden class="anchor" aria-hidden="true" href="#editselectallkey">#</a></h3>
+<p><code>editSelectAllKey(window: i64, buf: TextBuf)</code></p>
+<p>Command-A selects the whole text (<code>textBufSelectAll</code>).  It gives a
+one-line field, which has no arrow keys, a way to make a selection for the
+clipboard keys.</p>
+<h3 id="editundokeys"><code>editUndoKeys</code><a hidden class="anchor" aria-hidden="true" href="#editundokeys">#</a></h3>
+<p><code>editUndoKeys(window: i64, buf: TextBuf)</code></p>
+<p>Command-Z undoes (<code>textBufUndo</code>); Command-Shift-Z redoes (<code>textBufRedo</code>).</p>
+<p>This method, like <code>editSelectAllKey</code> and <code>editClipboardKeys</code>, does
+nothing when the key press matched a shortcut on the application&rsquo;s menu
+(Chapter 74; it asks <code>windowShortcutClaimed</code>, Chapter 73).  So an
+application whose Edit menu has Undo on Command-Z undoes in its document
+only, not in a text field as well.</p>
+<h3 id="editcopy-editcut-and-editpaste"><code>editCopy</code>, <code>editCut</code> and <code>editPaste</code><a hidden class="anchor" aria-hidden="true" href="#editcopy-editcut-and-editpaste">#</a></h3>
+<p><code>editCopy(buf: TextBuf)</code></p>
+<p><code>editCut(buf: TextBuf)</code></p>
+<p><code>editPaste(buf: TextBuf)</code></p>
+<p>The clipboard operations, without a key: call them from a menu item or a
+button.  <code>editCopy</code> puts the selected text on the clipboard
+(<code>windowClipboardSet</code>, Chapter 73); with no selection it does nothing and
+the clipboard keeps what it had.  <code>editCut</code> copies the selection and then
+removes it; with no selection it does nothing.  <code>editPaste</code> inserts the
+clipboard&rsquo;s text at the cursor with <code>textBufInsertAt</code>, replacing the
+selection; an empty clipboard inserts nothing.</p>
+<h3 id="editclipboardkeys"><code>editClipboardKeys</code><a hidden class="anchor" aria-hidden="true" href="#editclipboardkeys">#</a></h3>
+<p><code>editClipboardKeys(window: i64, buf: TextBuf)</code></p>
+<p>Command-X, Command-C and Command-V call <code>editCut</code>, <code>editCopy</code> and
+<code>editPaste</code> — unless the press matched a menu shortcut, as for
+<code>editUndoKeys</code>.</p>
+<h3 id="editpointat"><code>editPointAt</code><a hidden class="anchor" aria-hidden="true" href="#editpointat">#</a></h3>
+<p><code>editPointAt(para: Paragraph, ox: f64, oy: f64, x: f64, y: f64) -&gt; i64</code></p>
+<p>The byte offset in the text under the point (<code>x</code>, <code>y</code>), for text laid out
+in <code>para</code> and drawn with its top-left corner at (<code>ox</code>, <code>oy</code>) — the same
+origin the caret is placed with (<code>editCaretRect</code>, Chapter 68), so one
+pair of numbers serves both.  A point to the right of a line gives the
+end of that line; above the text, offset 0; below it, the end of the
+text.</p>
+<p>Here the text is drawn at (10, 10) in 20-point lines, so <code>y</code> = 40 is on
+the second line, and <code>x</code> = 1000 is past its end — the offset of the
+newline after <code>two</code>:</p>
+<p><img src="/docs/manual/diagrams/57-pointing.svg" alt="lay out &ldquo;one\ntwo\nthree&rdquo;; editPointAt with origin 10, 10 and the point 1000, 40" loading="lazy">
+</p>
+<pre tabindex="0"><code>7
+</code></pre><h3 id="editclickat-and-editdragat"><code>editClickAt</code> and <code>editDragAt</code><a hidden class="anchor" aria-hidden="true" href="#editclickat-and-editdragat">#</a></h3>
+<p><code>editClickAt(buf: TextBuf, para: Paragraph, ox: f64, oy: f64, x: f64, y: f64)</code></p>
+<p><code>editDragAt(buf: TextBuf, para: Paragraph, ox: f64, oy: f64, x: f64, y: f64)</code></p>
+<p>The mouse.  <code>editClickAt</code> is a press: it puts the cursor at the offset
+under the point and drops any selection (<code>textBufSetCursor</code>).
+<code>editDragAt</code> is the pointer moving with the button held: it moves only the
+cursor (<code>textBufSetCursorOnly</code>), so the selection runs from the press to
+the pointer.  Neither decides <em>whether</em> to act — the caller tests that the
+point is inside the text&rsquo;s box and that the button was pressed or is held
+(Chapter 31), and calls the one that applies.</p>
+<p>A press at the start of the second line and a drag past its end select
+the line:</p>
+<p><img src="/docs/manual/diagrams/57-clicking.svg" alt="lay out &ldquo;one\ntwo\nthree&rdquo;; editClickAt at 5, 40 then editDragAt at 1000, 40, origin 10, 10; print the selection" loading="lazy">
+</p>
+<pre tabindex="0"><code>two
+</code></pre><hr>
+<p>The examples are the methods of <code>tests/projects/LibTextBuffers</code>, run in
+order.  The undo, selection, word, line and vertical-motion rules are also
+pinned by <code>tests/projects/TextBufUndo</code>, <code>TextBufSelect</code>, <code>TextBufWord</code> and
+<code>TextBufMultiline</code>, and the view behaviour of <code>textBufValue</code> by
+<code>TextBufAlias</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

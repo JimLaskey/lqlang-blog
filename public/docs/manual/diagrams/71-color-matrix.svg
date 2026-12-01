@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="747" viewBox="0 0 506 747">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 146 472 C 146 492, 146 484, 146 504" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 146 528 C 146 570.90, 146 615.10, 146 658" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 394 626 C 394 646, 394 638, 394 658" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 394 682 C 394 702, 394 694, 394 714" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="106" y="32" width="80" height="440" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="106" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1.0</text>
+  <rect x="106" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="98" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="113.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="120" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="135.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="142" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="157.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="164" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="179.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1.0</text>
+  <rect x="106" y="186" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="201.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="208" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="223.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="230" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="245.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="252" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="267.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="274" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="289.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="296" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="311.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1.0</text>
+  <rect x="106" y="318" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="333.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="340" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="355.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="362" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="377.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="384" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="399.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="406" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="421.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="106" y="428" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="443.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1.0</text>
+  <rect x="106" y="450" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="108" y="465.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <circle cx="146" cy="472" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="504" width="227" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="146" y="520" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">filterValid(filterColorMatrix(identity))</text>
+  <circle cx="146" cy="504" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="146" cy="528" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="103.50" y="658" width="85" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="146" y="674" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(full)</text>
+  <circle cx="146" cy="658" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="354" y="560" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="354" y="560" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="356" y="575.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1.0</text>
+  <rect x="354" y="582" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="356" y="597.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <rect x="354" y="604" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="356" y="619.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">0.0</text>
+  <circle cx="394" cy="626" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="291" y="658" width="206" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="394" y="674" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">filterValid(filterColorMatrix(row))</text>
+  <circle cx="394" cy="658" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="394" cy="682" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="345.50" y="714" width="97" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="394" y="730" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(short)</text>
+  <circle cx="394" cy="714" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

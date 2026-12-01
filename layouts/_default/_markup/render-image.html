@@ -1,0 +1,14 @@
+{{- /*
+  The manual's images are relative paths ("diagrams/02-frames.svg").  Pages
+  synced into content/docs/<dir>/ find them under static/docs/<dir>/, which
+  sync-docs.sh fills.  Other pages keep the path as written.
+*/ -}}
+{{- $src := .Destination }}
+{{- $url := urls.Parse $src }}
+{{- if and (not $url.Scheme) (not (strings.HasPrefix $src "/")) .Page.File }}
+  {{- $dir := .Page.File.Dir | replaceRE `\\` "/" }}
+  {{- if strings.HasPrefix $dir "docs/" }}
+    {{- $src = path.Join "/" $dir $src }}
+  {{- end }}
+{{- end -}}
+<img src="{{ $src | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">

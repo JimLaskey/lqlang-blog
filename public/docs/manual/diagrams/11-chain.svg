@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="101" height="113" viewBox="0 0 101 113">
+  <g transform="translate(-32 -32)">
+  <g id="connections">
+  </g>
+  <g id="nodes">
+    <g>
+    </g>
+    <g>
+  <rect x="52" y="52" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 52 76 L 112 76" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="82" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">7</text>
+  <circle cx="82" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="76" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="82" y="92" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">n * n</text>
+  <circle cx="82" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="82" cy="100" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="100" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="82" y="116" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <circle cx="82" cy="100" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

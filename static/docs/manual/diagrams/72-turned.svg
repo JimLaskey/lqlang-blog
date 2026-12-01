@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="516" viewBox="0 0 572 516">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 83 56 C 83 89.33, 82.67 123.67, 82.67 157" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 133 125 C 133 145, 133.33 137, 133.33 157" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 253 181 C 253 210.04, 253 239.96, 253 269" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 295 237 C 295 257, 290 249, 290 269" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 390 237 C 390 260.32, 327 245.68, 327 269" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 108 181 C 108 231.62, 160.83 274.38, 160.83 325" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 290 293 C 290 329.80, 183.17 288.20, 183.17 325" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 172 349 C 172 378.04, 171.67 407.96, 171.67 437" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 226 405 C 226 425, 226.33 417, 226.33 437" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 199 461 C 199 481, 199 473, 199 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="137" y="32.50" width="426" height="37" fill="#FFFFFF" stroke="none"/>
+  <text x="141" y="49.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">The&#160;tile&#160;turned&#160;30&#160;degrees,&#160;and&#160;scaled&#160;to&#160;1.5&#160;wide&#160;and&#160;half&#160;high,&#160;each</text>
+  <text x="141" y="62.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">about&#160;its&#160;own&#160;centre.</text>
+    </g>
+    <g>
+  <rect x="53" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="83" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">tile</text>
+  <circle cx="83" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="103" y="101" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 103 125 L 163 125" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="133" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">30</text>
+  <circle cx="133" cy="125" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="157" width="152" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="108" y="173" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneRotation(a, deg)</text>
+  <circle cx="82.67" cy="157" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="133.33" cy="157" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="108" cy="181" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="223" y="157" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="253" y="173" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">tile</text>
+  <circle cx="253" cy="181" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="265" y="213" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 265 237 L 325 237" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="295" y="229" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">1.5</text>
+  <circle cx="295" cy="237" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="360" y="213" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 360 237 L 420 237" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="390" y="229" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0.5</text>
+  <circle cx="390" cy="237" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="216" y="269" width="148" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="290" y="285" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneScale(b, sx, sy)</text>
+  <circle cx="253" cy="269" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="290" cy="269" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="327" cy="269" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="290" cy="293" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="138.50" y="325" width="67" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="172" y="341" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">[rot, sc]</text>
+  <circle cx="160.83" cy="325" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="183.17" cy="325" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="172" cy="349" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="196" y="381" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 196 405 L 256 405" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="226" y="397" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">40</text>
+  <circle cx="226" cy="405" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="117" y="437" width="164" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="199" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneHStack(both, gap)</text>
+  <circle cx="171.67" cy="437" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="226.33" cy="437" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="199" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="199,507 192,493 206,493" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="199" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

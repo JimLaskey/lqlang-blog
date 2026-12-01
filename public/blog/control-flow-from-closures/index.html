@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Control Flow from Closures | LQ Programming Language</title>
 <meta name="keywords" content="programming, coding, ai, claude, dataflow, languages, visual-programming, control-flow, closures, future-of-code, programming-languages, howto, LLM">
 <meta name="description" content="The previous post ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.
 This post makes good on that claim. Walking through four fundamental control structures — if, guard, case and try/catch — each one a regular method, each one a small recombination of closures and abutting.">
 <meta name="author" content="Jim Laskey">
-<link rel="canonical" href="http://localhost:1313/blog/control-flow-from-closures/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.67f688410aaec10fa7185cf97a2cdbf26b1cd35cffc042a39b8c88cc67bc6817.css" integrity="sha256-Z/aIQQquwQ&#43;nGFz5eizb8msc01z/wEKjm4yIzGe8aBc=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://lqlang.org/blog/control-flow-from-closures/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/blog/control-flow-from-closures/">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/control-flow-from-closures/">
 <noscript>
     <style>
         #theme-toggle,
@@ -71,13 +71,87 @@ This post makes good on that claim. Walking through four fundamental control str
         document.querySelector("html").dataset.theme = 'light';
     }
 
+</script><meta property="og:url" content="https://lqlang.org/blog/control-flow-from-closures/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Control Flow from Closures">
+  <meta property="og:description" content="The previous post ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.
+This post makes good on that claim. Walking through four fundamental control structures — if, guard, case and try/catch — each one a regular method, each one a small recombination of closures and abutting.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-04-14T10:00:00-03:00">
+    <meta property="article:modified_time" content="2026-04-14T10:00:00-03:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Coding">
+    <meta property="article:tag" content="Ai">
+    <meta property="article:tag" content="Claude">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Control Flow from Closures">
+<meta name="twitter:description" content="The previous post ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.
+This post makes good on that claim. Walking through four fundamental control structures — if, guard, case and try/catch — each one a regular method, each one a small recombination of closures and abutting.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Control Flow from Closures",
+      "item": "https://lqlang.org/blog/control-flow-from-closures/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Control Flow from Closures",
+  "name": "Control Flow from Closures",
+  "description": "The previous post ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.\nThis post makes good on that claim. Walking through four fundamental control structures — if, guard, case and try/catch — each one a regular method, each one a small recombination of closures and abutting.\n",
+  "keywords": [
+    "programming", "coding", "ai", "claude", "dataflow", "languages", "visual-programming", "control-flow", "closures", "future-of-code", "programming-languages", "howto", "LLM"
+  ],
+  "articleBody": "The previous post ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.\nThis post makes good on that claim. Walking through four fundamental control structures — if, guard, case and try/catch — each one a regular method, each one a small recombination of closures and abutting.\nAbutting closures to a node When a closure is abutted to a node, the closure becomes the last input argument of the node. This gives the node control over when — or whether — the closure is invoked. If a stack of closures are abutting the node then an array of closures is passed to the node. The node can select which and when the closures are actually invoked. This provides a powerful mechanism for controlling flow in LQ. Using this basic mechanism, developers can create their own control methods.\nif / else The simplest control structure. if is a method that takes a boolean as input and one or two abutted closures.\nif with a single closure — the then branch When the boolean is true, the closure executes. When false, the closure is skipped. With one closure, that’s the whole story.\nFor an else branch, abut a second closure below the first. The first closure is the then-branch. The second is the else-branch.\nif with two stacked closures — then and else Notice what isn’t here: no else keyword. No braces. No nested syntax. The two branches are just two closures stacked beneath the if node, each containing the subgraph for that path.\nIn a text language:\nif true: println(\"Success\"); else: println(\"Failure\"); In LQ: an if node with the boolean input, the first closure containing println(\"Success\"), the second closure containing println(\"Failure\"). Same logic, slightly different representation.\nThe compiler dissolves the closures at compile time. The result is native conditional branch instructions — the same machine code a C compiler would emit for the equivalent if/else. No closure objects. No indirection.\nInputs and Outputs The closures inside an if abutment aren’t isolated — their inputs and outputs are the inputs and outputs of the entire abutment. Data flows into the if, through whichever branch executes, and out the other side.\nclosure outputs become the abutment's output — fed to println In this example, the then-closure outputs the string “Success” and the else-closure outputs “Failure”. The selected string flows out of the if abutment as a whole, arriving at the println node below. The abutment behaves as a single node with one output — which branch produced the value is an internal detail.\nThis is the dataflow equivalent of a ternary expression. The if abutment is an expression, not just a statement. Data goes in, data comes out.\nIteration over an Abutment The if abutment is also treated as a single node when it comes to iteration terminals. Attach a forEach input terminal and the entire abutment — condition, closures, and all — executes once for each element.\nan array of booleans iterated against the entire if abutment Pass an array of booleans to the if abutment with a forEach input terminal, and the abutment runs once per boolean — selecting the then or else branch for each element. The abutment is a single composable unit. Iteration, branching, and output all work together because the abutment is just a node like any other.\nguard In LQ, guard is a method that takes an array guarded closures. If the guard(s) of the first closure fails then control passes on to the next closure and so on.\nguard — closure runs on success otherwise goes to the next In the example, the input to the guard abutment is checked in each closure against a literal using is equal. Since the “a” test fails it goes to the next closure. This time the “b” test succeeds and the closure prints “case 2”. The last closure is typically the catchall if all guards fail.\ncase case is where stacked closures become true alternatives.\nThe case node takes an integer input and an arbitrary number of stacked closures. The integer selects which closure runs — index 0 picks the first, index 1 picks the second, and so on. The last closure in the stack is the default, executed when the index doesn’t match any earlier closure.\ncase — integer selects which stacked closure runs In a text language, this is a switch statement:\nswitch (index) { case 0: println(\"case 0\"); break; case 1: println(\"case 1\"); break; default: println(\"case 2\"); break; } In LQ, the three behaviors are three stacked closures abutting a case node. The index input flows into the index terminal. The compiler generates a jump table — the same optimization a C compiler applies to a dense switch.\nThe stacking pattern from the previous post — where stacked literals form an array — extends naturally here. Stacked closures form alternatives. Same spatial mechanic. Same principle: structure expressed through arrangement, not punctuation.\nFor sparse or non-integer dispatch (matching strings, types, or patterns), the language provides higher-level matching methods built on top of case. But the primitive is just an integer index into a stack of closures.\ntry / catch Error handling follows the same pattern. try/catch is a single node with two stacked closures: the try block on top, the catch block below.\ntry/catch — protected block on top, handler below Execution enters the try closure. If the subgraph completes normally, the result flows out of the try/catch node and execution continues. If an error is thrown anywhere inside the try closure, execution jumps to the catch closure, which receives the error as input.\ntry: result = risky_operation() process(result) except Exception as e: log_error(e) In LQ, the try/catch node has the protected operations in its first closure and the error handler in its second. The error type appears as an input terminal on the catch closure. The graph makes the recovery path immediately visible — no scrolling to find a distant except block, no wondering which try a particular catch belongs to. The pairing is spatial.\nFor methods that can throw, the type system tracks which errors propagate. A try/catch that doesn’t handle a thrown error type is flagged at compile time — the structural error appears in the IDE while editing, not at runtime.\nThe Pattern Repeats Four control structures. One mechanism.\nEvery one of them is a method that accepts closures. if and guard use abutting to attach branches. case and try/catch use stacking to express alternatives. The visual operators are abutment and stacking. The semantic primitive is the closure.\nThis is what “closures all the way down” means in practice. New control flow patterns don’t require language extensions — they require library methods that accept closures. A retry that re-executes a closure on failure. A timeout that races a closure against a deadline. A transaction that commits or rolls back. A parallel that runs stacked closures concurrently. None of these need new syntax. All of them follow the same pattern as the four built-in structures.\nThe compiler erases the visual structure. Closures dissolve into native control flow. The runtime cost is the same as hand-written C or Rust. The graph is the design tool. The compiled output is the execution.\nNext With control flow established, upcoming posts will explore the type system — how LQ tracks types through the graph, how generic methods work, and how the compiler verifies entire programs structurally. After that: the agent serialization format that lets AI write LQ programs directly, without going through the visual representation at all.\nThe pieces are in place. The system is starting to show its shape.\n",
+  "wordCount" : "1287",
+  "inLanguage": "en",
+  "datePublished": "2026-04-14T10:00:00-03:00",
+  "dateModified": "2026-04-14T10:00:00-03:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/control-flow-from-closures/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
 </script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -103,19 +177,56 @@ This post makes good on that claim. Walking through four fundamental control str
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/blog/" title="Blog">
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
                     <span>Blog</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/examples/" title="Examples">
-                    <span>Examples</span>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
                 </a>
             </li>
         </ul>
     </nav>
 </header>
-<main class="main">
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
 
 <div class="post-with-sidebar">
 <article class="post-single">
@@ -124,7 +235,7 @@ This post makes good on that claim. Walking through four fundamental control str
     <h1 class="post-title entry-hint-parent">
       Control Flow from Closures
     </h1>
-    <div class="post-meta"><span title='2026-04-14 10:00:00 -0300 ADT'>April 14, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+    <div class="post-meta"><span title='2026-04-14 10:00:00 -0300 -0300'>April 14, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
 
 </div>
   </header> 
@@ -218,26 +329,26 @@ This post makes good on that claim. Walking through four fundamental control str
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/programming/">Programming</a></li>
-      <li><a href="http://localhost:1313/tags/coding/">Coding</a></li>
-      <li><a href="http://localhost:1313/tags/ai/">Ai</a></li>
-      <li><a href="http://localhost:1313/tags/claude/">Claude</a></li>
-      <li><a href="http://localhost:1313/tags/dataflow/">Dataflow</a></li>
-      <li><a href="http://localhost:1313/tags/languages/">Languages</a></li>
-      <li><a href="http://localhost:1313/tags/visual-programming/">Visual-Programming</a></li>
-      <li><a href="http://localhost:1313/tags/control-flow/">Control-Flow</a></li>
-      <li><a href="http://localhost:1313/tags/closures/">Closures</a></li>
-      <li><a href="http://localhost:1313/tags/future-of-code/">Future-of-Code</a></li>
-      <li><a href="http://localhost:1313/tags/programming-languages/">Programming-Languages</a></li>
-      <li><a href="http://localhost:1313/tags/howto/">Howto</a></li>
-      <li><a href="http://localhost:1313/tags/llm/">LLM</a></li>
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/coding/">Coding</a></li>
+      <li><a href="https://lqlang.org/tags/ai/">Ai</a></li>
+      <li><a href="https://lqlang.org/tags/claude/">Claude</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/control-flow/">Control-Flow</a></li>
+      <li><a href="https://lqlang.org/tags/closures/">Closures</a></li>
+      <li><a href="https://lqlang.org/tags/future-of-code/">Future-of-Code</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+      <li><a href="https://lqlang.org/tags/llm/">LLM</a></li>
     </ul>
   </footer>
 </article>
 <aside class="author-aside">
   <h3>About the Author</h3>
   <div class="author-name">
-    <a href="http://localhost:1313/authors/jimlaskey/">Jim Laskey</a>
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
   </div>
   <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
 </div>
@@ -250,7 +361,7 @@ This post makes good on that claim. Walking through four fundamental control str
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">LQ Programming Language</a></span> · 
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
 
     <span>
         Powered by

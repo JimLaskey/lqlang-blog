@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="343" height="351" viewBox="0 0 343 351">
+  <g transform="translate(-32 -32)">
+  <g id="connections">
+    <path d="M 151 120 C 151 140, 173.33 132, 173.33 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 252 120 C 252 140, 230.67 132, 230.67 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 123 286 C 123 306, 123 298, 123 318" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 270 230 C 270 259.04, 270 288.96, 270 318" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+    </g>
+    <g>
+  <rect x="52" y="52" width="302" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="203" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">try</text>
+    </g>
+    <g>
+  <rect x="52" y="76" width="302" height="120" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="196" width="302" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="121" y="96" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 121 120 L 181 120" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="151" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;io&quot;</text>
+  <circle cx="151" cy="120" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="213.50" y="96" width="77" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 213.50 120 L 290.50 120" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="252" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;disk full&quot;</text>
+  <circle cx="252" cy="120" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="116" y="152" width="172" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="202" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">throwCategory(kind, why)</text>
+  <circle cx="173.33" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="230.67" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="270,216 263,230 277,230" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="270" cy="230" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="73.50" y="262" width="99" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 73.50 286 L 172.50 286" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="123" y="278" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;inner saw it&quot;</text>
+  <circle cx="123" cy="286" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="72.50" y="318" width="101" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="123" y="334" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(note1)</text>
+  <circle cx="123" cy="318" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="205.50" y="318" width="129" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="270" y="334" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">throwException(e)</text>
+  <circle cx="270" cy="318" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

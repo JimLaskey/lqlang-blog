@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>The LQ User Manual on LQ Programming Language</title>
+    <link>https://lqlang.org/docs/manual/</link>
+    <description>Recent content in The LQ User Manual on LQ Programming Language</description>
+    <generator>Hugo -- 0.157.0</generator>
+    <language>en-us</language>
+    <atom:link href="https://lqlang.org/docs/manual/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Part I: Orientation</title>
+      <link>https://lqlang.org/docs/manual/01-orientation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/01-orientation/</guid>
+      <description>&lt;p&gt;What LQ is, how to read a diagram, a first program, and the model of
+execution the rest of the manual builds on.  Read Chapter 4 before Part II.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#1-what-lq-is&#34;&gt;1. What LQ Is&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#2-reading-a-diagram&#34;&gt;2. Reading a Diagram&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#3-a-first-program&#34;&gt;3. A First Program&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#4-the-mental-model&#34;&gt;4. The Mental Model&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;1-what-lq-is&#34;&gt;1. What LQ Is&lt;/h2&gt;
+&lt;h3 id=&#34;a-diagram-is-the-program&#34;&gt;A diagram is the program&lt;/h3&gt;
+&lt;p&gt;An LQ program is a diagram.  Each &lt;strong&gt;node&lt;/strong&gt; in it performs one operation, and
+&lt;strong&gt;connections&lt;/strong&gt; carry values from the outputs of one node to the inputs of
+others.  There is no separate source text to keep in step with the picture:
+the diagram is what the compiler reads, and what you edit.  (Diagrams are
+saved to files in a text format, described in Appendix C, but you do not
+need to read that format to write LQ.)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part II: The Language</title>
+      <link>https://lqlang.org/docs/manual/02-language/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/02-language/</guid>
+      <description>&lt;p&gt;The parts of an LQ program and the rules that govern them: spaces and
+methods, the kinds of node, terminals and connections, types, expressions,
+execution order, groups, closures, conditionals, iteration, structs,
+enums, globals, errors and dispatch.  Part I is assumed.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part II is complete: Chapters 5–19.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#5-spaces-and-methods&#34;&gt;5. Spaces and Methods&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#6-nodes&#34;&gt;6. Nodes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#7-terminals-and-connections&#34;&gt;7. Terminals and Connections&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#8-types&#34;&gt;8. Types&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#9-expressions&#34;&gt;9. Expressions&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#10-execution-order&#34;&gt;10. Execution Order&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#11-groups&#34;&gt;11. Groups&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#12-closures&#34;&gt;12. Closures&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#13-conditionals-and-guards&#34;&gt;13. Conditionals and Guards&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#14-iteration&#34;&gt;14. Iteration&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#15-structs-packs-and-tuples&#34;&gt;15. Structs, Packs and Tuples&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#16-enums-and-property-sheets&#34;&gt;16. Enums and Property Sheets&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#17-globals-and-program-state&#34;&gt;17. Globals and Program State&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#18-errors-and-exceptions&#34;&gt;18. Errors and Exceptions&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#19-overloading-and-dispatch&#34;&gt;19. Overloading and Dispatch&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;5-spaces-and-methods&#34;&gt;5. Spaces and Methods&lt;/h2&gt;
+&lt;h3 id=&#34;spaces-and-projects&#34;&gt;Spaces and projects&lt;/h3&gt;
+&lt;p&gt;A &lt;strong&gt;method&lt;/strong&gt; is one diagram.  A &lt;strong&gt;space&lt;/strong&gt; is a named group of methods,
+saved as one file.  A &lt;strong&gt;project&lt;/strong&gt; is a folder of spaces that are compiled
+together into one program.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part III: The Runtime Library</title>
+      <link>https://lqlang.org/docs/manual/03-runtime/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/03-runtime/</guid>
+      <description>&lt;p&gt;What the runtime provides and how its parts fit together: text, arrays and
+maps, numbers, types at run time, files and processes, data formats, time,
+the web and databases, and concurrency.  Each chapter explains the concepts
+and shows the methods at work; every method is listed, with its signatures,
+in the generated references —
+&lt;a href=&#34;https://lqlang.org/docs/runtime/lq-core-reference/&#34;&gt;LQ-CORE-REFERENCE&lt;/a&gt; and
+&lt;a href=&#34;https://lqlang.org/docs/ui/lq-ui-reference/&#34;&gt;LQ-UI-REFERENCE&lt;/a&gt; — and in the IDE&amp;rsquo;s Method
+Reference (⇧⌘M).&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part III is complete: Chapters 20–28.&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part IV: Graphics and Applications</title>
+      <link>https://lqlang.org/docs/manual/04-graphics/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/04-graphics/</guid>
+      <description>&lt;p&gt;Programs with windows: opening one and keeping it on screen, drawing,
+taking input, the view layer that builds interfaces out of widgets, menus,
+vector output, and a tour of the example applications.  Parts I–III are
+assumed.  Every method is listed in the
+&lt;a href=&#34;https://lqlang.org/docs/ui/lq-ui-reference/&#34;&gt;LQ-UI-REFERENCE&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;A windowed example&amp;rsquo;s output is a picture.  The screenshots here are made
+from the fixture programs, the same way as the diagrams, so they show what
+the program draws today.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part V: The IDE</title>
+      <link>https://lqlang.org/docs/manual/05-ide/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/05-ide/</guid>
+      <description>&lt;p&gt;Entering, arranging, running and debugging diagrams in the LQ IDE.  The
+language itself is Parts I–IV; this part is about the tool.  Every menu
+command with a key is listed in &lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/&#34;&gt;Appendix F&lt;/a&gt;.  The
+part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+browser, and the places a program runs, are
+&lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/#i-other-ides-and-run-modes&#34;&gt;Appendix I&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part V: Chapters 36–41.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;36-a-tour-of-the-ide&#34;&gt;36. A Tour of the IDE&lt;/h2&gt;
+&lt;p&gt;When no project is open, the IDE offers to create one or open one:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part VI: Interoperating with C</title>
+      <link>https://lqlang.org/docs/manual/06-c-interop/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/06-c-interop/</guid>
+      <description>&lt;p&gt;Calling a C library from LQ, and what the runtime&amp;rsquo;s own C functions look
+like from the LQ side.  Parts I–III are assumed.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Part VI: Chapter 42.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;42-calling-c-from-lq&#34;&gt;42. Calling C from LQ&lt;/h2&gt;
+&lt;p&gt;Every runtime method is a C function (or an LQ method) listed in a
+&lt;strong&gt;manifest&lt;/strong&gt; — a table of names and signatures that the compiler reads to
+resolve calls.  A C library joins the program the same way: &lt;code&gt;lqc import&lt;/code&gt;
+reads its header and writes a manifest for it, plus a small &lt;strong&gt;bridge&lt;/strong&gt; of
+C wrappers that convert between LQ&amp;rsquo;s values and C&amp;rsquo;s.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part VII: LQ Idioms</title>
+      <link>https://lqlang.org/docs/manual/07-idioms/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/07-idioms/</guid>
+      <description>&lt;p&gt;The usual way to express common tasks in LQ.  Each entry shows the LQ form
+as a diagram, its output, and the program that runs it; a text-language form
+is given where it helps to recognise the task.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#43-how-to-use-this-part&#34;&gt;43. How to Use This Part&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#44-control-flow&#34;&gt;44. Control Flow&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#45-loops-and-collections&#34;&gt;45. Loops and Collections&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#46-functions-and-abstraction&#34;&gt;46. Functions and Abstraction&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#47-data&#34;&gt;47. Data&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#48-state-and-mutation&#34;&gt;48. State and Mutation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#49-strings&#34;&gt;49. Strings&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#50-errors&#34;&gt;50. Errors&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#51-concurrency-and-time&#34;&gt;51. Concurrency and Time&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#52-user-interfaces&#34;&gt;52. User Interfaces&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#53-lq-specific-idioms&#34;&gt;53. LQ-Specific Idioms&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#54-anti-idioms-text-habits-that-mislead-in-lq&#34;&gt;54. Anti-Idioms: Text Habits That Mislead in LQ&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#55-style&#34;&gt;55. Style&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;43-how-to-use-this-part&#34;&gt;43. How to Use This Part&lt;/h2&gt;
+&lt;h3 id=&#34;what-an-entry-is&#34;&gt;What an entry is&lt;/h3&gt;
+&lt;p&gt;Each entry starts from a task — keep the elements that pass a test, stop at
+the first match — and gives:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part VIII: The Library in Detail</title>
+      <link>https://lqlang.org/docs/manual/09-library/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-library/</guid>
+      <description>&lt;p&gt;Every method the runtime provides, chapter by chapter: what it does, what
+each parameter means, what it returns, what happens at the edges — an empty
+input, nothing found, an index out of range, a file that is not there — and
+an example of each group of related methods, drawn as a diagram with the
+output it prints.&lt;/p&gt;
+&lt;p&gt;Parts III and IV teach the library as concepts and show it at work; this
+part is the reference you come back to.  The generated references —
+&lt;a href=&#34;https://lqlang.org/docs/runtime/lq-core-reference/&#34;&gt;LQ-CORE-REFERENCE&lt;/a&gt; and
+&lt;a href=&#34;https://lqlang.org/docs/ui/lq-ui-reference/&#34;&gt;LQ-UI-REFERENCE&lt;/a&gt; — list every signature in one
+place; the IDE&amp;rsquo;s Method Reference (⇧⌘M) searches them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>56. Strings</title>
+      <link>https://lqlang.org/docs/manual/09-56-strings/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-56-strings/</guid>
+      <description>&lt;p&gt;Searching text, cutting it at what was found, splitting and joining,
+changing case and width, comparing, hashing and building text a piece at
+a time.  The search and cutting methods have array forms that work the
+same way, and they are described here too.  The last sections cover the
+methods for maps, rectangles, ranges and types that share names with the
+string methods or sit beside them — &lt;code&gt;contains&lt;/code&gt; on a map, &lt;code&gt;equals&lt;/code&gt; on a
+range, &lt;code&gt;in&lt;/code&gt;, &lt;code&gt;name&lt;/code&gt; — and a few others: &lt;code&gt;caseIndex&lt;/code&gt;, the find term and
+&lt;code&gt;invalidateRect&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>57. Text Buffers</title>
+      <link>https://lqlang.org/docs/manual/09-57-textbuffers/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-57-textbuffers/</guid>
+      <description>&lt;p&gt;A text buffer is text that is edited in place: it has a &lt;strong&gt;cursor&lt;/strong&gt;, a
+&lt;strong&gt;selection&lt;/strong&gt; and an &lt;strong&gt;undo history&lt;/strong&gt;, and it is kept by the runtime under
+a number, its &lt;strong&gt;key&lt;/strong&gt;, so that whatever knows the key edits the same text.
+The view layer&amp;rsquo;s &lt;code&gt;TextField&lt;/code&gt; and &lt;code&gt;TextEditor&lt;/code&gt; keep their text in one
+(Chapter 32), but a buffer needs no window — every &lt;code&gt;textBuf…&lt;/code&gt; method below
+runs headless.  The second half of the chapter is the &lt;code&gt;Editing&lt;/code&gt; space: the
+small LQ methods that turn a window&amp;rsquo;s keys and clicks into calls on a
+buffer.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>58. Patterns, Encodings and Hashes</title>
+      <link>https://lqlang.org/docs/manual/09-58-patterns/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-58-patterns/</guid>
+      <description>&lt;p&gt;Regular expressions over text, the reversible encodings (Base64, HTML
+entities, URL percent-encoding) and the two hash digests.  Every method
+here takes and returns plain &lt;code&gt;String&lt;/code&gt;s; none has state, so all are safe to
+call from parallel work.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;regular-expressions&#34;&gt;Regular expressions&lt;/h2&gt;
+&lt;p&gt;The pattern methods use &lt;strong&gt;Perl-compatible regular expressions&lt;/strong&gt; (PCRE2) —
+the dialect of JavaScript, Python and &lt;code&gt;grep -P&lt;/code&gt;.  What it has:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Syntax&lt;/th&gt;
+          &lt;th&gt;Meaning&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;.&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;any one character — a newline too&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;[abc]&lt;/code&gt;, &lt;code&gt;[a-z]&lt;/code&gt;, &lt;code&gt;[^0-9]&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;one character from (or not from) a set&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;\d&lt;/code&gt;, &lt;code&gt;\w&lt;/code&gt;, &lt;code&gt;\s&lt;/code&gt; (and &lt;code&gt;\D&lt;/code&gt;, &lt;code&gt;\W&lt;/code&gt;, &lt;code&gt;\S&lt;/code&gt;)&lt;/td&gt;
+          &lt;td&gt;a digit, a word character, white space (or not)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;[[:digit:]]&lt;/code&gt;, &lt;code&gt;[[:alpha:]]&lt;/code&gt;, &lt;code&gt;[[:space:]]&lt;/code&gt;, &lt;code&gt;[[:alnum:]]&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;named sets&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;\p{L}&lt;/code&gt;, &lt;code&gt;\p{Lu}&lt;/code&gt;, &lt;code&gt;\p{N}&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;a Unicode letter, upper-case letter, number&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;*&lt;/code&gt;, &lt;code&gt;+&lt;/code&gt;, &lt;code&gt;?&lt;/code&gt;, &lt;code&gt;{2}&lt;/code&gt;, &lt;code&gt;{2,4}&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;repetition — as much as it can&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;*?&lt;/code&gt;, &lt;code&gt;+?&lt;/code&gt;, &lt;code&gt;??&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;repetition — as little as it can&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;^&lt;/code&gt;, &lt;code&gt;$&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;the start and the very end of the text&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;\b&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;a word boundary&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;( … )&lt;/code&gt;, &lt;code&gt;(?: … )&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;a group, numbered from 1 in order of its &lt;code&gt;(&lt;/code&gt;; one that is not numbered&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;(?= … )&lt;/code&gt;, &lt;code&gt;(?! … )&lt;/code&gt;, &lt;code&gt;(?&amp;lt;= … )&lt;/code&gt;, &lt;code&gt;(?&amp;lt;! … )&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;what follows, or precedes, must (or must not) match&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;a|b&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;either — the FIRST that matches&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;(?i)&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;case-insensitive from here on&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Three things to know.  An alternation takes the &lt;strong&gt;first&lt;/strong&gt; alternative
+that matches, not the longest: &lt;code&gt;&amp;quot;a|ab&amp;quot;&lt;/code&gt; finds &lt;code&gt;a&lt;/code&gt; in &lt;code&gt;&amp;quot;ab&amp;quot;&lt;/code&gt;, so put the
+longer alternative first.  Text is UTF-8 &lt;strong&gt;characters&lt;/strong&gt; — &lt;code&gt;.&lt;/code&gt; matches
+&lt;code&gt;é&lt;/code&gt; whole — but &lt;code&gt;\w&lt;/code&gt;, &lt;code&gt;\d&lt;/code&gt; and the named sets are ASCII; &lt;code&gt;\p{L}&lt;/code&gt; is any
+letter.  And a backslash in an LQ string literal is itself escaped, so
+the patterns &lt;code&gt;\.&lt;/code&gt; and &lt;code&gt;\d+&lt;/code&gt; are written &lt;code&gt;&amp;quot;\\.&amp;quot;&lt;/code&gt; and &lt;code&gt;&amp;quot;\\d+&amp;quot;&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>59. Arrays and Maps</title>
+      <link>https://lqlang.org/docs/manual/09-59-arrays/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-59-arrays/</guid>
+      <description>&lt;p&gt;Building arrays, measuring them, reading their elements, taking them
+apart from either end, cutting and extending slices, and sorting; then
+maps — built, read, and &amp;ldquo;changed&amp;rdquo; by making new ones — and the
+environment as a map.  Two things here are not values: a builder, which
+grows as you append to it, and a handle, which names a resource that
+&lt;code&gt;release&lt;/code&gt; frees.  Everything else returns a new array or map and leaves
+its input alone.  Chapter 21 explains the ideas — arrays are slices, a
+map is a value — and Chapter 45 the loops that work over them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>60. Numbers, Math and Ranges</title>
+      <link>https://lqlang.org/docs/manual/09-60-numbers/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-60-numbers/</guid>
+      <description>&lt;p&gt;The numeric helpers: limits and rounding, writing a number with fixed
+decimal places, powers and logarithms, the trigonometric functions,
+interpolation and the easing curves, random numbers, and the named forms of
+the bit operators — and two methods that count something other than a
+number.  Chapter 22 introduces them; Chapters 8 and 9 cover the numeric
+types and the operators — &lt;code&gt;+&lt;/code&gt;, &lt;code&gt;-&lt;/code&gt;, &lt;code&gt;*&lt;/code&gt;, &lt;code&gt;/&lt;/code&gt; and the remainder &lt;code&gt;%&lt;/code&gt; are
+operators, not methods.  Apart from &lt;code&gt;random&lt;/code&gt;, &lt;code&gt;randomInt&lt;/code&gt;, &lt;code&gt;modBit&lt;/code&gt; and
+&lt;code&gt;modifiedAt&lt;/code&gt;, which read something outside the program, every method here
+answers from its inputs alone, so the same inputs always give the same
+result and the call is safe in parallel work.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>61. Types, Casting, Closures and Exceptions</title>
+      <link>https://lqlang.org/docs/manual/09-61-types/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-61-types/</guid>
+      <description>&lt;p&gt;Converting values with &lt;code&gt;cast&lt;/code&gt;, asking a value its type, and reading inside
+an &lt;code&gt;Any&lt;/code&gt;; running closures, and the constructs — &lt;code&gt;do&lt;/code&gt;, &lt;code&gt;invoke&lt;/code&gt;, &lt;code&gt;if&lt;/code&gt;,
+&lt;code&gt;case&lt;/code&gt;, &lt;code&gt;guard&lt;/code&gt;, &lt;code&gt;break&lt;/code&gt;, &lt;code&gt;continue&lt;/code&gt;, &lt;code&gt;next&lt;/code&gt; — that the compiler builds
+from them; generators; and making, throwing and catching exceptions.  Chapter 23
+teaches casting and &lt;code&gt;Any&lt;/code&gt; as concepts, Chapter 12 closures, Chapter 13 the
+conditionals and Chapter 18 exceptions; this chapter is the reference for
+the methods behind them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>62. Data Formats</title>
+      <link>https://lqlang.org/docs/manual/09-62-formats/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-62-formats/</guid>
+      <description>&lt;p&gt;Reaching into and changing JSON values, writing them out indented; CSV and
+TSV; INI configuration text; and simple key/value lists.  Every method here
+works on text already in memory — to read a file, read its text first
+(Chapter 64).  None has state, so all are safe to call from parallel work.
+Chapter 25 introduces the formats; this chapter is the detail.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;json&#34;&gt;JSON&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;readJSON&lt;/code&gt; and &lt;code&gt;writeJSON&lt;/code&gt; (Chapter 64) convert between JSON text and LQ
+values: an object is a &lt;code&gt;Map&lt;/code&gt; of &lt;code&gt;String&lt;/code&gt; keys, an array an &lt;code&gt;[Any]&lt;/code&gt;, a
+whole number an &lt;code&gt;i64&lt;/code&gt;, a number with a fraction or exponent an &lt;code&gt;f64&lt;/code&gt;,
+&lt;code&gt;true&lt;/code&gt; and &lt;code&gt;false&lt;/code&gt; a &lt;code&gt;boolean&lt;/code&gt;, and &lt;code&gt;null&lt;/code&gt; an empty &lt;code&gt;Any&lt;/code&gt; — one that holds
+no value, whose &lt;code&gt;typeOf&lt;/code&gt; is &lt;code&gt;&amp;quot;Unknown&amp;quot;&lt;/code&gt;.  The methods below take such a
+value as &lt;code&gt;Any&lt;/code&gt;, so they also accept maps and structs built in LQ.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>63. Date and Time</title>
+      <link>https://lqlang.org/docs/manual/09-63-time/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-63-time/</guid>
+      <description>&lt;p&gt;Dates as ISO text and the arithmetic on them, writing and reading dates in
+other forms, the clocks — the time of day, and a clock for measuring
+elapsed time — and timers, which run a closure later or repeatedly.
+Chapter 26 introduces all of them; this chapter is the detail.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;dates-as-text&#34;&gt;Dates as text&lt;/h2&gt;
+&lt;p&gt;A date, or a date and a time, is a &lt;code&gt;String&lt;/code&gt; in ISO 8601 form:
+&lt;code&gt;2026-10-05T14:30:00Z&lt;/code&gt;.  There is no separate date type.  Every answer is
+in exactly that form — year, month and day, a &lt;code&gt;T&lt;/code&gt;, hours, minutes and
+seconds, and a &lt;code&gt;Z&lt;/code&gt; — and always in UTC, which is what the &lt;code&gt;Z&lt;/code&gt; says.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>64. Files and the File System</title>
+      <link>https://lqlang.org/docs/manual/09-64-files/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-64-files/</guid>
+      <description>&lt;p&gt;Reading and writing files as text, as bytes and as JSON; taking paths apart
+and putting them together; creating, listing, copying, moving and removing
+what is on the disk.  Chapter 24 introduces these methods; this chapter
+describes each one and what it does when something is missing or in the
+way.  A path is a plain &lt;code&gt;String&lt;/code&gt; with &lt;code&gt;/&lt;/code&gt; as the separator.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;how-a-file-method-reports-failure&#34;&gt;How a file method reports failure&lt;/h2&gt;
+&lt;p&gt;No file method throws.  Each says what happened in its result:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>65. Processes and the Environment</title>
+      <link>https://lqlang.org/docs/manual/09-65-processes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-65-processes/</guid>
+      <description>&lt;p&gt;What a program receives when it starts — its command line and its
+environment variables — the three standard streams it reads and writes,
+and the other programs it runs: to completion with &lt;code&gt;exec&lt;/code&gt; and &lt;code&gt;shell&lt;/code&gt;, or
+as a conversation with &lt;code&gt;send&lt;/code&gt; and &lt;code&gt;readLine&lt;/code&gt;.  Chapter 24 introduces these;
+this chapter gives every method&amp;rsquo;s details.  The chapter ends with the two
+methods for a program&amp;rsquo;s extra windows and the two for a web host.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>66. The Web and SQLite</title>
+      <link>https://lqlang.org/docs/manual/09-66-web/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-66-web/</guid>
+      <description>&lt;p&gt;HTTP requests, the bridge a web host uses to call back into a program, the
+methods a web page&amp;rsquo;s program is written with, and SQLite databases.
+Chapter 27 introduces HTTP and SQLite, and Appendix I where a web
+program runs (the Web target, Open in Browser); this chapter gives
+every method&amp;rsquo;s parameters, results and edge cases.  The HTML and URL
+encoders that prepare text for the web are in Chapter 58.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>67. Concurrency and the Runtime</title>
+      <link>https://lqlang.org/docs/manual/09-67-concurrency/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-67-concurrency/</guid>
+      <description>&lt;p&gt;Work that runs on several threads, state kept outside the dataflow, other
+programs kept running for a conversation, and the runtime&amp;rsquo;s own services:
+the garbage collector and live method reload.  Most of LQ&amp;rsquo;s concurrency is
+in the language rather than in methods — a &lt;strong&gt;parallel&lt;/strong&gt; each input, the
+&lt;code&gt;async&lt;/code&gt; and &lt;code&gt;await&lt;/code&gt; pair, the atomic setter &lt;code&gt;set~&lt;/code&gt;, and the forks the
+compiler makes itself (Chapter 28) — so this chapter
+describes those first, with what they do today; Chapter 28 introduces the
+ideas.  Every example prints a result that does not depend on how the
+threads happen to interleave.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>68. Geometry, Colour and Paint</title>
+      <link>https://lqlang.org/docs/manual/09-68-geometry/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-68-geometry/</guid>
+      <description>&lt;p&gt;The values the drawing calls take: points, sizes and rectangles; the
+shapes built from them; colours, in two forms; and paints, which say how a
+shape is drawn.  Every one of them is a plain value — a struct made by its
+constructor (Chapter 15), printed with its fields, never changed in place.
+Chapter 30 shows them at work in a window; Chapter 70 lists the calls that
+draw them.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>69. Applications and Windows</title>
+      <link>https://lqlang.org/docs/manual/09-69-windows/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-69-windows/</guid>
+      <description>&lt;p&gt;The loops that open a window and keep it on screen; opening, presenting
+and closing a window yourself; the window&amp;rsquo;s title, size, position and
+state; asking for frames and timing them; and the window-level registries
+the loops use for repainting and keyboard focus.  Chapter 29 teaches the
+loops by example; this chapter is the reference.  What is drawn inside a
+window is Chapter 70, and the input a window receives is Chapter 73.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>70. Drawing</title>
+      <link>https://lqlang.org/docs/manual/09-70-drawing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-70-drawing/</guid>
+      <description>&lt;p&gt;The calls that put shapes into a window: clearing it, filling and
+outlining rectangles, circles, ellipses, lines and points, gradients,
+brushes, paths, and the pushes that transform, clip and layer whatever is
+drawn after them.  Chapter 30 shows these calls at work; this chapter
+describes each one.  Drawing goes into the window&amp;rsquo;s picture, which appears
+on the screen when the frame is presented (Chapter 69).&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>71. Text, Images and Effects</title>
+      <link>https://lqlang.org/docs/manual/09-71-text-images/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-71-text-images/</guid>
+      <description>&lt;p&gt;Drawing text and measuring it; paragraphs, which lay text out in lines
+and answer where each character is; the text a window receives from the
+keyboard; images, loaded from files or bytes; recorded pictures; shapes
+given as SVG path text; shaders, which colour what is filled; filters,
+which change what is drawn; and SVG documents, read in and written out,
+with PDF written the same way.  Chapter 30 shows text, images and
+pictures at work and Chapter 34 vector output; this chapter describes
+each method.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>72. The Scene Graph</title>
+      <link>https://lqlang.org/docs/manual/09-72-scenes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-72-scenes/</guid>
+      <description>&lt;p&gt;A scene is a picture described as a tree of nodes rather than drawn call by
+call.  Leaves say what to draw — a rectangle, a circle, a line of text, an
+image, a path; containers say where — in a row, a column, a grid, on top of
+one another; and wrappers add space, a background, a border, a shadow, a
+clip or a transform.  Nothing is drawn while the tree is built.
+&lt;code&gt;windowPaintScene&lt;/code&gt; (Chapter 69) walks it, asks each container to measure its
+children, places them and draws them.  Chapter 30 introduces the idea with a
+worked example; this chapter describes every method.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>73. Input</title>
+      <link>https://lqlang.org/docs/manual/09-73-input/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-73-input/</guid>
+      <description>&lt;p&gt;What reaches a window from the person using it: where the pointer is and
+what its buttons are doing, which keys are down, the scroll wheel, and the
+regions a view registers so that a closure runs when something happens
+there.  Then the services that sit beside input — keyboard shortcuts, the
+clipboard, the file dialogs, files dropped on the window — and the
+accessibility description a window keeps, and saving what the window shows.
+Chapter 31 introduces input; this chapter gives every method&amp;rsquo;s details.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>74. Menus</title>
+      <link>https://lqlang.org/docs/manual/09-74-menus/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-74-menus/</guid>
+      <description>&lt;p&gt;A program&amp;rsquo;s menus are built in a &lt;strong&gt;registry&lt;/strong&gt; the runtime keeps: a list
+of top-level menu titles and a list of entries, each entry an item or a
+separator belonging to one of those titles.  &lt;code&gt;windowMenuApply&lt;/code&gt; hands the
+registry to macOS, which shows it as the menu bar and acts on the items&#39;
+key equivalents.  Linux and Windows show no menu bar, and the window acts
+on the items&amp;rsquo; keys itself, so a program&amp;rsquo;s shortcuts work the same on all
+three (see &amp;ldquo;On Linux and Windows&amp;rdquo;, below).  An item says what to do when it is chosen in one of two
+ways: it carries a closure (&lt;code&gt;MenuItem&lt;/code&gt;, &lt;code&gt;applyMenu&lt;/code&gt;, &lt;code&gt;addItem&lt;/code&gt;), or it
+carries a number, a &lt;strong&gt;tag&lt;/strong&gt;, that the program reads back from the
+shortcut queue (&lt;code&gt;windowMenuAddItem&lt;/code&gt;, &lt;code&gt;isAction&lt;/code&gt;).  Chapter 33 introduces
+menus; this chapter is the reference.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>75. The View Library</title>
+      <link>https://lqlang.org/docs/manual/09-75-views/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-75-views/</guid>
+      <description>&lt;p&gt;The view types and widgets of Chapter 32, one by one: the leaves and the
+wrappers, the stacks and lists, the views that take input, identity and
+motion, the nine widgets, &lt;code&gt;paintView&lt;/code&gt; and &lt;code&gt;measure&lt;/code&gt;, the builder form
+(&lt;code&gt;VStack { … }&lt;/code&gt;), and the pieces of the frame loop a program can reach —
+repaint requests, the memo table, change watching.  The chapter ends with
+&lt;strong&gt;brushes&lt;/strong&gt;, the paints that are changed in place, and &lt;code&gt;paintScene&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>76. The Library&#39;s Own Spaces</title>
+      <link>https://lqlang.org/docs/manual/09-76-spaces/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/09-76-spaces/</guid>
+      <description>&lt;p&gt;Part of the library is written in LQ itself.  These spaces are compiled
+with the runtime and loaded into every program, so their methods are
+called by name like any other — no import, no prefix.  This chapter says
+what each space holds and where its methods are described; it has no
+examples of its own, because each method&amp;rsquo;s example is in the chapter
+that covers its area.&lt;/p&gt;
+&lt;p&gt;The sources are the &lt;code&gt;.lqs&lt;/code&gt; files in &lt;code&gt;runtime/Runtime/&lt;/code&gt;, one per space.
+They are ordinary LQ programs: open one in the IDE to see a library method
+drawn as a diagram.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Appendices</title>
+      <link>https://lqlang.org/docs/manual/08-appendices/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://lqlang.org/docs/manual/08-appendices/</guid>
+      <description>&lt;p&gt;Reference material: the operators, the type codes, the saved file format,
+the command line, where the method references are, the IDE&amp;rsquo;s keys, the
+words this manual uses, what LQ does not do yet, and the other IDEs and
+the places a program runs.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;#a-operator-reference&#34;&gt;A. Operator Reference&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#b-type-names-and-mangling-codes&#34;&gt;B. Type Names and Mangling Codes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#c-the-lqs-text-format&#34;&gt;C. The &lt;code&gt;.lqs&lt;/code&gt; Text Format&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#d-the-lqc-command-line&#34;&gt;D. The &lt;code&gt;lqc&lt;/code&gt; Command Line&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#e-runtime-method-index&#34;&gt;E. Runtime Method Index&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#f-ide-keyboard-shortcuts&#34;&gt;F. IDE Keyboard Shortcuts&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#g-glossary&#34;&gt;G. Glossary&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#h-not-yet-in-lq&#34;&gt;H. Not Yet in LQ&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;#i-other-ides-and-run-modes&#34;&gt;I. Other IDEs and Run Modes&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;a-operator-reference&#34;&gt;A. Operator Reference&lt;/h2&gt;
+&lt;p&gt;From loosest to tightest (Chapter 9):&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

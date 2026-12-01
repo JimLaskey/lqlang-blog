@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>64. Files and the File System | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Reading and writing files as text, as bytes and as JSON; taking paths apart
+and putting them together; creating, listing, copying, moving and removing
+what is on the disk.  Chapter 24 introduces these methods; this chapter
+describes each one and what it does when something is missing or in the
+way.  A path is a plain String with / as the separator.
+Part VIII · Contents of the manual
+
+How a file method reports failure
+No file method throws.  Each says what happened in its result:">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-64-files/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-64-files/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-64-files/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="64. Files and the File System">
+  <meta property="og:description" content="Reading and writing files as text, as bytes and as JSON; taking paths apart and putting them together; creating, listing, copying, moving and removing what is on the disk. Chapter 24 introduces these methods; this chapter describes each one and what it does when something is missing or in the way. A path is a plain String with / as the separator.
+Part VIII · Contents of the manual
+How a file method reports failure No file method throws. Each says what happened in its result:">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="64. Files and the File System">
+<meta name="twitter:description" content="Reading and writing files as text, as bytes and as JSON; taking paths apart
+and putting them together; creating, listing, copying, moving and removing
+what is on the disk.  Chapter 24 introduces these methods; this chapter
+describes each one and what it does when something is missing or in the
+way.  A path is a plain String with / as the separator.
+Part VIII · Contents of the manual
+
+How a file method reports failure
+No file method throws.  Each says what happened in its result:">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "64. Files and the File System",
+      "item": "https://lqlang.org/docs/manual/09-64-files/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "64. Files and the File System",
+  "name": "64. Files and the File System",
+  "description": "Reading and writing files as text, as bytes and as JSON; taking paths apart and putting them together; creating, listing, copying, moving and removing what is on the disk. Chapter 24 introduces these methods; this chapter describes each one and what it does when something is missing or in the way. A path is a plain String with / as the separator.\nPart VIII · Contents of the manual\nHow a file method reports failure No file method throws. Each says what happened in its result:\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Reading and writing files as text, as bytes and as JSON; taking paths apart and putting them together; creating, listing, copying, moving and removing what is on the disk. Chapter 24 introduces these methods; this chapter describes each one and what it does when something is missing or in the way. A path is a plain String with / as the separator.\nPart VIII · Contents of the manual\nHow a file method reports failure No file method throws. Each says what happened in its result:\nMethods Success Failure writeFile, appendFile, writeBytes 0 the system’s error number readFile text, and a status of 0 empty text, and the system’s error number as the status readLines, readBytes, listDirectory, glob the contents [] createDirectory, removeDirectory, copyFile, moveFile, removeFile, makeExecutable true false scratchDirectory the new directory’s path \"\" fileSize the size in bytes -1 The error numbers are the operating system’s: 2 means a file or directory on the path does not exist, 21 that the path is a directory where a file was wanted. Test a status against 0 rather than looking for particular numbers. exists, isFile and isDirectory answer false for anything they cannot find.\nFile calls act on the disk in the order they are written (Chapter 10), so a write followed by a read reads what was written.\nThe examples’ directory The examples below that touch the disk work inside one directory under the temporary directory, and the last one removes it again. Each receives that directory as its dir input, from this method:\nWhere files are tempDirectory and currentDirectory tempDirectory() -\u003e String\ncurrentDirectory() -\u003e String\ntempDirectory names the system’s directory for temporary files: the TMPDIR environment variable when it is set, otherwise /tmp. The text may end with a / (on macOS it does), so add names to it with pathJoin, which handles that, rather than by putting a / in yourself. It is the place for files nobody needs to keep.\ncurrentDirectory is the absolute path of the directory a relative path is relative to. lqc run starts a program in its project’s directory, so there it names the project:\ntrue true LibFiles Paths The path… methods and isAbsolutePath work on the text of a path alone: they never look at the disk, and the path need not exist.\npathJoin and isAbsolutePath pathJoin(a: String, b: String) -\u003e String\nisAbsolutePath(path: String) -\u003e boolean\npathJoin puts b after a with one / between them — none is added when a already ends with one. When b is itself absolute it is the whole answer, because a path from the root does not continue another. An empty a gives b, and an empty b gives a.\nisAbsolutePath is true when the path starts with /. ~/notes is not absolute: ~ is the shell’s shorthand for the home directory, and the file methods treat it as an ordinary name.\nnotes/todo.txt notes/todo.txt /etc/hosts false true pathParent, pathFilename, pathStem, pathExtension and pathComponents pathParent(path: String) -\u003e String\npathFilename(path: String) -\u003e String\npathStem(path: String) -\u003e String\npathExtension(path: String) -\u003e String\npathComponents(path: String) -\u003e [String]\npathFilename is everything after the last / — the whole path when there is none. pathParent is everything before it. pathExtension is the file name after its last dot, without the dot, and pathStem the file name before that dot, so a name with two dots keeps the first in its stem. pathComponents splits the path at every /:\nreports/2026 summary.tar.gz summary.tar gz [reports, 2026, summary.tar.gz] A name with no / has the parent ., the current directory, and a name straight under the root has the parent /. A name with no dot has an empty extension and is its own stem, and so does a name that only starts with one, such as .bashrc:\n[., .] [Makefile, notes] [, md] A path that ends in / has an empty file name, stem and extension; pathParent skips the trailing /, so the parent of a/b/ is a. In pathComponents, an absolute path’s first component is / itself (Chapter 24 shows one); empty steps, as in a//b, are dropped; . and .. are kept as they are; and an empty path has no components.\nDirectories createDirectory createDirectory(path: String) -\u003e boolean\nCreates the directory, and every directory above it that is missing, as mkdir -p does. It answers true when the directory is there afterwards — including when it was there already — and false when it could not be made, such as when a file stands where it, or one of the directories above it, should be:\ntrue true true removeDirectory, at the end of this chapter, is its opposite.\nscratchDirectory scratchDirectory(name: String) -\u003e String\nMakes a new directory in the temporary directory and answers its path. The directory is named name, a dot, and six characters the system chooses, so it is nobody else’s: two calls with the same name make two directories. Only the user who made it can open it. Use it where a program needs a place of its own for a while — a name of your own choosing under tempDirectory may already be someone’s.\nIt answers \"\" when the directory could not be made, and for a name with a / in it, which would put the directory somewhere else; an empty name is lq. The path is spelled as tempDirectory spells it (normalizePath gives the one with its links followed). Nothing removes the directory when the program ends: removeDirectory, when it is done.\ntrue true true Text files writeFile, appendFile and readFile writeFile(path: String, contents: String) -\u003e i32\nappendFile(path: String, contents: String) -\u003e i32\nreadFile(path: String) -\u003e (result: String, error: i32)\nwriteFile replaces the file’s contents with contents, creating the file when it is missing; appendFile adds contents to the end, also creating the file when it is missing. Both write the text exactly as given — nothing is added at the end, so end the text with \\n when the file is to end with a newline — and both answer 0 when the write worked. Neither creates the directory the file goes in.\nreadFile has two outputs: the whole file as text, and a status that is 0 when the read worked (the examples name them text and status). An empty file is empty text with status 0:\n0 0 milk eggs bread 0 readLines readLines(path: String) -\u003e [String]\nThe file’s lines, without their line endings. A newline ends a line, so a file that ends with a newline has no empty line after it, and an empty file has no lines. A blank line in the middle is an empty string, and text after the last newline is the last line. Only \\n ends a line: in a file written with Windows line endings, each line keeps the \\r that came before its \\n.\n[milk, eggs, bread] 3 16 When a file is not there A readFile that fails gives empty text — the same as an empty file — so test the status, not the text. readLines answers [] with no status to look at; use exists (below) when you need to tell a missing file from an empty one. A write fails when the directory it would go in does not exist:\n0 2 [] 2 readFile of a directory gives empty text and status 21.\nBytes writeBytes and readBytes writeBytes(path: String, bytes: [i64]) -\u003e i32\nreadBytes(path: String) -\u003e [i64]\nThe same as writeFile and readFile for data that is not text: each element of the array is one byte, a number from 0 to 255. writeBytes replaces the file’s contents, creating the file when it is missing, and answers 0 when it worked or the system’s error number when the file could not be opened. readBytes answers [] for a missing file. Bytes and text are two views of one file — these four bytes are the text LQ! and a newline:\n0 LQ! [76, 81, 33, 10] A number outside 0–255 keeps only its low eight bits: 256 is written as 0 and -1 as 255.\nJSON JSON is a text format, so a JSON file is read and written as text: writeJSON turns a value into text for writeFile, and readJSON turns the text from readFile back into a value. Chapter 25 introduces both, and Chapter 62 covers the methods that reach into the result.\nwriteJSON writeJSON(value: Any, tabWidth: i32) -\u003e String\nThe JSON text of value. A Map becomes an object, an array an array, a String a string (with \", \\ and control characters escaped), a boolean true or false, a number a number — a float with every digit it needs to read back as the same value, unlike println’s six — and a struct an object of its fields. An empty Any, and a float that is infinite or not a number, become null.\nWhen tabWidth is greater than 0, each level is indented by that many spaces, one entry per line; at 0 or below, everything is on one line, with a space after each comma. A map’s entries come out in the map’s own order, which is not the order they were added in (Chapter 21):\n0 { \"count\": 3, \"title\": \"Groceries\", \"done\": false } readJSON readJSON(json: String) -\u003e Any\nreadJSON(json: String) -\u003e (value: Any, ok: boolean)\nParses JSON text — it does not read a file; pass it what readFile answered. An object becomes a Map, an array an [Any], a string a String, a whole number an i64, a number with a fraction or exponent an f64, true and false a boolean, and null an empty Any. Declare the type you expect on the output, and read an object’s fields with a dot:\nGroceries 3 {\"count\":3, \"title\":\"Groceries\", \"done\":false} Text that is not quite JSON With one output, text that is not JSON, empty text included, throws format, naming the byte where it stopped being JSON. A node that declares a second output gets a flag instead and never throws, which is the form for text that may not be JSON. The first output is then as much as it could read: an array that is never closed ends where the text ends, a value that is missing is null, and text that is not JSON at all is null:\n![readJSON of “1, 2”, of {“x”: 1, “y”: } and of “hello”, each written back with writeJSON, then the flags\n[1, 2] {\"y\":null, \"x\":1} null [false, false, false] Asking the disk exists, isFile and isDirectory exists(path: String) -\u003e boolean\nisFile(path: String) -\u003e boolean\nisDirectory(path: String) -\u003e boolean\nexists is true when there is anything at the path, isFile when it is an ordinary file, and isDirectory when it is a directory. All three answer false for a path that does not exist, and for an empty path. A symbolic link is answered for what it points to, so a link whose target is gone does not exist.\n[true, true, false] [true, false, false] [false, true, false] fileSize fileSize(path: String) -\u003e i64\nThe size of the file in bytes, or -1 when there is nothing at the path. For a directory it is the size of the directory’s own entry, which says nothing about what the directory holds:\n[16, 4, -1] normalizePath normalizePath(path: String) -\u003e String\nFor a path that exists, the one absolute path that names the same file: relative to the current directory when the path is relative, with every . and .. step taken and every symbolic link followed, and no / at the end. Two paths that reach the same file normalize to the same text, which makes this the way to compare them. Because links are followed, the answer can differ from the path you started with even when there was nothing to remove — on macOS the temporary directory is reached through the link /var, so its normalized path starts with /private/var. A path that does not exist yet normalizes the same way: the part of it that exists is resolved, and the rest has its . and .. steps taken.\ntrue LibFiles true Listing a directory listDirectory and glob listDirectory(path: String) -\u003e [String]\nglob(dir: String, pattern: String) -\u003e [String]\nlistDirectory answers the names of everything directly inside the directory — files and directories alike, including names that start with a dot, but not . and ... It does not look inside subdirectories. A path that is not a directory answers [].\nglob answers the paths of the entries that match pattern: each is dir, a / and the name, so pathFilename takes the name back out. In the pattern, * matches any run of characters, ? any one character, and [ab] one of a set; the pattern may contain / to match inside subdirectories (\"*/*.txt\"). * and ? do not match a leading dot, so hidden files are left out unless the pattern starts with . — and then . and .. themselves match too (\".*\" answers dir/. and dir/.. along with the hidden files). With the pattern unconnected it is \"*\". Nothing matching — or a directory that does not exist — answers [].\nBoth answers are sorted by byte order, so digits come before capital letters, and capitals before lower case:\n[2026, bang.bin, list.json, todo.txt] [bang.bin, list.json, todo.txt] The pattern *.* needs a dot in the name, so the directory 2026 is not among the matches.\nCopying, moving, removing and permissions copyFile copyFile(src: String, dst: String) -\u003e boolean\nCopies the file at src to dst, replacing whatever file was at dst. It answers false, and changes nothing, when src does not exist or dst is in a directory that does not exist. It copies files: given a directory it answers false and makes nothing. To copy a directory, create the new directory and copy its files into it.\ntrue [milk, eggs, bread] false moveFile moveFile(src: String, dst: String) -\u003e boolean\nMoves or renames what is at src — a file or a whole directory — to dst. An existing file at dst is replaced. It answers false when src does not exist, or when dst is in a directory that does not exist.\ntrue false true removeFile removeFile(path: String) -\u003e boolean\nRemoves the file at path. It answers false when there is nothing there, and for a directory, which it does not remove. The file is gone, not moved to the Trash.\ntrue false makeExecutable makeExecutable(path: String) -\u003e boolean\nLets the file at path be run as a program: whoever may read it may run it, as chmod +x does. writeFile makes a file that nobody can run, so a program that writes a script for something else to start by name says so with this. It answers false when there is no file there, or when the file is not this user’s to change.\nA script written and run before it is executable cannot be started — status 127, as for a program that is not found — and runs afterwards:\n127 true hello removeDirectory removeDirectory(path: String) -\u003e boolean\nRemoves the directory at path and everything in it, files and directories alike, as rm -r does. It is createDirectory’s opposite. It answers true when the directory is gone, and false when path is not a directory: a file, nothing at all, or the empty path. What it removes is gone, not moved to the Trash, so be sure of the path.\nA symbolic link is removed and never followed. A link inside the directory goes and what it names stays where it is; a path that is itself a link to a directory is refused, since the directory is somewhere else. The root directory is refused too, however it is written: /, /. and /usr/.. are all the root.\nThis is how the examples remove everything they made — once, and then again when there is nothing left to remove:\ntrue false false The examples are the methods of tests/projects/LibFiles, run in order; everything they write is inside the directory workDir names, and the last example removes it.\n",
+  "wordCount" : "2668",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-64-files/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      64. Files and the File System
+    </h1>
+  </header> 
+  <div class="post-content"><p>Reading and writing files as text, as bytes and as JSON; taking paths apart
+and putting them together; creating, listing, copying, moving and removing
+what is on the disk.  Chapter 24 introduces these methods; this chapter
+describes each one and what it does when something is missing or in the
+way.  A path is a plain <code>String</code> with <code>/</code> as the separator.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="how-a-file-method-reports-failure">How a file method reports failure<a hidden class="anchor" aria-hidden="true" href="#how-a-file-method-reports-failure">#</a></h2>
+<p>No file method throws.  Each says what happened in its result:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Methods</th>
+          <th>Success</th>
+          <th>Failure</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>writeFile</code>, <code>appendFile</code>, <code>writeBytes</code></td>
+          <td><code>0</code></td>
+          <td>the system&rsquo;s error number</td>
+      </tr>
+      <tr>
+          <td><code>readFile</code></td>
+          <td>text, and a status of <code>0</code></td>
+          <td>empty text, and the system&rsquo;s error number as the status</td>
+      </tr>
+      <tr>
+          <td><code>readLines</code>, <code>readBytes</code>, <code>listDirectory</code>, <code>glob</code></td>
+          <td>the contents</td>
+          <td><code>[]</code></td>
+      </tr>
+      <tr>
+          <td><code>createDirectory</code>, <code>removeDirectory</code>, <code>copyFile</code>, <code>moveFile</code>, <code>removeFile</code>, <code>makeExecutable</code></td>
+          <td><code>true</code></td>
+          <td><code>false</code></td>
+      </tr>
+      <tr>
+          <td><code>scratchDirectory</code></td>
+          <td>the new directory&rsquo;s path</td>
+          <td><code>&quot;&quot;</code></td>
+      </tr>
+      <tr>
+          <td><code>fileSize</code></td>
+          <td>the size in bytes</td>
+          <td><code>-1</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>The error numbers are the operating system&rsquo;s: <code>2</code> means a file or
+directory on the path does not exist, <code>21</code> that the path is a directory
+where a file was wanted.  Test a status against 0 rather than looking for
+particular numbers.  <code>exists</code>, <code>isFile</code> and <code>isDirectory</code> answer <code>false</code>
+for anything they cannot find.</p>
+<p>File calls act on the disk in the order they are written (Chapter 10), so
+a write followed by a read reads what was written.</p>
+<h3 id="the-examples-directory">The examples&rsquo; directory<a hidden class="anchor" aria-hidden="true" href="#the-examples-directory">#</a></h3>
+<p>The examples below that touch the disk work inside one directory under
+the temporary directory, and the last one removes it again.  Each
+receives that directory as its <code>dir</code> input, from this method:</p>
+<p><img src="/docs/manual/diagrams/64-work-dir.svg" alt="workDir: pathJoin of tempDirectory and &ldquo;lq-manual-64&rdquo;" loading="lazy">
+</p>
+<hr>
+<h2 id="where-files-are">Where files are<a hidden class="anchor" aria-hidden="true" href="#where-files-are">#</a></h2>
+<h3 id="tempdirectory-and-currentdirectory"><code>tempDirectory</code> and <code>currentDirectory</code><a hidden class="anchor" aria-hidden="true" href="#tempdirectory-and-currentdirectory">#</a></h3>
+<p><code>tempDirectory() -&gt; String</code></p>
+<p><code>currentDirectory() -&gt; String</code></p>
+<p><code>tempDirectory</code> names the system&rsquo;s directory for temporary files: the
+<code>TMPDIR</code> environment variable when it is set, otherwise <code>/tmp</code>.  The text
+may end with a <code>/</code> (on macOS it does), so add names to it with <code>pathJoin</code>,
+which handles that, rather than by putting a <code>/</code> in yourself.  It is the
+place for files nobody needs to keep.</p>
+<p><code>currentDirectory</code> is the absolute path of the directory a relative path
+is relative to.  <code>lqc run</code> starts a program in its project&rsquo;s directory, so
+there it names the project:</p>
+<p><img src="/docs/manual/diagrams/64-places.svg" alt="isAbsolutePath and isDirectory of tempDirectory; pathFilename of currentDirectory" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+LibFiles
+</code></pre><hr>
+<h2 id="paths">Paths<a hidden class="anchor" aria-hidden="true" href="#paths">#</a></h2>
+<p>The <code>path…</code> methods and <code>isAbsolutePath</code> work on the text of a path
+alone: they never look at the disk, and the path need not exist.</p>
+<h3 id="pathjoin-and-isabsolutepath"><code>pathJoin</code> and <code>isAbsolutePath</code><a hidden class="anchor" aria-hidden="true" href="#pathjoin-and-isabsolutepath">#</a></h3>
+<p><code>pathJoin(a: String, b: String) -&gt; String</code></p>
+<p><code>isAbsolutePath(path: String) -&gt; boolean</code></p>
+<p><code>pathJoin</code> puts <code>b</code> after <code>a</code> with one <code>/</code> between them — none is added
+when <code>a</code> already ends with one.  When <code>b</code> is itself absolute it is the
+whole answer, because a path from the root does not continue another.
+An empty <code>a</code> gives <code>b</code>, and an empty <code>b</code> gives <code>a</code>.</p>
+<p><code>isAbsolutePath</code> is <code>true</code> when the path starts with <code>/</code>.  <code>~/notes</code> is
+not absolute: <code>~</code> is the shell&rsquo;s shorthand for the home directory, and the
+file methods treat it as an ordinary name.</p>
+<p><img src="/docs/manual/diagrams/64-joining.svg" alt="pathJoin of &ldquo;notes&rdquo; and &ldquo;todo.txt&rdquo;, of &ldquo;notes/&rdquo; and &ldquo;todo.txt&rdquo;, and of &ldquo;notes&rdquo; and &ldquo;/etc/hosts&rdquo;; isAbsolutePath of the first and last" loading="lazy">
+</p>
+<pre tabindex="0"><code>notes/todo.txt
+notes/todo.txt
+/etc/hosts
+false
+true
+</code></pre><h3 id="pathparent-pathfilename-pathstem-pathextension-and-pathcomponents"><code>pathParent</code>, <code>pathFilename</code>, <code>pathStem</code>, <code>pathExtension</code> and <code>pathComponents</code><a hidden class="anchor" aria-hidden="true" href="#pathparent-pathfilename-pathstem-pathextension-and-pathcomponents">#</a></h3>
+<p><code>pathParent(path: String) -&gt; String</code></p>
+<p><code>pathFilename(path: String) -&gt; String</code></p>
+<p><code>pathStem(path: String) -&gt; String</code></p>
+<p><code>pathExtension(path: String) -&gt; String</code></p>
+<p><code>pathComponents(path: String) -&gt; [String]</code></p>
+<p><code>pathFilename</code> is everything after the last <code>/</code> — the whole path when
+there is none.  <code>pathParent</code> is everything before it.  <code>pathExtension</code> is
+the file name after its <strong>last</strong> dot, without the dot, and <code>pathStem</code> the
+file name before that dot, so a name with two dots keeps the first in its
+stem.  <code>pathComponents</code> splits the path at every <code>/</code>:</p>
+<p><img src="/docs/manual/diagrams/64-taking-apart.svg" alt="pathParent, pathFilename, pathStem, pathExtension and pathComponents of &ldquo;reports/2026/summary.tar.gz&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>reports/2026
+summary.tar.gz
+summary.tar
+gz
+[reports, 2026, summary.tar.gz]
+</code></pre><p>A name with no <code>/</code> has the parent <code>.</code>, the current directory, and a name
+straight under the root has the parent <code>/</code>.  A name with no dot has an
+empty extension and is its own stem, and so does a name that only starts
+with one, such as <code>.bashrc</code>:</p>
+<p><img src="/docs/manual/diagrams/64-path-edges.svg" alt="pathParent, pathStem and pathExtension of &ldquo;Makefile&rdquo; and &ldquo;notes.md&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>[., .]
+[Makefile, notes]
+[, md]
+</code></pre><p>A path that ends in <code>/</code> has an empty file name, stem and extension;
+<code>pathParent</code> skips the trailing <code>/</code>, so the parent of <code>a/b/</code> is <code>a</code>.  In
+<code>pathComponents</code>, an absolute path&rsquo;s first component is <code>/</code> itself (Chapter
+24 shows one); empty steps, as in <code>a//b</code>, are dropped; <code>.</code> and <code>..</code> are
+kept as they are; and an empty path has no components.</p>
+<hr>
+<h2 id="directories">Directories<a hidden class="anchor" aria-hidden="true" href="#directories">#</a></h2>
+<h3 id="createdirectory"><code>createDirectory</code><a hidden class="anchor" aria-hidden="true" href="#createdirectory">#</a></h3>
+<p><code>createDirectory(path: String) -&gt; boolean</code></p>
+<p>Creates the directory, and every directory above it that is missing, as
+<code>mkdir -p</code> does.  It answers <code>true</code> when the directory is there
+afterwards — including when it was there already — and <code>false</code> when it
+could not be made, such as when a file stands where it, or one of the
+directories above it, should be:</p>
+<p><img src="/docs/manual/diagrams/64-creating.svg" alt="createDirectory of dir/notes/2026, twice; isDirectory of it" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+true
+</code></pre><p><code>removeDirectory</code>, at the end of this chapter, is its opposite.</p>
+<h3 id="scratchdirectory"><code>scratchDirectory</code><a hidden class="anchor" aria-hidden="true" href="#scratchdirectory">#</a></h3>
+<p><code>scratchDirectory(name: String) -&gt; String</code></p>
+<p>Makes a new directory in the temporary directory and answers its path.
+The directory is named <code>name</code>, a dot, and six characters the system
+chooses, so it is nobody else&rsquo;s: two calls with the same name make two
+directories.  Only the user who made it can open it.  Use it where a
+program needs a place of its own for a while — a name of your own choosing
+under <code>tempDirectory</code> may already be someone&rsquo;s.</p>
+<p>It answers <code>&quot;&quot;</code> when the directory could not be made, and for a <code>name</code>
+with a <code>/</code> in it, which would put the directory somewhere else; an empty
+<code>name</code> is <code>lq</code>.  The path is spelled as <code>tempDirectory</code> spells it
+(<code>normalizePath</code> gives the one with its links followed).  Nothing removes
+the directory when the program ends: <code>removeDirectory</code>, when it is done.</p>
+<p><img src="/docs/manual/diagrams/64-scratching.svg" alt="scratchDirectory of &ldquo;lq-manual&rdquo;; isDirectory of it; whether its name starts with &ldquo;lq-manual.&rdquo;; removeDirectory of it" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+true
+</code></pre><hr>
+<h2 id="text-files">Text files<a hidden class="anchor" aria-hidden="true" href="#text-files">#</a></h2>
+<h3 id="writefile-appendfile-and-readfile"><code>writeFile</code>, <code>appendFile</code> and <code>readFile</code><a hidden class="anchor" aria-hidden="true" href="#writefile-appendfile-and-readfile">#</a></h3>
+<p><code>writeFile(path: String, contents: String) -&gt; i32</code></p>
+<p><code>appendFile(path: String, contents: String) -&gt; i32</code></p>
+<p><code>readFile(path: String) -&gt; (result: String, error: i32)</code></p>
+<p><code>writeFile</code> replaces the file&rsquo;s contents with <code>contents</code>, creating the
+file when it is missing; <code>appendFile</code> adds <code>contents</code> to the end, also
+creating the file when it is missing.  Both write the text exactly as
+given — nothing is added at the end, so end the text with <code>\n</code> when the
+file is to end with a newline — and both answer <code>0</code> when the write
+worked.  Neither creates the directory the file goes in.</p>
+<p><code>readFile</code> has two outputs: the whole file as text, and a status that is
+<code>0</code> when the read worked (the examples name them <code>text</code> and <code>status</code>).
+An empty file is empty text with status 0:</p>
+<p><img src="/docs/manual/diagrams/64-writing.svg" alt="writeFile of &ldquo;milk\neggs\n&rdquo;, appendFile of &ldquo;bread\n&rdquo;, then readFile; the two write results, the text and the status" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+0
+milk
+eggs
+bread
+0
+</code></pre><h3 id="readlines"><code>readLines</code><a hidden class="anchor" aria-hidden="true" href="#readlines">#</a></h3>
+<p><code>readLines(path: String) -&gt; [String]</code></p>
+<p>The file&rsquo;s lines, without their line endings.  A newline <strong>ends</strong> a line,
+so a file that ends with a newline has no empty line after it, and an
+empty file has no lines.  A blank line in the middle is an empty string,
+and text after the last newline is the last line.  Only <code>\n</code> ends a line:
+in a file written with Windows line endings, each line keeps the <code>\r</code> that
+came before its <code>\n</code>.</p>
+<p><img src="/docs/manual/diagrams/64-reading-lines.svg" alt="readLines of the file; its length; fileSize of the file" loading="lazy">
+</p>
+<pre tabindex="0"><code>[milk, eggs, bread]
+3
+16
+</code></pre><h3 id="when-a-file-is-not-there">When a file is not there<a hidden class="anchor" aria-hidden="true" href="#when-a-file-is-not-there">#</a></h3>
+<p>A <code>readFile</code> that fails gives empty text — the same as an empty file — so
+test the status, not the text.  <code>readLines</code> answers <code>[]</code> with no status to
+look at; use <code>exists</code> (below) when you need to tell a missing file from an
+empty one.  A write fails when the directory it would go in does not
+exist:</p>
+<p><img src="/docs/manual/diagrams/64-missing.svg" alt="readFile and readLines of &ldquo;gone.txt&rdquo;, which does not exist; writeFile into &ldquo;no/such/place.txt&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+2
+[]
+2
+</code></pre><p><code>readFile</code> of a directory gives empty text and status <code>21</code>.</p>
+<hr>
+<h2 id="bytes">Bytes<a hidden class="anchor" aria-hidden="true" href="#bytes">#</a></h2>
+<h3 id="writebytes-and-readbytes"><code>writeBytes</code> and <code>readBytes</code><a hidden class="anchor" aria-hidden="true" href="#writebytes-and-readbytes">#</a></h3>
+<p><code>writeBytes(path: String, bytes: [i64]) -&gt; i32</code></p>
+<p><code>readBytes(path: String) -&gt; [i64]</code></p>
+<p>The same as <code>writeFile</code> and <code>readFile</code> for data that is not text: each
+element of the array is one byte, a number from 0 to 255.  <code>writeBytes</code>
+replaces the file&rsquo;s contents, creating the file when it is missing, and
+answers <code>0</code> when it worked or the system&rsquo;s error number when the file
+could not be opened.  <code>readBytes</code> answers <code>[]</code> for a missing file.  Bytes
+and text are two views of one file — these four bytes are the text <code>LQ!</code>
+and a newline:</p>
+<p><img src="/docs/manual/diagrams/64-bytes.svg" alt="writeBytes of [76, 81, 33, 10]; readFile and readBytes of the file" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+LQ!
+[76, 81, 33, 10]
+</code></pre><p>A number outside 0–255 keeps only its low eight bits: <code>256</code> is written as
+<code>0</code> and <code>-1</code> as <code>255</code>.</p>
+<hr>
+<h2 id="json">JSON<a hidden class="anchor" aria-hidden="true" href="#json">#</a></h2>
+<p>JSON is a text format, so a JSON file is read and written as text:
+<code>writeJSON</code> turns a value into text for <code>writeFile</code>, and <code>readJSON</code> turns
+the text from <code>readFile</code> back into a value.  Chapter 25 introduces both,
+and Chapter 62 covers the methods that reach into the result.</p>
+<h3 id="writejson"><code>writeJSON</code><a hidden class="anchor" aria-hidden="true" href="#writejson">#</a></h3>
+<p><code>writeJSON(value: Any, tabWidth: i32) -&gt; String</code></p>
+<p>The JSON text of <code>value</code>.  A <code>Map</code> becomes an object, an array an array,
+a <code>String</code> a string (with <code>&quot;</code>, <code>\</code> and control characters escaped), a
+<code>boolean</code> <code>true</code> or <code>false</code>, a number a number — a float with every digit
+it needs to read back as the same value, unlike <code>println</code>&rsquo;s six — and a
+struct an object of its fields.  An empty <code>Any</code>, and a float that is
+infinite or not a number, become <code>null</code>.</p>
+<p>When <code>tabWidth</code> is greater than 0, each level is indented by that many
+spaces, one entry per line; at 0 or below, everything is on one line, with
+a space after each comma.  A map&rsquo;s entries come out in the map&rsquo;s own order,
+which is not the order they were added in (Chapter 21):</p>
+<p><img src="/docs/manual/diagrams/64-saving-json.svg" alt="A map of title, count and done, written with writeJSON at indent 2 to notes/list.json; the writeFile status and the text" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+{
+  &#34;count&#34;: 3,
+  &#34;title&#34;: &#34;Groceries&#34;,
+  &#34;done&#34;: false
+}
+</code></pre><h3 id="readjson"><code>readJSON</code><a hidden class="anchor" aria-hidden="true" href="#readjson">#</a></h3>
+<p><code>readJSON(json: String) -&gt; Any</code></p>
+<p><code>readJSON(json: String) -&gt; (value: Any, ok: boolean)</code></p>
+<p>Parses JSON <strong>text</strong> — it does not read a file; pass it what <code>readFile</code>
+answered.  An object becomes a <code>Map</code>, an array an <code>[Any]</code>, a string a
+<code>String</code>, a whole number an <code>i64</code>, a number with a fraction or exponent an
+<code>f64</code>, <code>true</code> and <code>false</code> a <code>boolean</code>, and <code>null</code> an empty <code>Any</code>.  Declare
+the type you expect on the output, and read an object&rsquo;s fields with a dot:</p>
+<p><img src="/docs/manual/diagrams/64-loading-json.svg" alt="readFile of notes/list.json, readJSON of its text; the title and count fields, and the value written back on one line" loading="lazy">
+</p>
+<pre tabindex="0"><code>Groceries
+3
+{&#34;count&#34;:3, &#34;title&#34;:&#34;Groceries&#34;, &#34;done&#34;:false}
+</code></pre><h3 id="text-that-is-not-quite-json">Text that is not quite JSON<a hidden class="anchor" aria-hidden="true" href="#text-that-is-not-quite-json">#</a></h3>
+<p>With one output, text that is not JSON, empty text included, throws <code>format</code>,
+naming the byte where it stopped being JSON.  A node that declares a second
+output gets a flag instead and never throws, which is the form for text that may
+not be JSON.  The first output is then as much as it could read: an array that is
+never closed ends where the text ends, a value that is missing is <code>null</code>, and
+text that is not JSON at all is <code>null</code>:</p>
+<p>![readJSON of &ldquo;<a href="/docs/manual/diagrams/64-loose-json.svg">1, 2&rdquo;, of {&ldquo;x&rdquo;: 1, &ldquo;y&rdquo;: } and of &ldquo;hello&rdquo;, each written back with writeJSON, then the flags</a></p>
+<pre tabindex="0"><code>[1, 2]
+{&#34;y&#34;:null, &#34;x&#34;:1}
+null
+[false, false, false]
+</code></pre><hr>
+<h2 id="asking-the-disk">Asking the disk<a hidden class="anchor" aria-hidden="true" href="#asking-the-disk">#</a></h2>
+<h3 id="exists-isfile-and-isdirectory"><code>exists</code>, <code>isFile</code> and <code>isDirectory</code><a hidden class="anchor" aria-hidden="true" href="#exists-isfile-and-isdirectory">#</a></h3>
+<p><code>exists(path: String) -&gt; boolean</code></p>
+<p><code>isFile(path: String) -&gt; boolean</code></p>
+<p><code>isDirectory(path: String) -&gt; boolean</code></p>
+<p><code>exists</code> is <code>true</code> when there is anything at the path, <code>isFile</code> when it is
+an ordinary file, and <code>isDirectory</code> when it is a directory.  All three
+answer <code>false</code> for a path that does not exist, and for an empty path.  A
+symbolic link is answered for what it points to, so a link whose target is
+gone does not exist.</p>
+<p><img src="/docs/manual/diagrams/64-asking.svg" alt="exists, isFile and isDirectory of notes/todo.txt, notes and gone.txt" loading="lazy">
+</p>
+<pre tabindex="0"><code>[true, true, false]
+[true, false, false]
+[false, true, false]
+</code></pre><h3 id="filesize"><code>fileSize</code><a hidden class="anchor" aria-hidden="true" href="#filesize">#</a></h3>
+<p><code>fileSize(path: String) -&gt; i64</code></p>
+<p>The size of the file in bytes, or <code>-1</code> when there is nothing at the path.
+For a directory it is the size of the directory&rsquo;s own entry, which says
+nothing about what the directory holds:</p>
+<p><img src="/docs/manual/diagrams/64-sizing.svg" alt="fileSize of notes/todo.txt, notes/bang.bin and gone.txt" loading="lazy">
+</p>
+<pre tabindex="0"><code>[16, 4, -1]
+</code></pre><h3 id="normalizepath"><code>normalizePath</code><a hidden class="anchor" aria-hidden="true" href="#normalizepath">#</a></h3>
+<p><code>normalizePath(path: String) -&gt; String</code></p>
+<p>For a path that exists, the one absolute path that names the same file:
+relative to the current directory when the path is relative, with every
+<code>.</code> and <code>..</code> step taken and every symbolic link followed, and no <code>/</code> at the
+end.  Two paths that reach the same file normalize to the same text, which
+makes this the way to compare them.  Because links are followed, the answer
+can differ from the path you started with even when there was nothing to
+remove — on macOS the temporary directory is reached through the link
+<code>/var</code>, so its normalized path starts with <code>/private/var</code>.  A path that
+does not exist yet normalizes the same way: the part of it that exists is
+resolved, and the rest has its <code>.</code> and <code>..</code> steps taken.</p>
+<p><img src="/docs/manual/diagrams/64-normalizing.svg" alt="normalizePath of &ldquo;.&rdquo;; isAbsolutePath and pathFilename of it; normalizePath of a path through &ldquo;2026/..&rdquo; compared with the direct path" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+LibFiles
+true
+</code></pre><hr>
+<h2 id="listing-a-directory">Listing a directory<a hidden class="anchor" aria-hidden="true" href="#listing-a-directory">#</a></h2>
+<h3 id="listdirectory-and-glob"><code>listDirectory</code> and <code>glob</code><a hidden class="anchor" aria-hidden="true" href="#listdirectory-and-glob">#</a></h3>
+<p><code>listDirectory(path: String) -&gt; [String]</code></p>
+<p><code>glob(dir: String, pattern: String) -&gt; [String]</code></p>
+<p><code>listDirectory</code> answers the <strong>names</strong> of everything directly inside the
+directory — files and directories alike, including names that start with a
+dot, but not <code>.</code> and <code>..</code>.  It does not look inside subdirectories.  A path
+that is not a directory answers <code>[]</code>.</p>
+<p><code>glob</code> answers the <strong>paths</strong> of the entries that match <code>pattern</code>: each is
+<code>dir</code>, a <code>/</code> and the name, so <code>pathFilename</code> takes the name back out.  In
+the pattern, <code>*</code> matches any run of characters, <code>?</code> any one character, and
+<code>[ab]</code> one of a set; the pattern may contain <code>/</code> to match inside
+subdirectories (<code>&quot;*/*.txt&quot;</code>).  <code>*</code> and <code>?</code> do not match a leading dot, so
+hidden files are left out unless the pattern starts with <code>.</code> — and then
+<code>.</code> and <code>..</code> themselves match too (<code>&quot;.*&quot;</code> answers <code>dir/.</code> and <code>dir/..</code>
+along with the hidden files).  With the pattern unconnected it is <code>&quot;*&quot;</code>.  Nothing matching — or a directory that
+does not exist — answers <code>[]</code>.</p>
+<p>Both answers are sorted by byte order, so digits come before capital
+letters, and capitals before lower case:</p>
+<p><img src="/docs/manual/diagrams/64-listing.svg" alt="listDirectory of notes; glob of notes with &ldquo;.&rdquo;, and the file name of each path" loading="lazy">
+</p>
+<pre tabindex="0"><code>[2026, bang.bin, list.json, todo.txt]
+[bang.bin, list.json, todo.txt]
+</code></pre><p>The pattern <code>*.*</code> needs a dot in the name, so the directory <code>2026</code> is not
+among the matches.</p>
+<hr>
+<h2 id="copying-moving-removing-and-permissions">Copying, moving, removing and permissions<a hidden class="anchor" aria-hidden="true" href="#copying-moving-removing-and-permissions">#</a></h2>
+<h3 id="copyfile"><code>copyFile</code><a hidden class="anchor" aria-hidden="true" href="#copyfile">#</a></h3>
+<p><code>copyFile(src: String, dst: String) -&gt; boolean</code></p>
+<p>Copies the file at <code>src</code> to <code>dst</code>, replacing whatever file was at <code>dst</code>.
+It answers <code>false</code>, and changes nothing, when <code>src</code> does not exist or
+<code>dst</code> is in a directory that does not exist.  It copies files: given a
+directory it answers <code>false</code> and makes nothing.  To copy a directory,
+create the new directory and copy its files into it.</p>
+<p><img src="/docs/manual/diagrams/64-copying.svg" alt="copyFile of notes/todo.txt to notes/todo-copy.txt; readLines of the copy; copyFile of gone.txt" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+[milk, eggs, bread]
+false
+</code></pre><h3 id="movefile"><code>moveFile</code><a hidden class="anchor" aria-hidden="true" href="#movefile">#</a></h3>
+<p><code>moveFile(src: String, dst: String) -&gt; boolean</code></p>
+<p>Moves or renames what is at <code>src</code> — a file or a whole directory — to
+<code>dst</code>.  An existing file at <code>dst</code> is replaced.  It answers <code>false</code> when
+<code>src</code> does not exist, or when <code>dst</code> is in a directory that does not exist.</p>
+<p><img src="/docs/manual/diagrams/64-moving.svg" alt="moveFile of notes/todo-copy.txt to notes/2026/todo.txt; exists of the old and the new path" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+true
+</code></pre><h3 id="removefile"><code>removeFile</code><a hidden class="anchor" aria-hidden="true" href="#removefile">#</a></h3>
+<p><code>removeFile(path: String) -&gt; boolean</code></p>
+<p>Removes the file at <code>path</code>.  It answers <code>false</code> when there is nothing
+there, and for a directory, which it does not remove.  The file is gone,
+not moved to the Trash.</p>
+<p><img src="/docs/manual/diagrams/64-removing.svg" alt="removeFile of notes/2026/todo.txt, twice" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+</code></pre><h3 id="makeexecutable"><code>makeExecutable</code><a hidden class="anchor" aria-hidden="true" href="#makeexecutable">#</a></h3>
+<p><code>makeExecutable(path: String) -&gt; boolean</code></p>
+<p>Lets the file at <code>path</code> be run as a program: whoever may read it may run
+it, as <code>chmod +x</code> does.  <code>writeFile</code> makes a file that nobody can run, so
+a program that writes a script for something else to start by name says
+so with this.  It answers <code>false</code> when there is no file there, or when
+the file is not this user&rsquo;s to change.</p>
+<p>A script written and run before it is executable cannot be started —
+status 127, as for a program that is not found — and runs afterwards:</p>
+<p><img src="/docs/manual/diagrams/64-permitting.svg" alt="writeFile of a two-line shell script; exec of it and its status; makeExecutable; exec of it again and what it printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>127
+true
+hello
+</code></pre><h3 id="removedirectory"><code>removeDirectory</code><a hidden class="anchor" aria-hidden="true" href="#removedirectory">#</a></h3>
+<p><code>removeDirectory(path: String) -&gt; boolean</code></p>
+<p>Removes the directory at <code>path</code> and everything in it, files and
+directories alike, as <code>rm -r</code> does.  It is <code>createDirectory</code>&rsquo;s opposite.
+It answers <code>true</code> when the directory is gone, and <code>false</code> when <code>path</code> is
+not a directory: a file, nothing at all, or the empty path.  What it
+removes is gone, not moved to the Trash, so be sure of the path.</p>
+<p>A symbolic link is removed and never followed.  A link inside the
+directory goes and what it names stays where it is; a <code>path</code> that is
+itself a link to a directory is refused, since the directory is
+somewhere else.  The root directory is refused too, however it is written:
+<code>/</code>, <code>/.</code> and <code>/usr/..</code> are all the root.</p>
+<p>This is how the examples remove everything they made — once, and then
+again when there is nothing left to remove:</p>
+<p><img src="/docs/manual/diagrams/64-cleaning.svg" alt="removeDirectory of the examples&rsquo; directory; exists of it; removeDirectory of it again" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+false
+false
+</code></pre><hr>
+<p>The examples are the methods of <code>tests/projects/LibFiles</code>, run in order;
+everything they write is inside the directory <code>workDir</code> names, and the
+last example removes it.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

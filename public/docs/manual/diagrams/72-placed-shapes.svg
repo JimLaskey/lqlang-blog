@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="684" viewBox="0 0 1240 684">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 464 56 C 464 76, 464 81, 464 101" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 679 125 C 679 225, 355.83 57, 355.83 157" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 464 125 C 464 146.81, 406.17 135.19, 406.17 157" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 213 237 C 213 337, 582.67 169, 582.67 269" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 464 125 C 464 201.93, 647.33 192.07, 647.33 269" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 968 293 C 968 322.04, 968.25 351.96, 968.25 381" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 860 349 C 860 403.49, 1022 326.51, 1022 381" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 464 125 C 464 225, 1075.75 281, 1075.75 381" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 1020 461 C 1020 531.55, 808.62 422.45, 808.62 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 487 461 C 487 561, 844.75 393, 844.75 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 860 349 C 860 397.02, 880.88 444.98, 880.88 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 1128 461 C 1128 531.43, 917 422.57, 917 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 665 461 C 665 556.67, 953.12 397.33, 953.12 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 1201 461 C 1201 531.67, 989.25 422.33, 989.25 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 833 461 C 833 525.36, 1025.38 428.64, 1025.38 493" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 381 181 C 381 281, 585.10 449, 585.10 549" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 615 293 C 615 377.48, 615.70 464.52, 615.70 549" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 1022 405 C 1022 505, 646.30 449, 646.30 549" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 917 517 C 917 596.93, 676.90 469.07, 676.90 549" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 631 573 C 631 593, 631 585, 631 605" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 631 629 C 631 649, 631 641, 631 661" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="523.50" y="32.50" width="401" height="37" fill="#FFFFFF" stroke="none"/>
+  <text x="527.50" y="49.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">Shapes&#160;at&#160;a&#160;position&#160;inside&#160;one&#160;group:&#160;a&#160;rectangle&#160;and&#160;a&#160;rounded</text>
+  <text x="527.50" y="62.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">rectangle&#160;from&#160;a&#160;Paint,&#160;a&#160;filled&#160;circle&#160;and&#160;a&#160;ring.</text>
+    </g>
+    <g>
+  <rect x="428.50" y="32" width="71" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="464" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">GREEN</text>
+  <circle cx="464" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="434" y="101" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="464" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">fill(c)</text>
+  <circle cx="464" cy="101" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="464" cy="125" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="558.50" y="101" width="241" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="679" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">Rect(Point(0.0, 0.0), Size(80.0, 50.0))</text>
+  <circle cx="679" cy="125" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="305.50" y="157" width="151" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="381" y="173" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneRect(box, paint)</text>
+  <circle cx="355.83" cy="157" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="406.17" cy="157" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="381" cy="181" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="213" width="361" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="213" y="229" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">RoundRect(Rect(Point(100.0, 0.0), Size(80.0, 50.0)), 14.0)</text>
+  <circle cx="213" cy="237" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="518" y="269" width="194" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="615" y="285" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneRoundRect(card, paint)</text>
+  <circle cx="582.67" cy="269" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="647.33" cy="269" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="615" cy="293" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="904" y="269" width="128" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="968" y="285" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">Point(225.0, 25.0)</text>
+  <circle cx="968" cy="293" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="830" y="325" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 830 349 L 890 349" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="860" y="341" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">25</text>
+  <circle cx="860" cy="349" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="914.50" y="381" width="215" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="1022" y="397" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneCircle(centre, radius, paint)</text>
+  <circle cx="968.25" cy="381" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="1022" cy="381" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="1075.75" cy="381" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="1022" cy="405" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="990" y="437" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 990 461 L 1050 461" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="1020" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">290</text>
+  <circle cx="1020" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="457" y="437" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 457 461 L 517 461" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="487" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">25</text>
+  <circle cx="487" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="1098" y="437" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 1098 461 L 1158 461" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="1128" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">4.0</text>
+  <circle cx="1128" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="635" y="437" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 635 461 L 695 461" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="665" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">22</text>
+  <circle cx="665" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="1171" y="437" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 1171 461 L 1231 461" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="1201" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">163</text>
+  <circle cx="1201" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="803" y="437" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 803 461 L 863 461" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="833" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">74</text>
+  <circle cx="833" cy="461" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="772.50" y="493" width="289" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="917" y="509" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneCircleStroked(cx, cy, radius, pen, r, g, b)</text>
+  <circle cx="808.62" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="844.75" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="880.88" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="917" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="953.12" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="989.25" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="1025.38" cy="493" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="917" cy="517" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="554.50" y="549" width="153" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="631" y="565" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">[rect, round, disc, ring]</text>
+  <circle cx="585.10" cy="549" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="615.70" cy="549" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="646.30" cy="549" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="676.90" cy="549" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="631" cy="573" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="568" y="605" width="126" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="631" y="621" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneGroup(four)</text>
+  <circle cx="631" cy="605" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="631" cy="629" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="631,675 624,661 638,661" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="631" cy="661" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

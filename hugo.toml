@@ -8,12 +8,37 @@ theme = 'PaperMod'
       unsafe = true
 [menu]
   [[menu.main]]
-    name = "Blog"
-    url = "/blog/"
+    name = "Why LQ"
+    url = "/why-lq/"
     weight = 10
+  [[menu.main]]
+    name = "Learn"
+    url = "/learn/"
+    weight = 20
+  [[menu.main]]
+    name = "Docs"
+    url = "/docs/"
+    weight = 30
   [[menu.main]]
     name = "Examples"
     url = "/examples/"
-    weight = 20
+    weight = 40
+  [[menu.main]]
+    name = "Roadmap"
+    url = "/roadmap/"
+    weight = 50
+  [[menu.main]]
+    name = "Talks"
+    url = "/talks/"
+    weight = 60
+  [[menu.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 70
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 80
 [params]
 author = 'Jim Laskey'
+experimentalNotice = 'LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.'

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="535" height="399" viewBox="0 0 535 399">
+  <g transform="translate(-32 -32)">
+  <g id="connections">
+    <path d="M 142 120 C 142 140, 142 132, 142 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 142 176 C 142 196, 142 188, 142 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 354 120 C 354 140, 354 132, 354 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 354 176 C 354 196, 354 188, 354 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 142 242 C 142 262, 142 254, 142 274" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 354 242 C 354 262, 354 254, 354 274" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 501 298 C 501 318, 501 310, 501 330" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 501 354 C 501 374, 501 366, 501 386" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+    </g>
+    <g>
+    </g>
+    <g>
+  <rect x="112" y="274" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="290" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">await</text>
+  <circle cx="142" cy="274" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="298" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="324" y="274" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="354" y="290" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">await</text>
+  <circle cx="354" cy="274" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="354" cy="298" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="471,284 481,274 521,274 531,284 531,288 521,298 481,298 471,288" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="501" y="290" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">global</text>
+  <circle cx="501" cy="298" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="471,330 471,330 521,330 531,340 531,344 521,354 471,354 471,354" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="501" y="346" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">hits</text>
+  <circle cx="501" cy="330" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="501" cy="354" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="456.50" y="386" width="89" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="501" y="402" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(hits)</text>
+  <circle cx="501" cy="386" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="52" width="180" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">async</text>
+  <circle cx="142" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="76" width="180" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="264" y="52" width="180" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="354" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">async</text>
+  <circle cx="354" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="264" y="76" width="180" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="354" cy="76" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="112" y="96" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 112 120 L 172 120" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">500</text>
+  <circle cx="142" cy="120" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="89.50" y="152" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">bumpMany(n)</text>
+  <circle cx="142" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="176" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="142,222 135,208 149,208" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="208" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="324" y="96" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 324 120 L 384 120" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="354" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">500</text>
+  <circle cx="354" cy="120" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="301.50" y="152" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="354" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">bumpMany(n)</text>
+  <circle cx="354" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="354" cy="176" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="354,222 347,208 361,208" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="354" cy="208" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

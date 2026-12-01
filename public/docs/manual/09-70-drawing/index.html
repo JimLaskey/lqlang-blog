@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>70. Drawing | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="The calls that put shapes into a window: clearing it, filling and
+outlining rectangles, circles, ellipses, lines and points, gradients,
+brushes, paths, and the pushes that transform, clip and layer whatever is
+drawn after them.  Chapter 30 shows these calls at work; this chapter
+describes each one.  Drawing goes into the window&rsquo;s picture, which appears
+on the screen when the frame is presented (Chapter 69).
+Part VIII · Contents of the manual">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-70-drawing/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-70-drawing/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-70-drawing/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="70. Drawing">
+  <meta property="og:description" content="The calls that put shapes into a window: clearing it, filling and outlining rectangles, circles, ellipses, lines and points, gradients, brushes, paths, and the pushes that transform, clip and layer whatever is drawn after them. Chapter 30 shows these calls at work; this chapter describes each one. Drawing goes into the window’s picture, which appears on the screen when the frame is presented (Chapter 69).
+Part VIII · Contents of the manual">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="70. Drawing">
+<meta name="twitter:description" content="The calls that put shapes into a window: clearing it, filling and
+outlining rectangles, circles, ellipses, lines and points, gradients,
+brushes, paths, and the pushes that transform, clip and layer whatever is
+drawn after them.  Chapter 30 shows these calls at work; this chapter
+describes each one.  Drawing goes into the window&rsquo;s picture, which appears
+on the screen when the frame is presented (Chapter 69).
+Part VIII · Contents of the manual">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "70. Drawing",
+      "item": "https://lqlang.org/docs/manual/09-70-drawing/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "70. Drawing",
+  "name": "70. Drawing",
+  "description": "The calls that put shapes into a window: clearing it, filling and outlining rectangles, circles, ellipses, lines and points, gradients, brushes, paths, and the pushes that transform, clip and layer whatever is drawn after them. Chapter 30 shows these calls at work; this chapter describes each one. Drawing goes into the window\u0026rsquo;s picture, which appears on the screen when the frame is presented (Chapter 69).\nPart VIII · Contents of the manual\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The calls that put shapes into a window: clearing it, filling and outlining rectangles, circles, ellipses, lines and points, gradients, brushes, paths, and the pushes that transform, clip and layer whatever is drawn after them. Chapter 30 shows these calls at work; this chapter describes each one. Drawing goes into the window’s picture, which appears on the screen when the frame is presented (Chapter 69).\nPart VIII · Contents of the manual\nHow the calls are named The window comes first. Every call takes the window it draws into, either as a Window — what currentWindow gives a view (Chapter 69) — or as the window’s i64 handle, which windowOpen returns and window.handle() reads. Both forms of a call do the same thing; the signatures below list both. Two calls take no window at all and draw into the current one: windowFill(paint) and windowDrawRect(rect, paint). In the Window forms the height terminal is named h_arg or h2, because h is taken inside them by the handle.\nCoordinates are points from the window’s top-left corner, with y growing downwards. The number forms take i64s; the forms that take a Point, Rect or other shape value (Chapter 68) read its f64s, and everything is drawn at whole points, so give them whole numbers.\nThere are three ways to say how to draw.\nA paint: a shape value and a Paint — fill(c), stroke(color(c), width) or strokeFill(color(c), width) (Chapter 68). The paint says whether to fill the shape, outline it, or both, and its colour’s alpha is honoured: a translucent paint draws translucent. Numbers: the position and size as i64s and the colour as three channels r, g, b from 0 to 255. Only a channel’s low eight bits count — 300 is read as 44 — and the result is always opaque. A brush: a Brush, a paint the runtime keeps, made by paintNew and set up by the paintSet… methods (Chapter 75). A brush can carry a shader, a blend mode, a filter and stroke caps and joins, which a Paint cannot. The first word of a number-form name says what is drawn: Fill fills the inside; Draw draws an outline (a rectangle, a line) one point wide, unless a width is given; Stroke draws an outline of the width given. A suffix names a variant:\nSuffix Meaning Example C the colour is one packed i64 (color(c) of a Color, Chapter 68) in place of r, g, b; its alpha is ignored and the shape is drawn opaque windowFillRectC W the outline’s width is given, as an f64 windowDrawLineW, windowStrokeRectW WC both: a width and a packed colour windowDrawLineWC P a Brush in place of the colour windowDrawRectP S a Shader fills the shape (Chapter 71) windowFillRectS H the path is given by its i64 key; see Machinery windowFillPathH A width of 0 draws a hairline, the thinnest line the screen can show.\nPushes. The windowPush… calls start something that lasts until the matching windowPop (Chapter 69): a transform, a clip or a layer. They nest, and each windowPop ends the most recent push, so pop in the reverse order of the pushes. A windowPop with nothing pushed does nothing.\nThe examples are the methods of tests/projects/LibDrawing. Its window shows one page of them at a time — a click turns to the next page — and each screenshot below is one page. What a call leaves in the window, read back as numbers, comes from tests/projects/LibDrawingPixels.\nThe whole window windowFill windowFill(paint: Paint)\nwindowFill(window: Window, r: i64, g: i64, b: i64)\nwindowFill(handle: i64, r: i64, g: i64, b: i64)\nSets every pixel of the window to one colour, replacing what was there — the usual first call of a frame. The first form fills the current window with the paint’s colour. The fill is always opaque, whatever the paint’s alpha. It obeys a clip: inside windowPushClipRect, only the clipped area is filled.\nEvery page of the example starts with it:\nShapes with a paint windowDrawRect, windowDrawRoundRect, windowDrawCircle and windowDrawEllipse windowDrawRect(window: Window, rect: Rect, paint: Paint)\nwindowDrawRect(handle: i64, rect: Rect, paint: Paint)\nwindowDrawRect(rect: Rect, paint: Paint)\nwindowDrawRoundRect(window: Window, roundRect: RoundRect, paint: Paint)\nwindowDrawRoundRect(handle: i64, roundRect: RoundRect, paint: Paint)\nwindowDrawCircle(window: Window, circle: Circle, paint: Paint)\nwindowDrawCircle(window: Window, center: Point, radius: i64, paint: Paint)\nwindowDrawCircle(handle: i64, circle: Circle, paint: Paint)\nwindowDrawCircle(handle: i64, point: Point, radius: i64, paint: Paint)\nwindowDrawEllipse(window: Window, ellipse: Ellipse, paint: Paint)\nwindowDrawEllipse(handle: i64, ellipse: Ellipse, paint: Paint)\nwindowDrawEllipse(handle: i64, rect: Rect, paint: Paint)\nEach form with a window draws its shape the way the paint says: fill fills it, stroke draws its outline with a pen of the paint’s width, centred on the edge, and strokeFill does both in the one colour, so the shape comes out half a width larger all round. A stroke of width 0 draws the thinnest outline: one point wide for a rectangle, a hairline for the others.\nA RoundRect is a Rect and a corner radius; an Ellipse is a centre and its two radii, as a Size. The last windowDrawEllipse form draws the ellipse that fits inside a rectangle. windowDrawRect(rect, paint) takes no window and draws into the current one, the way the paint says. Fractional coordinates and sizes are rounded to whole points. A circle or ellipse with a radius of 0 or less draws nothing.\nwindowDrawLine and windowDrawPoint windowDrawLine(window: Window, line: Line, paint: Paint)\nwindowDrawLine(window: Window, start: Point, end: Point, paint: Paint)\nwindowDrawLine(handle: i64, line: Line, paint: Paint)\nwindowDrawLine(handle: i64, point: Point, point2: Point, paint: Paint)\nwindowDrawPoint(window: Window, point: Point, paint: Paint)\nwindowDrawPoint(handle: i64, point: Point, paint: Paint)\nA line is always stroked, whatever the paint’s style. With a width of 0 or 1 it is a plain line one point wide; any other width draws a line that wide, with round ends. windowDrawPoint sets the one point at point to the paint’s colour; the width and style are not used. Here the points come from an each input, one call per x:\nRectangles by numbers windowFillRect and windowFillRectC windowFillRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, r: i64, g: i64, b: i64)\nwindowFillRect(handle: i64, x: i64, y: i64, w: i64, h: i64, r: i64, g: i64, b: i64)\nwindowFillRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, c: i64)\nwindowFillRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, c: i64)\nFills the rectangle whose top-left corner is (x, y) and whose size is w by h. A negative width or height extends the rectangle left or up from (x, y) rather than drawing nothing.\nwindowDrawRect and windowDrawRectC windowDrawRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, r: i64, g: i64, b: i64)\nwindowDrawRect(handle: i64, x: i64, y: i64, w: i64, h: i64, r: i64, g: i64, b: i64)\nwindowDrawRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, c: i64)\nwindowDrawRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, c: i64)\nThe rectangle’s outline, one point wide:\nwindowStrokeRectW windowStrokeRectW(window: Window, x: i64, y: i64, w: i64, h_arg: i64, strokeW: f64, r: i64, g: i64, b: i64)\nwindowStrokeRectW(handle: i64, x: i64, y: i64, w: i64, h: i64, strokeW: f64, r: i64, g: i64, b: i64)\nThe outline with a pen strokeW wide, centred on the edge — half of it falls outside the rectangle. There is no C form.\nwindowFillRoundedRect and windowFillRoundedRectC windowFillRoundedRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, radius: i64, r: i64, g: i64, b: i64)\nwindowFillRoundedRect(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, r: i64, g: i64, b: i64)\nwindowFillRoundedRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, radius: i64, c: i64)\nwindowFillRoundedRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, c: i64)\nA rectangle whose corners are quarter circles of radius:\nwindowDrawRoundedRect and windowDrawRoundedRectC windowDrawRoundedRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, radius: i64, stroke_width: f64, r: i64, g: i64, b: i64)\nwindowDrawRoundedRect(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, stroke_width: f64, r: i64, g: i64, b: i64)\nwindowDrawRoundedRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, radius: i64, stroke_width: f64, c: i64)\nwindowDrawRoundedRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, stroke_width: f64, c: i64)\nThe rounded rectangle’s outline, stroke_width wide — unlike windowDrawRect, these take a width:\nCircles and ellipses by numbers windowFillCircle and windowFillCircleC windowFillCircle(window: Window, cx: i64, cy: i64, radius: i64, r: i64, g: i64, b: i64)\nwindowFillCircle(handle: i64, cx: i64, cy: i64, radius: i64, r: i64, g: i64, b: i64)\nwindowFillCircleC(window: Window, cx: i64, cy: i64, radius: i64, c: i64)\nwindowFillCircleC(handle: i64, cx: i64, cy: i64, radius: i64, c: i64)\nA disc centred on (cx, cy). A radius of 0 or less draws nothing.\nwindowStrokeCircle windowStrokeCircle(window: Window, cx: i64, cy: i64, radius: i64, strokeW: f64, r: i64, g: i64, b: i64)\nwindowStrokeCircle(handle: i64, cx: i64, cy: i64, radius: i64, strokeW: f64, r: i64, g: i64, b: i64)\nThe circle’s outline, strokeW wide and centred on the radius:\nwindowFillEllipse and windowFillEllipseC windowFillEllipse(window: Window, cx: i64, cy: i64, rx: i64, ry: i64, r: i64, g: i64, b: i64)\nwindowFillEllipse(handle: i64, cx: i64, cy: i64, rx: i64, ry: i64, r: i64, g: i64, b: i64)\nwindowFillEllipseC(window: Window, cx: i64, cy: i64, rx: i64, ry: i64, c: i64)\nwindowFillEllipseC(handle: i64, cx: i64, cy: i64, rx: i64, ry: i64, c: i64)\nAn ellipse centred on (cx, cy) with horizontal radius rx and vertical radius ry — not a bounding box, as windowDrawEllipse with a Rect takes. Either radius 0 or less draws nothing.\nwindowStrokeEllipse windowStrokeEllipse(window: Window, cx: i64, cy: i64, rx: i64, ry: i64, strokeW: f64, r: i64, g: i64, b: i64)\nwindowStrokeEllipse(handle: i64, cx: i64, cy: i64, rx: i64, ry: i64, strokeW: f64, r: i64, g: i64, b: i64)\nLines and points by numbers windowDrawLine and windowDrawLineC windowDrawLine(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, r: i64, g: i64, b: i64)\nwindowDrawLine(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, r: i64, g: i64, b: i64)\nwindowDrawLineC(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, c: i64)\nwindowDrawLineC(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, c: i64)\nA line one point wide from (x1, y1) to (x2, y2):\nwindowDrawLineW and windowDrawLineWC windowDrawLineW(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, r: i64, g: i64, b: i64)\nwindowDrawLineW(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, r: i64, g: i64, b: i64)\nwindowDrawLineWC(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, c: i64)\nwindowDrawLineWC(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, c: i64)\nA line stroke_width wide with round ends, which reach half the width past each end point:\nwindowDrawLineDashed windowDrawLineDashed(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, strokeWidth: f64, on: i64, off: i64, phase: i64, r: i64, g: i64, b: i64)\nwindowDrawLineDashed(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, on: i64, off: i64, phase: i64, r: i64, g: i64, b: i64)\nA dashed line: dashes on points long separated by gaps off points long, starting phase points into that pattern. The dashes have round ends, so each looks longer than on, and each gap shorter than off, by the line’s width. When on or off is 0 or less the line is solid. The example draws two lines through each inputs; the second starts 12 points into the pattern:\nwindowDrawPoint and windowDrawPointC windowDrawPoint(handle: i64, x: i64, y: i64, r: i64, g: i64, b: i64)\nwindowDrawPointC(window: Window, x: i64, y: i64, c: i64)\nwindowDrawPointC(handle: i64, x: i64, y: i64, c: i64)\nSets the single point (x, y). The number form with r, g, b has no Window overload: pass window.handle().\nGradients and shaders windowFillRectLinear windowFillRectLinear(window: Window, rect: Rect, gradient: Gradient)\nwindowFillRectLinear(handle: i64, rect: Rect, gradient: Gradient)\nwindowFillRectLinear(window: Window, x: i64, y: i64, w: i64, h_arg: i64, x1: i64, y1: i64, r1: i64, g1: i64, b1: i64, x2: i64, y2: i64, r2: i64, g2: i64, b2: i64)\nwindowFillRectLinear(handle: i64, x: i64, y: i64, w: i64, h: i64, x1: i64, y1: i64, r1: i64, g1: i64, b1: i64, x2: i64, y2: i64, r2: i64, g2: i64, b2: i64)\nFills a rectangle with a colour that changes along a line: the first colour at the first point, the second at the second, blended between, and held steady beyond either end. The points are window coordinates, not positions inside the rectangle. A Gradient (Chapter 68) carries the two points and two colours; the number form takes them one by one after the rectangle. The colours’ alpha is not used.\nwindowFillCircleRadial and windowFillCircleSweep windowFillCircleRadial(window: Window, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)\nwindowFillCircleRadial(handle: i64, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)\nwindowFillCircleSweep(window: Window, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)\nwindowFillCircleSweep(handle: i64, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)\nBoth fill a disc with a blend of two colours. The radial fill runs from the first colour at the centre to the second at the rim. The sweep runs round the centre instead: the first colour at three o’clock, turning clockwise to the second, so the two meet in a seam at three o’clock. A radius of 0 or less draws nothing.\nwindowFillRectS windowFillRectS(window: Window, shader: Shader, x: i64, y: i64, w: i64, h_arg: i64)\nwindowFillRectS(handle: i64, key: Shader, x: i64, y: i64, w: i64, h: i64)\nFills a rectangle with a Shader (Chapter 71) — a gradient of any number of colours, an image, or a shader program. As with windowFillRectLinear, the shader is placed in window coordinates. A released shader draws nothing. The example makes a three-colour shader, fills with it, and releases it:\nBrushes windowDrawRectP, windowDrawCircleP and windowDrawPathP windowDrawRectP(window: Window, paint_key: Brush, x: i64, y: i64, w: i64, h2: i64)\nwindowDrawRectP(handle: i64, paint_key: Brush, x: i64, y: i64, w: i64, h: i64)\nwindowDrawCircleP(window: Window, paint_key: Brush, cx: i64, cy: i64, radius: i64)\nwindowDrawCircleP(handle: i64, paint_key: Brush, cx: i64, cy: i64, radius: i64)\nwindowDrawPathP(window: Window, paint: Brush, path: Path)\nwindowDrawPathP(handle: i64, paint_key: Brush, path_key: Path)\nDraw a rectangle, a circle or a path (below) with everything the brush holds: its colour and alpha, fill or stroke, stroke width, caps and joins, shader, blend mode and filter. A new brush fills in black. A brush that has been released draws nothing, and so does a circle with a radius of 0 or less.\nA brush lasts until it is released, so a view — which runs on every repaint — releases the brushes it makes with paintRelease once it has drawn with them. Here brushOf and penOf are two small methods of the example that make a filling and a stroking brush:\nPaths A path is an outline built from pieces — straight lines, curves, arcs and whole shapes — that can then be drawn, filled, tested and combined. It is the alternative to the SVG path text that windowFillPath and windowDrawPath take (Chapter 71): built once, a path is drawn as often as needed without being read again. A path can hold several separate outlines, called subpaths. Its coordinates are i64s in window coordinates.\nThe only call here that draws a Path is windowDrawPathP, with a brush; a scene can also hold one (scenePath, Chapter 72). The example’s show draws a path with a brush and then frees both:\npathNew pathNew() -\u003e Path\nA new, empty path. A path lasts until it is released, so a view that makes paths must free them: see pathHandle. Every path example below starts with pathNew.\npathMoveTo, pathLineTo and pathClose pathMoveTo(p: Path, x: i64, y: i64)\npathLineTo(p: Path, x: i64, y: i64)\npathClose(p: Path)\npathMoveTo starts a new subpath at (x, y) without drawing. pathLineTo adds a straight line from the current point to (x, y), which becomes the current point. pathClose ends the subpath with a line back to where it started. A brush that fills fills a subpath as if it were closed, closed or not; one that strokes draws the closing line only when pathClose added it.\npathQuadTo and pathCubicTo pathQuadTo(p: Path, cx: i64, cy: i64, x: i64, y: i64)\npathCubicTo(p: Path, c1x: i64, c1y: i64, c2x: i64, c2y: i64, x: i64, y: i64)\nCurves from the current point to (x, y). A quadratic curve bends towards one control point (cx, cy); a cubic curve has two, (c1x, c1y) near its start and (c2x, c2y) near its end. The curve does not pass through its control points:\npathArcTo pathArcTo(p: Path, x: i64, y: i64, w: i64, h: i64, start_deg: i64, sweep_deg: i64, force_move_to: i64)\nAdds part of the ellipse that fits in the rectangle x, y, w, h: starting start_deg degrees round from three o’clock and running sweep_deg degrees, clockwise when positive. With force_move_to 0 the arc joins the current point with a straight line first; with any other value it starts a new subpath. A width or height of 0 or less adds nothing. Starting at the centre makes a pie slice:\npathAddRect, pathAddOval and pathAddCircle pathAddRect(p: Path, x: i64, y: i64, w: i64, h: i64)\npathAddOval(p: Path, x: i64, y: i64, w: i64, h: i64)\npathAddCircle(p: Path, cx: i64, cy: i64, radius: i64)\nEach adds a whole closed shape as a new subpath: a rectangle, the ellipse that fits in a rectangle, or a circle. A circle with a radius of 0 or less adds nothing. The three here are one path, filled in one call:\npathOp pathOp(a: Path, b: Path, op: i64) -\u003e Path\nCombines two paths into a new one; a and b are left as they were.\nop Result 0 difference: a with b cut away 1 intersection: where both are 2 union: where either is 3 exclusive or: where one is but not both 4 reverse difference: b with a cut away Any other op gives an empty path. The result takes one of the 64 places, like pathNew. The example combines two overlapping circles four ways, one call of combined per operation:\nMeasured, two 100-point squares 50 apart give widths of 100, 50, 150 and 150 for the four operations:\n[100, 50, 150, 150] pathBoundsX, pathBoundsY, pathBoundsW, pathBoundsH and pathReset pathBoundsX(p: Path) -\u003e i64\npathBoundsY(p: Path) -\u003e i64\npathBoundsW(p: Path) -\u003e i64\npathBoundsH(p: Path) -\u003e i64\npathReset(p: Path)\nThe four bounds give the left edge, top edge, width and height of a box around the path. The box encloses every point the path was given, control points included, so around a curve it can be larger than what is drawn: the curve here rises only to y 50, but its control point is at y 0. An empty path has bounds of 0. pathReset empties a path for building again, keeping its place:\n10 0 100 100 0 0 0 0 pathContains pathContains(p: Path, x: i64, y: i64) -\u003e i64\n1 when the point (x, y) is inside the area the path would fill, 0 when it is outside. A point on the edge counts as inside, and an open subpath counts as closed. It answers in an i64, not a boolean; this is how to test a click against a shape:\n[1, 1, 0] pathHandle pathHandle(key: Path) -\u003e Handle\nWraps the path in a Handle (Chapter 59). release of the handle frees the path at once and gives its place back. This is the way to free a path:\nTransforms windowPushTranslate windowPushTranslate(window: Window, delta: Point)\nwindowPushTranslate(window: Window, dx: i64, dy: i64)\nwindowPushTranslate(handle: i64, delta: Point)\nwindowPushTranslate(handle: i64, dx: i64, dy: i64)\nUntil the matching windowPop, everything drawn is moved by dx across and dy down. The example draws a rectangle’s outline where it is, then fills it inside the push; outline and solid are two small methods of the example:\nwindowPushRotate windowPushRotate(window: Window, pivot: Point, angle: f64)\nwindowPushRotate(handle: i64, pivot: Point, angle: f64)\nwindowPushRotate(handle: i64, cx: i64, cy: i64, angle_rad: f64)\nTurns everything drawn about the pivot (cx, cy) by angle radians. Because y grows downwards, a positive angle turns clockwise on the screen.\nwindowPushScale windowPushScale(window: Window, scale: Size, pivot: Point)\nwindowPushScale(handle: i64, scale: Size, pivot: Point)\nwindowPushScale(handle: i64, sx: f64, sy: f64, cx: i64, cy: i64)\nStretches everything drawn by sx across and sy down, about the pivot (cx, cy), which stays where it is. In the Size form the width is sx and the height sy. Line widths are scaled too.\nPushes compose: a rotation pushed inside a translation turns the moved drawing.\nClips windowPushClipRect and windowPushClipRoundedRect windowPushClipRect(window: Window, rect: Rect, antialias: i64)\nwindowPushClipRect(handle: i64, rect: Rect, antialias: i64)\nwindowPushClipRect(handle: i64, x: i64, y: i64, w: i64, h: i64, antialias: i64)\nwindowPushClipRoundedRect(window: Window, rrect: RoundRect, antialias: i64)\nwindowPushClipRoundedRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, radius: i64, antialias: i64)\nwindowPushClipRoundedRect(handle: i64, rrect: RoundRect, antialias: i64)\nwindowPushClipRoundedRect(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, antialias: i64)\nUntil the matching windowPop, drawing reaches only the inside of the rectangle or rounded rectangle; the rest is left as it was. antialias 0 gives the clip’s edge hard pixels, any other value smooth ones (which matters on a curve or a rounded corner). Clips nest, and a clip inside another reaches only where both allow. windowFill obeys the clip too.\nwindowPushClipPath windowPushClipPath(window: Window, path: String, antialias: i64)\nwindowPushClipPath(handle: i64, path: String, antialias: i64)\nClips to an outline given as SVG path text — the form windowFillPath takes (Chapter 71). Text that is not a path clips everything away, so nothing is drawn until the windowPop, which ends this push and no other. Here a gradient is clipped to a star:\nLayers A layer is a separate picture: what is drawn after the push goes into it, and windowPop puts the finished layer onto the window in one step.\nwindowPushLayerAlpha windowPushLayerAlpha(window: Window, alpha: i64)\nwindowPushLayerAlpha(handle: i64, alpha: i64)\nThe layer is put down with transparency alpha, from 0 (invisible) to 255 (opaque); only the low eight bits count, so 300 acts as 44. Shapes inside the layer do not show through each other — the two blue circles here overlap without a darker lens, while the red one shows through the blue above it:\nwindowPushBlendMode windowPushBlendMode(window: Window, mode: i64)\nwindowPushBlendMode(handle: i64, mode: i64)\nThe layer is combined with what is under it by a blend mode rather than simply laid on top. The mode numbers are:\nmode Blend mode Blend mode Blend 0 clear 10 destination atop 20 hard light 1 source 11 xor 21 soft light 2 destination 12 plus 22 difference 3 source over (normal) 13 modulate 23 exclusion 4 destination over 14 screen 24 multiply 5 source in 15 overlay 25 hue 6 destination in 16 darken 26 saturation 7 source out 17 lighten 27 color 8 destination out 18 color dodge 28 luminosity 9 source atop 19 color burn Any other number is 3, normal. The whole layer is blended at once when it is popped; to blend each shape as it is drawn, give a brush a blend mode instead (paintSetBlendMode, Chapter 75). Multiply darkens where the teal circle covers the amber one:\nwindowPushFilter windowPushFilter(window: Window, key: Filter)\nwindowPushFilter(handle: i64, key: Filter)\nThe layer is passed through an image filter — a blur, a drop shadow, a colour change (Chapter 71) — when it is popped. With a filter that has been released, the push still pairs with its pop and draws the layer unfiltered.\nwindowClearRect windowClearRect(window: Window, rect: Rect)\nwindowClearRect(handle: i64, rect: Rect)\nwindowClearRect(handle: i64, x: i64, y: i64, w: i64, h: i64)\nErases a rectangle: its pixels become fully transparent, whatever was drawn there. Inside a layer it cuts a hole in the layer, and what is under the layer shows through when it is popped — here the amber stripe and the white window under a dark layer:\nUsed on the window itself, it leaves pixels with nothing in them, which read back as 0 for every channel; around the hole the fill is untouched:\n0 0 0 0 30 30 40 255 Reading and writing pixels A pixel is packed into one i64 as 0xAARRGGBB — alpha, red, green and blue, eight bits each — the form color makes and colorR, colorG, colorB and colorA take apart (Chapter 68). In the examples show prints a pixel as its four channels.\nwindowReadPixels windowReadPixels(window: Window, rect: Rect) -\u003e [i64]\nwindowReadPixels(handle: i64, rect: Rect) -\u003e [i64]\nwindowReadPixels(handle: i64, x: i64, y: i64, w: i64, h: i64) -\u003e [i64]\nThe pixels of a rectangle of the window as drawn so far, w × h of them, row by row from the top, each row left to right. It reads the window’s picture, so what has been drawn this frame is there before the frame is presented. A pixel outside the window reads as 0; a width or height of 0 or less gives []. On a high-resolution screen, where a point is more than one pixel, one value is returned per point. Here the first of three pixels lies left of the window:\n3 0 0 0 0 255 255 255 255 255 255 255 255 windowWritePixels windowWritePixels(window: Window, rect: Rect, pixels: [i64])\nwindowWritePixels(handle: i64, rect: Rect, pixels: [i64])\nwindowWritePixels(handle: i64, x: i64, y: i64, w: i64, h: i64, pixels: [i64])\nWrites pixels into the rectangle, row by row, replacing what was there. A pixel whose alpha is 0 is written opaque, so a plain 0xRRGGBB number such as 65280 (green) works. Only whole rows are written: with fewer than w × h values the last, incomplete row is skipped, and values beyond w × h are ignored. Three values for a 2-by-2 block write the first row and leave the second as it was:\n220 38 38 255 0 255 0 255 255 255 255 255 255 255 255 255 Machinery pathRelease(key: i64) — frees a path by its i64 key; it is what release of a path’s Handle calls. A Path from pathNew is not accepted: free a path through pathHandle. windowFillPathH(window: Window, key: i64, r: i64, g: i64, b: i64), windowFillPathH(handle: i64, key: i64, r: i64, g: i64, b: i64), windowDrawPathH(window: Window, key: i64, strokeWidth: f64, r: i64, g: i64, b: i64) and windowDrawPathH(handle: i64, key: i64, stroke_width: f64, r: i64, g: i64, b: i64) — fill or stroke a path given by its i64 key; the scene graph’s path nodes (scenePath, Chapter 72) draw through them. A Path from pathNew is not accepted; draw one with windowDrawPathP. The examples are the methods of tests/projects/LibDrawing, one page of its window per screenshot; the pixels read back are tests/projects/LibDrawingPixels, run under PIXEL=1.\n",
+  "wordCount" : "4443",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-70-drawing/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      70. Drawing
+    </h1>
+  </header> 
+  <div class="post-content"><p>The calls that put shapes into a window: clearing it, filling and
+outlining rectangles, circles, ellipses, lines and points, gradients,
+brushes, paths, and the pushes that transform, clip and layer whatever is
+drawn after them.  Chapter 30 shows these calls at work; this chapter
+describes each one.  Drawing goes into the window&rsquo;s picture, which appears
+on the screen when the frame is presented (Chapter 69).</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="how-the-calls-are-named">How the calls are named<a hidden class="anchor" aria-hidden="true" href="#how-the-calls-are-named">#</a></h2>
+<p><strong>The window comes first.</strong>  Every call takes the window it draws into,
+either as a <code>Window</code> — what <code>currentWindow</code> gives a view (Chapter 69) — or
+as the window&rsquo;s <code>i64</code> handle, which <code>windowOpen</code> returns and
+<code>window.handle()</code> reads.  Both forms of a call do the same thing; the
+signatures below list both.  Two calls take no window at all and draw into
+the current one: <code>windowFill(paint)</code> and <code>windowDrawRect(rect, paint)</code>.
+In the <code>Window</code> forms the height terminal is named <code>h_arg</code> or <code>h2</code>,
+because <code>h</code> is taken inside them by the handle.</p>
+<p><strong>Coordinates</strong> are points from the window&rsquo;s top-left corner, with <em>y</em>
+growing downwards.  The number forms take <code>i64</code>s; the forms that take a
+<code>Point</code>, <code>Rect</code> or other shape value (Chapter 68) read its <code>f64</code>s, and
+everything is drawn at whole points, so give them whole numbers.</p>
+<p><strong>There are three ways to say how to draw.</strong></p>
+<ul>
+<li>A <strong>paint</strong>: a shape value and a <code>Paint</code> — <code>fill(c)</code>,
+<code>stroke(color(c), width)</code> or <code>strokeFill(color(c), width)</code> (Chapter 68).  The paint says whether
+to fill the shape, outline it, or both, and its colour&rsquo;s alpha is
+honoured: a translucent paint draws translucent.</li>
+<li><strong>Numbers</strong>: the position and size as <code>i64</code>s and the colour as three
+channels <code>r</code>, <code>g</code>, <code>b</code> from 0 to 255.  Only a channel&rsquo;s low eight bits
+count — 300 is read as 44 — and the result is always opaque.</li>
+<li>A <strong>brush</strong>: a <code>Brush</code>, a paint the runtime keeps, made by <code>paintNew</code>
+and set up by the <code>paintSet…</code> methods (Chapter 75).  A brush can carry
+a shader, a blend mode, a filter and stroke caps and joins, which a
+<code>Paint</code> cannot.</li>
+</ul>
+<p>The first word of a number-form name says what is drawn: <strong><code>Fill</code></strong> fills
+the inside; <strong><code>Draw</code></strong> draws an outline (a rectangle, a line) one point
+wide, unless a width is given; <strong><code>Stroke</code></strong> draws an outline of the width
+given.  A <strong>suffix</strong> names a variant:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Suffix</th>
+          <th>Meaning</th>
+          <th>Example</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>C</code></td>
+          <td>the colour is one packed <code>i64</code> (<code>color(c)</code> of a <code>Color</code>, Chapter 68) in place of <code>r</code>, <code>g</code>, <code>b</code>; its alpha is ignored and the shape is drawn opaque</td>
+          <td><code>windowFillRectC</code></td>
+      </tr>
+      <tr>
+          <td><code>W</code></td>
+          <td>the outline&rsquo;s width is given, as an <code>f64</code></td>
+          <td><code>windowDrawLineW</code>, <code>windowStrokeRectW</code></td>
+      </tr>
+      <tr>
+          <td><code>WC</code></td>
+          <td>both: a width and a packed colour</td>
+          <td><code>windowDrawLineWC</code></td>
+      </tr>
+      <tr>
+          <td><code>P</code></td>
+          <td>a <code>Brush</code> in place of the colour</td>
+          <td><code>windowDrawRectP</code></td>
+      </tr>
+      <tr>
+          <td><code>S</code></td>
+          <td>a <code>Shader</code> fills the shape (Chapter 71)</td>
+          <td><code>windowFillRectS</code></td>
+      </tr>
+      <tr>
+          <td><code>H</code></td>
+          <td>the path is given by its <code>i64</code> key; see Machinery</td>
+          <td><code>windowFillPathH</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>A width of <code>0</code> draws a hairline, the thinnest line the screen can show.</p>
+<p><strong>Pushes.</strong>  The <code>windowPush…</code> calls start something that lasts until the
+matching <code>windowPop</code> (Chapter 69): a transform, a clip or a layer.  They
+nest, and each <code>windowPop</code> ends the most recent push, so pop in the
+reverse order of the pushes.  A <code>windowPop</code> with nothing pushed does
+nothing.</p>
+<p><strong>The examples</strong> are the methods of <code>tests/projects/LibDrawing</code>.  Its
+window shows one page of them at a time — a click turns to the next page —
+and each screenshot below is one page.  What a call leaves in the window,
+read back as numbers, comes from <code>tests/projects/LibDrawingPixels</code>.</p>
+<hr>
+<h2 id="the-whole-window">The whole window<a hidden class="anchor" aria-hidden="true" href="#the-whole-window">#</a></h2>
+<h3 id="windowfill"><code>windowFill</code><a hidden class="anchor" aria-hidden="true" href="#windowfill">#</a></h3>
+<p><code>windowFill(paint: Paint)</code></p>
+<p><code>windowFill(window: Window, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFill(handle: i64, r: i64, g: i64, b: i64)</code></p>
+<p>Sets every pixel of the window to one colour, replacing what was there —
+the usual first call of a frame.  The first form fills the current window
+with the paint&rsquo;s colour.  The fill is always opaque, whatever the paint&rsquo;s
+alpha.  It obeys a clip: inside <code>windowPushClipRect</code>, only the clipped
+area is filled.</p>
+<p>Every page of the example starts with it:</p>
+<p><img src="/docs/manual/diagrams/70-view.svg" alt="view: windowFill with fill(WHITE()); pager; currentWindow; showPage" loading="lazy">
+</p>
+<hr>
+<h2 id="shapes-with-a-paint">Shapes with a paint<a hidden class="anchor" aria-hidden="true" href="#shapes-with-a-paint">#</a></h2>
+<h3 id="windowdrawrect-windowdrawroundrect-windowdrawcircle-and-windowdrawellipse"><code>windowDrawRect</code>, <code>windowDrawRoundRect</code>, <code>windowDrawCircle</code> and <code>windowDrawEllipse</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawrect-windowdrawroundrect-windowdrawcircle-and-windowdrawellipse">#</a></h3>
+<p><code>windowDrawRect(window: Window, rect: Rect, paint: Paint)</code></p>
+<p><code>windowDrawRect(handle: i64, rect: Rect, paint: Paint)</code></p>
+<p><code>windowDrawRect(rect: Rect, paint: Paint)</code></p>
+<p><code>windowDrawRoundRect(window: Window, roundRect: RoundRect, paint: Paint)</code></p>
+<p><code>windowDrawRoundRect(handle: i64, roundRect: RoundRect, paint: Paint)</code></p>
+<p><code>windowDrawCircle(window: Window, circle: Circle, paint: Paint)</code></p>
+<p><code>windowDrawCircle(window: Window, center: Point, radius: i64, paint: Paint)</code></p>
+<p><code>windowDrawCircle(handle: i64, circle: Circle, paint: Paint)</code></p>
+<p><code>windowDrawCircle(handle: i64, point: Point, radius: i64, paint: Paint)</code></p>
+<p><code>windowDrawEllipse(window: Window, ellipse: Ellipse, paint: Paint)</code></p>
+<p><code>windowDrawEllipse(handle: i64, ellipse: Ellipse, paint: Paint)</code></p>
+<p><code>windowDrawEllipse(handle: i64, rect: Rect, paint: Paint)</code></p>
+<p>Each form with a window draws its shape the way the paint says: <code>fill</code>
+fills it, <code>stroke</code> draws its outline with a pen of the paint&rsquo;s width,
+centred on the edge, and <code>strokeFill</code> does both in the one colour, so the
+shape comes out half a width larger all round.  A stroke of width <code>0</code> draws the thinnest
+outline: one point wide for a rectangle, a hairline for the others.</p>
+<p>A <code>RoundRect</code> is a <code>Rect</code> and a corner radius; an <code>Ellipse</code> is a centre
+and its two radii, as a <code>Size</code>.  The last <code>windowDrawEllipse</code> form draws
+the ellipse that fits inside a rectangle.  <code>windowDrawRect(rect, paint)</code>
+takes no window and draws into the current one, the way the paint says.
+Fractional coordinates and sizes are rounded to whole points.  A circle or ellipse with a radius of 0 or less draws nothing.</p>
+<p><img src="/docs/manual/diagrams/70-painted-areas.svg" alt="paintedAreas: a Rect filled RED; a RoundRect stroked BLUE 6 wide; a Circle with strokeFill GREEN; an Ellipse stroked VIOLET 3 wide" loading="lazy">
+</p>
+<h3 id="windowdrawline-and-windowdrawpoint"><code>windowDrawLine</code> and <code>windowDrawPoint</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawline-and-windowdrawpoint">#</a></h3>
+<p><code>windowDrawLine(window: Window, line: Line, paint: Paint)</code></p>
+<p><code>windowDrawLine(window: Window, start: Point, end: Point, paint: Paint)</code></p>
+<p><code>windowDrawLine(handle: i64, line: Line, paint: Paint)</code></p>
+<p><code>windowDrawLine(handle: i64, point: Point, point2: Point, paint: Paint)</code></p>
+<p><code>windowDrawPoint(window: Window, point: Point, paint: Paint)</code></p>
+<p><code>windowDrawPoint(handle: i64, point: Point, paint: Paint)</code></p>
+<p>A line is always stroked, whatever the paint&rsquo;s style.  With a width of 0
+or 1 it is a plain line one point wide; any other width draws a line that
+wide, with round ends.  <code>windowDrawPoint</code> sets the one point at <code>point</code> to the paint&rsquo;s colour; the
+width and style are not used.  Here the points come from an each input,
+one call per <code>x</code>:</p>
+<p><img src="/docs/manual/diagrams/70-painted-lines.svg" alt="paintedLines: a Line stroked INK 5 wide; a line between two Points 1 wide; eight Points from an each input, drawn with fill(INK())" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-paint.png" alt="Top row: a red rectangle, a blue rounded outline, a green disc and a violet ellipse outline; below, a thick line, a thin line and a row of eight dots" loading="lazy">
+</p>
+<hr>
+<h2 id="rectangles-by-numbers">Rectangles by numbers<a hidden class="anchor" aria-hidden="true" href="#rectangles-by-numbers">#</a></h2>
+<h3 id="windowfillrect-and-windowfillrectc"><code>windowFillRect</code> and <code>windowFillRectC</code><a hidden class="anchor" aria-hidden="true" href="#windowfillrect-and-windowfillrectc">#</a></h3>
+<p><code>windowFillRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillRect(handle: i64, x: i64, y: i64, w: i64, h: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, c: i64)</code></p>
+<p><code>windowFillRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, c: i64)</code></p>
+<p>Fills the rectangle whose top-left corner is (<code>x</code>, <code>y</code>) and whose size is
+<code>w</code> by <code>h</code>.  A negative width or height extends the rectangle left or up
+from (<code>x</code>, <code>y</code>) rather than drawing nothing.</p>
+<p><img src="/docs/manual/diagrams/70-filled-rects.svg" alt="filledRects: windowFillRect at 20, 30, 100 by 80 in 220, 38, 38; windowFillRectC at 145, 30 in color(TEAL())" loading="lazy">
+</p>
+<h3 id="windowdrawrect-and-windowdrawrectc"><code>windowDrawRect</code> and <code>windowDrawRectC</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawrect-and-windowdrawrectc">#</a></h3>
+<p><code>windowDrawRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawRect(handle: i64, x: i64, y: i64, w: i64, h: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, c: i64)</code></p>
+<p><code>windowDrawRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, c: i64)</code></p>
+<p>The rectangle&rsquo;s outline, one point wide:</p>
+<p><img src="/docs/manual/diagrams/70-outlined-rects.svg" alt="outlinedRects: windowDrawRect at 270, 30 and windowDrawRectC at 395, 30, each 100 by 80" loading="lazy">
+</p>
+<h3 id="windowstrokerectw"><code>windowStrokeRectW</code><a hidden class="anchor" aria-hidden="true" href="#windowstrokerectw">#</a></h3>
+<p><code>windowStrokeRectW(window: Window, x: i64, y: i64, w: i64, h_arg: i64, strokeW: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowStrokeRectW(handle: i64, x: i64, y: i64, w: i64, h: i64, strokeW: f64, r: i64, g: i64, b: i64)</code></p>
+<p>The outline with a pen <code>strokeW</code> wide, centred on the edge — half of it
+falls outside the rectangle.  There is no <code>C</code> form.</p>
+<p><img src="/docs/manual/diagrams/70-stroked-rect.svg" alt="strokedRect: windowStrokeRectW at 520, 30, 100 by 80, 6.0 wide" loading="lazy">
+</p>
+<h3 id="windowfillroundedrect-and-windowfillroundedrectc"><code>windowFillRoundedRect</code> and <code>windowFillRoundedRectC</code><a hidden class="anchor" aria-hidden="true" href="#windowfillroundedrect-and-windowfillroundedrectc">#</a></h3>
+<p><code>windowFillRoundedRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, radius: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillRoundedRect(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillRoundedRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, radius: i64, c: i64)</code></p>
+<p><code>windowFillRoundedRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, c: i64)</code></p>
+<p>A rectangle whose corners are quarter circles of <code>radius</code>:</p>
+<p><img src="/docs/manual/diagrams/70-rounded-fills.svg" alt="roundedFills: windowFillRoundedRect and windowFillRoundedRectC, radius 16" loading="lazy">
+</p>
+<h3 id="windowdrawroundedrect-and-windowdrawroundedrectc"><code>windowDrawRoundedRect</code> and <code>windowDrawRoundedRectC</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawroundedrect-and-windowdrawroundedrectc">#</a></h3>
+<p><code>windowDrawRoundedRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, radius: i64, stroke_width: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawRoundedRect(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, stroke_width: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawRoundedRectC(window: Window, x: i64, y: i64, w: i64, h2: i64, radius: i64, stroke_width: f64, c: i64)</code></p>
+<p><code>windowDrawRoundedRectC(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, stroke_width: f64, c: i64)</code></p>
+<p>The rounded rectangle&rsquo;s outline, <code>stroke_width</code> wide — unlike
+<code>windowDrawRect</code>, these take a width:</p>
+<p><img src="/docs/manual/diagrams/70-rounded-outlines.svg" alt="roundedOutlines: windowDrawRoundedRect and windowDrawRoundedRectC, radius 16, 6.0 wide" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-rects.png" alt="Top row: red filled, teal filled, red and teal thin outlines, a thick red outline; second row: red and teal rounded fills, red and teal rounded outlines" loading="lazy">
+</p>
+<hr>
+<h2 id="circles-and-ellipses-by-numbers">Circles and ellipses by numbers<a hidden class="anchor" aria-hidden="true" href="#circles-and-ellipses-by-numbers">#</a></h2>
+<h3 id="windowfillcircle-and-windowfillcirclec"><code>windowFillCircle</code> and <code>windowFillCircleC</code><a hidden class="anchor" aria-hidden="true" href="#windowfillcircle-and-windowfillcirclec">#</a></h3>
+<p><code>windowFillCircle(window: Window, cx: i64, cy: i64, radius: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillCircle(handle: i64, cx: i64, cy: i64, radius: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillCircleC(window: Window, cx: i64, cy: i64, radius: i64, c: i64)</code></p>
+<p><code>windowFillCircleC(handle: i64, cx: i64, cy: i64, radius: i64, c: i64)</code></p>
+<p>A disc centred on (<code>cx</code>, <code>cy</code>).  A radius of 0 or less draws nothing.</p>
+<p><img src="/docs/manual/diagrams/70-filled-circles.svg" alt="filledCircles: windowFillCircle at 70, 70, radius 45 in 13, 148, 136; windowFillCircleC at 190, 70 in color(AMBER())" loading="lazy">
+</p>
+<h3 id="windowstrokecircle"><code>windowStrokeCircle</code><a hidden class="anchor" aria-hidden="true" href="#windowstrokecircle">#</a></h3>
+<p><code>windowStrokeCircle(window: Window, cx: i64, cy: i64, radius: i64, strokeW: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowStrokeCircle(handle: i64, cx: i64, cy: i64, radius: i64, strokeW: f64, r: i64, g: i64, b: i64)</code></p>
+<p>The circle&rsquo;s outline, <code>strokeW</code> wide and centred on the radius:</p>
+<p><img src="/docs/manual/diagrams/70-stroked-circle.svg" alt="strokedCircle: windowStrokeCircle at 330, 70, radius 45, 6.0 wide" loading="lazy">
+</p>
+<h3 id="windowfillellipse-and-windowfillellipsec"><code>windowFillEllipse</code> and <code>windowFillEllipseC</code><a hidden class="anchor" aria-hidden="true" href="#windowfillellipse-and-windowfillellipsec">#</a></h3>
+<p><code>windowFillEllipse(window: Window, cx: i64, cy: i64, rx: i64, ry: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillEllipse(handle: i64, cx: i64, cy: i64, rx: i64, ry: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowFillEllipseC(window: Window, cx: i64, cy: i64, rx: i64, ry: i64, c: i64)</code></p>
+<p><code>windowFillEllipseC(handle: i64, cx: i64, cy: i64, rx: i64, ry: i64, c: i64)</code></p>
+<p>An ellipse centred on (<code>cx</code>, <code>cy</code>) with horizontal radius <code>rx</code> and
+vertical radius <code>ry</code> — not a bounding box, as <code>windowDrawEllipse</code> with a
+<code>Rect</code> takes.  Either radius 0 or less draws nothing.</p>
+<p><img src="/docs/manual/diagrams/70-filled-ellipses.svg" alt="filledEllipses: windowFillEllipse at 90, 190, radii 70 and 40; windowFillEllipseC at 260, 190" loading="lazy">
+</p>
+<h3 id="windowstrokeellipse"><code>windowStrokeEllipse</code><a hidden class="anchor" aria-hidden="true" href="#windowstrokeellipse">#</a></h3>
+<p><code>windowStrokeEllipse(window: Window, cx: i64, cy: i64, rx: i64, ry: i64, strokeW: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowStrokeEllipse(handle: i64, cx: i64, cy: i64, rx: i64, ry: i64, strokeW: f64, r: i64, g: i64, b: i64)</code></p>
+<p><img src="/docs/manual/diagrams/70-stroked-ellipse.svg" alt="strokedEllipse: windowStrokeEllipse at 430, 190, radii 70 and 40, 6.0 wide" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-round.png" alt="Top row: a teal disc, an amber disc, a teal ring; second row: a violet ellipse, an amber ellipse, a violet ellipse outline" loading="lazy">
+</p>
+<hr>
+<h2 id="lines-and-points-by-numbers">Lines and points by numbers<a hidden class="anchor" aria-hidden="true" href="#lines-and-points-by-numbers">#</a></h2>
+<h3 id="windowdrawline-and-windowdrawlinec"><code>windowDrawLine</code> and <code>windowDrawLineC</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawline-and-windowdrawlinec">#</a></h3>
+<p><code>windowDrawLine(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawLine(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawLineC(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, c: i64)</code></p>
+<p><code>windowDrawLineC(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, c: i64)</code></p>
+<p>A line one point wide from (<code>x1</code>, <code>y1</code>) to (<code>x2</code>, <code>y2</code>):</p>
+<p><img src="/docs/manual/diagrams/70-thin-lines.svg" alt="thinLines: windowDrawLine from 20, 30 to 300, 30; windowDrawLineC from 20, 60 to 300, 60 in color(BLUE())" loading="lazy">
+</p>
+<h3 id="windowdrawlinew-and-windowdrawlinewc"><code>windowDrawLineW</code> and <code>windowDrawLineWC</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawlinew-and-windowdrawlinewc">#</a></h3>
+<p><code>windowDrawLineW(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawLineW(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawLineWC(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, c: i64)</code></p>
+<p><code>windowDrawLineWC(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, c: i64)</code></p>
+<p>A line <code>stroke_width</code> wide with round ends, which reach half the width
+past each end point:</p>
+<p><img src="/docs/manual/diagrams/70-wide-lines.svg" alt="wideLines: windowDrawLineW and windowDrawLineWC, 8.0 wide" loading="lazy">
+</p>
+<h3 id="windowdrawlinedashed"><code>windowDrawLineDashed</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawlinedashed">#</a></h3>
+<p><code>windowDrawLineDashed(window: Window, x1: i64, y1: i64, x2: i64, y2: i64, strokeWidth: f64, on: i64, off: i64, phase: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawLineDashed(handle: i64, x1: i64, y1: i64, x2: i64, y2: i64, stroke_width: f64, on: i64, off: i64, phase: i64, r: i64, g: i64, b: i64)</code></p>
+<p>A dashed line: dashes <code>on</code> points long separated by gaps <code>off</code> points
+long, starting <code>phase</code> points into that pattern.  The dashes have round
+ends, so each looks longer than <code>on</code>, and each gap shorter than <code>off</code>, by
+the line&rsquo;s width.  When <code>on</code> or <code>off</code> is 0 or less the line is solid.
+The example draws two lines through each inputs; the second starts 12
+points into the pattern:</p>
+<p><img src="/docs/manual/diagrams/70-dashed-lines.svg" alt="dashedLines: windowDrawLineDashed with each y1 and y2 from [30, 70] and each phase from [0, 12]; 4.0 wide, 16 on, 8 off" loading="lazy">
+</p>
+<h3 id="windowdrawpoint-and-windowdrawpointc"><code>windowDrawPoint</code> and <code>windowDrawPointC</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawpoint-and-windowdrawpointc">#</a></h3>
+<p><code>windowDrawPoint(handle: i64, x: i64, y: i64, r: i64, g: i64, b: i64)</code></p>
+<p><code>windowDrawPointC(window: Window, x: i64, y: i64, c: i64)</code></p>
+<p><code>windowDrawPointC(handle: i64, x: i64, y: i64, c: i64)</code></p>
+<p>Sets the single point (<code>x</code>, <code>y</code>).  The number form with <code>r</code>, <code>g</code>, <code>b</code> has
+no <code>Window</code> overload: pass <code>window.handle()</code>.</p>
+<p><img src="/docs/manual/diagrams/70-points.svg" alt="points: windowDrawPointC with each x from ten values, at y 120, in color(INK())" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-lines.png" alt="Left: a thin dark line, a thin blue line, a thick dark line and a thick blue line; right: two red dashed lines, the second shifted, and a row of ten dots" loading="lazy">
+</p>
+<hr>
+<h2 id="gradients-and-shaders">Gradients and shaders<a hidden class="anchor" aria-hidden="true" href="#gradients-and-shaders">#</a></h2>
+<h3 id="windowfillrectlinear"><code>windowFillRectLinear</code><a hidden class="anchor" aria-hidden="true" href="#windowfillrectlinear">#</a></h3>
+<p><code>windowFillRectLinear(window: Window, rect: Rect, gradient: Gradient)</code></p>
+<p><code>windowFillRectLinear(handle: i64, rect: Rect, gradient: Gradient)</code></p>
+<p><code>windowFillRectLinear(window: Window, x: i64, y: i64, w: i64, h_arg: i64, x1: i64, y1: i64, r1: i64, g1: i64, b1: i64, x2: i64, y2: i64, r2: i64, g2: i64, b2: i64)</code></p>
+<p><code>windowFillRectLinear(handle: i64, x: i64, y: i64, w: i64, h: i64, x1: i64, y1: i64, r1: i64, g1: i64, b1: i64, x2: i64, y2: i64, r2: i64, g2: i64, b2: i64)</code></p>
+<p>Fills a rectangle with a colour that changes along a line: the first
+colour at the first point, the second at the second, blended between, and
+held steady beyond either end.  The points are window coordinates, not
+positions inside the rectangle.  A <code>Gradient</code> (Chapter 68) carries the
+two points and two colours; the number form takes them one by one after
+the rectangle.  The colours&rsquo; alpha is not used.</p>
+<p><img src="/docs/manual/diagrams/70-linear.svg" alt="linear: a Rect filled with a Gradient from AMBER at x 20 to VIOLET at x 200" loading="lazy">
+</p>
+<h3 id="windowfillcircleradial-and-windowfillcirclesweep"><code>windowFillCircleRadial</code> and <code>windowFillCircleSweep</code><a hidden class="anchor" aria-hidden="true" href="#windowfillcircleradial-and-windowfillcirclesweep">#</a></h3>
+<p><code>windowFillCircleRadial(window: Window, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)</code></p>
+<p><code>windowFillCircleRadial(handle: i64, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)</code></p>
+<p><code>windowFillCircleSweep(window: Window, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)</code></p>
+<p><code>windowFillCircleSweep(handle: i64, cx: i64, cy: i64, radius: i64, r1: i64, g1: i64, b1: i64, r2: i64, g2: i64, b2: i64)</code></p>
+<p>Both fill a disc with a blend of two colours.  The <strong>radial</strong> fill runs
+from the first colour at the centre to the second at the rim.  The
+<strong>sweep</strong> runs round the centre instead: the first colour at three
+o&rsquo;clock, turning clockwise to the second, so the two meet in a seam at
+three o&rsquo;clock.  A radius of 0 or less draws nothing.</p>
+<p><img src="/docs/manual/diagrams/70-radial.svg" alt="radial: windowFillCircleRadial at 270, 65, radius 45, from white to 13, 148, 136" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/70-sweep.svg" alt="sweep: windowFillCircleSweep at 390, 65 with the same colours" loading="lazy">
+</p>
+<h3 id="windowfillrects"><code>windowFillRectS</code><a hidden class="anchor" aria-hidden="true" href="#windowfillrects">#</a></h3>
+<p><code>windowFillRectS(window: Window, shader: Shader, x: i64, y: i64, w: i64, h_arg: i64)</code></p>
+<p><code>windowFillRectS(handle: i64, key: Shader, x: i64, y: i64, w: i64, h: i64)</code></p>
+<p>Fills a rectangle with a <code>Shader</code> (Chapter 71) — a gradient of any number
+of colours, an image, or a shader program.  As with
+<code>windowFillRectLinear</code>, the shader is placed in window coordinates.  A
+released shader draws nothing.  The example makes a three-colour shader,
+fills with it, and releases it:</p>
+<p><img src="/docs/manual/diagrams/70-shader-fill.svg" alt="shaderFill: shaderLinearN from x 460 to 620 over RED, AMBER and GREEN at 0, 0.5 and 1; windowFillRectS; shaderRelease" loading="lazy">
+</p>
+<hr>
+<h2 id="brushes">Brushes<a hidden class="anchor" aria-hidden="true" href="#brushes">#</a></h2>
+<h3 id="windowdrawrectp-windowdrawcirclep-and-windowdrawpathp"><code>windowDrawRectP</code>, <code>windowDrawCircleP</code> and <code>windowDrawPathP</code><a hidden class="anchor" aria-hidden="true" href="#windowdrawrectp-windowdrawcirclep-and-windowdrawpathp">#</a></h3>
+<p><code>windowDrawRectP(window: Window, paint_key: Brush, x: i64, y: i64, w: i64, h2: i64)</code></p>
+<p><code>windowDrawRectP(handle: i64, paint_key: Brush, x: i64, y: i64, w: i64, h: i64)</code></p>
+<p><code>windowDrawCircleP(window: Window, paint_key: Brush, cx: i64, cy: i64, radius: i64)</code></p>
+<p><code>windowDrawCircleP(handle: i64, paint_key: Brush, cx: i64, cy: i64, radius: i64)</code></p>
+<p><code>windowDrawPathP(window: Window, paint: Brush, path: Path)</code></p>
+<p><code>windowDrawPathP(handle: i64, paint_key: Brush, path_key: Path)</code></p>
+<p>Draw a rectangle, a circle or a path (below) with everything the brush
+holds: its colour and alpha, fill or stroke, stroke width, caps and
+joins, shader, blend mode and filter.  A new brush fills in black.  A
+brush that has been released draws nothing, and so does a circle with a
+radius of 0 or less.</p>
+<p>A brush lasts until it is released, so a view — which runs on every
+repaint — releases the brushes it makes with <code>paintRelease</code> once it has
+drawn with them.  Here <code>brushOf</code> and <code>penOf</code> are two small methods of
+the example that make a filling and a stroking brush:</p>
+<p><img src="/docs/manual/diagrams/70-brushes.svg" alt="brushes: brushOf TEAL into windowDrawRectP; penOf RED 6.0 wide into windowDrawCircleP; paintRelease of both" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/70-pen-of.svg" alt="penOf: paintNew; paintSetColorC; paintSetStyle 1; paintSetStrokeWidth" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-fills.png" alt="Top row: an amber-to-violet band, a disc white at the centre and teal at the rim, a disc swept from white to teal, and a red-amber-green band; second row: a teal rectangle and a red ring drawn with brushes" loading="lazy">
+</p>
+<hr>
+<h2 id="paths">Paths<a hidden class="anchor" aria-hidden="true" href="#paths">#</a></h2>
+<p>A <strong>path</strong> is an outline built from pieces — straight lines, curves,
+arcs and whole shapes — that can then be drawn, filled, tested and
+combined.  It is the alternative to the SVG path text that
+<code>windowFillPath</code> and <code>windowDrawPath</code> take (Chapter 71): built once, a
+path is drawn as often as needed without being read again.  A path can
+hold several separate outlines, called <strong>subpaths</strong>.  Its coordinates are
+<code>i64</code>s in window coordinates.</p>
+<p>The only call here that draws a <code>Path</code> is <code>windowDrawPathP</code>, with a brush;
+a scene can also hold one (<code>scenePath</code>, Chapter 72).  The example&rsquo;s <code>show</code>
+draws a path with a brush and then frees both:</p>
+<p><img src="/docs/manual/diagrams/70-show.svg" alt="show: windowDrawPathP; drop of the path; paintRelease of the brush" loading="lazy">
+</p>
+<h3 id="pathnew"><code>pathNew</code><a hidden class="anchor" aria-hidden="true" href="#pathnew">#</a></h3>
+<p><code>pathNew() -&gt; Path</code></p>
+<p>A new, empty path.  A path lasts until it is released, so a view that makes paths must free them: see <code>pathHandle</code>.
+Every path example below starts with <code>pathNew</code>.</p>
+<h3 id="pathmoveto-pathlineto-and-pathclose"><code>pathMoveTo</code>, <code>pathLineTo</code> and <code>pathClose</code><a hidden class="anchor" aria-hidden="true" href="#pathmoveto-pathlineto-and-pathclose">#</a></h3>
+<p><code>pathMoveTo(p: Path, x: i64, y: i64)</code></p>
+<p><code>pathLineTo(p: Path, x: i64, y: i64)</code></p>
+<p><code>pathClose(p: Path)</code></p>
+<p><code>pathMoveTo</code> starts a new subpath at (<code>x</code>, <code>y</code>) without drawing.
+<code>pathLineTo</code> adds a straight line from the current point to (<code>x</code>, <code>y</code>),
+which becomes the current point.  <code>pathClose</code> ends the subpath with a
+line back to where it started.  A brush that fills fills a subpath as if
+it were closed, closed or not; one that strokes draws the closing line
+only when <code>pathClose</code> added it.</p>
+<p><img src="/docs/manual/diagrams/70-tracing.svg" alt="tracing: pathNew; pathMoveTo 20, 230; pathLineTo 110, 30; pathLineTo 200, 230; pathClose; show with a TEAL brush" loading="lazy">
+</p>
+<h3 id="pathquadto-and-pathcubicto"><code>pathQuadTo</code> and <code>pathCubicTo</code><a hidden class="anchor" aria-hidden="true" href="#pathquadto-and-pathcubicto">#</a></h3>
+<p><code>pathQuadTo(p: Path, cx: i64, cy: i64, x: i64, y: i64)</code></p>
+<p><code>pathCubicTo(p: Path, c1x: i64, c1y: i64, c2x: i64, c2y: i64, x: i64, y: i64)</code></p>
+<p>Curves from the current point to (<code>x</code>, <code>y</code>).  A quadratic curve bends
+towards one control point (<code>cx</code>, <code>cy</code>); a cubic curve has two, (<code>c1x</code>,
+<code>c1y</code>) near its start and (<code>c2x</code>, <code>c2y</code>) near its end.  The curve does
+not pass through its control points:</p>
+<p><img src="/docs/manual/diagrams/70-curving.svg" alt="curving: pathMoveTo 230, 200; pathQuadTo through 290, 20 to 350, 200; pathCubicTo through 380, 40 and 410, 250 to 430, 60; show with a RED pen 4.0 wide" loading="lazy">
+</p>
+<h3 id="patharcto"><code>pathArcTo</code><a hidden class="anchor" aria-hidden="true" href="#patharcto">#</a></h3>
+<p><code>pathArcTo(p: Path, x: i64, y: i64, w: i64, h: i64, start_deg: i64, sweep_deg: i64, force_move_to: i64)</code></p>
+<p>Adds part of the ellipse that fits in the rectangle <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>:
+starting <code>start_deg</code> degrees round from three o&rsquo;clock and running
+<code>sweep_deg</code> degrees, clockwise when positive.  With <code>force_move_to</code> 0 the
+arc joins the current point with a straight line first; with any other
+value it starts a new subpath.  A width or height of 0 or less adds
+nothing.  Starting at the centre makes a pie slice:</p>
+<p><img src="/docs/manual/diagrams/70-arcs.svg" alt="arcs: pathMoveTo the centre 540, 130; pathArcTo of the circle in 460, 50, 160 by 160, from 0 through 270 degrees, joined; pathClose; show with an AMBER brush" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-paths.png" alt="A teal triangle, a red curve of one quadratic and one cubic piece, and an amber circle with a quarter cut out" loading="lazy">
+</p>
+<h3 id="pathaddrect-pathaddoval-and-pathaddcircle"><code>pathAddRect</code>, <code>pathAddOval</code> and <code>pathAddCircle</code><a hidden class="anchor" aria-hidden="true" href="#pathaddrect-pathaddoval-and-pathaddcircle">#</a></h3>
+<p><code>pathAddRect(p: Path, x: i64, y: i64, w: i64, h: i64)</code></p>
+<p><code>pathAddOval(p: Path, x: i64, y: i64, w: i64, h: i64)</code></p>
+<p><code>pathAddCircle(p: Path, cx: i64, cy: i64, radius: i64)</code></p>
+<p>Each adds a whole closed shape as a new subpath: a rectangle, the
+ellipse that fits in a rectangle, or a circle.  A circle with a radius of
+0 or less adds nothing.  The three here are one path, filled in one call:</p>
+<p><img src="/docs/manual/diagrams/70-adding-shapes.svg" alt="addingShapes: pathAddRect, pathAddOval and pathAddCircle into one path; show with a BLUE brush" loading="lazy">
+</p>
+<h3 id="pathop"><code>pathOp</code><a hidden class="anchor" aria-hidden="true" href="#pathop">#</a></h3>
+<p><code>pathOp(a: Path, b: Path, op: i64) -&gt; Path</code></p>
+<p>Combines two paths into a new one; <code>a</code> and <code>b</code> are left as they were.</p>
+<table>
+  <thead>
+      <tr>
+          <th><code>op</code></th>
+          <th>Result</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>difference: <code>a</code> with <code>b</code> cut away</td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>intersection: where both are</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>union: where either is</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>exclusive or: where one is but not both</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>reverse difference: <code>b</code> with <code>a</code> cut away</td>
+      </tr>
+  </tbody>
+</table>
+<p>Any other <code>op</code> gives an empty path.  The result takes one of the 64
+places, like <code>pathNew</code>.  The example combines two overlapping circles
+four ways, one call of <code>combined</code> per operation:</p>
+<p><img src="/docs/manual/diagrams/70-combining.svg" alt="combining: combined with each cx from [60, 210, 360, 510] and each op from [0, 1, 2, 3]" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/70-combined.svg" alt="combined: two circle paths 40 apart; pathOp; show with a VIOLET brush; drop both inputs" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-path-shapes.png" alt="Top row: a blue rectangle, ellipse and circle, all one path; second row: a crescent, a lens, two merged circles, and two circles with the lens cut out" loading="lazy">
+</p>
+<p>Measured, two 100-point squares 50 apart give widths of 100, 50, 150 and
+150 for the four operations:</p>
+<p><img src="/docs/manual/diagrams/70-op-width.svg" alt="opWidth: two 100-square paths at 0, 0 and 50, 50; pathOp; pathBoundsW" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/70-combining-bounds.svg" alt="combiningBounds: opWidth with each op from [0, 1, 2, 3]" loading="lazy">
+</p>
+<pre tabindex="0"><code>[100, 50, 150, 150]
+</code></pre><h3 id="pathboundsx-pathboundsy-pathboundsw-pathboundsh-and-pathreset"><code>pathBoundsX</code>, <code>pathBoundsY</code>, <code>pathBoundsW</code>, <code>pathBoundsH</code> and <code>pathReset</code><a hidden class="anchor" aria-hidden="true" href="#pathboundsx-pathboundsy-pathboundsw-pathboundsh-and-pathreset">#</a></h3>
+<p><code>pathBoundsX(p: Path) -&gt; i64</code></p>
+<p><code>pathBoundsY(p: Path) -&gt; i64</code></p>
+<p><code>pathBoundsW(p: Path) -&gt; i64</code></p>
+<p><code>pathBoundsH(p: Path) -&gt; i64</code></p>
+<p><code>pathReset(p: Path)</code></p>
+<p>The four bounds give the left edge, top edge, width and height of a box
+around the path.  The box encloses every point the path was given,
+<strong>control points included</strong>, so around a curve it can be larger than
+what is drawn: the curve here rises only to <em>y</em> 50, but its control point
+is at <em>y</em> 0.  An empty path has bounds of 0.  <code>pathReset</code> empties a path
+for building again, keeping its place:</p>
+<p><img src="/docs/manual/diagrams/70-bounding.svg" alt="bounding: pathMoveTo 10, 100; pathQuadTo through 60, 0 to 110, 100; bounds; pathReset; bounds" loading="lazy">
+</p>
+<pre tabindex="0"><code>10 0 100 100
+0 0 0 0
+</code></pre><h3 id="pathcontains"><code>pathContains</code><a hidden class="anchor" aria-hidden="true" href="#pathcontains">#</a></h3>
+<p><code>pathContains(p: Path, x: i64, y: i64) -&gt; i64</code></p>
+<p>1 when the point (<code>x</code>, <code>y</code>) is inside the area the path would fill, 0
+when it is outside.  A point on the edge counts as inside, and an open
+subpath counts as closed.  It answers in an <code>i64</code>, not a <code>boolean</code>; this
+is how to test a click against a shape:</p>
+<p><img src="/docs/manual/diagrams/70-containing.svg" alt="containing: pathAddRect 0, 0, 10 by 10; pathContains with each x from [5, 10, 11] and each y from [5, 10, 5]" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 1, 0]
+</code></pre><h3 id="pathhandle"><code>pathHandle</code><a hidden class="anchor" aria-hidden="true" href="#pathhandle">#</a></h3>
+<p><code>pathHandle(key: Path) -&gt; Handle</code></p>
+<p>Wraps the path in a <code>Handle</code> (Chapter 59).  <code>release</code> of the handle frees
+the path at once and gives its place back.  This is the way to free a
+path:</p>
+<p><img src="/docs/manual/diagrams/70-drop.svg" alt="drop: pathHandle of the path; release" loading="lazy">
+</p>
+<hr>
+<h2 id="transforms">Transforms<a hidden class="anchor" aria-hidden="true" href="#transforms">#</a></h2>
+<h3 id="windowpushtranslate"><code>windowPushTranslate</code><a hidden class="anchor" aria-hidden="true" href="#windowpushtranslate">#</a></h3>
+<p><code>windowPushTranslate(window: Window, delta: Point)</code></p>
+<p><code>windowPushTranslate(window: Window, dx: i64, dy: i64)</code></p>
+<p><code>windowPushTranslate(handle: i64, delta: Point)</code></p>
+<p><code>windowPushTranslate(handle: i64, dx: i64, dy: i64)</code></p>
+<p>Until the matching <code>windowPop</code>, everything drawn is moved by <code>dx</code> across
+and <code>dy</code> down.  The example draws a rectangle&rsquo;s outline where it is, then
+fills it inside the push; <code>outline</code> and <code>solid</code> are two small methods of
+the example:</p>
+<p><img src="/docs/manual/diagrams/70-translating.svg" alt="translating: outline of a Rect; windowPushTranslate by 90, 40; solid of the same Rect; windowPop" loading="lazy">
+</p>
+<h3 id="windowpushrotate"><code>windowPushRotate</code><a hidden class="anchor" aria-hidden="true" href="#windowpushrotate">#</a></h3>
+<p><code>windowPushRotate(window: Window, pivot: Point, angle: f64)</code></p>
+<p><code>windowPushRotate(handle: i64, pivot: Point, angle: f64)</code></p>
+<p><code>windowPushRotate(handle: i64, cx: i64, cy: i64, angle_rad: f64)</code></p>
+<p>Turns everything drawn about the pivot (<code>cx</code>, <code>cy</code>) by <code>angle</code> radians.
+Because <em>y</em> grows downwards, a positive angle turns clockwise on the
+screen.</p>
+<p><img src="/docs/manual/diagrams/70-rotating.svg" alt="rotating: windowPushRotate about 290, 55 by 0.5" loading="lazy">
+</p>
+<h3 id="windowpushscale"><code>windowPushScale</code><a hidden class="anchor" aria-hidden="true" href="#windowpushscale">#</a></h3>
+<p><code>windowPushScale(window: Window, scale: Size, pivot: Point)</code></p>
+<p><code>windowPushScale(handle: i64, scale: Size, pivot: Point)</code></p>
+<p><code>windowPushScale(handle: i64, sx: f64, sy: f64, cx: i64, cy: i64)</code></p>
+<p>Stretches everything drawn by <code>sx</code> across and <code>sy</code> down, about the pivot
+(<code>cx</code>, <code>cy</code>), which stays where it is.  In the <code>Size</code> form the width is
+<code>sx</code> and the height <code>sy</code>.  Line widths are scaled too.</p>
+<p><img src="/docs/manual/diagrams/70-scaling.svg" alt="scaling: windowPushScale by Size(1.6, 0.6) about the Rect&rsquo;s corner" loading="lazy">
+</p>
+<p>Pushes compose: a rotation pushed inside a translation turns the moved
+drawing.</p>
+<hr>
+<h2 id="clips">Clips<a hidden class="anchor" aria-hidden="true" href="#clips">#</a></h2>
+<h3 id="windowpushcliprect-and-windowpushcliproundedrect"><code>windowPushClipRect</code> and <code>windowPushClipRoundedRect</code><a hidden class="anchor" aria-hidden="true" href="#windowpushcliprect-and-windowpushcliproundedrect">#</a></h3>
+<p><code>windowPushClipRect(window: Window, rect: Rect, antialias: i64)</code></p>
+<p><code>windowPushClipRect(handle: i64, rect: Rect, antialias: i64)</code></p>
+<p><code>windowPushClipRect(handle: i64, x: i64, y: i64, w: i64, h: i64, antialias: i64)</code></p>
+<p><code>windowPushClipRoundedRect(window: Window, rrect: RoundRect, antialias: i64)</code></p>
+<p><code>windowPushClipRoundedRect(window: Window, x: i64, y: i64, w: i64, h_arg: i64, radius: i64, antialias: i64)</code></p>
+<p><code>windowPushClipRoundedRect(handle: i64, rrect: RoundRect, antialias: i64)</code></p>
+<p><code>windowPushClipRoundedRect(handle: i64, x: i64, y: i64, w: i64, h: i64, radius: i64, antialias: i64)</code></p>
+<p>Until the matching <code>windowPop</code>, drawing reaches only the inside of the
+rectangle or rounded rectangle; the rest is left as it was.
+<code>antialias</code> 0 gives the clip&rsquo;s edge hard pixels, any other value smooth
+ones (which matters on a curve or a rounded corner).  Clips nest, and a
+clip inside another reaches only where both allow.  <code>windowFill</code> obeys
+the clip too.</p>
+<p><img src="/docs/manual/diagrams/70-clip-rect.svg" alt="clipRect: windowPushClipRect to a Rect; a large AMBER Circle; windowPop" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/70-clip-rounded.svg" alt="clipRounded: windowPushClipRoundedRect to a RoundRect of radius 30; the top half filled BLUE; windowPop" loading="lazy">
+</p>
+<h3 id="windowpushclippath"><code>windowPushClipPath</code><a hidden class="anchor" aria-hidden="true" href="#windowpushclippath">#</a></h3>
+<p><code>windowPushClipPath(window: Window, path: String, antialias: i64)</code></p>
+<p><code>windowPushClipPath(handle: i64, path: String, antialias: i64)</code></p>
+<p>Clips to an outline given as SVG path text — the form <code>windowFillPath</code>
+takes (Chapter 71).  Text that is not a path clips everything away, so
+nothing is drawn until the <code>windowPop</code>, which ends this push and no other.
+Here a gradient is clipped to a star:</p>
+<p><img src="/docs/manual/diagrams/70-clip-path.svg" alt="clipPath: windowPushClipPath with a star; windowFillRectLinear RED to BLUE; windowPop" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-transforms.png" alt="Top row: a rectangle outline beside its translated, rotated and stretched copies in translucent teal; second row: a disc cut by a rectangle, a rounded card half blue, and a star filled with a red-to-blue gradient" loading="lazy">
+</p>
+<hr>
+<h2 id="layers">Layers<a hidden class="anchor" aria-hidden="true" href="#layers">#</a></h2>
+<p>A <strong>layer</strong> is a separate picture: what is drawn after the push goes into
+it, and <code>windowPop</code> puts the finished layer onto the window in one step.</p>
+<h3 id="windowpushlayeralpha"><code>windowPushLayerAlpha</code><a hidden class="anchor" aria-hidden="true" href="#windowpushlayeralpha">#</a></h3>
+<p><code>windowPushLayerAlpha(window: Window, alpha: i64)</code></p>
+<p><code>windowPushLayerAlpha(handle: i64, alpha: i64)</code></p>
+<p>The layer is put down with transparency <code>alpha</code>, from 0 (invisible) to
+255 (opaque); only the low eight bits count, so 300 acts as 44.  Shapes
+inside the layer do not show through each other — the two blue circles
+here overlap without a darker lens, while the red one shows through the
+blue above it:</p>
+<p><img src="/docs/manual/diagrams/70-layering.svg" alt="layering: a RED Circle; windowPushLayerAlpha 128; two BLUE Circles; windowPop" loading="lazy">
+</p>
+<h3 id="windowpushblendmode"><code>windowPushBlendMode</code><a hidden class="anchor" aria-hidden="true" href="#windowpushblendmode">#</a></h3>
+<p><code>windowPushBlendMode(window: Window, mode: i64)</code></p>
+<p><code>windowPushBlendMode(handle: i64, mode: i64)</code></p>
+<p>The layer is combined with what is under it by a <strong>blend mode</strong> rather
+than simply laid on top.  The mode numbers are:</p>
+<table>
+  <thead>
+      <tr>
+          <th><code>mode</code></th>
+          <th>Blend</th>
+          <th><code>mode</code></th>
+          <th>Blend</th>
+          <th><code>mode</code></th>
+          <th>Blend</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>clear</td>
+          <td>10</td>
+          <td>destination atop</td>
+          <td>20</td>
+          <td>hard light</td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>source</td>
+          <td>11</td>
+          <td>xor</td>
+          <td>21</td>
+          <td>soft light</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>destination</td>
+          <td>12</td>
+          <td>plus</td>
+          <td>22</td>
+          <td>difference</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>source over (normal)</td>
+          <td>13</td>
+          <td>modulate</td>
+          <td>23</td>
+          <td>exclusion</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>destination over</td>
+          <td>14</td>
+          <td>screen</td>
+          <td>24</td>
+          <td>multiply</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>source in</td>
+          <td>15</td>
+          <td>overlay</td>
+          <td>25</td>
+          <td>hue</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>destination in</td>
+          <td>16</td>
+          <td>darken</td>
+          <td>26</td>
+          <td>saturation</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>source out</td>
+          <td>17</td>
+          <td>lighten</td>
+          <td>27</td>
+          <td>color</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>destination out</td>
+          <td>18</td>
+          <td>color dodge</td>
+          <td>28</td>
+          <td>luminosity</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>source atop</td>
+          <td>19</td>
+          <td>color burn</td>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>Any other number is 3, normal.  The whole layer is blended at once when
+it is popped; to blend each shape as it is drawn, give a brush a blend
+mode instead (<code>paintSetBlendMode</code>, Chapter 75).  Multiply darkens where
+the teal circle covers the amber one:</p>
+<p><img src="/docs/manual/diagrams/70-blending.svg" alt="blending: an AMBER Circle; windowPushBlendMode 24; a TEAL Circle; windowPop" loading="lazy">
+</p>
+<h3 id="windowpushfilter"><code>windowPushFilter</code><a hidden class="anchor" aria-hidden="true" href="#windowpushfilter">#</a></h3>
+<p><code>windowPushFilter(window: Window, key: Filter)</code></p>
+<p><code>windowPushFilter(handle: i64, key: Filter)</code></p>
+<p>The layer is passed through an image filter — a blur, a drop shadow, a
+colour change (Chapter 71) — when it is popped.  With a filter that has
+been released, the push still pairs with its pop and draws the layer
+unfiltered.</p>
+<p><img src="/docs/manual/diagrams/70-filtering.svg" alt="filtering: filterBlur 4, 4; windowPushFilter; a VIOLET RoundRect; windowPop; filterRelease" loading="lazy">
+</p>
+<h3 id="windowclearrect"><code>windowClearRect</code><a hidden class="anchor" aria-hidden="true" href="#windowclearrect">#</a></h3>
+<p><code>windowClearRect(window: Window, rect: Rect)</code></p>
+<p><code>windowClearRect(handle: i64, rect: Rect)</code></p>
+<p><code>windowClearRect(handle: i64, x: i64, y: i64, w: i64, h: i64)</code></p>
+<p>Erases a rectangle: its pixels become fully transparent, whatever was
+drawn there.  Inside a layer it cuts a hole in the layer, and what is
+under the layer shows through when it is popped — here the amber stripe
+and the white window under a dark layer:</p>
+<p><img src="/docs/manual/diagrams/70-clearing.svg" alt="clearing: an AMBER stripe; windowPushLayerAlpha 255; a dark windowFillRect; windowClearRect of a smaller Rect; windowPop" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/70-layers.png" alt="Left: a red circle half under two light blue circles that do not show through each other; middle: amber and teal circles multiplied to dark green where they overlap; right: a blurred violet card; below it a dark panel with a window cut through to an amber stripe" loading="lazy">
+</p>
+<p>Used on the window itself, it leaves pixels with nothing in them, which
+read back as 0 for every channel; around the hole the fill is untouched:</p>
+<p><img src="/docs/manual/diagrams/70-clearing-back.svg" alt="clearingBack: a dark windowFillRect; windowClearRect inside it; probe of a point in the hole and one beside it" loading="lazy">
+</p>
+<pre tabindex="0"><code>0 0 0 0
+30 30 40 255
+</code></pre><hr>
+<h2 id="reading-and-writing-pixels">Reading and writing pixels<a hidden class="anchor" aria-hidden="true" href="#reading-and-writing-pixels">#</a></h2>
+<p>A pixel is packed into one <code>i64</code> as <code>0xAARRGGBB</code> — alpha, red, green and
+blue, eight bits each — the form <code>color</code> makes and <code>colorR</code>, <code>colorG</code>,
+<code>colorB</code> and <code>colorA</code> take apart (Chapter 68).  In the examples <code>show</code>
+prints a pixel as its four channels.</p>
+<h3 id="windowreadpixels"><code>windowReadPixels</code><a hidden class="anchor" aria-hidden="true" href="#windowreadpixels">#</a></h3>
+<p><code>windowReadPixels(window: Window, rect: Rect) -&gt; [i64]</code></p>
+<p><code>windowReadPixels(handle: i64, rect: Rect) -&gt; [i64]</code></p>
+<p><code>windowReadPixels(handle: i64, x: i64, y: i64, w: i64, h: i64) -&gt; [i64]</code></p>
+<p>The pixels of a rectangle of the window as drawn so far, <code>w</code> × <code>h</code> of
+them, row by row from the top, each row left to right.  It reads the
+window&rsquo;s picture, so what has been drawn this frame is there before the
+frame is presented.  A pixel outside the window reads as 0; a width or
+height of 0 or less gives <code>[]</code>.  On a high-resolution screen, where a
+point is more than one pixel, one value is returned per point.  Here the
+first of three pixels lies left of the window:</p>
+<p><img src="/docs/manual/diagrams/70-reading.svg" alt="reading: windowReadPixels of a Rect from -1, 50, 3 by 1; its length; show of each pixel" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+0 0 0 0
+255 255 255 255
+255 255 255 255
+</code></pre><h3 id="windowwritepixels"><code>windowWritePixels</code><a hidden class="anchor" aria-hidden="true" href="#windowwritepixels">#</a></h3>
+<p><code>windowWritePixels(window: Window, rect: Rect, pixels: [i64])</code></p>
+<p><code>windowWritePixels(handle: i64, rect: Rect, pixels: [i64])</code></p>
+<p><code>windowWritePixels(handle: i64, x: i64, y: i64, w: i64, h: i64, pixels: [i64])</code></p>
+<p>Writes <code>pixels</code> into the rectangle, row by row, replacing what was there.
+A pixel whose alpha is 0 is written opaque, so a plain <code>0xRRGGBB</code> number
+such as 65280 (green) works.  Only whole rows are written: with fewer
+than <code>w</code> × <code>h</code> values the last, incomplete row is skipped, and values
+beyond <code>w</code> × <code>h</code> are ignored.  Three values for a 2-by-2 block write the
+first row and leave the second as it was:</p>
+<p><img src="/docs/manual/diagrams/70-writing.svg" alt="writing: windowWritePixels of color(RED()), 65280 and color(BLUE()) into a 2 by 2 Rect; windowReadPixels of the same Rect; show of each pixel" loading="lazy">
+</p>
+<pre tabindex="0"><code>220 38 38 255
+0 255 0 255
+255 255 255 255
+255 255 255 255
+</code></pre><hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>pathRelease(key: i64)</code> — frees a path by its <code>i64</code> key; it is what
+<code>release</code> of a path&rsquo;s <code>Handle</code> calls.  A <code>Path</code> from <code>pathNew</code> is not
+accepted: free a path through <code>pathHandle</code>.</li>
+<li><code>windowFillPathH(window: Window, key: i64, r: i64, g: i64, b: i64)</code>,
+<code>windowFillPathH(handle: i64, key: i64, r: i64, g: i64, b: i64)</code>,
+<code>windowDrawPathH(window: Window, key: i64, strokeWidth: f64, r: i64, g: i64, b: i64)</code>
+and <code>windowDrawPathH(handle: i64, key: i64, stroke_width: f64, r: i64, g: i64, b: i64)</code>
+— fill or stroke a path given by its <code>i64</code> key; the scene graph&rsquo;s path
+nodes (<code>scenePath</code>, Chapter 72) draw through them.  A <code>Path</code> from
+<code>pathNew</code> is not accepted; draw one with <code>windowDrawPathP</code>.</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibDrawing</code>, one page of
+its window per screenshot; the pixels read back are
+<code>tests/projects/LibDrawingPixels</code>, run under <code>PIXEL=1</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

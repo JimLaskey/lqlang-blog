@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="341" height="121" viewBox="0 0 341 121">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 118 56 C 118 76, 118 68, 118 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 284 56 C 284 76, 284 68, 284 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="88" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 88 56 L 148 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="118" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">false</text>
+  <circle cx="118" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="88" width="171" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="118" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">if(ready, {println(&quot;go&quot;)}, {})</text>
+  <circle cx="118" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="243" y="32" width="82" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 243 56 L 325 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="284" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;checked&quot;</text>
+  <circle cx="284" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="235.50" y="88" width="97" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="284" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(done)</text>
+  <circle cx="284" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

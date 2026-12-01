@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="505" height="151" viewBox="0 0 505 151">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="80" height="110" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="32" y="32" width="80" height="22" fill="#DAE4F2" fill-opacity="0.5" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="72" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle" font-weight="bold">Direction</text>
+  <rect x="32" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">North</text>
+  <rect x="32" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">South</text>
+  <rect x="32" y="98" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="113.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">East</text>
+  <rect x="32" y="120" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="135.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">West</text>
+    </g>
+    <g>
+  <rect x="144" y="32" width="160" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="144" y="32" width="160" height="22" fill="#DAE4F2" fill-opacity="0.5" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="224" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle" font-weight="bold">Level</text>
+  <rect x="144" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="146" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">Low</text>
+  <rect x="224" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="226" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">1</text>
+  <rect x="144" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="146" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">High</text>
+  <rect x="224" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="226" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">10</text>
+    </g>
+    <g>
+  <rect x="336" y="32" width="160" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="336" y="32" width="160" height="22" fill="#DAE4F2" fill-opacity="0.5" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="416" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle" font-weight="bold">Status</text>
+  <rect x="336" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="338" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">Active</text>
+  <rect x="416" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="418" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;active&quot;</text>
+  <rect x="336" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="338" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">Done</text>
+  <rect x="416" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="418" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;done&quot;</text>
+    </g>
+  </g>
+  </g>
+</svg>

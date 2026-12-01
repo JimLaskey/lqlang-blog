@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="221" height="287" viewBox="0 0 221 287">
+  <g transform="translate(-32 -32)">
+  <g id="connections">
+    <path d="M 142 110 C 142 130, 142 122, 142 142" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 142 166 C 142 186, 142 178, 142 198" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 142 242 C 142 262, 142 254, 142 274" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+    </g>
+    <g>
+  <rect x="100" y="274" width="84" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="290" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(ref)</text>
+  <circle cx="142" cy="274" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="52" width="180" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">registerCallback</text>
+  <circle cx="142" cy="52" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="76" width="180" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="142,96 135,110 149,110" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="110" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="80" y="142" width="124" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 80 142 L 204 142" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 80 166 L 204 166" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="158" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;clicked: \{detail}&quot;</text>
+  <circle cx="142" cy="142" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="142" cy="166" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="91" y="198" width="102" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="214" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(heard)</text>
+  <circle cx="142" cy="198" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

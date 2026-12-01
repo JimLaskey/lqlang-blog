@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Part II: The Language | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="The parts of an LQ program and the rules that govern them: spaces and
+methods, the kinds of node, terminals and connections, types, expressions,
+execution order, groups, closures, conditionals, iteration, structs,
+enums, globals, errors and dispatch.  Part I is assumed.
+Contents of the manual
+Part II is complete: Chapters 5–19.
+
+Contents
+
+5. Spaces and Methods
+6. Nodes
+7. Terminals and Connections
+8. Types
+9. Expressions
+10. Execution Order
+11. Groups
+12. Closures
+13. Conditionals and Guards
+14. Iteration
+15. Structs, Packs and Tuples
+16. Enums and Property Sheets
+17. Globals and Program State
+18. Errors and Exceptions
+19. Overloading and Dispatch
+
+
+5. Spaces and Methods
+Spaces and projects
+A method is one diagram.  A space is a named group of methods,
+saved as one file.  A project is a folder of spaces that are compiled
+together into one program.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/02-language/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/02-language/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/02-language/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Part II: The Language">
+  <meta property="og:description" content="The parts of an LQ program and the rules that govern them: spaces and methods, the kinds of node, terminals and connections, types, expressions, execution order, groups, closures, conditionals, iteration, structs, enums, globals, errors and dispatch. Part I is assumed.
+Contents of the manual
+Part II is complete: Chapters 5–19.
+Contents 5. Spaces and Methods 6. Nodes 7. Terminals and Connections 8. Types 9. Expressions 10. Execution Order 11. Groups 12. Closures 13. Conditionals and Guards 14. Iteration 15. Structs, Packs and Tuples 16. Enums and Property Sheets 17. Globals and Program State 18. Errors and Exceptions 19. Overloading and Dispatch 5. Spaces and Methods Spaces and projects A method is one diagram. A space is a named group of methods, saved as one file. A project is a folder of spaces that are compiled together into one program.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Part II: The Language">
+<meta name="twitter:description" content="The parts of an LQ program and the rules that govern them: spaces and
+methods, the kinds of node, terminals and connections, types, expressions,
+execution order, groups, closures, conditionals, iteration, structs,
+enums, globals, errors and dispatch.  Part I is assumed.
+Contents of the manual
+Part II is complete: Chapters 5–19.
+
+Contents
+
+5. Spaces and Methods
+6. Nodes
+7. Terminals and Connections
+8. Types
+9. Expressions
+10. Execution Order
+11. Groups
+12. Closures
+13. Conditionals and Guards
+14. Iteration
+15. Structs, Packs and Tuples
+16. Enums and Property Sheets
+17. Globals and Program State
+18. Errors and Exceptions
+19. Overloading and Dispatch
+
+
+5. Spaces and Methods
+Spaces and projects
+A method is one diagram.  A space is a named group of methods,
+saved as one file.  A project is a folder of spaces that are compiled
+together into one program.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Part II: The Language",
+      "item": "https://lqlang.org/docs/manual/02-language/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Part II: The Language",
+  "name": "Part II: The Language",
+  "description": "The parts of an LQ program and the rules that govern them: spaces and methods, the kinds of node, terminals and connections, types, expressions, execution order, groups, closures, conditionals, iteration, structs, enums, globals, errors and dispatch. Part I is assumed.\nContents of the manual\nPart II is complete: Chapters 5–19.\nContents 5. Spaces and Methods 6. Nodes 7. Terminals and Connections 8. Types 9. Expressions 10. Execution Order 11. Groups 12. Closures 13. Conditionals and Guards 14. Iteration 15. Structs, Packs and Tuples 16. Enums and Property Sheets 17. Globals and Program State 18. Errors and Exceptions 19. Overloading and Dispatch 5. Spaces and Methods Spaces and projects A method is one diagram. A space is a named group of methods, saved as one file. A project is a folder of spaces that are compiled together into one program.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The parts of an LQ program and the rules that govern them: spaces and methods, the kinds of node, terminals and connections, types, expressions, execution order, groups, closures, conditionals, iteration, structs, enums, globals, errors and dispatch. Part I is assumed.\nContents of the manual\nPart II is complete: Chapters 5–19.\nContents 5. Spaces and Methods 6. Nodes 7. Terminals and Connections 8. Types 9. Expressions 10. Execution Order 11. Groups 12. Closures 13. Conditionals and Guards 14. Iteration 15. Structs, Packs and Tuples 16. Enums and Property Sheets 17. Globals and Program State 18. Errors and Exceptions 19. Overloading and Dispatch 5. Spaces and Methods Spaces and projects A method is one diagram. A space is a named group of methods, saved as one file. A project is a folder of spaces that are compiled together into one program.\nEvery method in a project can call every other by name, whichever space it is in. This project has two spaces: ManualSpaces holds main, rectangle and divmod, and Geometry holds area and perimeter. rectangle calls area and perimeter exactly as it would call a method in its own space:\nA call is never qualified with its space — there is no Geometry.area. Because every method shares one set of names, two spaces cannot both define a method with the same name and the same signature; the compiler reports the second one. Methods with the same name and different signatures are overloads, which are legal (Chapter 19).\nA program starts at the method named main. There is exactly one, and it may be in any space.\nMethods and their signatures A method’s signature is its name, the types of its inputs in order, and the types of its outputs in order. area takes two i64 values and returns one i64:\nTwo methods may share a name when their signatures differ; the compiler picks the one whose inputs match the call (Chapter 19).\nParameter nodes A method’s inputs and outputs are parameter nodes, drawn as triangles: input parameters along the top of the diagram, pointing up, and output parameters along the bottom, pointing down. A method with no output parameters produces no value; it is called for what it does, like rectangle and main.\nThe order of a method’s parameters is its signature. A caller’s first input connects to the first input parameter, its first output comes from the first output parameter, and so on. That order is set in the method’s parameter table (Chapter 39), not by where the triangles are drawn: moving a parameter node changes nothing about the method. It is the one place in LQ where position on the canvas and order are unrelated (Chapter 10).\nThe diagram does not label parameter nodes or show their types or defaults. They are listed in the method’s parameter table and in the details pane (Chapter 39).\nDefaults An input parameter may declare a default value. A caller that leaves that input unconnected gets the default. rectangle declares w = 3 and h = 4, so main can call it with nothing connected, or with only w:\narea 12, perimeter 14 area 20, perimeter 18 17 = 5 * 3 + 2 The first call uses both defaults. The second connects 5 to w and keeps the default 4 for h. A connected input always wins over a default. Inputs bind in order, so only the parameters after the last connected one can keep their defaults: to give h, connect w as well. An input named after a parameter it would not bind to is an error. An array parameter’s default may be [], which is empty and of the parameter’s type. Chapter 7 gives the complete rule, including values set on a single call.\nSeveral outputs A method can have any number of output parameters. divmod returns a quotient and a remainder:\nEach output parameter becomes an output terminal on every call to the method, in parameter order. In main, the call to divmod has two output terminals, and each is connected to a different hole of the string literal. Connect only the outputs you need; an output with nothing connected to it is not an error.\nA method with several outputs is the usual way to split a large method into stages (Chapter 55): one stage computes several related values, and the next takes them as inputs.\nNotes A note is a node that holds text for the reader. The compiler ignores it. A note is drawn beside what it describes, as in rectangle above.\nA space can carry one note of its own, describing the space as a whole — here, “Rectangles: area and perimeter, and whole-number division.” It belongs to the space rather than to any method, and it is where the purpose of a group of methods is written down.\nFixture: ManualSpaces (two spaces: ManualSpaces.lqs, Geometry.lqs).\n6. Nodes Every node is one of a small number of kinds, and its shape says which. This chapter goes through them in the order you are likely to meet them. The examples are the methods of one program, ManualNodes.\nShape Kind White rectangle literal, or string literal (text in quotes) Shaded rounded rectangle expression or call Grid table Chamfered on the right getter Chamfered on the left setter Trapezoid, wide at the top pack Trapezoid, wide at the bottom unpack Chamfered on both sides special node (the global) Pill natural node — a phrase in English Text without a border note Frame closure (Chapter 12) Literals A literal holds one constant value: a number, true or false, or a character.\n255 65 600 Integers are written in decimal, or in any base from 2 to 32 as base#digits: 16#FF, 2#1011_0101, 8#377. Underscores separate digits for readability. There is no 0xFF form. Floating-point numbers have a decimal point or an exponent: 2.5, 6e2. Characters are written in single quotes and are integers: 'A' is 65, the character’s code point. Booleans are true and false. A literal with an input connected to it compares: it gives a boolean, true when the input equals it. 7(x \u003c- v) asks whether v is 7. The answer is wired on like any boolean, or taken by a mark on its output (Chapter 14): 7(x \u003c- v) -\u003e (nextNot) declines a guard arm unless v is 7, and -\u003e (expect) tests it. A comparing literal whose answer nothing takes does nothing, and the compiler warns. The input must be of the literal’s kind — a number for a number, a String for a String, a boolean for a boolean — or an Any, whose value is compared; anything else is an error (ErrorCases/LiteralKindMismatch). The usual way to meet that error is a string that lost the backslash of its hole: \"{s}\"(s \u003c- status) is the text {s} compared with a number, where \"\\{s}\" is the number in text. A string literal whose inputs fill its holes does not compare (below), and a when guard is not an input.\nString literals A string literal is text in double quotes. It may contain holes, \\{name}, each filled from the input terminal of that name (Chapter 2, Chapter 49). A string literal with holes is still a literal: it has no effect other than producing its text. To write a backslash and a brace rather than a hole, escape the backslash: \"\\\\{\" is those two characters.\nExpression nodes An expression node holds a formula over its input terminals, written the way a text language would write it:\n44 The names in the formula are the node’s input terminals; connect a value to each. An expression can call methods (max(a, b), length(xs)), use any operator in Chapter 9, and construct values (Point(x, y)). It is stored exactly as typed.\nA node whose text is a single method name — println, area — is a call to that method, with one input terminal per parameter. That includes a lone name in an expression node: x on its own calls a method named x; it does not pass the value x through. Inside a larger expression a call takes parentheses — CMD() | SHIFT() — and a bare method name there is an error (Chapter 9).\nTable nodes A table holds constant data in rows and columns, as one node. An array literal is a one-column table without a header:\n[10, 15, 20] In a table, _ means the value in the same column of the row above, so a column can be built up row by row.\nA table with a header and a struct type gives an array of that struct, one element per row. Here the rows are Person values, and an unpack node takes their names out:\n[Ada, Grace] A table whose type is Map, with key and value columns, gives a map:\n85 An empty array is written [], or as a table with no rows. No element says what it holds, so it is an [Any] unless its output declares another type — none: [] -\u003e (none: [i64]). An array literal whose elements have different types, such as [1, \"two\"], is an [Any] too.\nGetters and setters A getter reads one field of a struct. A setter produces a new struct with one field replaced, and also outputs the value it replaced. The original is unchanged:\n3 Point2(x: 10, y: 4) Point2(x: 3, y: 4) p still has x = 3 after the setter runs; the setter’s output is a different value. That is the normal setter, and the only one most programs need. Two variants change a value in place — set!, and the atomic set~ for values shared between threads — and are covered with program state in Chapter 17.\nPack and unpack nodes A pack node builds a struct or a tuple from its inputs, one field per input. An unpack node does the reverse, one output per field:\n(x: 10, y: 3) 7 A struct type is defined by a method that packs its fields — Point2 and Person in this program are such methods — and calling it constructs one. Chapter 15 covers structs, tuples and the pack marks on terminals.\nThe global node A special node named global stands for the program’s single global struct. Setters on it create global properties and getters read them. Chapter 17 covers it.\nNatural nodes A natural node says what it does in English. It is drawn as a pill, and it is connected like any call: inputs on top, outputs below.\nThis program prints 30. The phrase is not parsed, and it is not what runs. What runs is the node’s body: an ordinary diagram that does what the phrase says. The body is saved in the file with the node and is not drawn on the canvas:\nn = natural \"Take two numbers and add together\"(a \u003c- v, b \u003c- v2) -\u003e (sum: i64) { in a: i64 in b: i64 s: i64 = a + b out sum: i64 = s } The IDE writes the body for you while you edit, by asking Claude, and writes it again when you change the phrase or a terminal (Chapter 37). The phrase stays the source: the body is its current reading.\nThree things follow from the body being ordinary LQ.\nThe terminals are yours. You add and name them; the words of the phrase never become terminals. They are the body’s parameters, by name and in order, so a body written for inputs a and b does not fit a node whose inputs are x and y. Building never asks a model. The compiler compiles the body that is in the file. A natural node with no body, or with one that no longer fits, is an error on that node. Iteration works as on a call. With an each input the body is written for one element, and the node runs it for every one (Chapter 14). An error inside a body is reported on the pill, with the phrase in front of the message.\nUse a natural node where the phrase is clearer than the diagram it stands for, and look at what it resolved to before you rely on it. A phrase that does not say enough — “make it nicer” — is refused, with a reason.\nNotes A note is text for the reader, with no terminals; the compiler ignores it (Chapter 5).\nFixture: ManualNodes; the natural node’s is NaturalAdd.\n7. Terminals and Connections Names Every terminal has a name. A terminal nobody named gets a generated name such as in0 or $1. When the IDE makes a connection from an output with a real name to an input with only a generated one, the input takes the output’s name.\nNames matter in two places: the holes of a string literal and the names in an expression are matched to the node’s input terminals by name (Chapter 6). Everywhere else, position decides. A call’s first input terminal is the method’s first input parameter, whatever either is called, and a call’s outputs line up with the method’s output parameters in the same way (Chapter 5). Naming a call’s terminals after the parameters is still worth doing: the names are what the details pane and the diagnostics show.\nTypes along a connection A connection carries its type from the output to the input. An input terminal that has no declared type takes the type of whatever is connected to it, and that is how most types in a diagram are known without being written (Chapter 8). A connection between types that do not fit — a String into an i64 parameter, for example — is reported as an error on the node it enters (Chapter 41).\nAn input accepts at most one connection. An output can feed any number of inputs, and every one of them receives the same value.\nTerminal marks A mark on a terminal changes what the node does with the values passing through it. Chapter 2 introduced the shapes; this is the complete list.\nMark On an input On an output Chapter each run once per element collect one value per run into an array 14 reverse (with each) visit elements last to first build the array back to front 14 flatmap (with each) spread several connections into one array join the arrays the runs return 14 parallel (with each) runs may happen at the same time results are kept in order 14, 28 reduce the running value, starting from what is connected the value passed to the next run, and the final result 14 pack one connection carries several named values the same, outward 15 guard (arrowhead) the node runs only when the value is true (when) or false (whenNot) — 13 reverse, flatmap and parallel qualify each; pack combines with any of the others. A parallel loop whose body has side effects, such as printing, runs one element at a time regardless.\nValues on a terminal An input terminal can hold a value of its own, used when nothing is connected to it. Together with a method’s declared parameter defaults (Chapter 5), this gives four places an input can get its value from, tried in this order:\nA connection. A connected input always uses what arrives; any value or default for it is ignored. A value on this call’s terminal, set in the details pane for this one call. The method’s default for that parameter. Nothing — which is an error: the compiler reports the missing argument. hello, world hello, you hello, Ada greet declares name = \"world\". The first call uses that default; the second sets \"you\" on its own terminal; the third connects \"Ada\", which wins.\nThe diagram cannot show the difference between the first two calls: a value on a terminal is not drawn, and is visible only in the details pane. For that reason a constant that matters to a call belongs in a literal node connected to the terminal, where the diagram shows it (Chapter 54). Values on terminals are best left to a method’s own parameter defaults.\nFixture: ManualTerminals.\n8. Types Every value in LQ has a type the compiler knows before the program runs, with one exception, Any, which carries its type with it. The diagram does not draw types; the details pane shows the type of any terminal.\nIntegers Signed Unsigned Bits i8 u8 8 i16 u16 16 i32 u32 32 i64 u64 64 A whole-number literal is i64 unless its node declares another type. Arithmetic wraps at the width of the type: here both literals are declared u8, whose largest value is 255, so 200 + 100 wraps to 44:\n44 A value of an unsigned type is unsigned everywhere — in arithmetic, comparison, conversion and printing. An i64 can also be treated as unsigned for a single operation by putting # in front of the operator: #/, #%, #\u003c, #\u003c=, #\u003e, #\u003e= and #\u003e\u003e:\n0 9223372036854775807 -1 / 2 is signed division. -1 #/ 2 reads the same 64 bits as the unsigned number 2⁶⁴ − 1 and halves that.\nFloating point, booleans, and no void f64 and f32 are IEEE 754 doubles and singles. A literal with a decimal point or an exponent is f64. boolean has the values true and false; it is not a number, and a condition must be a boolean (Chapter 9).\nThere is no void type to write. A method with no output parameters simply has no outputs (Chapter 5).\nMixing numeric types When an operator’s two operands have different numeric types, the narrower one is widened: a smaller integer to a larger one, and an integer to a floating-point number. Integer division stays integer; one floating-point operand makes it floating point:\n3 3.5 Going the other way — to a narrower type, or from floating point to integer — never happens implicitly. Use cast, which converts to the type its output is declared as:\n3 Converting a floating-point number to an integer drops the fraction.\nStrings A String is UTF-8 text. Strings do not change: every operation produces a new one. A substring is a view of the original text rather than a copy, which is why find, before and after are cheap and why the second input of before and after must be a view of the first (Chapter 49).\nArrays [T] is an array of T: [i64], [String], [[i64]] for an array of arrays. Like strings, arrays do not change and their slices are views. The operations that process arrays are the terminal marks of Chapter 14 and the runtime methods of Chapter 21.\nMaps A Map is a hash table from keys to values. It does not change either: an operation that adds or removes a key returns a new map, and the original is unaffected. Reading a key that is not there gives the default value of the type being read — here 0, because the lookup’s output is declared i64:\n0 A table can build a map directly (Chapter 6).\nA map whose keys are all one type and values all another can be TYPED: {String, i64} is a map from String to i64. Its keys and values are held as they are, so it is faster, and it is still a Map wherever one is wanted. Chapter 21 says how one is made and what it adds.\nRanges A Range is a run of integers: 0..3 is 0, 1, 2 and 0...3 is 0, 1, 2, 3. A StepRange adds a step: 0..10:3 is 0, 3, 6, 9. Ranges are values you can store and pass, and iterate like arrays (Chapters 9 and 14).\nAny Any holds a value of any type together with the type itself. It is the one type that is known only while the program runs. An array of Any can hold values of different types, and typeOf says what each one is:\n[i64, String, f64] Putting a value into an Any is called boxing, and taking it out, unboxing. Both cost time and memory, and a call with an Any argument may have to choose its method while the program runs (Chapter 19). Use Any where values of different types genuinely share one place — parsed JSON, a heterogeneous list — and a specific type everywhere else.\nUnions Often the values that share a place are not of ANY type but of a few: the shapes of a drawing are rectangles or circles. A union, written Rect | Circle, is an Any that can hold only those. Its members are structs, String, arrays or maps — never numbers, which are overloads instead — and their order does not matter: Circle | Rect is the same type, written back as you wrote it.\nA value is checked once, where it becomes a union: an Any declared Rect | Circle that holds anything else, or nothing, stops the program with a type exception, and a Rect simply goes in. After that nothing needs to check it again. What a union buys:\nCalls. With area(r: Rect) and area(c: Circle), area(shape) on a Rect | Circle calls the one for the member it holds. If no overload takes one of the members, that is a compile error — you learn it before the program runs (Chapter 19). Fields. shape.center reads the field when every member has one of that name and type. A type case. A case over a union chooses its arm by the member’s type: each arm declares the member it takes, and the compiler insists that every member is taken, or that the last arm takes Any (Chapter 13). Arrays and maps. [Rect | Circle] is a list of either, and {String, Rect | Circle} a map of them. A union leaves only by a cast to one member, which is checked, or by a type case. lqc infer suggests one where the arms of a conditional, or the elements of an array, are a few different structs.\nStructs and tuples A struct type is defined by the method that constructs it: a method whose name is the type’s name and which packs its fields (Chapter 6). A tuple is a struct without a name, such as (x: i64, y: i64). Chapter 15 covers both.\nWhere types come from Most types are never written. A literal’s type follows from its text, an expression’s from its operands, a call’s outputs from the method it calls, and an input terminal’s from whatever is connected to it (Chapter 7).\nTypes are written in three places:\nParameters. A method’s input and output parameters state their types; they are the method’s signature. Values that nothing flows into — a literal meant as u8 rather than i64, or an input’s default. Where the compiler cannot work the type out, most often the output of a call that returns Any: declaring the output i64 says what the value is, as in the map lookup above. What never converts Two conversions look natural and are refused:\nAn array is not a String. Passing an array where a String is expected is an error, not a conversion to text. To show an array as text, put it in a string literal’s hole: \"\\{xs}\". A declared type cannot turn text into a number. Declaring a call’s output as i64 when the call returns a String is an error. To read a number from text, use cast explicitly. A declared type may convert where a conversion exists — an Any holding a number to that number, a number to text — but it never reinterprets one type as another.\nFixture: ManualTypes.\n9. Expressions An expression node holds a formula written the way a text language writes it. The names in it are the node’s input terminals (Chapter 7), and its value leaves by the node’s output. The examples are the methods of ManualExpressions.\nArithmetic and precedence +, -, *, / and % work on integers and floating-point numbers (Chapter 8 covers mixing the two). Multiplication binds tighter than addition, as usual, and parentheses override it:\n14 Dividing an integer by zero — with / or % — raises an arithmetic exception, which a try can catch (Chapter 18). Dividing a floating-point number by zero gives inf, or nan for 0.0 / 0.0.\nFrom loosest to tightest, the operators group like this:\nBinds Operators loosest = (naming, below) ||, ^^ \u0026\u0026 | ^ \u0026 ==, != \u003c, \u003c=, \u003e, \u003e= and their # forms \u003c\u003c, \u003e\u003e, #\u003e\u003e, \u003c|, |\u003e .., ..., .: +, - *, /, %, #/, #% . (member access) tightest prefix -, +, !, ~ Comparison and logic ==, !=, \u003c, \u003c=, \u003e and \u003e= compare two values and produce a boolean. == and != compare whole values — two numbers or strings, two structs field by field, two arrays element by element, two maps entry by entry. \u0026\u0026, ||, ^^ (exclusive or) and ! combine booleans:\ntrue The logical operators take booleans only. A number is never true or false: to test a count, compare it — count \u003e 0.\nBits \u0026, | and ^ work bit by bit on integers, ~ flips every bit, \u003c\u003c shifts left, \u003e\u003e shifts right keeping the sign and #\u003e\u003e shifts right filling with zeros. \u003c| and |\u003e rotate left and right, so the bits that fall off one end come back at the other. A mask is easiest to read in base 16:\n3 15 Ranges a..b is the integers from a up to but not including b; a...b includes b. A range is a value: it can be connected, passed to a method, and iterated with an each input. Here each range is collected into an array so that it prints on one line:\n[0, 1, 2] [0, 1, 2, 3] A step follows a colon: 0..10:3 counts 0, 3, 6, 9. A negative step counts down, and the inclusive form stops on the last value it reaches:\n[0, 3, 6, 9] [10, 7, 4, 1] length, in and equals work on ranges without iterating them.\nA third form, a .: b, produces a once and then b forever. It is meant to be zipped beside a collection that does end — for example to put a separator before every element but the first (Chapter 53).\nSections An expression that starts with an operator is a section: the node’s input supplies the missing operand. \u003c0 means “input \u003c 0”, +10 means “input + 10” and * 2 means “input * 2”:\n[false, true, false] A section needs an input that the text does not already name. -a, on a node whose only input is a, is not a section but the negation of a.\nNaming the result name = expression gives the node’s output that name:\n36 The name is what appears on the output terminal, in the details pane and in diagnostics; the value is the same with or without it.\nCalls and member access An expression can call any method with parentheses, and use . to read a field of a struct:\n14 7 max(a, b) × 2 also shows a Unicode spelling: × is *. The others are ÷ for /, ≤ ≥ ≠ ≡ for \u003c= \u003e= != ==, ∧ ∨ ⊕ for \u0026\u0026 || ^^, ¬ for ~ and ← for =.\nA lone name is a call An expression node whose whole text is one name — println, area, x — calls the method of that name, with the node’s inputs as its arguments (Chapter 6). It does not mean “the value of x”. To pass a value through, connect it; to use it in a formula, write the formula.\nOnly the LONE name calls without parentheses. Inside a larger expression a call takes them, even with nothing to pass: CMD() | SHIFT(), windowKeyClicked(window, KEY_Z()), the closure {addCard()}. A bare name there that names a method is an error:\n'CMD' names a method; inside an expression a call takes parentheses: CMD() A name in a formula is a value — an input of the node, a local, a global — never a call made quietly because a method happens to share it.\nThe exception is a control word — if, case, guard, try, throw, yield, async, await, invoke, do — which the node reads as the construct. A method named after one cannot be called by that name; name it something else. The compiler says so when it sees the clash. (continue, next, break and stop are not nodes at all: they are marks on an output, Chapter 14.)\nYour names and the runtime’s A program may define a method the runtime already has — its own factorial(n: i64) -\u003e (f: i64) — and every call the program makes reaches its own. The runtime’s calls do not: a program’s cast(value: Any) does not change what the runtime itself writes when it turns a thrown 42 into text (ShadowRuntime).\nA program may also define a struct under a runtime type’s name — its own Image(width, height) or Point(label, n) — and it is the program’s type, printed, boxed and read as the program defined it (ShadowRuntimeType). Because it is not the runtime’s type, it cannot cross into the runtime: a call to a runtime method that takes one or gives one back — the runtime’s Circle(center: Point, …), or ORIGIN(), in a program with its own Point — is an error on the calling node, since each side would read the other’s struct as its own (ErrorCases/ShadowTypeToRuntime). Rename the program’s type, or use the runtime’s.\nWhat is not an expression Some text forms from other languages look as if they should work and are rejected:\nWritten Instead [\"a\": 1] (map literal) a Map table (Chapter 6), or map(keys, values) {x: 1} (struct literal) the struct’s constructor, Point2(x, y) (String)x (cast syntax) cast(x), with the output declared as the target type x% (postfix percent) x / 100.0 Fixture: ManualExpressions.\n10. Execution Order Chapter 4 gave the rule in two sentences: a node runs once all its inputs have values, and among nodes ready at the same time, reading order — top to bottom, left to right — decides. This chapter makes that exact.\nDataflow first A node never runs before a node whose output it uses. Connections are the strongest ordering there is, and nothing else can override one.\nadding sum = 42 a + b and the println of \"adding\" share no data, so either could run first; reading order puts a + b first. The println of the sum must wait for a + b and its string literal whatever order they are drawn in.\nReading order among ready nodes Nodes with no data between them run top to bottom, and left to right within a row:\none two three This order is also the order in which the nodes are written to the file. When the IDE lays out a diagram, it draws that order: a node that runs later is never drawn above or to the left of one that runs earlier, with one exception — a constant. A literal, a string literal or a table does nothing when it “runs”, so it is drawn directly above the node it feeds, wherever that falls.\nGroups run as one unit A group (Chapter 11) runs as a single unit in its place in the order, and its members run in member order, top to bottom:\nbefore first in the group second in the group after Nothing outside the group runs between its members.\nNodes you place by hand Dragging a node in the IDE fixes its position; the file records it as a pin. Dragging one node pins every node in its method (or closure) — the others where they are already drawn — and from then on the drawing is the order: among nodes that are ready together, the one drawn higher runs first, and on the same row, the one drawn further left. The file is saved in that order too. Here \"was first\" ran first until the other pair was dragged to its left:\ndragged left was first So moving a node can change what runs first. If a file written outside the IDE pins only some of a method’s nodes, the pins are ignored for ordering and the file order decides, as for a method nobody has arranged.\nParameters keep their order A method’s parameter nodes are the exception. Their order is the method’s signature (Chapter 5), set in the parameter table, and moving a parameter node on the canvas never changes it.\nOrdering side effects A node that prints, writes a file, sets a global or starts a timer does something besides produce outputs. When two such nodes share data, dataflow orders them. When they do not, place them in the order they must happen: one above the other, or left to right on a row. To make an order that nothing else enforces impossible to lose, connect the two — for example, pass a value from the first to the second — or put them in a group.\nFixture: ManualOrder.\n11. Groups A group binds nodes that touch into one unit. It has no frame: you see it only as nodes drawn edge to edge, stacked top to bottom. In the .lqs text it is group { … }.\nGrouping is explicit Nodes are grouped by the Group command (⌘Y) and released by Ungroup (⌘U) (Chapter 38). Placing two nodes close together, even touching, does not group them; a group exists only because it was made one.\nA group is not a scope. Its members belong to the method (or closure) the group is in, and can use and be used by any node there.\nMembers are connected Each member’s outputs feed the inputs of the member directly below it, in order — no connections need to be drawn, and the IDE draws none:\n49 7 feeds n, and the square feeds println. A connection drawn explicitly to a member’s input takes precedence over the one the group implies, and a when guard is never fed by the member above.\nMember order is what “above” means Within a group, the member before another is the one directly above it. That order is the group’s structure: it decides which member feeds which, and the order in which the members run (Chapter 10). It is not taken from positions on the canvas.\nAn expression above a closure The most important group is an expression directly above a closure. The closure is then the expression’s last argument: do runs it, if, case and guard choose among a stack of them, try runs the first and catches with the second, and a method that takes a callback receives it (Chapters 12 and 13).\n10 do passes its input 5 to the closure’s parameter n, and the closure’s output leaves through the bottom of the frame. A closure paired with the node above it in this way is not connected by the member rule; the pairing itself is the meaning.\nA group is one unit In the IDE a group moves as one piece: dragging any member moves them all. Ungroup (⌘U) returns the members to separate nodes, which keep any connections the group implied only while they stay grouped — draw them explicitly first if they are still needed.\nGroups and closures Both are drawn as nodes placed together, and they are easy to confuse:\nGroup Closure Drawn as nodes edge to edge, no frame a frame Scope none — members belong to the enclosing diagram its own: parameters, nodes, outputs Is a value no yes — it can be connected, stored, called later Runs as one unit, in member order when something runs it Fixture: ManualGroups.\n12. Closures A closure is a piece of diagram that runs when something runs it, and that can be handed around as a value first. It is drawn in one of two ways: as a frame holding its own nodes, or as an expression in braces.\nA closure as a frame A closure node is a frame containing a diagram of its own, with parameter nodes for its inputs and outputs. It is a scope: its nodes belong to it, not to the method around it. Placed directly below an expression in a group (Chapter 11), it becomes that expression’s closure argument — here, do runs it once with 5 for its parameter n:\n10 The same arrangement gives if, case, guard and try their arms (Chapters 13 and 18), and gives a method with a closure parameter — a window’s frame callback, a button’s action — its handler.\nA closure as a value An expression in braces is a closure too. Its output is the closure itself, not the result of running it; invokeL runs it and returns an i64:\n21 The closure captures n: it keeps the value 7 it was given, and uses it whenever it runs. Since values in LQ never change (Chapter 4), what a closure captures is exactly what was connected to it when it was made.\nThe run functions are named for what the closure returns: invokeL (i64), invokeD (f64), invokeS (String), invokeT (boolean) and invokeV (no result). Each takes the closure and, optionally, one argument. The letter must match the closure: running a closure that returns a String with invokeL is a compile error when the compiler can see the closure, as it can when it is made in the same method.\nParameters {x -\u003e body} declares a parameter. The argument given to the run function arrives as x:\n10 Passing a closure to a method A method can take a closure as a parameter of type Closure, and run it as often as it likes. applyTwice’s parameter f has the type Closure(i64 -\u003e i64) — a closure that takes an i64 and answers one, its signature (below); like every type, it shows on the terminal in the IDE, not in the diagram:\n12 When a method’s last parameter is a closure, the closure can be written after the call instead of inside it — the trailing form, common with methods that build views or register handlers:\n5 A closure’s signature A closure type can say what the closure takes and what it answers: Closure(i64 -\u003e i64) takes an i64 and answers an i64. The inputs come first, separated by commas, then -\u003e and the outputs:\nWritten Takes Answers Closure(i64 -\u003e i64) an i64 an i64 Closure(String, f64 -\u003e boolean) a String and an f64 a boolean Closure(-\u003e i64) nothing an i64 Closure(i64) an i64 nothing Closure() nothing nothing Closure not known here not known here A part can be any type, a closure included. Callback(…) is the same type under its other name. A closure prints as its type and signature — println(f) and \"\\{f}\" give Closure(f64 -\u003e f64), or a bare Closure where the signature is not known.\nYou rarely write one. When a method’s parameter is a bare Closure, the compiler works out its signature from what the method does with it — applyTwice runs f with invokeL on an i64, so f is Closure(i64 -\u003e i64) — and the IDE writes it into the parameter when you save; lqc infer --write does the same from the command line (Appendix D). Passing the closure on to a parameter that has a signature says the same thing. When the uses disagree, or pass an Any, the parameter stays a bare Closure.\nIt is checked. A closure handed to a parameter with a signature must fit it, and a run function on such a parameter must pass what it takes and read what it answers. A mismatch is a compile error that names both:\nthe closure is Closure(String -\u003e i64) but parameter 'f' of 'applyL' is Closure(i64 -\u003e i64) — input 1 is String where i64 is expected An untyped input — x in {x -\u003e …}, or a frame’s in x — fits any type.\nThe runtime’s closures have signatures too. The frame closure of runApp is Closure(i64, Window, i64, i64 -\u003e i64); the view of runReactiveApp, and every event handler, is Closure(); the comparator of sortBy over an [i64] is Closure(i64, i64 -\u003e boolean). A closure of the wrong shape is caught when you build, not when the window opens.\nA closure that fits is converted where it enters. A closure whose inputs are untyped, or whose signature is not known, still works where a signature is declared: it is wrapped on the way in, so it receives what it expects. This comparator’s inputs are untyped, and sortBy passes it two raw i64s:\n[1, 2, 3] And the call is direct. Running a closure whose signature is known — invokeL(f, v) on an f that is Closure(i64 -\u003e i64) — calls it straight, with the i64 as it is. Where the signature is not known, the argument is boxed and the closure unboxes it to the type it declares; the answer is the same, it just takes longer.\nClosures made in a loop A closure made on each run of a loop captures that run’s values, so each one is different:\n[10, 20, 30] [Closure] is an array of closures like any other array.\nLeaving a closure early A return node ends a closure with its outputs. It takes one input per output of the closure, in order; when it runs, those values are the closure’s outputs and nothing after it in the closure runs. Give it a when guard (Chapter 13) to leave early only sometimes:\n0 7 clamp(-5) returns early with 0; clamp(7) passes the guard and ends normally. A return inside an if or case arm in the closure ends the whole closure, not just the arm. A return belongs in a closure: a method’s result is its output parameters, and a return at method level is an error.\nFixtures: ManualClosures, ClosureSignatures, ClosureAdapt, ClosurePrint.\n13. Conditionals and Guards LQ chooses between alternatives in three ways: if, case and guard, which pick one of several closures to run, and the when and whenNot marks, which let a single node run or not. In every form, only the chosen alternative runs — the others do nothing, however expensive or effectful they are.\nif, case and guard in an expression The three are written as calls whose closure arguments are the alternatives:\n5 if takes a boolean and two arms: the first runs when it is true, the second when it is false.\nMon case takes an integer and runs the arm at that position, counting from 0.\nB guard takes an array of conditions and one more arm than conditions: it runs the arm of the first condition that is true, or the last arm if none is. It is the else if chain.\nArm types The arms may produce any type — numbers, text, arrays, structs — and the node’s output has that type. When every arm has the same type, the whole conditional can be an operand of a larger expression:\n1 When the arms have different types, the result is Any; declare the node’s output type, or split the expression.\nThe do-nothing arm An arm written {} does nothing. It is the else that a statement-style if leaves out:\nchecked The same three as closure stacks Each form can also be drawn as its header above a stack of closure frames in a group (Chapter 11). The arms are then full diagrams with their own nodes, and each arm declares the same output; the chosen arm’s output is what leaves the bottom of the stack:\nhigh Use the stack when an arm is more than one small expression. Chapter 2’s if example is the same shape.\nA case over a union When the value a case is given is a union (Chapter 8), it chooses its arm by the value’s TYPE rather than by a number. Each arm declares, as its input, the member it takes — closure(r: Rect), closure(c: Circle) — and runs with the value as that member, so its fields are at hand. An arm may take a union of some of the members, and the last may take closure(x: Any), which catches whatever the arms above it did not. Every member must be taken by some arm, or the program does not compile. This form is the stack only: an inline case(v, {…}, {…}) has no way to say which member an arm takes.\nMoving on to the next arm: next In a guard stack an arm can also decide, partway through, that it does not apply. Mark a boolean output next — -\u003e (next), drawn as a skip-to-next glyph on the output — and when it is true the arm stops there and the next arm runs instead (nextNot fires on false). It is the guard’s counterpart of a loop’s continue (Chapter 14), and it is how MergeSort sends an array too short to split to its last arm, which returns it unchanged. Chapter 61 has the details.\nwhen and whenNot A guard input — drawn as a connection ending in an arrowhead — lets a node run only when its value is true (when, a filled arrowhead) or only when it is false (whenNot, an open arrowhead):\ntoo hot A guard is not an argument: it does not take part in choosing the method, and it is never fed by a group (Chapter 11). It must be a boolean; to guard on a combination, compute it in its own node first.\nWhat a skipped node produces A node that does not run still has outputs, and anything connected to them receives the default value of their type — 0, false, \"\":\nskipped value = 0 Guard the node that uses a value as well, if the default would be misleading.\nFixture: ManualConditionals.\n14. Iteration LQ has no loop statement. A node repeats because of a mark on one of its terminals. This chapter is the reference for those marks; Chapter 45 shows them at work on everyday tasks.\nEach: running a node once per element An each input takes a collection — an array, a range, or a string, whose elements are its characters’ code points (i64) — and runs the node once for every element. An each output collects one value per run into an array:\n[1, 4, 9] A node with an each input must mark its outputs too — each, to collect, or reduce, to accumulate; an unmarked output is an error. A node with no output at all, like println, simply runs once per element.\nAn input without the each mark is the same on every run. That is how a loop uses a value from outside it — the second input of tableRow in Chapter 45’s nested loops is an example.\nZip: several each inputs When a node has more than one each input, they advance together: the first run gets the first element of each, the second run the second, and so on. The loop stops when the shortest collection runs out:\n[11, 22] Reduce: carrying a value from run to run A reduce input and a reduce output on the same node form an accumulator. The input is connected to the starting value — the seed. Each run receives, on the reduce input, what the reduce output produced on the run before; after the last run, the reduce output carries the result:\n6 A node can have several reduce pairs, paired in order, and can combine them with each outputs.\nReverse, flatmap and parallel Three qualifiers modify each:\nreverse visits the elements last to first on an input, or builds the output array back to front. flatmap on an output joins the arrays the runs return into one array; on an input it spreads several connections into one array. It does not flatten the arrays inside a single connection. parallel lets runs happen at the same time on several threads. The results are still collected in order. Runs whose node has side effects — printing, for example — happen one at a time regardless (Chapter 28). Chapter 45 has an example of each.\nA loop body as a closure When the body of a loop is more than one node, put it in a closure below a do whose input carries the each mark. The closure’s output parameters become the loop’s outputs, with their own marks:\n[8, 10] A method called through an each input works the same way, and is the better choice once the body has a name worth giving it.\nStopping and skipping Three marks, each on a boolean output, control a loop from inside its body. When the output is true:\ncontinue — drop this run’s outputs and go on with the next element; break — drop this run’s outputs and end the loop; stop — keep this run’s outputs and end the loop. Write the mark where an output’s name would go — `v == 3`(v \u003c- v) -\u003e (break) — or set it from the terminal palette. It is drawn on the output as a video player’s control: a triangle pointing out for continue (the when triangle, on an output instead of an input), a square for break, pause bars for stop. Each has a hollow …Not form that fires on false, and one output may carry several, fired left to right: `x \u003e 5`(x \u003c- x) -\u003e (continueNot stop) keeps the first element over 5 and ends there. A marked output carries no value, so nothing may be wired from it.\nThey act on the loop whose body they are in: a closure below a do, or a method called through an each input. A mark in a method the loop body merely CALLS ends that method at once and reaches the loop all the same, so a helper can end its caller’s loop. With no loop at all it is an error at run time — “break with no loop to leave” — and break and stop are not allowed in an each parallel body, whose elements have no order to stop in. A continue there works, but runs the loop one element at a time (the compiler warns).\nA do with no each input runs its closure repeatedly until a break or stop fires — LQ’s while (Chapter 45).\nGenerators A closure that yields is a generator. Wired to an each input, it runs as the loop goes: every value it hands to a yield node is one element, and the loop asks for the next only when it is ready for it.\n[20, 40, 60] The values arrive as Any. The type written on the each input — each x: i64 \u003c- gen — is the element type, as it is for an [Any] (below).\nyield hands its value to whichever generator is running, wherever the closure’s work happens: in the closure itself, in a loop or an if arm inside it, or in a method it calls. A generator that passes each element of an array to a method yielding only the even ones produces [2, 4, 6].\nA generator need not end. This one doubles a number forever; the loop stops when the range zipped beside it runs out:\n[10, 21, 42, 83, 164] Every loop over a generator runs it from the start, so iterating one twice runs it twice. It can be passed to a method as a Closure parameter like any other closure. A generator runs forward only — each reverse over one is an error — and a yield when no generator is running throws a yield exception.\nFixtures: Generators, GeneratorSafety.\nIterating a literal array on purpose An array literal under an each input is a common way to repeat the same work with different constants — a row of buttons, say, each with its own label and position. Two literal arrays zipped together read like a small table of settings:\nFile at 10 Edit at 60 View at 110 Naming the element or the collection The type written on an each input may name either the collection or the element: each x: [i64] \u003c- xs and each x: i64 \u003c- xs mean the same thing. Name the element when the collection is [Any] and the elements are all one type — each row: Map \u003c- rows — so the body works with the specific type.\nFixture: ManualIteration.\n15. Structs, Packs and Tuples A struct is its constructor LQ has no struct declaration. A struct type is defined by a method with the type’s name whose body packs its inputs into one value:\nCalling the method constructs a value; the fields are the constructor’s input parameters, in order:\nPoint2(x: 3, y: 4) Struct values do not change. A setter (Chapter 6) produces a new value with one field replaced.\nTaking a struct apart An unpack node has one output per field. Here the two fields are added:\n7 A single field can also be read with a getter node (Chapter 6), or with . in an expression: p.x.\nPack parameters A parameter with the pack mark (a filled circle) receives a struct and makes its fields available by name inside the method, with no unpack node:\n25 The mark works on each inputs too. Over an array of structs, each run gets one struct with its fields already named:\n[3, 7] Tuples A tuple is a struct without a name. It is written in an expression as (x: a, y: b), and its type is written the same way: (x: i64, y: i64).\n(x: 10, y: 3) Its fields are read as a struct’s are — t.x in an expression, \\{t.x} in a string, or a getter node.\nTuples suit values that travel together briefly — a pair of results, a point in one method. A value used in several places deserves a named struct.\nA struct in place of one of its fields When a method wants a value that a struct carries as a field, the struct itself can be passed. The compiler matches the parameter’s name to a field of the same name and exactly the same type, and passes that field:\nhandle 7 describe takes handle: i64; Box has a field handle: i64, so describe(b) passes b.handle. This applies only when no method takes the argument as it is — an exact match is always preferred — and only when exactly one field fits. It is how the runtime’s window functions, which take a handle, accept a Window value directly.\nReading a field through an embedded struct A struct that has another struct as a field lets that struct’s fields be read as if they were its own. A Rect has the fields origin (a Point) and size (a Size), so r.x reads r.origin.x and r.w reads r.size.w:\n7 200 3 This works at any depth — a struct holding a Rect reads x the same way — in an expression, in a getter node, and in a \\{…} hole in a string. A field the struct has itself always wins over one reached through an embedded struct. When two embedded structs both have the field — a segment’s from.x and to.x — s.x is an error that lists both; write the path out.\nFixture: PropertyAccessElision.\nCalling a method of an embedded struct A method that takes the embedded struct can be called on the outer one, written with the receiver in front. mag takes a Point, so r.mag() on a Rect runs on r.origin; scaled takes a Size, so r.scaled(k) runs on r.size:\n25 20 rect The field is chosen by its type, so the rules are strict. Only the receiver form promotes — mag(r) names its argument and is an error. The embedded field nearest the top decides, and two at the same depth (a segment’s from and to) is an error. A method that takes the outer struct as it is always wins: area has a Rect version, so r.area() calls that one and never reaches r.size. And a name the struct has as a field — its own or an embedded one — is always read as that field.\nFixture: MethodPromotion.\nForwarding a parameter by default A parameter’s default can be a name. The name is looked up where the method is called, so a method can quietly pass a value along to the methods it calls:\n11 addOne declares the parameter this: i64 = this. Inside plusOne, the call to addOne leaves this unconnected, so the default applies — and this names plusOne’s own parameter, 10. Any name works; this is only the common choice. If the name is not bound where the method is called, the compiler reports it.\nFixture: ManualStructs.\n16. Enums and Property Sheets Declaring an enum An enum is declared as a table whose title is the enum’s name and whose rows are its members. With no values, the members are numbered from 0; with a second column, each member has the value written there — integers, or text:\nAn enum declared anywhere in a project can be used in any of its methods, in any space. Declaring the project’s enums together, in one method, keeps them easy to find.\nUsing members A member is written Enum.Member. An output declared with the enum’s type holds a member; at run time the member is its value, so printing it prints the number or the text:\n2 10 done Where the type is already known — an output declared Direction, a parameter of type Direction — the enum’s name can be left out: .South.\nAn enum as a case selector An enum whose members are numbered from 0 selects the matching arm of a case directly:\ndown Property sheets A property sheet calls a constructor with named arguments, one per row, and takes the constructor’s defaults for the rest:\nPlace(x: 3, y: 0, facing: 3) Place declares defaults for all three fields; the sheet sets two and y keeps its default 0. facing prints as 3, the value of West. A sheet suits a struct with many fields of which a call sets a few — a view’s style, a window’s options.\nFixture: ManualEnums.\n17. Globals and Program State Values in LQ do not change, so state that lasts — a setting, a count, the current document — needs a place of its own. That place is the global: one struct for the whole program, whose fields are created by setting them.\nThe global node A special node named global (chamfered on both sides) stands for the global struct. A setter on it creates or replaces a field; a getter reads one:\nsettings sets LIMIT to 3. bump reads count, adds one and sets it again. main calls settings once and bump three times:\n0 3 30 The first line comes from early, which reads count before anything has set it: a global that has not been set yet reads as its type’s zero.\nInside an expression a global can be named directly — LIMIT * 10 — without a getter node. A name is looked up among the node’s own inputs first, then the globals.\nOne setter per field Each global field is set in one place in the program — one setter node. That node can run as often as its method is called, as bump’s does; what is not allowed is a second setter for the same field somewhere else. So every change to a field can be found by finding its one setter.\nA field’s type comes from what its setter is given, and every getter of it sees that type.\nNaming By convention, a field that is set once and never changed is a constant, named in capitals: LIMIT, BOARD_SIZE. A field that changes as the program runs is named like any other value: count, selection.\nIn-place and atomic setters The setter above is copy-on-write: it produces a new global struct with one field replaced. Two other setters change a value in place: set!, and set~, which does so atomically for values shared between threads — the tool for a counter that several threads update (Chapter 28). They are for that kind of shared, concurrent state; ordinary program state uses the normal setter.\nWhen to use a global A global is the right home for state that must outlive one method call — an application’s model in a frame loop (Chapter 29), a setting read in many places. It is the wrong home for a value that can simply be passed along a connection: every global is an input to every method that reads it, but one no diagram shows.\nFixture: ManualGlobals.\n18. Errors and Exceptions When something goes wrong at run time — an index past the end of an array, a file that will not open — the runtime throws an exception. A thrown exception abandons the work in progress until something catches it. If nothing does, the program stops with a line like [lq uncaught] io: disk full on its error output.\ntry: catching an exception try is a header above a stack of two closures (Chapter 11). The first is the body. If the body throws, it stops where it is and the second closure, the handler, runs with the exception as its input:\ncaught outOfRange: at([i64], 5) — index out of range (length 2) If the body finishes without throwing, the handler does not run.\nThe Exception value What the handler receives is an Exception struct with three fields:\nField Holds category a short word for the kind of failure: outOfRange, io, … message a sentence describing this failure stack where it happened Read them like any struct’s fields — in a string hole, \\{e.message}, or in an expression, e.category. Deciding what to do by category is more robust than matching the message text.\nThrowing your own throwCategory(category, message) throws a new exception. Give it a guard (Chapter 13) to throw only when something is wrong:\nrejected: amount is negative amount is -5, so the guarded throwCategory runs, the body stops before printing \"accepted\", and the handler reports it. Exception(category, message, detail) builds an exception value without throwing it, and throwException(e) throws one you already have.\nthrow(value) throws any value at all. The handler receives exactly that value — a String handler input gets the String — and an Exception is thrown as itself. Uncaught, it is reported as general: followed by the value. A throw node with two inputs, a boolean and the value, throws only when the boolean is true. throw works anywhere: in the try body, in an arm of an if inside it, or in a method called from it.\nFinally A third closure under try runs after the body or the handler, whichever ran — for work that must happen either way, such as closing a file:\nhandled io always runs Passing an exception on A handler that cannot deal with an exception can throw it again with throwException, and the next try out catches it:\ninner saw it outer caught disk full An exception thrown in a method called from a try body travels up through the calls until a handler catches it.\nFixture: ManualErrors.\n19. Overloading and Dispatch Several methods may share a name as long as their signatures differ (Chapter 5). A call always uses the name alone; the compiler picks the method. In this chapter’s program there are three methods named describe — taking an i64, a String and an f64 — and two named parse, which differ only in what they return.\nChoosing by argument type a number: 5 some text: five Each call gets the method whose parameter types match its arguments exactly.\nWidening when nothing matches exactly a number: 3 No describe takes an i32. An argument may widen as it would in arithmetic — a smaller integer to a larger, an integer to floating point — and the compiler picks the candidate that needs the least of it: here the i64 version. An argument never narrows, and an array never becomes a String.\nChoosing while the program runs When an argument is Any, its type is not known until the program runs. The compiler then builds a dispatcher that looks at the value each time and calls the matching method:\na number: 1 some text: two a real: 3.5 This costs a check on every call, which is one reason to keep values out of Any when their type is known (Chapter 8).\nChoosing over a union An argument whose type is a union — Rect | Circle (Chapter 8) — is dispatched the same way, with one difference: the compiler knows every type it can hold. So it chooses, for each member, the overload that takes it — its own type, then a union that holds it, then Any — and a member that no overload takes is a compile error rather than a surprise at run time. The check goes into the calling method itself, small enough to be folded into the call. Where both exist, an overload for the exact type is preferred to one for a union, and a union to Any.\nChoosing by result type When the arguments do not decide, the type the call’s output is declared as does:\n42 2.5 When the compiler cannot decide If two candidates are still equally good after all of the above, the compiler reports an ambiguous call, names the candidates, and uses the first. The warning is worth fixing rather than ignoring: declare the call’s output type, or give an argument a more specific type, until only one method fits.\nIn short, the compiler prefers the candidate whose parameter types match the arguments most exactly, with the fewest Any parameters and the fewest parameters left to their defaults, that returns the type the call’s output is declared as. Passing a struct in place of one of its fields (Chapter 15) is tried only when nothing else matches at all.\nFixture: ManualDispatch.\n",
+  "wordCount" : "11011",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/02-language/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Part II: The Language
+    </h1>
+  </header> 
+  <div class="post-content"><p>The parts of an LQ program and the rules that govern them: spaces and
+methods, the kinds of node, terminals and connections, types, expressions,
+execution order, groups, closures, conditionals, iteration, structs,
+enums, globals, errors and dispatch.  Part I is assumed.</p>
+<p><a href="/docs/manual/">Contents of the manual</a></p>
+<p><em>Part II is complete: Chapters 5–19.</em></p>
+<hr>
+<h2 id="contents">Contents<a hidden class="anchor" aria-hidden="true" href="#contents">#</a></h2>
+<ul>
+<li><a href="#5-spaces-and-methods">5. Spaces and Methods</a></li>
+<li><a href="#6-nodes">6. Nodes</a></li>
+<li><a href="#7-terminals-and-connections">7. Terminals and Connections</a></li>
+<li><a href="#8-types">8. Types</a></li>
+<li><a href="#9-expressions">9. Expressions</a></li>
+<li><a href="#10-execution-order">10. Execution Order</a></li>
+<li><a href="#11-groups">11. Groups</a></li>
+<li><a href="#12-closures">12. Closures</a></li>
+<li><a href="#13-conditionals-and-guards">13. Conditionals and Guards</a></li>
+<li><a href="#14-iteration">14. Iteration</a></li>
+<li><a href="#15-structs-packs-and-tuples">15. Structs, Packs and Tuples</a></li>
+<li><a href="#16-enums-and-property-sheets">16. Enums and Property Sheets</a></li>
+<li><a href="#17-globals-and-program-state">17. Globals and Program State</a></li>
+<li><a href="#18-errors-and-exceptions">18. Errors and Exceptions</a></li>
+<li><a href="#19-overloading-and-dispatch">19. Overloading and Dispatch</a></li>
+</ul>
+<hr>
+<h2 id="5-spaces-and-methods">5. Spaces and Methods<a hidden class="anchor" aria-hidden="true" href="#5-spaces-and-methods">#</a></h2>
+<h3 id="spaces-and-projects">Spaces and projects<a hidden class="anchor" aria-hidden="true" href="#spaces-and-projects">#</a></h3>
+<p>A <strong>method</strong> is one diagram.  A <strong>space</strong> is a named group of methods,
+saved as one file.  A <strong>project</strong> is a folder of spaces that are compiled
+together into one program.</p>
+<p>Every method in a project can call every other by name, whichever space it
+is in.  This project has two spaces: <code>ManualSpaces</code> holds <code>main</code>,
+<code>rectangle</code> and <code>divmod</code>, and <code>Geometry</code> holds <code>area</code> and <code>perimeter</code>.
+<code>rectangle</code> calls <code>area</code> and <code>perimeter</code> exactly as it would call a method
+in its own space:</p>
+<p><img src="/docs/manual/diagrams/05-rectangle.svg" alt="The rectangle method: two input parameters feed area and perimeter, whose results are printed; a note beside it" loading="lazy">
+</p>
+<p>A call is never qualified with its space — there is no <code>Geometry.area</code>.
+Because every method shares one set of names, two spaces cannot both define
+a method with the same name and the same signature; the compiler reports the
+second one.  Methods with the same name and <em>different</em> signatures are
+overloads, which are legal (Chapter 19).</p>
+<p>A program starts at the method named <code>main</code>.  There is exactly one, and it
+may be in any space.</p>
+<h3 id="methods-and-their-signatures">Methods and their signatures<a hidden class="anchor" aria-hidden="true" href="#methods-and-their-signatures">#</a></h3>
+<p>A method&rsquo;s <strong>signature</strong> is its name, the types of its inputs in order, and
+the types of its outputs in order.  <code>area</code> takes two <code>i64</code> values and
+returns one <code>i64</code>:</p>
+<p><img src="/docs/manual/diagrams/05-area.svg" alt="The area method: two input parameters, w * h, one output parameter" loading="lazy">
+</p>
+<p>Two methods may share a name when their signatures differ; the compiler
+picks the one whose inputs match the call (Chapter 19).</p>
+<h3 id="parameter-nodes">Parameter nodes<a hidden class="anchor" aria-hidden="true" href="#parameter-nodes">#</a></h3>
+<p>A method&rsquo;s inputs and outputs are <strong>parameter nodes</strong>, drawn as triangles:
+input parameters along the top of the diagram, pointing up, and output
+parameters along the bottom, pointing down.  A method with no output parameters produces no
+value; it is called for what it does, like <code>rectangle</code> and <code>main</code>.</p>
+<p>The order of a method&rsquo;s parameters <strong>is</strong> its signature.  A caller&rsquo;s first
+input connects to the first input parameter, its first output comes from
+the first output parameter, and so on.  That order is set in the method&rsquo;s
+parameter table (Chapter 39), not by where the triangles are drawn: moving a
+parameter node changes nothing about the method.  It is the one place in
+LQ where position on the canvas and order are unrelated (Chapter 10).</p>
+<p>The diagram does not label parameter nodes or show their types or
+defaults.  They are listed in the method&rsquo;s parameter table and in the
+details pane (Chapter 39).</p>
+<h3 id="defaults">Defaults<a hidden class="anchor" aria-hidden="true" href="#defaults">#</a></h3>
+<p>An input parameter may declare a <strong>default</strong> value.  A caller that leaves
+that input unconnected gets the default.  <code>rectangle</code> declares <code>w = 3</code> and
+<code>h = 4</code>, so <code>main</code> can call it with nothing connected, or with only <code>w</code>:</p>
+<p><img src="/docs/manual/diagrams/05-main.svg" alt="main: rectangle called with no inputs, rectangle called with w connected to 5, then divmod of 17 by 5" loading="lazy">
+</p>
+<pre tabindex="0"><code>area 12, perimeter 14
+area 20, perimeter 18
+17 = 5 * 3 + 2
+</code></pre><p>The first call uses both defaults.  The second connects <code>5</code> to <code>w</code> and keeps
+the default <code>4</code> for <code>h</code>.  A connected input always wins over a default.
+Inputs bind in order, so only the parameters after the last connected one can
+keep their defaults: to give <code>h</code>, connect <code>w</code> as well.  An input named after a
+parameter it would not bind to is an error.  An array parameter&rsquo;s default may
+be <code>[]</code>, which is empty and of the parameter&rsquo;s type.
+Chapter 7 gives the complete rule, including values set on a single call.</p>
+<h3 id="several-outputs">Several outputs<a hidden class="anchor" aria-hidden="true" href="#several-outputs">#</a></h3>
+<p>A method can have any number of output parameters.  <code>divmod</code> returns a
+quotient and a remainder:</p>
+<p><img src="/docs/manual/diagrams/05-divmod.svg" alt="The divmod method: n / d and n % d, each to its own output parameter" loading="lazy">
+</p>
+<p>Each output parameter becomes an output terminal on every call to the
+method, in parameter order.  In <code>main</code>, the call to <code>divmod</code> has two output
+terminals, and each is connected to a different hole of the string literal.
+Connect only the outputs you need; an output with nothing connected to it is
+not an error.</p>
+<p>A method with several outputs is the usual way to split a large method into
+stages (Chapter 55): one stage computes several related values, and the next
+takes them as inputs.</p>
+<h3 id="notes">Notes<a hidden class="anchor" aria-hidden="true" href="#notes">#</a></h3>
+<p>A <strong>note</strong> is a node that holds text for the reader.  The compiler ignores
+it.  A note is drawn beside what it describes, as in <code>rectangle</code> above.</p>
+<p>A space can carry one note of its own, describing the space as a whole —
+here, &ldquo;Rectangles: area and perimeter, and whole-number division.&rdquo;  It
+belongs to the space rather than to any method, and it is where the purpose
+of a group of methods is written down.</p>
+<p>Fixture: <code>ManualSpaces</code> (two spaces: <code>ManualSpaces.lqs</code>, <code>Geometry.lqs</code>).</p>
+<h2 id="6-nodes">6. Nodes<a hidden class="anchor" aria-hidden="true" href="#6-nodes">#</a></h2>
+<p>Every node is one of a small number of kinds, and its shape says which.
+This chapter goes through them in the order you are likely to meet them.
+The examples are the methods of one program, <code>ManualNodes</code>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Shape</th>
+          <th>Kind</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>White rectangle</td>
+          <td>literal, or string literal (text in quotes)</td>
+      </tr>
+      <tr>
+          <td>Shaded rounded rectangle</td>
+          <td>expression or call</td>
+      </tr>
+      <tr>
+          <td>Grid</td>
+          <td>table</td>
+      </tr>
+      <tr>
+          <td>Chamfered on the right</td>
+          <td>getter</td>
+      </tr>
+      <tr>
+          <td>Chamfered on the left</td>
+          <td>setter</td>
+      </tr>
+      <tr>
+          <td>Trapezoid, wide at the top</td>
+          <td>pack</td>
+      </tr>
+      <tr>
+          <td>Trapezoid, wide at the bottom</td>
+          <td>unpack</td>
+      </tr>
+      <tr>
+          <td>Chamfered on both sides</td>
+          <td>special node (the global)</td>
+      </tr>
+      <tr>
+          <td>Pill</td>
+          <td>natural node — a phrase in English</td>
+      </tr>
+      <tr>
+          <td>Text without a border</td>
+          <td>note</td>
+      </tr>
+      <tr>
+          <td>Frame</td>
+          <td>closure (Chapter 12)</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="literals">Literals<a hidden class="anchor" aria-hidden="true" href="#literals">#</a></h3>
+<p>A literal holds one constant value: a number, <code>true</code> or <code>false</code>, or a
+character.</p>
+<p><img src="/docs/manual/diagrams/06-literals.svg" alt="Three literals — 16#FF, &lsquo;A&rsquo; and 6e2 — each connected to println" loading="lazy">
+</p>
+<pre tabindex="0"><code>255
+65
+600
+</code></pre><ul>
+<li><strong>Integers</strong> are written in decimal, or in any base from 2 to 32 as
+<code>base#digits</code>: <code>16#FF</code>, <code>2#1011_0101</code>, <code>8#377</code>.  Underscores separate
+digits for readability.  There is no <code>0xFF</code> form.</li>
+<li><strong>Floating-point</strong> numbers have a decimal point or an exponent: <code>2.5</code>,
+<code>6e2</code>.</li>
+<li><strong>Characters</strong> are written in single quotes and are integers: <code>'A'</code> is
+65, the character&rsquo;s code point.</li>
+<li><strong>Booleans</strong> are <code>true</code> and <code>false</code>.</li>
+</ul>
+<p>A literal with an input connected to it <strong>compares</strong>: it gives a boolean,
+<code>true</code> when the input equals it.  <code>7(x &lt;- v)</code> asks whether <code>v</code> is 7.  The
+answer is wired on like any boolean, or taken by a mark on its output
+(Chapter 14): <code>7(x &lt;- v) -&gt; (nextNot)</code> declines a <code>guard</code> arm unless <code>v</code> is
+7, and <code>-&gt; (expect)</code> tests it.  A comparing literal whose answer nothing
+takes does nothing, and the compiler warns.  The input must be of the
+literal&rsquo;s kind — a number for a number, a String for a String, a boolean
+for a boolean — or an <code>Any</code>, whose value is compared; anything else is an
+error (<code>ErrorCases/LiteralKindMismatch</code>).  The usual way to meet that error
+is a string that lost the backslash of its hole: <code>&quot;{s}&quot;(s &lt;- status)</code> is
+the text <code>{s}</code> compared with a number, where <code>&quot;\{s}&quot;</code> is the number in text.
+A string literal whose inputs fill its holes does not compare (below), and
+a <code>when</code> guard is not an input.</p>
+<h3 id="string-literals">String literals<a hidden class="anchor" aria-hidden="true" href="#string-literals">#</a></h3>
+<p>A string literal is text in double quotes.  It may contain holes, <code>\{name}</code>,
+each filled from the input terminal of that name (Chapter 2, Chapter 49).
+A string literal with holes is still a literal: it has no effect other than
+producing its text.  To write a backslash and a brace rather than a hole,
+escape the backslash: <code>&quot;\\{&quot;</code> is those two characters.</p>
+<h3 id="expression-nodes">Expression nodes<a hidden class="anchor" aria-hidden="true" href="#expression-nodes">#</a></h3>
+<p>An expression node holds a formula over its input terminals, written the way
+a text language would write it:</p>
+<p><img src="/docs/manual/diagrams/06-expressions.svg" alt="An expression node x * x - y with 7 and 5 connected to x and y" loading="lazy">
+</p>
+<pre tabindex="0"><code>44
+</code></pre><p>The names in the formula are the node&rsquo;s input terminals; connect a value to
+each.  An expression can call methods (<code>max(a, b)</code>, <code>length(xs)</code>), use any
+operator in Chapter 9, and construct values (<code>Point(x, y)</code>).  It is stored
+exactly as typed.</p>
+<p>A node whose text is a single method name — <code>println</code>, <code>area</code> — is a call
+to that method, with one input terminal per parameter.  That includes a
+lone name in an expression node: <code>x</code> on its own calls a method named <code>x</code>; it
+does not pass the value <code>x</code> through.  Inside a larger expression a call
+takes parentheses — <code>CMD() | SHIFT()</code> — and a bare method name there is an
+error (Chapter 9).</p>
+<h3 id="table-nodes">Table nodes<a hidden class="anchor" aria-hidden="true" href="#table-nodes">#</a></h3>
+<p>A table holds constant data in rows and columns, as one node.  An array
+literal is a one-column table without a header:</p>
+<p><img src="/docs/manual/diagrams/06-arrays.svg" alt="A one-column table 10, _ &#43; 5, _ &#43; 5 connected to println" loading="lazy">
+</p>
+<pre tabindex="0"><code>[10, 15, 20]
+</code></pre><p>In a table, <code>_</code> means the value in the same column of the row above, so a
+column can be built up row by row.</p>
+<p>A table with a header and a struct type gives an array of that struct, one
+element per row.  Here the rows are <code>Person</code> values, and an unpack node
+takes their names out:</p>
+<p><img src="/docs/manual/diagrams/06-people.svg" alt="A Person table with name and age columns, unpacked with each outputs, names printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>[Ada, Grace]
+</code></pre><p>A table whose type is <code>Map</code>, with <code>key</code> and <code>value</code> columns, gives a map:</p>
+<p><img src="/docs/manual/diagrams/06-ages.svg" alt="A Map table of names and ages; get looks up &ldquo;Grace&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>85
+</code></pre><p>An empty array is written <code>[]</code>, or as a table with no rows.  No element
+says what it holds, so it is an <code>[Any]</code> unless its output declares another
+type — <code>none: [] -&gt; (none: [i64])</code>.  An array literal whose elements have
+different types, such as <code>[1, &quot;two&quot;]</code>, is an <code>[Any]</code> too.</p>
+<h3 id="getters-and-setters">Getters and setters<a hidden class="anchor" aria-hidden="true" href="#getters-and-setters">#</a></h3>
+<p>A <strong>getter</strong> reads one field of a struct.  A <strong>setter</strong> produces a new
+struct with one field replaced, and also outputs the value it replaced.
+The original is unchanged:</p>
+<p><img src="/docs/manual/diagrams/06-moving.svg" alt="A Point2 built from 3 and 4; a getter reads x; a setter replaces x with 10; both points printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+Point2(x: 10, y: 4)
+Point2(x: 3, y: 4)
+</code></pre><p><code>p</code> still has <code>x = 3</code> after the setter runs; the setter&rsquo;s output is a
+different value.  That is the normal setter, and the only one most programs
+need.  Two variants change a value in place — <code>set!</code>, and the atomic <code>set~</code>
+for values shared between threads — and are covered with program state in
+Chapter 17.</p>
+<h3 id="pack-and-unpack-nodes">Pack and unpack nodes<a hidden class="anchor" aria-hidden="true" href="#pack-and-unpack-nodes">#</a></h3>
+<p>A <strong>pack</strong> node builds a struct or a tuple from its inputs, one field per
+input.  An <strong>unpack</strong> node does the reverse, one output per field:</p>
+<p><img src="/docs/manual/diagrams/06-packing.svg" alt="A pack of 10 and 3 into a tuple (x, y), printed; an unpack of it into a - b" loading="lazy">
+</p>
+<pre tabindex="0"><code>(x: 10, y: 3)
+7
+</code></pre><p>A struct type is defined by a method that packs its fields — <code>Point2</code> and
+<code>Person</code> in this program are such methods — and calling it constructs one.
+Chapter 15 covers structs, tuples and the pack marks on terminals.</p>
+<h3 id="the-global-node">The global node<a hidden class="anchor" aria-hidden="true" href="#the-global-node">#</a></h3>
+<p>A <strong>special</strong> node named <code>global</code> stands for the program&rsquo;s single global
+struct.  Setters on it create global properties and getters read them.
+Chapter 17 covers it.</p>
+<h3 id="natural-nodes">Natural nodes<a hidden class="anchor" aria-hidden="true" href="#natural-nodes">#</a></h3>
+<p>A <strong>natural node</strong> says what it does in English.  It is drawn as a pill,
+and it is connected like any call: inputs on top, outputs below.</p>
+<p><img src="/docs/manual/diagrams/06-natural.svg" alt="Literals 10 and 20 connected to a pill reading &ldquo;Take two numbers and add together&rdquo;, whose output goes to a pill reading &ldquo;print the result&rdquo;" loading="lazy">
+</p>
+<p>This program prints <code>30</code>.  The phrase is not parsed, and it is not what
+runs.  What runs is the node&rsquo;s <strong>body</strong>: an ordinary diagram that does what
+the phrase says.  The body is saved in the file with the node and is not
+drawn on the canvas:</p>
+<pre tabindex="0"><code>n = natural &#34;Take two numbers and add together&#34;(a &lt;- v, b &lt;- v2) -&gt; (sum: i64) {
+  in a: i64
+  in b: i64
+  s: i64 = a + b
+  out sum: i64 = s
+}
+</code></pre><p>The IDE writes the body for you while you edit, by asking Claude, and
+writes it again when you change the phrase or a terminal
+(<a href="/docs/manual/05-ide/#natural-nodes">Chapter 37</a>).  The phrase stays the source: the
+body is its current reading.</p>
+<p>Three things follow from the body being ordinary LQ.</p>
+<ul>
+<li><strong>The terminals are yours.</strong>  You add and name them; the words of the
+phrase never become terminals.  They are the body&rsquo;s parameters, by name
+and in order, so a body written for inputs <code>a</code> and <code>b</code> does not fit a
+node whose inputs are <code>x</code> and <code>y</code>.</li>
+<li><strong>Building never asks a model.</strong>  The compiler compiles the body that is
+in the file.  A natural node with no body, or with one that no longer
+fits, is an error on that node.</li>
+<li><strong>Iteration works as on a call.</strong>  With an <code>each</code> input the body is
+written for one element, and the node runs it for every one
+(Chapter 14).</li>
+</ul>
+<p>An error inside a body is reported on the pill, with the phrase in front of
+the message.</p>
+<p>Use a natural node where the phrase is clearer than the diagram it stands
+for, and look at what it resolved to before you rely on it.  A phrase that
+does not say enough — &ldquo;make it nicer&rdquo; — is refused, with a reason.</p>
+<h3 id="notes-1">Notes<a hidden class="anchor" aria-hidden="true" href="#notes-1">#</a></h3>
+<p>A note is text for the reader, with no terminals; the compiler ignores it
+(Chapter 5).</p>
+<p>Fixture: <code>ManualNodes</code>; the natural node&rsquo;s is <code>NaturalAdd</code>.</p>
+<h2 id="7-terminals-and-connections">7. Terminals and Connections<a hidden class="anchor" aria-hidden="true" href="#7-terminals-and-connections">#</a></h2>
+<h3 id="names">Names<a hidden class="anchor" aria-hidden="true" href="#names">#</a></h3>
+<p>Every terminal has a name.  A terminal nobody named gets a generated name
+such as <code>in0</code> or <code>$1</code>.  When the IDE makes a connection from an output with
+a real name to an input with only a generated one, the input takes the
+output&rsquo;s name.</p>
+<p>Names matter in two places: the holes of a string literal and the names in
+an expression are matched to the node&rsquo;s input terminals by name
+(Chapter 6).  Everywhere else, <strong>position</strong> decides.  A call&rsquo;s first input
+terminal is the method&rsquo;s first input parameter, whatever either is called,
+and a call&rsquo;s outputs line up with the method&rsquo;s output parameters in the same
+way (Chapter 5).  Naming a call&rsquo;s terminals after the parameters is still
+worth doing: the names are what the details pane and the diagnostics show.</p>
+<h3 id="types-along-a-connection">Types along a connection<a hidden class="anchor" aria-hidden="true" href="#types-along-a-connection">#</a></h3>
+<p>A connection carries its type from the output to the input.  An input
+terminal that has no declared type takes the type of whatever is connected
+to it, and that is how most types in a diagram are known without being
+written (Chapter 8).  A connection between types that do not fit — a
+<code>String</code> into an <code>i64</code> parameter, for example — is reported as an error on
+the node it enters (Chapter 41).</p>
+<p>An input accepts at most one connection.  An output can feed any number of
+inputs, and every one of them receives the same value.</p>
+<h3 id="terminal-marks">Terminal marks<a hidden class="anchor" aria-hidden="true" href="#terminal-marks">#</a></h3>
+<p>A mark on a terminal changes what the node does with the values passing
+through it.  Chapter 2 introduced the shapes; this is the complete list.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Mark</th>
+          <th>On an input</th>
+          <th>On an output</th>
+          <th>Chapter</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>each</strong></td>
+          <td>run once per element</td>
+          <td>collect one value per run into an array</td>
+          <td>14</td>
+      </tr>
+      <tr>
+          <td><strong>reverse</strong> (with each)</td>
+          <td>visit elements last to first</td>
+          <td>build the array back to front</td>
+          <td>14</td>
+      </tr>
+      <tr>
+          <td><strong>flatmap</strong> (with each)</td>
+          <td>spread several connections into one array</td>
+          <td>join the arrays the runs return</td>
+          <td>14</td>
+      </tr>
+      <tr>
+          <td><strong>parallel</strong> (with each)</td>
+          <td>runs may happen at the same time</td>
+          <td>results are kept in order</td>
+          <td>14, 28</td>
+      </tr>
+      <tr>
+          <td><strong>reduce</strong></td>
+          <td>the running value, starting from what is connected</td>
+          <td>the value passed to the next run, and the final result</td>
+          <td>14</td>
+      </tr>
+      <tr>
+          <td><strong>pack</strong></td>
+          <td>one connection carries several named values</td>
+          <td>the same, outward</td>
+          <td>15</td>
+      </tr>
+      <tr>
+          <td><strong>guard</strong> (arrowhead)</td>
+          <td>the node runs only when the value is true (<code>when</code>) or false (<code>whenNot</code>)</td>
+          <td>—</td>
+          <td>13</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>reverse</code>, <code>flatmap</code> and <code>parallel</code> qualify <strong>each</strong>; <code>pack</code> combines with
+any of the others.  A <code>parallel</code> loop whose body has side effects, such as
+printing, runs one element at a time regardless.</p>
+<h3 id="values-on-a-terminal">Values on a terminal<a hidden class="anchor" aria-hidden="true" href="#values-on-a-terminal">#</a></h3>
+<p>An input terminal can hold a <strong>value</strong> of its own, used when nothing is
+connected to it.  Together with a method&rsquo;s declared parameter defaults
+(Chapter 5), this gives four places an input can get its value from, tried
+in this order:</p>
+<ol>
+<li><strong>A connection.</strong>  A connected input always uses what arrives; any
+value or default for it is ignored.</li>
+<li><strong>A value on this call&rsquo;s terminal</strong>, set in the details pane for this
+one call.</li>
+<li><strong>The method&rsquo;s default</strong> for that parameter.</li>
+<li><strong>Nothing</strong> — which is an error: the compiler reports the missing
+argument.</li>
+</ol>
+<p><img src="/docs/manual/diagrams/07-precedence.svg" alt="Three calls to greet: nothing connected, a value on the call&rsquo;s terminal, and &ldquo;Ada&rdquo; connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>hello, world
+hello, you
+hello, Ada
+</code></pre><p><code>greet</code> declares <code>name = &quot;world&quot;</code>.  The first call uses that default; the
+second sets <code>&quot;you&quot;</code> on its own terminal; the third connects <code>&quot;Ada&quot;</code>, which
+wins.</p>
+<p>The diagram cannot show the difference between the first two calls: a
+value on a terminal is not drawn, and is visible only in the details pane.
+For that reason a constant that matters to a call belongs in a literal
+node connected to the terminal, where the diagram shows it (Chapter 54).
+Values on terminals are best left to a method&rsquo;s own parameter defaults.</p>
+<p>Fixture: <code>ManualTerminals</code>.</p>
+<h2 id="8-types">8. Types<a hidden class="anchor" aria-hidden="true" href="#8-types">#</a></h2>
+<p>Every value in LQ has a type the compiler knows before the program runs,
+with one exception, <code>Any</code>, which carries its type with it.  The diagram
+does not draw types; the details pane shows the type of any terminal.</p>
+<h3 id="integers">Integers<a hidden class="anchor" aria-hidden="true" href="#integers">#</a></h3>
+<table>
+  <thead>
+      <tr>
+          <th>Signed</th>
+          <th>Unsigned</th>
+          <th>Bits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>i8</code></td>
+          <td><code>u8</code></td>
+          <td>8</td>
+      </tr>
+      <tr>
+          <td><code>i16</code></td>
+          <td><code>u16</code></td>
+          <td>16</td>
+      </tr>
+      <tr>
+          <td><code>i32</code></td>
+          <td><code>u32</code></td>
+          <td>32</td>
+      </tr>
+      <tr>
+          <td><code>i64</code></td>
+          <td><code>u64</code></td>
+          <td>64</td>
+      </tr>
+  </tbody>
+</table>
+<p>A whole-number literal is <code>i64</code> unless its node declares another type.
+Arithmetic wraps at the width of the type: here both literals are declared
+<code>u8</code>, whose largest value is 255, so 200 + 100 wraps to 44:</p>
+<p><img src="/docs/manual/diagrams/08-wrapping.svg" alt="200 and 100, declared u8, added and printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>44
+</code></pre><p>A value of an unsigned type is unsigned everywhere — in arithmetic,
+comparison, conversion and printing.  An <code>i64</code> can also be treated as
+unsigned for a single operation by putting <code>#</code> in front of the operator:
+<code>#/</code>, <code>#%</code>, <code>#&lt;</code>, <code>#&lt;=</code>, <code>#&gt;</code>, <code>#&gt;=</code> and <code>#&gt;&gt;</code>:</p>
+<p><img src="/docs/manual/diagrams/08-unsigned-ops.svg" alt="-1 / 2 and -1 #/ 2, each printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+9223372036854775807
+</code></pre><p><code>-1 / 2</code> is signed division.  <code>-1 #/ 2</code> reads the same 64 bits as the
+unsigned number 2⁶⁴ − 1 and halves that.</p>
+<h3 id="floating-point-booleans-and-no-void">Floating point, booleans, and no <code>void</code><a hidden class="anchor" aria-hidden="true" href="#floating-point-booleans-and-no-void">#</a></h3>
+<p><code>f64</code> and <code>f32</code> are IEEE 754 doubles and singles.  A literal with a decimal
+point or an exponent is <code>f64</code>.  <code>boolean</code> has the values <code>true</code> and
+<code>false</code>; it is not a number, and a condition must be a <code>boolean</code>
+(Chapter 9).</p>
+<p>There is no <code>void</code> type to write.  A method with no output parameters
+simply has no outputs (Chapter 5).</p>
+<h3 id="mixing-numeric-types">Mixing numeric types<a hidden class="anchor" aria-hidden="true" href="#mixing-numeric-types">#</a></h3>
+<p>When an operator&rsquo;s two operands have different numeric types, the narrower
+one is widened: a smaller integer to a larger one, and an integer to a
+floating-point number.  Integer division stays integer; one floating-point
+operand makes it floating point:</p>
+<p><img src="/docs/manual/diagrams/08-division.svg" alt="7 / 2 and 7 / 2.0, each printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+3.5
+</code></pre><p>Going the other way — to a narrower type, or from floating point to
+integer — never happens implicitly.  Use <code>cast</code>, which converts to the type
+its output is declared as:</p>
+<p><img src="/docs/manual/diagrams/08-casting.svg" alt="3.7 into cast, whose output is declared i64, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+</code></pre><p>Converting a floating-point number to an integer drops the fraction.</p>
+<h3 id="strings">Strings<a hidden class="anchor" aria-hidden="true" href="#strings">#</a></h3>
+<p>A <code>String</code> is UTF-8 text.  Strings do not change: every operation produces
+a new one.  A substring is a view of the original text rather than a copy,
+which is why <code>find</code>, <code>before</code> and <code>after</code> are cheap and why the second
+input of <code>before</code> and <code>after</code> must be a view of the first (Chapter 49).</p>
+<h3 id="arrays">Arrays<a hidden class="anchor" aria-hidden="true" href="#arrays">#</a></h3>
+<p><code>[T]</code> is an array of <code>T</code>: <code>[i64]</code>, <code>[String]</code>, <code>[[i64]]</code> for an array of
+arrays.  Like strings, arrays do not change and their slices are views.
+The operations that process arrays are the terminal marks of Chapter 14
+and the runtime methods of Chapter 21.</p>
+<h3 id="maps">Maps<a hidden class="anchor" aria-hidden="true" href="#maps">#</a></h3>
+<p>A <code>Map</code> is a hash table from keys to values.  It does not change either:
+an operation that adds or removes a key returns a new map, and the original
+is unaffected.  Reading a key that is not there gives the default value of
+the type being read — here <code>0</code>, because the lookup&rsquo;s output is declared
+<code>i64</code>:</p>
+<p><img src="/docs/manual/diagrams/08-lookup.svg" alt="A map built from names and ages; looking up &ldquo;Grace&rdquo;, who is not in it" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+</code></pre><p>A table can build a map directly (Chapter 6).</p>
+<p>A map whose keys are all one type and values all another can be TYPED:
+<code>{String, i64}</code> is a map from <code>String</code> to <code>i64</code>.  Its keys and values are
+held as they are, so it is faster, and it is still a Map wherever one is
+wanted.  Chapter 21 says how one is made and what it adds.</p>
+<h3 id="ranges">Ranges<a hidden class="anchor" aria-hidden="true" href="#ranges">#</a></h3>
+<p>A <code>Range</code> is a run of integers: <code>0..3</code> is 0, 1, 2 and <code>0...3</code> is 0, 1, 2,
+3.  A <code>StepRange</code> adds a step: <code>0..10:3</code> is 0, 3, 6, 9.  Ranges are values
+you can store and pass, and iterate like arrays (Chapters 9 and 14).</p>
+<h3 id="any">Any<a hidden class="anchor" aria-hidden="true" href="#any">#</a></h3>
+<p><code>Any</code> holds a value of any type together with the type itself.  It is the
+one type that is known only while the program runs.  An array of <code>Any</code> can
+hold values of different types, and <code>typeOf</code> says what each one is:</p>
+<p><img src="/docs/manual/diagrams/08-boxes.svg" alt="A table of 1, &ldquo;two&rdquo; and 3.5 declared [Any]; typeOf each element" loading="lazy">
+</p>
+<pre tabindex="0"><code>[i64, String, f64]
+</code></pre><p>Putting a value into an <code>Any</code> is called boxing, and taking it out,
+unboxing.  Both cost time and memory, and a call with an <code>Any</code> argument
+may have to choose its method while the program runs (Chapter 19).  Use
+<code>Any</code> where values of different types genuinely share one place — parsed
+JSON, a heterogeneous list — and a specific type everywhere else.</p>
+<h3 id="unions">Unions<a hidden class="anchor" aria-hidden="true" href="#unions">#</a></h3>
+<p>Often the values that share a place are not of ANY type but of a few:
+the shapes of a drawing are rectangles or circles.  A <strong>union</strong>, written
+<code>Rect | Circle</code>, is an <code>Any</code> that can hold only those.  Its members are
+structs, <code>String</code>, arrays or maps — never numbers, which are overloads
+instead — and their order does not matter: <code>Circle | Rect</code> is the same
+type, written back as you wrote it.</p>
+<p>A value is checked once, where it becomes a union: an <code>Any</code> declared
+<code>Rect | Circle</code> that holds anything else, or nothing, stops the program
+with a <code>type</code> exception, and a <code>Rect</code> simply goes in.  After that nothing
+needs to check it again.  What a union buys:</p>
+<ul>
+<li><strong>Calls.</strong>  With <code>area(r: Rect)</code> and <code>area(c: Circle)</code>, <code>area(shape)</code>
+on a <code>Rect | Circle</code> calls the one for the member it holds.  If no
+overload takes one of the members, that is a compile error — you learn
+it before the program runs (Chapter 19).</li>
+<li><strong>Fields.</strong>  <code>shape.center</code> reads the field when every member has one
+of that name and type.</li>
+<li><strong>A type <code>case</code>.</strong>  A <code>case</code> over a union chooses its arm by the
+member&rsquo;s type: each arm declares the member it takes, and the compiler
+insists that every member is taken, or that the last arm takes <code>Any</code>
+(Chapter 13).</li>
+<li><strong>Arrays and maps.</strong>  <code>[Rect | Circle]</code> is a list of either, and
+<code>{String, Rect | Circle}</code> a map of them.</li>
+</ul>
+<p>A union leaves only by a <code>cast</code> to one member, which is checked, or by a
+type <code>case</code>.  <code>lqc infer</code> suggests one where the arms of a conditional, or
+the elements of an array, are a few different structs.</p>
+<h3 id="structs-and-tuples">Structs and tuples<a hidden class="anchor" aria-hidden="true" href="#structs-and-tuples">#</a></h3>
+<p>A struct type is defined by the method that constructs it: a method whose
+name is the type&rsquo;s name and which packs its fields (Chapter 6).  A
+<strong>tuple</strong> is a struct without a name, such as <code>(x: i64, y: i64)</code>.
+Chapter 15 covers both.</p>
+<h3 id="where-types-come-from">Where types come from<a hidden class="anchor" aria-hidden="true" href="#where-types-come-from">#</a></h3>
+<p>Most types are never written.  A literal&rsquo;s type follows from its text, an
+expression&rsquo;s from its operands, a call&rsquo;s outputs from the method it calls,
+and an input terminal&rsquo;s from whatever is connected to it (Chapter 7).</p>
+<p>Types are written in three places:</p>
+<ol>
+<li><strong>Parameters.</strong>  A method&rsquo;s input and output parameters state their
+types; they are the method&rsquo;s signature.</li>
+<li><strong>Values that nothing flows into</strong> — a literal meant as <code>u8</code> rather
+than <code>i64</code>, or an input&rsquo;s default.</li>
+<li><strong>Where the compiler cannot work the type out</strong>, most often the output
+of a call that returns <code>Any</code>: declaring the output <code>i64</code> says what the
+value is, as in the map lookup above.</li>
+</ol>
+<h3 id="what-never-converts">What never converts<a hidden class="anchor" aria-hidden="true" href="#what-never-converts">#</a></h3>
+<p>Two conversions look natural and are refused:</p>
+<ul>
+<li><strong>An array is not a <code>String</code>.</strong>  Passing an array where a <code>String</code> is
+expected is an error, not a conversion to text.  To show an array as
+text, put it in a string literal&rsquo;s hole: <code>&quot;\{xs}&quot;</code>.</li>
+<li><strong>A declared type cannot turn text into a number.</strong>  Declaring a call&rsquo;s
+output as <code>i64</code> when the call returns a <code>String</code> is an error.  To read a
+number from text, use <code>cast</code> explicitly.</li>
+</ul>
+<p>A declared type may <em>convert</em> where a conversion exists — an <code>Any</code> holding
+a number to that number, a number to text — but it never reinterprets one
+type as another.</p>
+<p>Fixture: <code>ManualTypes</code>.</p>
+<h2 id="9-expressions">9. Expressions<a hidden class="anchor" aria-hidden="true" href="#9-expressions">#</a></h2>
+<p>An expression node holds a formula written the way a text language writes
+it.  The names in it are the node&rsquo;s input terminals (Chapter 7), and its
+value leaves by the node&rsquo;s output.  The examples are the methods of
+<code>ManualExpressions</code>.</p>
+<h3 id="arithmetic-and-precedence">Arithmetic and precedence<a hidden class="anchor" aria-hidden="true" href="#arithmetic-and-precedence">#</a></h3>
+<p><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>%</code> work on integers and floating-point numbers
+(Chapter 8 covers mixing the two).  Multiplication binds tighter than
+addition, as usual, and parentheses override it:</p>
+<p><img src="/docs/manual/diagrams/09-precedence.svg" alt="a &#43; b * c with 2, 3 and 4 connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>14
+</code></pre><p>Dividing an integer by zero — with <code>/</code> or <code>%</code> — raises an <code>arithmetic</code>
+exception, which a <code>try</code> can catch (Chapter 18).  Dividing a
+floating-point number by zero gives <code>inf</code>, or <code>nan</code> for <code>0.0 / 0.0</code>.</p>
+<p>From loosest to tightest, the operators group like this:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Binds</th>
+          <th>Operators</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>loosest</td>
+          <td><code>=</code> (naming, below)</td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>||</code>, <code>^^</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>&amp;&amp;</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>|</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>^</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>&amp;</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>==</code>, <code>!=</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> and their <code>#</code> forms</td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>#&gt;&gt;</code>, <code>&lt;|</code>, <code>|&gt;</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>..</code>, <code>...</code>, <code>.:</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>+</code>, <code>-</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>*</code>, <code>/</code>, <code>%</code>, <code>#/</code>, <code>#%</code></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td><code>.</code> (member access)</td>
+      </tr>
+      <tr>
+          <td>tightest</td>
+          <td>prefix <code>-</code>, <code>+</code>, <code>!</code>, <code>~</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="comparison-and-logic">Comparison and logic<a hidden class="anchor" aria-hidden="true" href="#comparison-and-logic">#</a></h3>
+<p><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> compare two values and produce a
+<code>boolean</code>.  <code>==</code> and <code>!=</code> compare whole values — two numbers or strings, two
+structs field by field, two arrays element by element, two maps entry by entry.
+<code>&amp;&amp;</code>, <code>||</code>, <code>^^</code> (exclusive or) and <code>!</code> combine booleans:</p>
+<p><img src="/docs/manual/diagrams/09-logic.svg" alt="hot &amp;&amp; !raining with true and false connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>The logical operators take booleans only.  A number is never true or
+false: to test a count, compare it — <code>count &gt; 0</code>.</p>
+<h3 id="bits">Bits<a hidden class="anchor" aria-hidden="true" href="#bits">#</a></h3>
+<p><code>&amp;</code>, <code>|</code> and <code>^</code> work bit by bit on integers, <code>~</code> flips every bit, <code>&lt;&lt;</code>
+shifts left, <code>&gt;&gt;</code> shifts right keeping the sign and <code>#&gt;&gt;</code> shifts right
+filling with zeros.  <code>&lt;|</code> and <code>|&gt;</code> rotate left and right, so the bits that
+fall off one end come back at the other.  A mask is easiest to read in base
+16:</p>
+<p><img src="/docs/manual/diagrams/09-bits.svg" alt="flags &amp; 16#0F and flags &raquo; 4, each printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+15
+</code></pre><h3 id="ranges-1">Ranges<a hidden class="anchor" aria-hidden="true" href="#ranges-1">#</a></h3>
+<p><code>a..b</code> is the integers from <code>a</code> up to but not including <code>b</code>; <code>a...b</code>
+includes <code>b</code>.  A range is a value: it can be connected, passed to a method,
+and iterated with an each input.  Here each range is collected into an
+array so that it prints on one line:</p>
+<p><img src="/docs/manual/diagrams/09-ranges.svg" alt="0..3 and 0&hellip;3, each collected by v * 1 through an each input and printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>[0, 1, 2]
+[0, 1, 2, 3]
+</code></pre><p>A step follows a colon: <code>0..10:3</code> counts 0, 3, 6, 9.  A negative step
+counts down, and the inclusive form stops on the last value it reaches:</p>
+<p><img src="/docs/manual/diagrams/09-steps.svg" alt="0..10:3 and 10&hellip;1:-3, each collected and printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>[0, 3, 6, 9]
+[10, 7, 4, 1]
+</code></pre><p><code>length</code>, <code>in</code> and <code>equals</code> work on ranges without iterating them.</p>
+<p>A third form, <code>a .: b</code>, produces <code>a</code> once and then <code>b</code> forever.  It is
+meant to be zipped beside a collection that does end — for example to put
+a separator before every element but the first (Chapter 53).</p>
+<h3 id="sections">Sections<a hidden class="anchor" aria-hidden="true" href="#sections">#</a></h3>
+<p>An expression that starts with an operator is a <strong>section</strong>: the node&rsquo;s
+input supplies the missing operand.  <code>&lt;0</code> means &ldquo;input &lt; 0&rdquo;, <code>+10</code> means
+&ldquo;input + 10&rdquo; and <code>* 2</code> means &ldquo;input * 2&rdquo;:</p>
+<p><img src="/docs/manual/diagrams/09-sections.svg" alt="A table of temperatures through &lt;0 with each input and output" loading="lazy">
+</p>
+<pre tabindex="0"><code>[false, true, false]
+</code></pre><p>A section needs an input that the text does not already name.  <code>-a</code>, on a
+node whose only input is <code>a</code>, is not a section but the negation of <code>a</code>.</p>
+<h3 id="naming-the-result">Naming the result<a hidden class="anchor" aria-hidden="true" href="#naming-the-result">#</a></h3>
+<p><code>name = expression</code> gives the node&rsquo;s output that name:</p>
+<p><img src="/docs/manual/diagrams/09-naming.svg" alt="total = price * count with 12 and 3 connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>36
+</code></pre><p>The name is what appears on the output terminal, in the details pane and in
+diagnostics; the value is the same with or without it.</p>
+<h3 id="calls-and-member-access">Calls and member access<a hidden class="anchor" aria-hidden="true" href="#calls-and-member-access">#</a></h3>
+<p>An expression can call any method with parentheses, and use <code>.</code> to read a
+field of a struct:</p>
+<p><img src="/docs/manual/diagrams/09-calls.svg" alt="max(a, b) × 2 with 7 and 5; a Point2 built from 3 and 4, then p.x &#43; p.y" loading="lazy">
+</p>
+<pre tabindex="0"><code>14
+7
+</code></pre><p><code>max(a, b) × 2</code> also shows a Unicode spelling: <code>×</code> is <code>*</code>.  The others are
+<code>÷</code> for <code>/</code>, <code>≤</code> <code>≥</code> <code>≠</code> <code>≡</code> for <code>&lt;=</code> <code>&gt;=</code> <code>!=</code> <code>==</code>, <code>∧</code> <code>∨</code> <code>⊕</code> for <code>&amp;&amp;</code>
+<code>||</code> <code>^^</code>, <code>¬</code> for <code>~</code> and <code>←</code> for <code>=</code>.</p>
+<h3 id="a-lone-name-is-a-call">A lone name is a call<a hidden class="anchor" aria-hidden="true" href="#a-lone-name-is-a-call">#</a></h3>
+<p>An expression node whose whole text is one name — <code>println</code>, <code>area</code>, <code>x</code> —
+calls the method of that name, with the node&rsquo;s inputs as its arguments
+(Chapter 6).  It does not mean &ldquo;the value of <code>x</code>&rdquo;.  To pass a value
+through, connect it; to use it in a formula, write the formula.</p>
+<p>Only the LONE name calls without parentheses.  Inside a larger expression a
+call takes them, even with nothing to pass: <code>CMD() | SHIFT()</code>,
+<code>windowKeyClicked(window, KEY_Z())</code>, the closure <code>{addCard()}</code>.  A bare name
+there that names a method is an error:</p>
+<pre tabindex="0"><code>&#39;CMD&#39; names a method; inside an expression a call takes parentheses: CMD()
+</code></pre><p>A name in a formula is a value — an input of the node, a local, a global —
+never a call made quietly because a method happens to share it.</p>
+<p>The exception is a control word — <code>if</code>, <code>case</code>, <code>guard</code>, <code>try</code>, <code>throw</code>,
+<code>yield</code>, <code>async</code>, <code>await</code>, <code>invoke</code>, <code>do</code> — which the node reads as the
+construct.  A method named after one cannot be called by that name; name it
+something else.  The compiler says so when it sees the clash.  (<code>continue</code>,
+<code>next</code>, <code>break</code> and <code>stop</code> are not nodes at all: they are marks on an
+output, Chapter 14.)</p>
+<h3 id="your-names-and-the-runtimes">Your names and the runtime&rsquo;s<a hidden class="anchor" aria-hidden="true" href="#your-names-and-the-runtimes">#</a></h3>
+<p>A program may define a method the runtime already has — its own
+<code>factorial(n: i64) -&gt; (f: i64)</code> — and every call the program makes reaches
+its own.  The runtime&rsquo;s calls do not: a program&rsquo;s <code>cast(value: Any)</code> does
+not change what the runtime itself writes when it turns a thrown <code>42</code> into
+text (<code>ShadowRuntime</code>).</p>
+<p>A program may also define a struct under a runtime type&rsquo;s name — its own
+<code>Image(width, height)</code> or <code>Point(label, n)</code> — and it is the program&rsquo;s type,
+printed, boxed and read as the program defined it (<code>ShadowRuntimeType</code>).
+Because it is not the runtime&rsquo;s type, it cannot cross into the runtime: a
+call to a runtime method that takes one or gives one back — the runtime&rsquo;s
+<code>Circle(center: Point, …)</code>, or <code>ORIGIN()</code>, in a program with its own
+<code>Point</code> — is an error on the calling node, since each side would read the
+other&rsquo;s struct as its own (<code>ErrorCases/ShadowTypeToRuntime</code>).  Rename the
+program&rsquo;s type, or use the runtime&rsquo;s.</p>
+<h3 id="what-is-not-an-expression">What is not an expression<a hidden class="anchor" aria-hidden="true" href="#what-is-not-an-expression">#</a></h3>
+<p>Some text forms from other languages look as if they should work and are
+rejected:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Written</th>
+          <th>Instead</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>[&quot;a&quot;: 1]</code> (map literal)</td>
+          <td>a <code>Map</code> table (Chapter 6), or <code>map(keys, values)</code></td>
+      </tr>
+      <tr>
+          <td><code>{x: 1}</code> (struct literal)</td>
+          <td>the struct&rsquo;s constructor, <code>Point2(x, y)</code></td>
+      </tr>
+      <tr>
+          <td><code>(String)x</code> (cast syntax)</td>
+          <td><code>cast(x)</code>, with the output declared as the target type</td>
+      </tr>
+      <tr>
+          <td><code>x%</code> (postfix percent)</td>
+          <td><code>x / 100.0</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>Fixture: <code>ManualExpressions</code>.</p>
+<h2 id="10-execution-order">10. Execution Order<a hidden class="anchor" aria-hidden="true" href="#10-execution-order">#</a></h2>
+<p>Chapter 4 gave the rule in two sentences: a node runs once all its inputs
+have values, and among nodes ready at the same time, reading order —
+top to bottom, left to right — decides.  This chapter makes that exact.</p>
+<h3 id="dataflow-first">Dataflow first<a hidden class="anchor" aria-hidden="true" href="#dataflow-first">#</a></h3>
+<p>A node never runs before a node whose output it uses.  Connections are the
+strongest ordering there is, and nothing else can override one.</p>
+<p><img src="/docs/manual/diagrams/10-dataflow.svg" alt="20 and 22 into a &#43; b, whose sum a string literal prints; beside it, &ldquo;adding&rdquo; is printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>adding
+sum = 42
+</code></pre><p><code>a + b</code> and the <code>println</code> of <code>&quot;adding&quot;</code> share no data, so either could run
+first; reading order puts <code>a + b</code> first.  The <code>println</code> of the sum must wait
+for <code>a + b</code> and its string literal whatever order they are drawn in.</p>
+<h3 id="reading-order-among-ready-nodes">Reading order among ready nodes<a hidden class="anchor" aria-hidden="true" href="#reading-order-among-ready-nodes">#</a></h3>
+<p>Nodes with no data between them run top to bottom, and left to right within
+a row:</p>
+<p><img src="/docs/manual/diagrams/10-reading-order.svg" alt="Three string literals, each above a println, side by side" loading="lazy">
+</p>
+<pre tabindex="0"><code>one
+two
+three
+</code></pre><p>This order is also the order in which the nodes are written to the file.
+When the IDE lays out a diagram, it draws that order: a node that runs
+later is never drawn above or to the left of one that runs earlier, with
+one exception — a constant.  A literal, a string literal or a table does
+nothing when it &ldquo;runs&rdquo;, so it is drawn directly above the node it feeds,
+wherever that falls.</p>
+<h3 id="groups-run-as-one-unit">Groups run as one unit<a hidden class="anchor" aria-hidden="true" href="#groups-run-as-one-unit">#</a></h3>
+<p>A group (Chapter 11) runs as a single unit in its place in the order, and
+its members run in member order, top to bottom:</p>
+<p><img src="/docs/manual/diagrams/10-grouped.svg" alt="before, a group of two literal-and-println pairs, after" loading="lazy">
+</p>
+<pre tabindex="0"><code>before
+first in the group
+second in the group
+after
+</code></pre><p>Nothing outside the group runs between its members.</p>
+<h3 id="nodes-you-place-by-hand">Nodes you place by hand<a hidden class="anchor" aria-hidden="true" href="#nodes-you-place-by-hand">#</a></h3>
+<p>Dragging a node in the IDE fixes its position; the file records it as a
+<strong>pin</strong>.  Dragging one node pins every node in its method (or closure) —
+the others where they are already drawn — and from then on the drawing is
+the order: among nodes that are ready together, the one drawn higher runs
+first, and on the same row, the one drawn further left.  The file is saved
+in that order too.  Here <code>&quot;was first&quot;</code> ran first until the other pair was
+dragged to its left:</p>
+<p><img src="/docs/manual/diagrams/10-placed.svg" alt="Two literal-and-println pairs; &ldquo;dragged left&rdquo; is placed to the left of &ldquo;was first&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>dragged left
+was first
+</code></pre><p>So moving a node can change what runs first.  If a file written outside
+the IDE pins only <strong>some</strong> of a method&rsquo;s nodes, the pins are ignored for
+ordering and the file order decides, as for a method nobody has arranged.</p>
+<h3 id="parameters-keep-their-order">Parameters keep their order<a hidden class="anchor" aria-hidden="true" href="#parameters-keep-their-order">#</a></h3>
+<p>A method&rsquo;s parameter nodes are the exception.  Their order is the method&rsquo;s
+signature (Chapter 5), set in the parameter table, and moving a parameter
+node on the canvas never changes it.</p>
+<h3 id="ordering-side-effects">Ordering side effects<a hidden class="anchor" aria-hidden="true" href="#ordering-side-effects">#</a></h3>
+<p>A node that prints, writes a file, sets a global or starts a timer does
+something besides produce outputs.  When two such nodes share data,
+dataflow orders them.  When they do not, place them in the order they must
+happen: one above the other, or left to right on a row.  To make an order
+that nothing else enforces impossible to lose, connect the two — for
+example, pass a value from the first to the second — or put them in a group.</p>
+<p>Fixture: <code>ManualOrder</code>.</p>
+<h2 id="11-groups">11. Groups<a hidden class="anchor" aria-hidden="true" href="#11-groups">#</a></h2>
+<p>A <strong>group</strong> binds nodes that touch into one unit.  It has no frame: you see
+it only as nodes drawn edge to edge, stacked top to bottom.  In the <code>.lqs</code>
+text it is <code>group { … }</code>.</p>
+<h3 id="grouping-is-explicit">Grouping is explicit<a hidden class="anchor" aria-hidden="true" href="#grouping-is-explicit">#</a></h3>
+<p>Nodes are grouped by the Group command (⌘Y) and released by Ungroup (⌘U)
+(Chapter 38).  Placing two
+nodes close together, even touching, does not group them; a group exists
+only because it was made one.</p>
+<p>A group is not a scope.  Its members belong to the method (or closure) the
+group is in, and can use and be used by any node there.</p>
+<h3 id="members-are-connected">Members are connected<a hidden class="anchor" aria-hidden="true" href="#members-are-connected">#</a></h3>
+<p>Each member&rsquo;s outputs feed the inputs of the member directly
+below it, in order — no connections need to be drawn, and the IDE draws
+none:</p>
+<p><img src="/docs/manual/diagrams/11-chain.svg" alt="7, n * n and println stacked edge to edge as one group" loading="lazy">
+</p>
+<pre tabindex="0"><code>49
+</code></pre><p><code>7</code> feeds <code>n</code>, and the square feeds <code>println</code>.  A connection drawn
+explicitly to a member&rsquo;s input takes precedence over the one the group
+implies, and a <code>when</code> guard is never fed by the member above.</p>
+<h3 id="member-order-is-what-above-means">Member order is what &ldquo;above&rdquo; means<a hidden class="anchor" aria-hidden="true" href="#member-order-is-what-above-means">#</a></h3>
+<p>Within a group, the member before another is the one directly above it.
+That order is the group&rsquo;s
+structure: it decides which member feeds which, and the order in which the
+members run (Chapter 10).  It is not taken from positions on the canvas.</p>
+<h3 id="an-expression-above-a-closure">An expression above a closure<a hidden class="anchor" aria-hidden="true" href="#an-expression-above-a-closure">#</a></h3>
+<p>The most important group is an expression directly above a closure.  The
+closure is then the expression&rsquo;s last argument: <code>do</code> runs it, <code>if</code>,
+<code>case</code> and <code>guard</code> choose among a stack of them, <code>try</code> runs the first and
+catches with the second, and a method that takes a callback receives it
+(Chapters 12 and 13).</p>
+<p><img src="/docs/manual/diagrams/11-header.svg" alt="5 into do, which sits directly above a closure computing n * 2; the result is printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>10
+</code></pre><p><code>do</code> passes its input <code>5</code> to the closure&rsquo;s parameter <code>n</code>, and the closure&rsquo;s
+output leaves through the bottom of the frame.  A closure paired with the
+node above it in this way is not connected by the member rule; the pairing
+itself is the meaning.</p>
+<h3 id="a-group-is-one-unit">A group is one unit<a hidden class="anchor" aria-hidden="true" href="#a-group-is-one-unit">#</a></h3>
+<p>In the IDE a group moves as one piece: dragging any member moves them all.
+Ungroup (⌘U) returns the members to separate nodes, which keep any
+connections the group implied only while they stay grouped — draw them
+explicitly first if they are still needed.</p>
+<h3 id="groups-and-closures">Groups and closures<a hidden class="anchor" aria-hidden="true" href="#groups-and-closures">#</a></h3>
+<p>Both are drawn as nodes placed together, and they are easy to confuse:</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Group</th>
+          <th>Closure</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Drawn as</td>
+          <td>nodes edge to edge, no frame</td>
+          <td>a frame</td>
+      </tr>
+      <tr>
+          <td>Scope</td>
+          <td>none — members belong to the enclosing diagram</td>
+          <td>its own: parameters, nodes, outputs</td>
+      </tr>
+      <tr>
+          <td>Is a value</td>
+          <td>no</td>
+          <td>yes — it can be connected, stored, called later</td>
+      </tr>
+      <tr>
+          <td>Runs</td>
+          <td>as one unit, in member order</td>
+          <td>when something runs it</td>
+      </tr>
+  </tbody>
+</table>
+<p>Fixture: <code>ManualGroups</code>.</p>
+<h2 id="12-closures">12. Closures<a hidden class="anchor" aria-hidden="true" href="#12-closures">#</a></h2>
+<p>A <strong>closure</strong> is a piece of diagram that runs when something runs it, and
+that can be handed around as a value first.  It is drawn in one of two
+ways: as a frame holding its own nodes, or as an expression in braces.</p>
+<h3 id="a-closure-as-a-frame">A closure as a frame<a hidden class="anchor" aria-hidden="true" href="#a-closure-as-a-frame">#</a></h3>
+<p>A closure node is a frame containing a diagram of its own, with parameter
+nodes for its inputs and outputs.  It is a scope: its nodes belong to it,
+not to the method around it.  Placed directly below an expression in a
+group (Chapter 11), it becomes that expression&rsquo;s closure argument — here,
+<code>do</code> runs it once with <code>5</code> for its parameter <code>n</code>:</p>
+<p><img src="/docs/manual/diagrams/12-frame.svg" alt="5 into do, above a closure frame whose body computes n * 2; the frame&rsquo;s output is printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>10
+</code></pre><p>The same arrangement gives <code>if</code>, <code>case</code>, <code>guard</code> and <code>try</code> their arms
+(Chapters 13 and 18), and gives a method with a closure parameter — a
+window&rsquo;s frame callback, a button&rsquo;s action — its handler.</p>
+<h3 id="a-closure-as-a-value">A closure as a value<a hidden class="anchor" aria-hidden="true" href="#a-closure-as-a-value">#</a></h3>
+<p>An expression in braces is a closure too.  Its output is the closure
+itself, not the result of running it; <code>invokeL</code> runs it and returns an
+<code>i64</code>:</p>
+<p><img src="/docs/manual/diagrams/12-value.svg" alt="7 into {n * 3}, whose output — the closure — goes to invokeL, then println" loading="lazy">
+</p>
+<pre tabindex="0"><code>21
+</code></pre><p>The closure <strong>captures</strong> <code>n</code>: it keeps the value <code>7</code> it was given, and uses
+it whenever it runs.  Since values in LQ never change (Chapter 4), what a
+closure captures is exactly what was connected to it when it was made.</p>
+<p>The run functions are named for what the closure returns: <code>invokeL</code>
+(<code>i64</code>), <code>invokeD</code> (<code>f64</code>), <code>invokeS</code> (<code>String</code>), <code>invokeT</code> (<code>boolean</code>) and
+<code>invokeV</code> (no result).  Each takes the closure and, optionally, one
+argument.  The letter must match the closure: running a closure that
+returns a <code>String</code> with <code>invokeL</code> is a compile error when the compiler
+can see the closure, as it can when it is made in the same method.</p>
+<h3 id="parameters">Parameters<a hidden class="anchor" aria-hidden="true" href="#parameters">#</a></h3>
+<p><code>{x -&gt; body}</code> declares a parameter.  The argument given to the run
+function arrives as <code>x</code>:</p>
+<p><img src="/docs/manual/diagrams/12-parameter.svg" alt="{x -&gt; x * 2} and 5 into invokeL(double, five), then println" loading="lazy">
+</p>
+<pre tabindex="0"><code>10
+</code></pre><h3 id="passing-a-closure-to-a-method">Passing a closure to a method<a hidden class="anchor" aria-hidden="true" href="#passing-a-closure-to-a-method">#</a></h3>
+<p>A method can take a closure as a parameter of type <code>Closure</code>, and run it as
+often as it likes.  <code>applyTwice</code>&rsquo;s parameter <code>f</code> has the type
+<code>Closure(i64 -&gt; i64)</code> — a closure that takes an <code>i64</code> and answers one, its
+<em>signature</em> (below); like every type, it shows on the terminal in the IDE,
+not in the diagram:</p>
+<p><img src="/docs/manual/diagrams/12-apply-twice.svg" alt="The applyTwice method: invokeL(f, v), then invokeL(f, a) on the result" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/12-passing.svg" alt="3 and {x -&gt; x * 2} into applyTwice, then println" loading="lazy">
+</p>
+<pre tabindex="0"><code>12
+</code></pre><p>When a method&rsquo;s <strong>last</strong> parameter is a closure, the closure can be written
+after the call instead of inside it — the trailing form, common with
+methods that build views or register handlers:</p>
+<p><img src="/docs/manual/diagrams/12-trailing.svg" alt="applyTwice(three) { x -&gt; x &#43; 1 }, with 3 connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>5
+</code></pre><h3 id="a-closures-signature">A closure&rsquo;s signature<a hidden class="anchor" aria-hidden="true" href="#a-closures-signature">#</a></h3>
+<p>A closure type can say what the closure takes and what it answers:
+<code>Closure(i64 -&gt; i64)</code> takes an <code>i64</code> and answers an <code>i64</code>.  The inputs come
+first, separated by commas, then <code>-&gt;</code> and the outputs:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Written</th>
+          <th>Takes</th>
+          <th>Answers</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Closure(i64 -&gt; i64)</code></td>
+          <td>an <code>i64</code></td>
+          <td>an <code>i64</code></td>
+      </tr>
+      <tr>
+          <td><code>Closure(String, f64 -&gt; boolean)</code></td>
+          <td>a <code>String</code> and an <code>f64</code></td>
+          <td>a <code>boolean</code></td>
+      </tr>
+      <tr>
+          <td><code>Closure(-&gt; i64)</code></td>
+          <td>nothing</td>
+          <td>an <code>i64</code></td>
+      </tr>
+      <tr>
+          <td><code>Closure(i64)</code></td>
+          <td>an <code>i64</code></td>
+          <td>nothing</td>
+      </tr>
+      <tr>
+          <td><code>Closure()</code></td>
+          <td>nothing</td>
+          <td>nothing</td>
+      </tr>
+      <tr>
+          <td><code>Closure</code></td>
+          <td>not known here</td>
+          <td>not known here</td>
+      </tr>
+  </tbody>
+</table>
+<p>A part can be any type, a closure included.  <code>Callback(…)</code> is the same type
+under its other name.  A closure prints as its type and signature —
+<code>println(f)</code> and <code>&quot;\{f}&quot;</code> give <code>Closure(f64 -&gt; f64)</code>, or a bare <code>Closure</code>
+where the signature is not known.</p>
+<p><strong>You rarely write one.</strong>  When a method&rsquo;s parameter is a bare <code>Closure</code>, the
+compiler works out its signature from what the method does with it —
+<code>applyTwice</code> runs <code>f</code> with <code>invokeL</code> on an <code>i64</code>, so <code>f</code> is
+<code>Closure(i64 -&gt; i64)</code> — and the IDE writes it into the parameter when you
+save; <code>lqc infer --write</code> does the same from the command line (Appendix D).
+Passing the closure on to a parameter that has a signature says the same
+thing.  When the uses disagree, or pass an <code>Any</code>, the parameter stays a bare
+<code>Closure</code>.</p>
+<p><strong>It is checked.</strong>  A closure handed to a parameter with a signature must
+fit it, and a run function on such a parameter must pass what it takes and
+read what it answers.  A mismatch is a compile error that names both:</p>
+<pre tabindex="0"><code>the closure is Closure(String -&gt; i64) but parameter &#39;f&#39; of &#39;applyL&#39; is
+Closure(i64 -&gt; i64) — input 1 is String where i64 is expected
+</code></pre><p>An untyped input — <code>x</code> in <code>{x -&gt; …}</code>, or a frame&rsquo;s <code>in x</code> — fits any type.</p>
+<p><strong>The runtime&rsquo;s closures have signatures too.</strong>  The frame closure of
+<code>runApp</code> is <code>Closure(i64, Window, i64, i64 -&gt; i64)</code>; the view of
+<code>runReactiveApp</code>, and every event handler, is <code>Closure()</code>; the comparator of
+<code>sortBy</code> over an <code>[i64]</code> is <code>Closure(i64, i64 -&gt; boolean)</code>.  A closure of the
+wrong shape is caught when you build, not when the window opens.</p>
+<p><strong>A closure that fits is converted where it enters.</strong>  A closure whose
+inputs are untyped, or whose signature is not known, still works where a
+signature is declared: it is wrapped on the way in, so it receives what it
+expects.  This comparator&rsquo;s inputs are untyped, and <code>sortBy</code> passes it two
+raw <code>i64</code>s:</p>
+<p><img src="/docs/manual/diagrams/12-adapted.svg" alt="sortBy of [3, 1, 2] above a closure whose untyped inputs a and b are cast to i64 and compared" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 2, 3]
+</code></pre><p><strong>And the call is direct.</strong>  Running a closure whose signature is known —
+<code>invokeL(f, v)</code> on an <code>f</code> that is <code>Closure(i64 -&gt; i64)</code> — calls it straight,
+with the <code>i64</code> as it is.  Where the signature is not known, the argument is
+boxed and the closure unboxes it to the type it declares; the answer is the
+same, it just takes longer.</p>
+<h3 id="closures-made-in-a-loop">Closures made in a loop<a hidden class="anchor" aria-hidden="true" href="#closures-made-in-a-loop">#</a></h3>
+<p>A closure made on each run of a loop captures that run&rsquo;s values, so each
+one is different:</p>
+<p><img src="/docs/manual/diagrams/12-snapshots.svg" alt="A table 1, 2, 3 into {x * 10} with each output; each closure run by invokeL" loading="lazy">
+</p>
+<pre tabindex="0"><code>[10, 20, 30]
+</code></pre><p><code>[Closure]</code> is an array of closures like any other array.</p>
+<h3 id="leaving-a-closure-early">Leaving a closure early<a hidden class="anchor" aria-hidden="true" href="#leaving-a-closure-early">#</a></h3>
+<p>A <code>return</code> node ends a closure with its outputs.  It takes one input per
+output of the closure, in order; when it runs, those values are the
+closure&rsquo;s outputs and nothing after it in the closure runs.  Give it a
+<code>when</code> guard (Chapter 13) to leave early only sometimes:</p>
+<p><img src="/docs/manual/diagrams/12-return.svg" alt="clamp: a do closure whose return gives 0 when v is negative; otherwise its output is v" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+7
+</code></pre><p><code>clamp(-5)</code> returns early with 0; <code>clamp(7)</code> passes the guard and ends
+normally.  A <code>return</code> inside an <code>if</code> or <code>case</code> arm in the closure ends the
+whole closure, not just the arm.  A <code>return</code> belongs in a closure: a
+method&rsquo;s result is its output parameters, and a <code>return</code> at method level is
+an error.</p>
+<p>Fixtures: <code>ManualClosures</code>, <code>ClosureSignatures</code>, <code>ClosureAdapt</code>, <code>ClosurePrint</code>.</p>
+<h2 id="13-conditionals-and-guards">13. Conditionals and Guards<a hidden class="anchor" aria-hidden="true" href="#13-conditionals-and-guards">#</a></h2>
+<p>LQ chooses between alternatives in three ways: <code>if</code>, <code>case</code> and <code>guard</code>,
+which pick one of several closures to run, and the <code>when</code> and <code>whenNot</code>
+marks, which let a single node run or not.  In every form, <strong>only the
+chosen alternative runs</strong> — the others do nothing, however expensive or
+effectful they are.</p>
+<h3 id="if-case-and-guard-in-an-expression"><code>if</code>, <code>case</code> and <code>guard</code> in an expression<a hidden class="anchor" aria-hidden="true" href="#if-case-and-guard-in-an-expression">#</a></h3>
+<p>The three are written as calls whose closure arguments are the
+alternatives:</p>
+<p><img src="/docs/manual/diagrams/13-if.svg" alt="if(subtotal &gt;= 50, {0}, {5}) with 42 connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>5
+</code></pre><p><code>if</code> takes a <code>boolean</code> and two arms: the first runs when it is true, the
+second when it is false.</p>
+<p><img src="/docs/manual/diagrams/13-case.svg" alt="case(day, {&ldquo;Sun&rdquo;}, {&ldquo;Mon&rdquo;}, {&ldquo;Tue&rdquo;}) with 1 connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>Mon
+</code></pre><p><code>case</code> takes an integer and runs the arm at that position, counting from 0.</p>
+<p><img src="/docs/manual/diagrams/13-guard.svg" alt="guard([s &gt;= 90, s &gt;= 80], {&ldquo;A&rdquo;}, {&ldquo;B&rdquo;}, {&ldquo;C&rdquo;}) with 85 connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>B
+</code></pre><p><code>guard</code> takes an array of conditions and one more arm than conditions: it
+runs the arm of the first condition that is true, or the last arm if none
+is.  It is the <code>else if</code> chain.</p>
+<h3 id="arm-types">Arm types<a hidden class="anchor" aria-hidden="true" href="#arm-types">#</a></h3>
+<p>The arms may produce any type — numbers, text, arrays, structs — and the
+node&rsquo;s output has that type.  When every arm has the same type, the whole
+conditional can be an operand of a larger expression:</p>
+<p><img src="/docs/manual/diagrams/13-operand.svg" alt="if(right, {1}, {0}) - if(left, {1}, {0}) with true and false connected" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+</code></pre><p>When the arms have different types, the result is <code>Any</code>; declare the
+node&rsquo;s output type, or split the expression.</p>
+<h3 id="the-do-nothing-arm">The do-nothing arm<a hidden class="anchor" aria-hidden="true" href="#the-do-nothing-arm">#</a></h3>
+<p>An arm written <code>{}</code> does nothing.  It is the <code>else</code> that a statement-style
+<code>if</code> leaves out:</p>
+<p><img src="/docs/manual/diagrams/13-nothing.svg" alt="if(ready, {println(&ldquo;go&rdquo;)}, {}) with false connected; beside it, &ldquo;checked&rdquo; printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>checked
+</code></pre><h3 id="the-same-three-as-closure-stacks">The same three as closure stacks<a hidden class="anchor" aria-hidden="true" href="#the-same-three-as-closure-stacks">#</a></h3>
+<p>Each form can also be drawn as its header above a stack of closure frames
+in a group (Chapter 11).  The arms are then full diagrams with their
+own nodes, and each arm declares the same output; the chosen arm&rsquo;s output
+is what leaves the bottom of the stack:</p>
+<p><img src="/docs/manual/diagrams/13-stack.svg" alt="case above three closure frames producing &ldquo;low&rdquo;, &ldquo;middle&rdquo; and &ldquo;high&rdquo;; 2 selects the third" loading="lazy">
+</p>
+<pre tabindex="0"><code>high
+</code></pre><p>Use the stack when an arm is more than one small expression.  Chapter 2&rsquo;s
+<code>if</code> example is the same shape.</p>
+<h3 id="a-case-over-a-union">A <code>case</code> over a union<a hidden class="anchor" aria-hidden="true" href="#a-case-over-a-union">#</a></h3>
+<p>When the value a <code>case</code> is given is a union (Chapter 8), it chooses its arm
+by the value&rsquo;s TYPE rather than by a number.  Each arm declares, as its
+input, the member it takes — <code>closure(r: Rect)</code>, <code>closure(c: Circle)</code> — and runs with
+the value as that member, so its fields are at hand.  An arm may take a
+union of some of the members, and the last may take <code>closure(x: Any)</code>, which
+catches whatever the arms above it did not.  Every member must be taken by
+some arm, or the program does not compile.  This form is the stack only:
+an inline <code>case(v, {…}, {…})</code> has no way to say which member an arm takes.</p>
+<h3 id="moving-on-to-the-next-arm-next">Moving on to the next arm: <code>next</code><a hidden class="anchor" aria-hidden="true" href="#moving-on-to-the-next-arm-next">#</a></h3>
+<p>In a <code>guard</code> stack an arm can also decide, partway through, that it does
+not apply.  Mark a <code>boolean</code> output <code>next</code> — <code>-&gt; (next)</code>, drawn as a
+skip-to-next glyph on the output — and when it is <code>true</code> the arm stops
+there and the next arm runs instead (<code>nextNot</code> fires on <code>false</code>).  It is
+the guard&rsquo;s counterpart of a loop&rsquo;s <code>continue</code> (Chapter 14), and it is how
+<code>MergeSort</code> sends an array too short to split to its last arm, which
+returns it unchanged.  Chapter 61 has the details.</p>
+<h3 id="when-and-whennot"><code>when</code> and <code>whenNot</code><a hidden class="anchor" aria-hidden="true" href="#when-and-whennot">#</a></h3>
+<p>A guard input — drawn as a connection ending in an arrowhead — lets a
+node run only when its value is <code>true</code> (<code>when</code>, a filled arrowhead) or only
+when it is <code>false</code> (<code>whenNot</code>, an open arrowhead):</p>
+<p><img src="/docs/manual/diagrams/13-guarded.svg" alt="Two printlns: &ldquo;too hot&rdquo; guarded by when, &ldquo;not cold&rdquo; guarded by whenNot, both from true" loading="lazy">
+</p>
+<pre tabindex="0"><code>too hot
+</code></pre><p>A guard is not an argument: it does not take part in choosing the method,
+and it is never fed by a group (Chapter 11).  It must be a <code>boolean</code>; to
+guard on a combination, compute it in its own node first.</p>
+<h3 id="what-a-skipped-node-produces">What a skipped node produces<a hidden class="anchor" aria-hidden="true" href="#what-a-skipped-node-produces">#</a></h3>
+<p>A node that does not run still has outputs, and anything connected to them
+receives the <strong>default value</strong> of their type — <code>0</code>, <code>false</code>, <code>&quot;&quot;</code>:</p>
+<p><img src="/docs/manual/diagrams/13-skipped.svg" alt="40 &#43; 2 guarded by false; its output interpolated and printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>skipped value = 0
+</code></pre><p>Guard the node that <em>uses</em> a value as well, if the default would be
+misleading.</p>
+<p>Fixture: <code>ManualConditionals</code>.</p>
+<h2 id="14-iteration">14. Iteration<a hidden class="anchor" aria-hidden="true" href="#14-iteration">#</a></h2>
+<p>LQ has no loop statement.  A node repeats because of a mark on one of its
+terminals.  This chapter is the reference for those marks; Chapter 45 shows
+them at work on everyday tasks.</p>
+<h3 id="each-running-a-node-once-per-element">Each: running a node once per element<a hidden class="anchor" aria-hidden="true" href="#each-running-a-node-once-per-element">#</a></h3>
+<p>An <strong>each</strong> input takes a collection — an array, a range, or a string,
+whose elements are its characters&rsquo; code points (<code>i64</code>) — and runs the node
+once for every element.  An each output collects
+one value per run into an array:</p>
+<p><img src="/docs/manual/diagrams/14-mapping.svg" alt="A table 1, 2, 3 into n * n with an each input and an each output" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 4, 9]
+</code></pre><p>A node with an each input must mark its outputs too — each, to collect,
+or reduce, to accumulate; an unmarked output is an error.  A node with no
+output at all, like <code>println</code>, simply runs once per element.</p>
+<p>An input <strong>without</strong> the each mark is the same on every run.  That is how a
+loop uses a value from outside it — the second input of <code>tableRow</code> in
+Chapter 45&rsquo;s nested loops is an example.</p>
+<h3 id="zip-several-each-inputs">Zip: several each inputs<a hidden class="anchor" aria-hidden="true" href="#zip-several-each-inputs">#</a></h3>
+<p>When a node has more than one each input, they advance together: the first
+run gets the first element of each, the second run the second, and so on.
+The loop stops when the <strong>shortest</strong> collection runs out:</p>
+<p><img src="/docs/manual/diagrams/14-zipping.svg" alt="1, 2, 3 and 10, 20 into a &#43; b, both each inputs" loading="lazy">
+</p>
+<pre tabindex="0"><code>[11, 22]
+</code></pre><h3 id="reduce-carrying-a-value-from-run-to-run">Reduce: carrying a value from run to run<a hidden class="anchor" aria-hidden="true" href="#reduce-carrying-a-value-from-run-to-run">#</a></h3>
+<p>A <strong>reduce</strong> input and a <strong>reduce</strong> output on the same node form an
+accumulator.  The input is connected to the starting value — the seed.
+Each run receives, on the reduce input, what the reduce output produced on
+the run before; after the last run, the reduce output carries the result:</p>
+<p><img src="/docs/manual/diagrams/14-folding.svg" alt="0 as the seed of acc &#43; x, over 1, 2, 3" loading="lazy">
+</p>
+<pre tabindex="0"><code>6
+</code></pre><p>A node can have several reduce pairs, paired in order, and can combine
+them with each outputs.</p>
+<h3 id="reverse-flatmap-and-parallel">Reverse, flatmap and parallel<a hidden class="anchor" aria-hidden="true" href="#reverse-flatmap-and-parallel">#</a></h3>
+<p>Three qualifiers modify <strong>each</strong>:</p>
+<ul>
+<li><strong>reverse</strong> visits the elements last to first on an input, or builds the
+output array back to front.</li>
+<li><strong>flatmap</strong> on an output joins the arrays the runs return into one array;
+on an input it spreads several <em>connections</em> into one array.  It does
+not flatten the arrays inside a single connection.</li>
+<li><strong>parallel</strong> lets runs happen at the same time on several threads.  The
+results are still collected in order.  Runs whose node has side effects —
+printing, for example — happen one at a time regardless (Chapter 28).</li>
+</ul>
+<p>Chapter 45 has an example of each.</p>
+<h3 id="a-loop-body-as-a-closure">A loop body as a closure<a hidden class="anchor" aria-hidden="true" href="#a-loop-body-as-a-closure">#</a></h3>
+<p>When the body of a loop is more than one node, put it in a closure below a
+<code>do</code> whose input carries the each mark.  The closure&rsquo;s output parameters
+become the loop&rsquo;s outputs, with their own marks:</p>
+<p><img src="/docs/manual/diagrams/14-body.svg" alt="do with an each input over 4, -1, 5, above a closure that skips negatives and doubles" loading="lazy">
+</p>
+<pre tabindex="0"><code>[8, 10]
+</code></pre><p>A method called through an each input works the same way, and is the
+better choice once the body has a name worth giving it.</p>
+<h3 id="stopping-and-skipping">Stopping and skipping<a hidden class="anchor" aria-hidden="true" href="#stopping-and-skipping">#</a></h3>
+<p>Three <strong>marks</strong>, each on a <code>boolean</code> output, control a loop from inside its
+body.  When the output is <code>true</code>:</p>
+<ul>
+<li><code>continue</code> — drop this run&rsquo;s outputs and go on with the next element;</li>
+<li><code>break</code> — drop this run&rsquo;s outputs and end the loop;</li>
+<li><code>stop</code> — keep this run&rsquo;s outputs and end the loop.</li>
+</ul>
+<p>Write the mark where an output&rsquo;s name would go — <code>`v == 3`(v &lt;- v) -&gt; (break)</code> — or set it from the terminal palette.  It is drawn on the output
+as a video player&rsquo;s control: a triangle pointing out for <code>continue</code> (the
+<code>when</code> triangle, on an output instead of an input), a square for <code>break</code>,
+pause bars for <code>stop</code>.  Each has a hollow <code>…Not</code> form that fires on
+<code>false</code>, and one output may carry several, fired left to right: <code>`x &gt; 5`(x &lt;- x) -&gt; (continueNot stop)</code> keeps the first element over 5 and ends
+there.  A marked output carries no value, so nothing may be wired from it.</p>
+<p>They act on the loop whose body they are in: a closure below a <code>do</code>, or a
+method called through an each input.  A mark in a method the loop body
+merely CALLS ends that method at once and reaches the loop all the same, so
+a helper can end its caller&rsquo;s loop.  With no loop at all it is an error at
+run time — &ldquo;break with no loop to leave&rdquo; — and <code>break</code> and <code>stop</code> are not
+allowed in an <code>each parallel</code> body, whose elements have no order to stop
+in.  A <code>continue</code> there works, but runs the loop one element at a time
+(the compiler warns).</p>
+<p>A <code>do</code> with <strong>no</strong> each input runs its closure repeatedly until a <code>break</code> or
+<code>stop</code> fires — LQ&rsquo;s <code>while</code> (Chapter 45).</p>
+<h3 id="generators">Generators<a hidden class="anchor" aria-hidden="true" href="#generators">#</a></h3>
+<p>A closure that yields is a <strong>generator</strong>.  Wired to an each input, it runs
+as the loop goes: every value it hands to a <code>yield</code> node is one element,
+and the loop asks for the next only when it is ready for it.</p>
+<p><img src="/docs/manual/diagrams/14-generator.svg" alt="A closure yielding 10, 20 and 30, wired to x * 2 under an each input" loading="lazy">
+</p>
+<pre tabindex="0"><code>[20, 40, 60]
+</code></pre><p>The values arrive as <code>Any</code>.  The type written on the each input —
+<code>each x: i64 &lt;- gen</code> — is the element type, as it is for an <code>[Any]</code>
+(below).</p>
+<p><code>yield</code> hands its value to whichever generator is running, wherever the
+closure&rsquo;s work happens: in the closure itself, in a loop or an <code>if</code> arm
+inside it, or in a method it calls.  A generator that passes each element
+of an array to a method yielding only the even ones produces <code>[2, 4, 6]</code>.</p>
+<p>A generator need not end.  This one doubles a number forever; the loop
+stops when the range zipped beside it runs out:</p>
+<p><img src="/docs/manual/diagrams/14-generator-endless.svg" alt="A do loop in a closure yielding n, then doubling it; zipped with 0..5" loading="lazy">
+</p>
+<pre tabindex="0"><code>[10, 21, 42, 83, 164]
+</code></pre><p>Every loop over a generator runs it from the start, so iterating one twice
+runs it twice.  It can be passed to a method as a <code>Closure</code> parameter like
+any other closure.  A generator runs forward only — <code>each reverse</code> over one
+is an error — and a <code>yield</code> when no generator is running throws a <code>yield</code>
+exception.</p>
+<p>Fixtures: <code>Generators</code>, <code>GeneratorSafety</code>.</p>
+<h3 id="iterating-a-literal-array-on-purpose">Iterating a literal array on purpose<a hidden class="anchor" aria-hidden="true" href="#iterating-a-literal-array-on-purpose">#</a></h3>
+<p>An array literal under an each input is a common way to repeat the same
+work with different constants — a row of buttons, say, each with its own
+label and position.  Two literal arrays zipped together read like a small
+table of settings:</p>
+<p><img src="/docs/manual/diagrams/14-lanes.svg" alt="Two tables, labels and x positions, zipped into one string literal" loading="lazy">
+</p>
+<pre tabindex="0"><code>File at 10
+Edit at 60
+View at 110
+</code></pre><h3 id="naming-the-element-or-the-collection">Naming the element or the collection<a hidden class="anchor" aria-hidden="true" href="#naming-the-element-or-the-collection">#</a></h3>
+<p>The type written on an each input may name either the collection or the
+element: <code>each x: [i64] &lt;- xs</code> and <code>each x: i64 &lt;- xs</code> mean the same thing.
+Name the element when the collection is <code>[Any]</code> and the elements are all
+one type — <code>each row: Map &lt;- rows</code> — so the body works with the specific
+type.</p>
+<p>Fixture: <code>ManualIteration</code>.</p>
+<h2 id="15-structs-packs-and-tuples">15. Structs, Packs and Tuples<a hidden class="anchor" aria-hidden="true" href="#15-structs-packs-and-tuples">#</a></h2>
+<h3 id="a-struct-is-its-constructor">A struct is its constructor<a hidden class="anchor" aria-hidden="true" href="#a-struct-is-its-constructor">#</a></h3>
+<p>LQ has no struct declaration.  A struct type is defined by a method with the
+type&rsquo;s name whose body <strong>packs</strong> its inputs into one value:</p>
+<p><img src="/docs/manual/diagrams/15-point2.svg" alt="The Point2 method: input parameters x and y into a pack node, out to the output parameter" loading="lazy">
+</p>
+<p>Calling the method constructs a value; the fields are the constructor&rsquo;s
+input parameters, in order:</p>
+<p><img src="/docs/manual/diagrams/15-construct.svg" alt="3 and 4 into Point2, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>Point2(x: 3, y: 4)
+</code></pre><p>Struct values do not change.  A setter (Chapter 6) produces a new value with
+one field replaced.</p>
+<h3 id="taking-a-struct-apart">Taking a struct apart<a hidden class="anchor" aria-hidden="true" href="#taking-a-struct-apart">#</a></h3>
+<p>An <strong>unpack</strong> node has one output per field.  Here the two fields are
+added:</p>
+<p><img src="/docs/manual/diagrams/15-take-apart.svg" alt="Point2(3, 4) into an unpack node whose x and y outputs feed a &#43; b" loading="lazy">
+</p>
+<pre tabindex="0"><code>7
+</code></pre><p>A single field can also be read with a getter node (Chapter 6), or with
+<code>.</code> in an expression: <code>p.x</code>.</p>
+<h3 id="pack-parameters">Pack parameters<a hidden class="anchor" aria-hidden="true" href="#pack-parameters">#</a></h3>
+<p>A parameter with the <strong>pack</strong> mark (a filled circle) receives a struct and
+makes its fields available by name inside the method, with no unpack node:</p>
+<p><img src="/docs/manual/diagrams/15-length-squared.svg" alt="lengthSquared: a packed parameter p and the expression x * x &#43; y * y" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/15-pack-parameter.svg" alt="Point2(3, 4) into lengthSquared, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>25
+</code></pre><p>The mark works on each inputs too.  Over an array of structs, each run gets
+one struct with its fields already named:</p>
+<p><img src="/docs/manual/diagrams/15-rows.svg" alt="A Point2 table with rows (1, 2) and (3, 4); x &#43; y with an each pack input" loading="lazy">
+</p>
+<pre tabindex="0"><code>[3, 7]
+</code></pre><h3 id="tuples">Tuples<a hidden class="anchor" aria-hidden="true" href="#tuples">#</a></h3>
+<p>A <strong>tuple</strong> is a struct without a name.  It is written in an expression as
+<code>(x: a, y: b)</code>, and its type is written the same way: <code>(x: i64, y: i64)</code>.</p>
+<p><img src="/docs/manual/diagrams/15-tuple.svg" alt="10 and 3 into (x: a, y: b), printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>(x: 10, y: 3)
+</code></pre><p>Its fields are read as a struct&rsquo;s are — <code>t.x</code> in an expression, <code>\{t.x}</code> in
+a string, or a getter node.</p>
+<p>Tuples suit values that travel together briefly — a pair of results, a
+point in one method.  A value used in several places deserves a named
+struct.</p>
+<h3 id="a-struct-in-place-of-one-of-its-fields">A struct in place of one of its fields<a hidden class="anchor" aria-hidden="true" href="#a-struct-in-place-of-one-of-its-fields">#</a></h3>
+<p>When a method wants a value that a struct carries as a field, the struct
+itself can be passed.  The compiler matches the parameter&rsquo;s <strong>name</strong> to a
+field of the same name and exactly the same type, and passes that field:</p>
+<p><img src="/docs/manual/diagrams/15-elision.svg" alt="Box(7, 99) passed to describe(b)" loading="lazy">
+</p>
+<pre tabindex="0"><code>handle 7
+</code></pre><p><code>describe</code> takes <code>handle: i64</code>; <code>Box</code> has a field <code>handle: i64</code>, so
+<code>describe(b)</code> passes <code>b.handle</code>.  This applies only when no method takes the
+argument as it is — an exact match is always preferred — and only when
+exactly one field fits.  It is how the runtime&rsquo;s window functions, which
+take a <code>handle</code>, accept a <code>Window</code> value directly.</p>
+<h3 id="reading-a-field-through-an-embedded-struct">Reading a field through an embedded struct<a hidden class="anchor" aria-hidden="true" href="#reading-a-field-through-an-embedded-struct">#</a></h3>
+<p>A struct that has another struct as a field lets that struct&rsquo;s fields be
+read as if they were its own.  A <code>Rect</code> has the fields <code>origin</code> (a
+<code>Point</code>) and <code>size</code> (a <code>Size</code>), so <code>r.x</code> reads <code>r.origin.x</code> and <code>r.w</code>
+reads <code>r.size.w</code>:</p>
+<p><img src="/docs/manual/diagrams/15-access-elision.svg" alt="r.x &#43; r.y and r.w * r.h on a Rect, and a getter node reading x" loading="lazy">
+</p>
+<pre tabindex="0"><code>7
+200
+3
+</code></pre><p>This works at any depth — a struct holding a <code>Rect</code> reads <code>x</code> the same
+way — in an expression, in a getter node, and in a <code>\{…}</code> hole in a
+string.  A field the struct has itself always wins over one reached
+through an embedded struct.  When two embedded structs both have the field
+— a segment&rsquo;s <code>from.x</code> and <code>to.x</code> — <code>s.x</code> is an error that lists both;
+write the path out.</p>
+<p>Fixture: <code>PropertyAccessElision</code>.</p>
+<h3 id="calling-a-method-of-an-embedded-struct">Calling a method of an embedded struct<a hidden class="anchor" aria-hidden="true" href="#calling-a-method-of-an-embedded-struct">#</a></h3>
+<p>A method that takes the embedded struct can be called on the outer one,
+written with the receiver in front.  <code>mag</code> takes a <code>Point</code>, so <code>r.mag()</code>
+on a <code>Rect</code> runs on <code>r.origin</code>; <code>scaled</code> takes a <code>Size</code>, so <code>r.scaled(k)</code>
+runs on <code>r.size</code>:</p>
+<p><img src="/docs/manual/diagrams/15-promotion.svg" alt="r.mag(), r.scaled(k) and r.area() on a Rect" loading="lazy">
+</p>
+<pre tabindex="0"><code>25
+20
+rect
+</code></pre><p>The field is chosen by its <strong>type</strong>, so the rules are strict.  Only the
+receiver form promotes — <code>mag(r)</code> names its argument and is an error.  The
+embedded field nearest the top decides, and two at the same depth (a
+segment&rsquo;s <code>from</code> and <code>to</code>) is an error.  A method that takes the outer
+struct as it is always wins: <code>area</code> has a <code>Rect</code> version, so <code>r.area()</code>
+calls that one and never reaches <code>r.size</code>.  And a name the struct has as a
+field — its own or an embedded one — is always read as that field.</p>
+<p>Fixture: <code>MethodPromotion</code>.</p>
+<h3 id="forwarding-a-parameter-by-default">Forwarding a parameter by default<a hidden class="anchor" aria-hidden="true" href="#forwarding-a-parameter-by-default">#</a></h3>
+<p>A parameter&rsquo;s default can be a name.  The name is looked up where the
+method is <strong>called</strong>, so a method can quietly pass a value along to the
+methods it calls:</p>
+<p><img src="/docs/manual/diagrams/15-forwarding.svg" alt="plusOne: its this parameter, and a call to addOne whose this input is left unconnected" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/15-forwarding-call.svg" alt="10 into plusOne, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>11
+</code></pre><p><code>addOne</code> declares the parameter <code>this: i64 = this</code>.  Inside <code>plusOne</code>, the call to
+<code>addOne</code> leaves <code>this</code> unconnected, so the default applies — and <code>this</code>
+names <code>plusOne</code>&rsquo;s own parameter, 10.  Any name works; <code>this</code> is only the
+common choice.  If the name is not bound where the method is called, the
+compiler reports it.</p>
+<p>Fixture: <code>ManualStructs</code>.</p>
+<h2 id="16-enums-and-property-sheets">16. Enums and Property Sheets<a hidden class="anchor" aria-hidden="true" href="#16-enums-and-property-sheets">#</a></h2>
+<h3 id="declaring-an-enum">Declaring an enum<a hidden class="anchor" aria-hidden="true" href="#declaring-an-enum">#</a></h3>
+<p>An enum is declared as a table whose title is the enum&rsquo;s name and whose rows
+are its members.  With no values, the members are numbered from 0; with a
+second column, each member has the value written there — integers, or text:</p>
+<p><img src="/docs/manual/diagrams/16-declare.svg" alt="Three enum tables: Direction with four members, Level with values 1 and 10, Status with &ldquo;active&rdquo; and &ldquo;done&rdquo;" loading="lazy">
+</p>
+<p>An enum declared anywhere in a project can be used in any of its methods,
+in any space.  Declaring the project&rsquo;s enums together, in one method, keeps
+them easy to find.</p>
+<h3 id="using-members">Using members<a hidden class="anchor" aria-hidden="true" href="#using-members">#</a></h3>
+<p>A member is written <code>Enum.Member</code>.  An output declared with the enum&rsquo;s type
+holds a member; at run time the member <strong>is</strong> its value, so printing it
+prints the number or the text:</p>
+<p><img src="/docs/manual/diagrams/16-members.svg" alt="Direction.East, Level.High and Status.Done, each printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+10
+done
+</code></pre><p>Where the type is already known — an output declared <code>Direction</code>, a
+parameter of type <code>Direction</code> — the enum&rsquo;s name can be left out: <code>.South</code>.</p>
+<h3 id="an-enum-as-a-case-selector">An enum as a <code>case</code> selector<a hidden class="anchor" aria-hidden="true" href="#an-enum-as-a-case-selector">#</a></h3>
+<p>An enum whose members are numbered from 0 selects the matching arm of a
+<code>case</code> directly:</p>
+<p><img src="/docs/manual/diagrams/16-selector.svg" alt=".South into case with four arms, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>down
+</code></pre><h3 id="property-sheets">Property sheets<a hidden class="anchor" aria-hidden="true" href="#property-sheets">#</a></h3>
+<p>A <strong>property sheet</strong> calls a constructor with named arguments, one per row,
+and takes the constructor&rsquo;s defaults for the rest:</p>
+<p><img src="/docs/manual/diagrams/16-place.svg" alt="The Place constructor: x, y and facing parameters into a pack" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/16-sheet.svg" alt="A sheet for Place with x: 3 and facing: Direction.West, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>Place(x: 3, y: 0, facing: 3)
+</code></pre><p><code>Place</code> declares defaults for all three fields; the sheet sets two and <code>y</code>
+keeps its default <code>0</code>.  <code>facing</code> prints as <code>3</code>, the value of <code>West</code>.  A
+sheet suits a struct with many fields of which a call sets a few — a view&rsquo;s
+style, a window&rsquo;s options.</p>
+<p>Fixture: <code>ManualEnums</code>.</p>
+<h2 id="17-globals-and-program-state">17. Globals and Program State<a hidden class="anchor" aria-hidden="true" href="#17-globals-and-program-state">#</a></h2>
+<p>Values in LQ do not change, so state that lasts — a setting, a count, the
+current document — needs a place of its own.  That place is the <strong>global</strong>:
+one struct for the whole program, whose fields are created by setting them.</p>
+<h3 id="the-global-node-1">The global node<a hidden class="anchor" aria-hidden="true" href="#the-global-node-1">#</a></h3>
+<p>A special node named <code>global</code> (chamfered on both sides) stands for the
+global struct.  A <strong>setter</strong> on it creates or replaces a field; a <strong>getter</strong>
+reads one:</p>
+<p><img src="/docs/manual/diagrams/17-settings.svg" alt="global into a LIMIT setter with the value 3" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/17-bump.svg" alt="global into a count getter; the current count is read, 1 added, and written back by a count setter" loading="lazy">
+</p>
+<p><code>settings</code> sets <code>LIMIT</code> to 3.  <code>bump</code> reads <code>count</code>, adds one and sets it
+again.  <code>main</code> calls <code>settings</code> once and <code>bump</code> three times:</p>
+<p><img src="/docs/manual/diagrams/17-main.svg" alt="main: early, settings, bump three times, report" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/17-report.svg" alt="report: count read and printed; LIMIT * 10 printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+3
+30
+</code></pre><p>The first line comes from <code>early</code>, which reads <code>count</code> before anything has
+set it: a global that has not been set yet reads as its type&rsquo;s zero.</p>
+<p>Inside an expression a global can be named directly — <code>LIMIT * 10</code> — without
+a getter node.  A name is looked up among the node&rsquo;s own inputs first, then
+the globals.</p>
+<h3 id="one-setter-per-field">One setter per field<a hidden class="anchor" aria-hidden="true" href="#one-setter-per-field">#</a></h3>
+<p>Each global field is set in <strong>one place</strong> in the program — one setter node.
+That node can run as often as its method is called, as <code>bump</code>&rsquo;s does; what
+is not allowed is a second setter for the same field somewhere else.  So
+every change to a field can be found by finding its one setter.</p>
+<p>A field&rsquo;s type comes from what its setter is given, and every getter of it
+sees that type.</p>
+<h3 id="naming">Naming<a hidden class="anchor" aria-hidden="true" href="#naming">#</a></h3>
+<p>By convention, a field that is set once and never changed is a constant,
+named in capitals: <code>LIMIT</code>, <code>BOARD_SIZE</code>.  A field that changes as the
+program runs is named like any other value: <code>count</code>, <code>selection</code>.</p>
+<h3 id="in-place-and-atomic-setters">In-place and atomic setters<a hidden class="anchor" aria-hidden="true" href="#in-place-and-atomic-setters">#</a></h3>
+<p>The setter above is <strong>copy-on-write</strong>: it produces a new global struct with
+one field replaced.  Two other setters change a value in place: <code>set!</code>,
+and <code>set~</code>, which does so atomically for values shared between threads —
+the tool for a counter that several threads update (Chapter 28).  They are
+for that kind of shared, concurrent state; ordinary program state uses the
+normal setter.</p>
+<h3 id="when-to-use-a-global">When to use a global<a hidden class="anchor" aria-hidden="true" href="#when-to-use-a-global">#</a></h3>
+<p>A global is the right home for state that must outlive one method call — an
+application&rsquo;s model in a frame loop (Chapter 29), a setting read in many
+places.  It is the wrong home for a value that can simply be passed along a
+connection: every global is an input to every method that reads it, but
+one no diagram shows.</p>
+<p>Fixture: <code>ManualGlobals</code>.</p>
+<h2 id="18-errors-and-exceptions">18. Errors and Exceptions<a hidden class="anchor" aria-hidden="true" href="#18-errors-and-exceptions">#</a></h2>
+<p>When something goes wrong at run time — an index past the end of an array,
+a file that will not open — the runtime <strong>throws an exception</strong>.  A thrown
+exception abandons the work in progress until something <strong>catches</strong> it.  If
+nothing does, the program stops with a line like
+<code>[lq uncaught] io: disk full</code> on its error output.</p>
+<h3 id="try-catching-an-exception">try: catching an exception<a hidden class="anchor" aria-hidden="true" href="#try-catching-an-exception">#</a></h3>
+<p><code>try</code> is a header above a stack of two closures (Chapter 11).  The first is
+the body.  If the body throws, it stops where it is and the second closure,
+the handler, runs with the exception as its input:</p>
+<p><img src="/docs/manual/diagrams/18-catching.svg" alt="try above a body that reads element 5 of a two-element array, and a handler that prints the exception&rsquo;s category and message" loading="lazy">
+</p>
+<pre tabindex="0"><code>caught outOfRange: at([i64], 5) — index out of range (length 2)
+</code></pre><p>If the body finishes without throwing, the handler does not run.</p>
+<h3 id="the-exception-value">The Exception value<a hidden class="anchor" aria-hidden="true" href="#the-exception-value">#</a></h3>
+<p>What the handler receives is an <code>Exception</code> struct with three fields:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Field</th>
+          <th>Holds</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>category</code></td>
+          <td>a short word for the kind of failure: <code>outOfRange</code>, <code>io</code>, …</td>
+      </tr>
+      <tr>
+          <td><code>message</code></td>
+          <td>a sentence describing this failure</td>
+      </tr>
+      <tr>
+          <td><code>stack</code></td>
+          <td>where it happened</td>
+      </tr>
+  </tbody>
+</table>
+<p>Read them like any struct&rsquo;s fields — in a string hole, <code>\{e.message}</code>, or
+in an expression, <code>e.category</code>.  Deciding what to do by <code>category</code> is more
+robust than matching the message text.</p>
+<h3 id="throwing-your-own">Throwing your own<a hidden class="anchor" aria-hidden="true" href="#throwing-your-own">#</a></h3>
+<p><code>throwCategory(category, message)</code> throws a new exception.  Give it a guard
+(Chapter 13) to throw only when something is wrong:</p>
+<p><img src="/docs/manual/diagrams/18-raising.svg" alt="A body that throws &ldquo;invalid&rdquo; when the amount is negative, and a handler that prints the message" loading="lazy">
+</p>
+<pre tabindex="0"><code>rejected: amount is negative
+</code></pre><p><code>amount</code> is -5, so the guarded <code>throwCategory</code> runs, the body stops before
+printing <code>&quot;accepted&quot;</code>, and the handler reports it.  <code>Exception(category, message, detail)</code> builds an exception value without throwing it, and
+<code>throwException(e)</code> throws one you already have.</p>
+<p><code>throw(value)</code> throws any value at all.  The handler receives exactly that
+value — a String handler input gets the String — and an <code>Exception</code> is
+thrown as itself.  Uncaught, it is reported as <code>general: </code> followed by the
+value.  A <code>throw</code> node with two inputs, a boolean and the value, throws only
+when the boolean is true.  <code>throw</code> works anywhere: in the <code>try</code> body, in an
+arm of an <code>if</code> inside it, or in a method called from it.</p>
+<h3 id="finally">Finally<a hidden class="anchor" aria-hidden="true" href="#finally">#</a></h3>
+<p>A third closure under <code>try</code> runs <strong>after</strong> the body or the handler, whichever
+ran — for work that must happen either way, such as closing a file:</p>
+<p><img src="/docs/manual/diagrams/18-cleanup.svg" alt="try above three closures: a body that throws &ldquo;io&rdquo;, a handler, and a closure that prints &ldquo;always runs&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>handled io
+always runs
+</code></pre><h3 id="passing-an-exception-on">Passing an exception on<a hidden class="anchor" aria-hidden="true" href="#passing-an-exception-on">#</a></h3>
+<p>A handler that cannot deal with an exception can throw it again with
+<code>throwException</code>, and the next <code>try</code> out catches it:</p>
+<p><img src="/docs/manual/diagrams/18-rethrow-inner.svg" alt="cleanup2: try above a body that throws &ldquo;disk full&rdquo; and a handler that prints and rethrows" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/18-rethrow-outer.svg" alt="passing: try above a call to cleanup2, and a handler that prints the message" loading="lazy">
+</p>
+<pre tabindex="0"><code>inner saw it
+outer caught disk full
+</code></pre><p>An exception thrown in a method called from a <code>try</code> body travels up
+through the calls until a handler catches it.</p>
+<p>Fixture: <code>ManualErrors</code>.</p>
+<h2 id="19-overloading-and-dispatch">19. Overloading and Dispatch<a hidden class="anchor" aria-hidden="true" href="#19-overloading-and-dispatch">#</a></h2>
+<p>Several methods may share a name as long as their signatures differ
+(Chapter 5).  A call always uses the name alone; the compiler picks the
+method.  In this chapter&rsquo;s program there are three methods named
+<code>describe</code> — taking an <code>i64</code>, a <code>String</code> and an <code>f64</code> — and two named
+<code>parse</code>, which differ only in what they return.</p>
+<h3 id="choosing-by-argument-type">Choosing by argument type<a hidden class="anchor" aria-hidden="true" href="#choosing-by-argument-type">#</a></h3>
+<p><img src="/docs/manual/diagrams/19-by-type.svg" alt="Two calls to describe: one with 5, one with &ldquo;five&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>a number: 5
+some text: five
+</code></pre><p>Each call gets the method whose parameter types match its arguments
+exactly.</p>
+<h3 id="widening-when-nothing-matches-exactly">Widening when nothing matches exactly<a hidden class="anchor" aria-hidden="true" href="#widening-when-nothing-matches-exactly">#</a></h3>
+<p><img src="/docs/manual/diagrams/19-widening.svg" alt="describe called with 3 declared i32" loading="lazy">
+</p>
+<pre tabindex="0"><code>a number: 3
+</code></pre><p>No <code>describe</code> takes an <code>i32</code>.  An argument may widen as it would in
+arithmetic — a smaller integer to a larger, an integer to floating point —
+and the compiler picks the candidate that needs the least of it: here the
+<code>i64</code> version.  An argument never narrows, and an array never becomes a
+<code>String</code>.</p>
+<h3 id="choosing-while-the-program-runs">Choosing while the program runs<a hidden class="anchor" aria-hidden="true" href="#choosing-while-the-program-runs">#</a></h3>
+<p>When an argument is <code>Any</code>, its type is not known until the program runs.
+The compiler then builds a <strong>dispatcher</strong> that looks at the value each time
+and calls the matching method:</p>
+<p><img src="/docs/manual/diagrams/19-at-run-time.svg" alt="describe called through an each input over an [Any] table holding 1, &ldquo;two&rdquo; and 3.5" loading="lazy">
+</p>
+<pre tabindex="0"><code>a number: 1
+some text: two
+a real: 3.5
+</code></pre><p>This costs a check on every call, which is one reason to keep values out of
+<code>Any</code> when their type is known (Chapter 8).</p>
+<h3 id="choosing-over-a-union">Choosing over a union<a hidden class="anchor" aria-hidden="true" href="#choosing-over-a-union">#</a></h3>
+<p>An argument whose type is a union — <code>Rect | Circle</code> (Chapter 8) — is
+dispatched the same way, with one difference: the compiler knows every type
+it can hold.  So it chooses, for each member, the overload that takes it —
+its own type, then a union that holds it, then <code>Any</code> — and a member that no
+overload takes is a compile error rather than a surprise at run time.  The
+check goes into the calling method itself, small enough to be folded into
+the call.  Where both exist, an overload for the exact type is preferred to
+one for a union, and a union to <code>Any</code>.</p>
+<h3 id="choosing-by-result-type">Choosing by result type<a hidden class="anchor" aria-hidden="true" href="#choosing-by-result-type">#</a></h3>
+<p>When the arguments do not decide, the type the call&rsquo;s output is declared
+as does:</p>
+<p><img src="/docs/manual/diagrams/19-by-result.svg" alt="Two calls to parse: one declared i64 with &ldquo;42&rdquo;, one declared f64 with &ldquo;2.5&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>42
+2.5
+</code></pre><h3 id="when-the-compiler-cannot-decide">When the compiler cannot decide<a hidden class="anchor" aria-hidden="true" href="#when-the-compiler-cannot-decide">#</a></h3>
+<p>If two candidates are still equally good after all of the above, the
+compiler reports an <strong>ambiguous call</strong>, names the candidates, and uses the
+first.  The warning is worth fixing rather than ignoring: declare the
+call&rsquo;s output type, or give an argument a more specific type, until only one
+method fits.</p>
+<p>In short, the compiler prefers the candidate whose parameter types match
+the arguments most exactly, with the fewest <code>Any</code> parameters and the fewest
+parameters left to their defaults, that returns the type the call&rsquo;s output
+is declared as.  Passing a struct in place of one of its fields
+(Chapter 15) is tried only when nothing else matches at all.</p>
+<p>Fixture: <code>ManualDispatch</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

@@ -92,7 +92,7 @@ The unpack terminal combines naturally with forEach. Consider building a menu fr
 
 A table node produces an array of `MenuRow` items. The array connects to `windowMenuAddItem` through a **forEach unpack** terminal — a forEach terminal annotated with unpack. For each `MenuRow` in the array, the properties are spread to the method's parameters. Iteration and unpacking happen at the same connection point.
 
-This is the terminal annotation system from [Iteration Through Terminal Annotation](/blog/iteration-through-terminal-annotation) combined with the structural typing from this post. No loop. No manual property extraction. One annotated terminal does both jobs.
+This is the terminal annotation system from [Iteration Through Terminal Annotation](/blog/iteration-though-annotation/) combined with the structural typing from this post. No loop. No manual property extraction. One annotated terminal does both jobs.
 
 ## The Spaghetti Solution
 

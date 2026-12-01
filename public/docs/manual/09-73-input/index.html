@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>73. Input | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="What reaches a window from the person using it: where the pointer is and
+what its buttons are doing, which keys are down, the scroll wheel, and the
+regions a view registers so that a closure runs when something happens
+there.  Then the services that sit beside input — keyboard shortcuts, the
+clipboard, the file dialogs, files dropped on the window — and the
+accessibility description a window keeps, and saving what the window shows.
+Chapter 31 introduces input; this chapter gives every method&rsquo;s details.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-73-input/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-73-input/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-73-input/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="73. Input">
+  <meta property="og:description" content="What reaches a window from the person using it: where the pointer is and what its buttons are doing, which keys are down, the scroll wheel, and the regions a view registers so that a closure runs when something happens there. Then the services that sit beside input — keyboard shortcuts, the clipboard, the file dialogs, files dropped on the window — and the accessibility description a window keeps, and saving what the window shows. Chapter 31 introduces input; this chapter gives every method’s details.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="73. Input">
+<meta name="twitter:description" content="What reaches a window from the person using it: where the pointer is and
+what its buttons are doing, which keys are down, the scroll wheel, and the
+regions a view registers so that a closure runs when something happens
+there.  Then the services that sit beside input — keyboard shortcuts, the
+clipboard, the file dialogs, files dropped on the window — and the
+accessibility description a window keeps, and saving what the window shows.
+Chapter 31 introduces input; this chapter gives every method&rsquo;s details.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "73. Input",
+      "item": "https://lqlang.org/docs/manual/09-73-input/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "73. Input",
+  "name": "73. Input",
+  "description": "What reaches a window from the person using it: where the pointer is and what its buttons are doing, which keys are down, the scroll wheel, and the regions a view registers so that a closure runs when something happens there. Then the services that sit beside input — keyboard shortcuts, the clipboard, the file dialogs, files dropped on the window — and the accessibility description a window keeps, and saving what the window shows. Chapter 31 introduces input; this chapter gives every method\u0026rsquo;s details.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "What reaches a window from the person using it: where the pointer is and what its buttons are doing, which keys are down, the scroll wheel, and the regions a view registers so that a closure runs when something happens there. Then the services that sit beside input — keyboard shortcuts, the clipboard, the file dialogs, files dropped on the window — and the accessibility description a window keeps, and saving what the window shows. Chapter 31 introduces input; this chapter gives every method’s details.\nPart VIII · Contents of the manual\nHow input reaches a program The examples in this chapter are one program: a window of coloured boxes, each the region of one example, and a line that follows the pointer. bindKeys runs before the window opens; everything else runs from the view, panel:\nThere are two ways to learn about input, and a program can use both:\nAsking, as the view draws: windowMouseX, windowKeyDown, windowMouseClicked and the rest answer about the moment the view is running in. Registering a region with closures to run when something happens inside it: a click, the pointer entering or leaving, a drag, the wheel. Both see the same input. A click on a registered region runs the region’s closure and is a click to windowMouseClicked in the view that pass.\nA pass. Each time round, a loop takes the input that arrived, runs the handlers of the regions it lands in, and then runs the view if anything asked for a redraw — under runReactiveApp, the pointer moving, a mouse button, a key going down, a handler having run, a resize, or requestFrame (Chapter 29). (runApp runs its closure on every pass, first, and then the handlers.) Every “this frame” below means one pass.\nEdges and levels. A level is a state that holds for as long as it lasts: a key that is down, the pointer’s position, a held modifier. An edge is a change: the button going down, a key going down. Each edge method describes how it decides that a change happened, since that decides how often it answers true.\nWhich window. The pointer and key methods have two forms: one takes a Window, as currentWindow() answers it, and the other the window’s handle, an i64, as windowCurrent() answers it (Chapter 69). The regions, the dropped files and the accessibility description belong to the window being drawn or handled. Shortcuts and the file dialogs are the program’s; the clipboard is the system’s.\nThe keys themselves are named by the KEY_… constants of Chapter 69, and the modifier masks SHIFT, CTRL, OPT and CMD are in Chapter 74. The typed-text buffer, windowTextBuffer, is in Chapter 71, and the keyboard focus regions, windowFocusRegister, in Chapter 69.\nThe pointer windowMouseX, windowMouseY and windowMouseButton windowMouseX(window: Window) -\u003e i64\nwindowMouseY(window: Window) -\u003e i64\nwindowMouseButton(window: Window) -\u003e i64\nEach also takes a handle: i64 in place of the window.\nwindowMouseX and windowMouseY answer where the pointer is, in whole points from the window’s top-left corner. The position changes as the pointer moves over the window; before it first does, both are 0. Given a handle that is not an open window, both answer -1.\nwindowMouseButton answers which buttons are held now, one bit each, added together: 1 the left button, 2 the middle, 4 the right, 8 and 16 the back and forward buttons some mice have; 0 when none is.\npointer draws all three as a line of text:\nWith the pointer at (230, 60) and no button held, the line reads pointer 230, 60 buttons 0 — the screenshot above.\nwindowMouseClicked, windowMouseReleased, windowMouseClickX and windowMouseClickY windowMouseClicked(window: Window) -\u003e boolean\nwindowMouseReleased(window: Window) -\u003e boolean\nwindowMouseClickX(window: Window) -\u003e i64\nwindowMouseClickY(window: Window) -\u003e i64\nEach also takes a handle: i64.\nThe left button’s two edges. windowMouseClicked is true on the pass where the button is first seen down, and windowMouseReleased on the pass where it is first seen up again. The button is looked at once per pass, so every call in that pass — the loop’s own, a handler’s, the view’s — gets the same answer, and the order of the two calls does not matter.\nwindowMouseClickX and windowMouseClickY answer where the pointer was on the pass the button went down. They keep that position until the next press, so they still say where a drag began when the button comes up. Before the first press both are 0.\npressed prints a line on the press edge; released prints one on the release edge, with the position the pointer has then:\nPressing at (340, 40), moving to (420, 80) with the button down, and letting go there:\npress at 340,40 buttons 1 release at 420,80 buttons 0 The keyboard A key is named by its position on the keyboard, not by the character it types: KEY_A is the key where A is on a US keyboard, whatever the layout makes it type. For the text a key types, read the text buffer (Chapter 71).\nwindowKeyDown and windowKeyPressed windowKeyDown(window: Window, keyCode: i64) -\u003e i64\nwindowKeyPressed(window: Window, keyCode: i64) -\u003e boolean\nEach also takes a handle: i64 in place of the window.\nWhether the key is held now — a level. The two differ only in the answer’s type: windowKeyDown answers 1 or 0, windowKeyPressed true or false. Despite its name, windowKeyPressed is not an edge: it is true on every pass while the key stays down. A code that names no key answers 0 or false.\nholding colours a box amber while the space bar is down and shows windowKeyDown’s answer in it — the “space 1” box in the screenshot, taken with the space bar down:\nkeyHit and windowKeyClicked keyHit(window: Window, key: i64) -\u003e boolean\nwindowKeyClicked(window: Window, keyCode: i64) -\u003e boolean\nwindowKeyClicked(handle: i64, keyCode: i64) -\u003e boolean\nWhether the key went down — an edge, for a command that should happen once per press rather than repeat while the key is held. keyHit is windowKeyClicked under a shorter name, for a Window.\nThe window remembers, for each key, whether it was down the last time that key was asked about. The answer is true when the key is down now and was not then. So asking about the same key twice in one pass answers true at most once — keyHit and windowKeyClicked share the memory, so ask about a key in one place — and asking about different keys is independent.\nwindowKeyMods windowKeyMods(window: Window) -\u003e i64\nwindowKeyMods(handle: i64) -\u003e i64\nThe modifier keys held now, one bit each, added together: 1 Shift, 2 Control, 4 Option (Alt), 8 Command, 16 Caps Lock and 32 Num Lock. 8 is the primary modifier, the one shortcuts are made with: ⌘ on the Mac, Ctrl on Linux and Windows, where 2 is then the Super or Windows key (Chapter 74, CMD). The left and right keys of a pair are not told apart. It is a level: pair it with keyHit to ask “was S pressed with Command held”. modBit (Chapter 60) tests one of the bits.\nkeys prints a line each time the space bar goes down, with the modifiers held at the time:\nPressing the space bar, then pressing it again with Shift held:\nspace hit, mods 0 space hit, mods 1 The scroll wheel windowScrollDelta and windowScrollDeltaX windowScrollDelta(window: Window) -\u003e i64\nwindowScrollDeltaX(window: Window) -\u003e i64\nEach also takes a handle: i64.\nHow far the wheel or trackpad has scrolled, in whole notches: vertically for windowScrollDelta, horizontally for windowScrollDeltaX. Each answers the total since it was last called and starts again from 0, so a second call in the same pass answers 0. The signs are the system’s: positive is up for the vertical wheel and right for the horizontal one.\nRead them from a scroll region’s closure (below), which runs when the wheel turns over the region; wheel is that closure in this chapter’s program.\nRegions A region is a rectangle registered with closures to run when something happens inside it. All four kinds work the same way:\nThe view registers them as it draws, every time it draws. The loop empties every region list just before the view runs, so a region lasts until the next redraw. Registering the region where its drawing is makes the two agree. Inside means x ≤ px \u003c x + w and y ≤ py \u003c y + h: a box at x 20, 130 wide, takes a click at x 149 and not at 150. The f64 forms drop the fractions of their four numbers. Where two regions overlap, the one registered later is on top and is the one that answers. A closure receives nothing. It asks what it needs — the pointer with windowMouseX, the wheel with windowScrollDelta. Every handler is a closure value (Chapter 12), so it can capture values from the view that registered it. After a handler runs, the window is redrawn, so the view shows what the handler changed. A window holds up to 1024 regions of each kind, and 256 drag regions; registrations past that are ignored. The keyboard focus regions, the fifth kind, are in Chapter 69.\nwindowHitTestRegister, windowHitTestFindClick and windowHitTestClear windowHitTestRegister(x: f64, y: f64, w: f64, h: f64, handler: Callback)\nwindowHitTestRegister(x: i64, y: i64, w: i64, h: i64, handler: Callback)\nwindowHitTestFindClick(mx: i64, my: i64) -\u003e Callback\nwindowHitTestClear()\nA click region: handler runs on the pass the left button goes down inside it — once, for the region on top at that point. A press that starts a drag in a drag region (below) is not a click.\nwindowHitTestFindClick answers the handler that a click at (mx, my) would run, without running it, or the empty closure when no region is there; invoking the empty closure does nothing. windowHitTestClear empties the list, which the loop does before every redraw.\nclicking registers the teal box; its handler, clicked, prints where the click was:\nA click at (85, 55):\nclicked at 85,55 windowHitTestFireBubble and windowHitTestFireCapture windowHitTestFireBubble(mx: i64, my: i64) -\u003e i64\nwindowHitTestFireCapture(mx: i64, my: i64) -\u003e i64\nRun every click handler whose region contains (mx, my), not only the one on top, and answer how many ran. windowHitTestFireBubble runs them from the last registered back to the first; windowHitTestFireCapture in the order they were registered. A handler can stop the walk with windowStopPropagation (Chapter 69). The loops never call these: a click runs one handler, and a program that wants an outer region to hear a click inside an inner one calls windowHitTestFireBubble itself. The view layer (Chapter 75) registers a view’s region before the regions of the views inside it, so the last region under a point is the innermost: a click runs it, and “bubble” runs it first, as its name suggests.\nnesting registers a large region and then a smaller one inside it, the order the view layer uses, each printing its name; walking fires both ways at a point inside both, and then asks windowHitTestFindClick which handler a click there would run:\ninner outer 2 outer inner 2 inner The last line is a plain click’s answer: the inner region was registered last, so it is on top. A point no region contains runs nothing and answers 0.\nwindowHoverTestRegister, windowHoverTestFindHover and windowHoverTestClear windowHoverTestRegister(x: f64, y: f64, w: f64, h: f64, enter: Callback, leave: Callback)\nwindowHoverTestRegister(x: i64, y: i64, w: i64, h: i64, enter: Callback, leave: Callback)\nwindowHoverTestFindHover(mx: i64, my: i64) -\u003e Callback\nwindowHoverTestClear()\nA hover region: enter runs when the pointer comes into it, and leave when the pointer goes out of it — or onto another hover region on top of it, which then gets its own enter. Moving about inside the region runs neither. The region is recognised from one redraw to the next by its rectangle, so a view that registers it again in the same place keeps it entered; the leave that runs is the one registered when the pointer came in.\nwindowHoverTestFindHover answers the enter closure of the region on top at (mx, my), or the empty closure; windowHoverTestClear empties the list.\nhovering registers the green box with two closures that call sayAt, which prints a word and the pointer’s position:\nMoving the pointer into the box at (200, 50), on to (260, 60), and out at (310, 50):\nenter at 200,50 leave at 310,50 windowDragTestRegister, windowDragTestFindStart and windowDragTestClear windowDragTestRegister(x: f64, y: f64, w: f64, h: f64, start: Callback, move: Callback, end: Callback)\nwindowDragTestRegister(x: i64, y: i64, w: i64, h: i64, start: Callback, move: Callback, end: Callback)\nwindowDragTestFindStart(mx: i64, my: i64) -\u003e i64\nwindowDragTestClear()\nA drag region: start runs on the pass the left button goes down inside it. From then until the button comes up, move runs on every pass — wherever the pointer is, inside the region or not; under runReactiveApp that is each time the pointer moves. On the pass that sees the button come up, move runs once more and then end. One drag happens at a time, and the closures it runs are the ones registered when it started. Pass noClosure() (Chapter 61) for a closure with nothing to do.\nwindowDragTestFindStart answers which drag region a press at (mx, my) would start — its place in the list, counting from 1 — or 0 when none would; windowDragTestClear empties the list.\ndragging registers the violet box:\nPressing at (340, 40), moving to (380, 60) and then (420, 80), and letting go:\ndrag start at 340,40 drag move at 380,60 drag move at 420,80 drag move at 420,80 drag end at 420,80 Chapter 31 shows a box that follows the drag.\nwindowScrollTestRegister, windowScrollTestFindAt, windowScrollFireAt and windowScrollTestClear windowScrollTestRegister(x: f64, y: f64, w: f64, h: f64, onScroll: Callback)\nwindowScrollTestRegister(x: i64, y: i64, w: i64, h: i64, onScroll: Callback)\nwindowScrollTestFindAt(mx: i64, my: i64) -\u003e Callback\nwindowScrollFireAt(mx: i64, my: i64)\nwindowScrollTestClear()\nA scroll region: onScroll runs when the wheel turns while the pointer is over it, and reads how far with windowScrollDelta and windowScrollDeltaX. Turning the wheel where there is no scroll region runs nothing.\nwindowScrollTestFindAt answers the closure of the scroll region on top at (mx, my), or the empty closure; windowScrollFireAt runs it, and does nothing where there is none. windowScrollTestClear empties the list.\nscrolling registers the blue box, and its closure, wheel, prints both deltas:\nTwo notches down and one to the right, over the box:\nscroll -2 1 Shortcuts A shortcut ties a key and a set of modifiers to a number, the tag. When that combination is pressed, its tag joins a queue, and the program takes tags off the queue with windowPollShortcut. Bindings and the queue belong to the program, not to one window. Chapter 74’s menus are built on the same queue: a menu item made with a tag rather than an action closure puts its tag there when it is chosen.\nwindowBindShortcut, windowUnbindShortcut, windowClearShortcuts and windowShortcutBindingCount windowBindShortcut(scancode: i64, mods: i64, tag: i64)\nwindowUnbindShortcut(tag: i64)\nwindowClearShortcuts()\nwindowShortcutBindingCount() -\u003e i64\nwindowBindShortcut binds the key scancode — a KEY_… constant — held with exactly the modifiers mods — SHIFT, CTRL, OPT and CMD added together, or 0 for none — to tag. A press matches only when the modifiers held are exactly those (Caps Lock and Num Lock are not counted). Tag 0 means “nothing” and cannot be bound. Binding a tag that is already bound moves it to the new combination; binding a combination that is already bound gives it the new tag. Up to 64 bindings are kept; more are ignored. CMD is the primary modifier, so a binding of KEY_S with CMD is ⌘S on the Mac and Ctrl+S on Linux and Windows (Chapter 74). A binding comes before a menu item on the same keys there (Chapter 74, “On Linux and Windows”).\nA matched press still reaches keyHit and the other key methods as well; the binding only adds its tag to the queue.\nwindowUnbindShortcut removes the binding with that tag, if there is one. windowClearShortcuts removes every binding and empties the queue too. windowShortcutBindingCount answers how many bindings there are.\nwindowPollShortcut, windowShortcutQueueDepth and windowFireShortcut windowPollShortcut() -\u003e i64\nwindowShortcutQueueDepth() -\u003e i64\nwindowFireShortcut(tag: i64)\nwindowPollShortcut takes the oldest tag off the queue and answers it, or answers 0 when the queue is empty. It takes one tag per call: a program that may have several waiting calls it until it answers 0. windowShortcutQueueDepth answers how many are waiting. The queue holds 32; when it is full, a new tag pushes out the oldest.\nwindowFireShortcut puts a tag on the queue as though its combination had been pressed — for testing, or to run a shortcut’s action from elsewhere. It does not look at the bindings, so any tag but 0 is accepted.\nbindKeys binds Command-S to 1 and Command-O to 2, then fires tag 2 by hand; shortcuts, in the view, takes one tag off the queue each time the view runs and prints it:\nbindKeys prints the two counts, and the view’s first run takes the fired tag:\n2 1 shortcut 2 Pressing Command-S afterwards puts tag 1 on the queue, and the view prints shortcut 1.\nwindowShortcutClaimed windowShortcutClaimed() -\u003e boolean\ntrue while the key press being handled matched a binding — from the press until that key is released. A widget that handles a combination itself, such as a text field’s Command-V, asks this and stands down when a shortcut (an Edit menu’s Paste, say) has already claimed the press, so that one press does not act twice.\nThe clipboard windowClipboardSet, windowClipboardGet and windowClipboardHasText windowClipboardSet(s: String)\nwindowClipboardGet() -\u003e String\nwindowClipboardHasText() -\u003e i64\nThe system clipboard’s text, shared with every other application. windowClipboardSet replaces it; setting the empty string empties it. windowClipboardGet answers it, or the empty string when the clipboard holds no text. windowClipboardHasText answers 1 when it holds text and 0 otherwise.\nThese need a window: the clipboard is reached through the windowing system, and a program that has not opened a window reads an empty clipboard and cannot set it.\nThe orange box is a click region whose handler is copy:\nclipboard 1: copied from LQ Dropped files windowDroppedFile, windowDroppedFileCount and windowFireDrop windowDroppedFile() -\u003e String\nwindowDroppedFileCount() -\u003e i64\nwindowFireDrop(path: String)\nFiles dragged from the desktop onto a window join a queue, one path per file, in the window they were dropped on. windowDroppedFile takes the oldest path off the queue and answers it, or answers the empty string when there is none; windowDroppedFileCount answers how many are waiting. The queue holds 16; past that, a new path pushes out the oldest.\nwindowFireDrop puts a path on the queue as though a file had been dropped — for testing. An empty path is ignored.\nThe example stands in for a drop: the magenta box’s handler, fakeDrop, fires two paths, and takeDrops, in the view, takes every waiting path — it counts them, and an each over that many runs takeDrop once for each:\nfile 0: /tmp/notes.txt file 1: /tmp/plan.svg File dialogs The panels these show are the operating system’s, so this section is described from the runtime’s source: a scripted session cannot operate a system panel, and the example’s output is not shown.\nwindowOpenFileDialog and windowSaveFileDialog windowOpenFileDialog(window: Window, defaultPath: String)\nwindowSaveFileDialog(window: Window, defaultPath: String)\nEach also takes a handle: i64 in place of the window.\nShow the system’s panel for choosing one file to open, or for naming a file to save, attached to the window. defaultPath is where the panel starts; the empty string leaves it to the system. The open panel offers every kind of file.\nBoth return at once, before anyone has chosen; the answer arrives later through windowDialogStatus and windowDialogResult. While one dialog is showing, asking for another does nothing, and so does asking with a window that is not open. windowOpenFolderDialog (Chapter 69) is the third kind, for choosing a directory.\nwindowDialogStatus, windowDialogResult and windowDialogKind windowDialogStatus() -\u003e i64\nwindowDialogResult() -\u003e String\nwindowDialogKind() -\u003e i64\nwindowDialogStatus answers 0 when no dialog has an answer waiting, 1 while a dialog is showing, and 2 once it has been answered — a file chosen or the panel cancelled.\nwindowDialogResult answers the chosen path, or the empty string after a cancel, and puts the status back to 0. Called at any other time it answers the empty string and changes nothing, so call it when the status is 2.\nwindowDialogKind answers which kind of dialog was shown last: 1 to open (the folder dialog too), 2 to save, 0 before any. Reading the result does not reset it, so a program with both kinds can tell which one answered.\nThe midnight box’s handler, openDialog, opens the panel; dialogs, in the view, watches the status and calls chosen when there is an answer:\nSaving the window windowSavePng windowSavePng(window: Window, path: String)\nwindowSavePng(handle: i64, path: String)\nWrites the picture on the window to a PNG file at path, relative to the program’s working directory, replacing a file already there. The image is the window’s pixels, so on a display with two pixels to the point — a Retina display — a window 620 points wide makes an image 1240 pixels wide. A path that cannot be written writes nothing, without a message, and so does a handle that is not an open window.\nCall it from a handler: a handler runs before the view redraws, so the picture it saves is the one on the screen when, for example, a button was clicked. The red box’s handler is savePicture:\nsaved input.png Accessibility A window keeps a description of the thing it presents for assistive technology such as a screen reader: a role, a label, a value, a selection within the value, and an announcement waiting to be spoken. The roles are Apple’s names — AXButton, AXTextField, AXStaticText, AXGroup and so on.\nToday the description is stored and nothing more: the runtime does not yet pass it to the operating system, so no screen reader hears it. A program that sets it now will be described once that connection exists; until then, the get methods are the only readers.\nThere is one description per window — the window being drawn or handled. The methods take a handle, but do not use it.\nwindowSetA11yRole, windowSetA11yLabel, windowSetA11yValue and windowSetA11ySelection windowSetA11yRole(handle: i64, role: String)\nwindowSetA11yLabel(handle: i64, label: String)\nwindowSetA11yValue(handle: i64, value: String)\nwindowSetA11ySelection(handle: i64, start: i64, end: i64)\nEach replaces one part of the description; the empty string clears a text part. The text is kept to a limit, and what is past it is dropped: 64 bytes of role, 256 of label, 4096 of value. The selection is a range of positions in the value; a negative start becomes 0, and an end before start becomes start.\nwindowGetA11yRole, windowGetA11yLabel, windowGetA11yValue, windowGetA11ySelectionStart and windowGetA11ySelectionEnd windowGetA11yRole(handle: i64) -\u003e String\nwindowGetA11yLabel(handle: i64) -\u003e String\nwindowGetA11yValue(handle: i64) -\u003e String\nwindowGetA11ySelectionStart(handle: i64) -\u003e i64\nwindowGetA11ySelectionEnd(handle: i64) -\u003e i64\nAnswer each part as last set: the empty string, or 0, when it never was.\ndescribing describes a text field holding a name, with the surname selected, and reading reads the description back:\nAXTextField \"Name\" = \"Ada Lovelace\" selected 4..12 windowAnnounceA11y and windowDrainA11yAnnouncement windowAnnounceA11y(handle: i64, message: String)\nwindowDrainA11yAnnouncement(handle: i64) -\u003e String\nwindowAnnounceA11y sets the announcement — a short message for a screen reader to speak, such as “Saved” — replacing one not yet taken. windowDrainA11yAnnouncement answers it and clears it, so a second call answers the empty string:\nSaved 0 Machinery windowKeyEdge() -\u003e i64 — 1 when a key was pressed or text typed since it was last called, else 0, and it clears; each loop calls it once a pass to decide whether to run the focused region’s key handler (windowFocusRegister, Chapter 69). A program calling it takes that signal away from the loop. windowScrollEdge() -\u003e i64 — 1 when the wheel turned since it was last called, else 0, and it clears; each loop calls it once a pass to decide whether to run a scroll region’s closure (windowScrollTestRegister). It does not touch the deltas windowScrollDelta reads. The examples are the methods of tests/projects/LibInput, one window. What it prints depends on what is done to it; the lines quoted were printed by the program as it was driven by a scripted session of pointer moves, presses, keys and the wheel (LQ_INPUT_SCRIPT, described in tests/input_script/run.sh), with the actions given beside each block.\n",
+  "wordCount" : "4033",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-73-input/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      73. Input
+    </h1>
+  </header> 
+  <div class="post-content"><p>What reaches a window from the person using it: where the pointer is and
+what its buttons are doing, which keys are down, the scroll wheel, and the
+regions a view registers so that a closure runs when something happens
+there.  Then the services that sit beside input — keyboard shortcuts, the
+clipboard, the file dialogs, files dropped on the window — and the
+accessibility description a window keeps, and saving what the window shows.
+Chapter 31 introduces input; this chapter gives every method&rsquo;s details.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="how-input-reaches-a-program">How input reaches a program<a hidden class="anchor" aria-hidden="true" href="#how-input-reaches-a-program">#</a></h2>
+<p>The examples in this chapter are one program: a window of coloured boxes,
+each the region of one example, and a line that follows the pointer.
+<code>bindKeys</code> runs before the window opens; everything else runs from the
+view, <code>panel</code>:</p>
+<p><img src="/docs/manual/diagrams/73-main.svg" alt="main: bindKeys, then runReactiveApp &ldquo;Input&rdquo; with a Size, whose view calls panel" loading="lazy">
+</p>
+<p><img src="/docs/manual/shots/73-input.png" alt="The examples&rsquo; window: eight coloured boxes — click, hover, drag, scroll, copy, drop, open, save — an amber &ldquo;space 1&rdquo; box, and &ldquo;pointer 230, 60  buttons 0&rdquo;" loading="lazy">
+</p>
+<p>There are two ways to learn about input, and a program can use both:</p>
+<ul>
+<li><strong>Asking</strong>, as the view draws: <code>windowMouseX</code>, <code>windowKeyDown</code>,
+<code>windowMouseClicked</code> and the rest answer about the moment the view is
+running in.</li>
+<li><strong>Registering a region</strong> with closures to run when something happens
+inside it: a click, the pointer entering or leaving, a drag, the wheel.</li>
+</ul>
+<p>Both see the same input.  A click on a registered region runs the region&rsquo;s
+closure <strong>and</strong> is a click to <code>windowMouseClicked</code> in the view that pass.</p>
+<p><strong>A pass.</strong>  Each time round, a loop takes the input that arrived, runs the
+handlers of the regions it lands in, and then runs the view if anything
+asked for a redraw — under <code>runReactiveApp</code>, the pointer moving, a mouse
+button, a key going down, a handler having run, a resize, or
+<code>requestFrame</code> (Chapter 29).  (<code>runApp</code> runs its
+closure on every pass, first, and then the handlers.)  Every &ldquo;this frame&rdquo;
+below means one pass.</p>
+<p><strong>Edges and levels.</strong>  A <em>level</em> is a state that holds for as long as it
+lasts: a key that is down, the pointer&rsquo;s position, a held modifier.  An
+<em>edge</em> is a change: the button going down, a key going down.  Each edge
+method describes how it decides that a change happened, since that decides
+how often it answers <code>true</code>.</p>
+<p><strong>Which window.</strong>  The pointer and key methods have two forms: one takes a
+<code>Window</code>, as <code>currentWindow()</code> answers it, and the other the window&rsquo;s
+handle, an <code>i64</code>, as <code>windowCurrent()</code> answers it (Chapter 69).  The
+regions, the dropped files and the accessibility description belong to
+the window being drawn or handled.  Shortcuts and the file dialogs are the
+program&rsquo;s; the clipboard is the system&rsquo;s.</p>
+<p>The keys themselves are named by the <code>KEY_…</code> constants of Chapter 69, and
+the modifier masks <code>SHIFT</code>, <code>CTRL</code>, <code>OPT</code> and <code>CMD</code> are in Chapter 74.
+The typed-text buffer, <code>windowTextBuffer</code>, is in Chapter 71, and the
+keyboard focus regions, <code>windowFocusRegister</code>, in Chapter 69.</p>
+<hr>
+<h2 id="the-pointer">The pointer<a hidden class="anchor" aria-hidden="true" href="#the-pointer">#</a></h2>
+<h3 id="windowmousex-windowmousey-and-windowmousebutton"><code>windowMouseX</code>, <code>windowMouseY</code> and <code>windowMouseButton</code><a hidden class="anchor" aria-hidden="true" href="#windowmousex-windowmousey-and-windowmousebutton">#</a></h3>
+<p><code>windowMouseX(window: Window) -&gt; i64</code></p>
+<p><code>windowMouseY(window: Window) -&gt; i64</code></p>
+<p><code>windowMouseButton(window: Window) -&gt; i64</code></p>
+<p>Each also takes a <code>handle: i64</code> in place of the window.</p>
+<p><code>windowMouseX</code> and <code>windowMouseY</code> answer where the pointer is, in whole
+points from the window&rsquo;s top-left corner.  The position changes as the
+pointer moves over the window; before it first does, both are 0.  Given a
+handle that is not an open window, both answer -1.</p>
+<p><code>windowMouseButton</code> answers which buttons are held now, one bit each,
+added together: 1 the left button, 2 the middle, 4 the right, 8 and 16 the
+back and forward buttons some mice have; 0 when none is.</p>
+<p><code>pointer</code> draws all three as a line of text:</p>
+<p><img src="/docs/manual/diagrams/73-pointer.svg" alt="pointer: windowMouseX, windowMouseY and windowMouseButton made into &ldquo;pointer x, y  buttons b&rdquo; and drawn with windowDrawText" loading="lazy">
+</p>
+<p>With the pointer at (230, 60) and no button held, the line reads
+<code>pointer 230, 60  buttons 0</code> — the screenshot above.</p>
+<h3 id="windowmouseclicked-windowmousereleased-windowmouseclickx-and-windowmouseclicky"><code>windowMouseClicked</code>, <code>windowMouseReleased</code>, <code>windowMouseClickX</code> and <code>windowMouseClickY</code><a hidden class="anchor" aria-hidden="true" href="#windowmouseclicked-windowmousereleased-windowmouseclickx-and-windowmouseclicky">#</a></h3>
+<p><code>windowMouseClicked(window: Window) -&gt; boolean</code></p>
+<p><code>windowMouseReleased(window: Window) -&gt; boolean</code></p>
+<p><code>windowMouseClickX(window: Window) -&gt; i64</code></p>
+<p><code>windowMouseClickY(window: Window) -&gt; i64</code></p>
+<p>Each also takes a <code>handle: i64</code>.</p>
+<p>The left button&rsquo;s two edges.  <code>windowMouseClicked</code> is <code>true</code> on the pass
+where the button is first seen down, and <code>windowMouseReleased</code> on the pass
+where it is first seen up again.  The button is looked at once per pass, so
+every call in that pass — the loop&rsquo;s own, a handler&rsquo;s, the view&rsquo;s — gets
+the same answer, and the order of the two calls does not matter.</p>
+<p><code>windowMouseClickX</code> and <code>windowMouseClickY</code> answer where the pointer was
+on the pass the button went down.  They keep that position until the next
+press, so they still say where a drag began when the button comes up.
+Before the first press both are 0.</p>
+<p><code>pressed</code> prints a line on the press edge; <code>released</code> prints one on the
+release edge, with the position the pointer has then:</p>
+<p><img src="/docs/manual/diagrams/73-pressed.svg" alt="pressed: when windowMouseClicked, print the click position and windowMouseButton" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-released.svg" alt="released: when windowMouseReleased, print windowMouseX, windowMouseY and windowMouseButton" loading="lazy">
+</p>
+<p>Pressing at (340, 40), moving to (420, 80) with the button down, and
+letting go there:</p>
+<pre tabindex="0"><code>press at 340,40 buttons 1
+release at 420,80 buttons 0
+</code></pre><hr>
+<h2 id="the-keyboard">The keyboard<a hidden class="anchor" aria-hidden="true" href="#the-keyboard">#</a></h2>
+<p>A key is named by its <strong>position</strong> on the keyboard, not by the character
+it types: <code>KEY_A</code> is the key where A is on a US keyboard, whatever the
+layout makes it type.  For the text a key types, read the text buffer
+(Chapter 71).</p>
+<h3 id="windowkeydown-and-windowkeypressed"><code>windowKeyDown</code> and <code>windowKeyPressed</code><a hidden class="anchor" aria-hidden="true" href="#windowkeydown-and-windowkeypressed">#</a></h3>
+<p><code>windowKeyDown(window: Window, keyCode: i64) -&gt; i64</code></p>
+<p><code>windowKeyPressed(window: Window, keyCode: i64) -&gt; boolean</code></p>
+<p>Each also takes a <code>handle: i64</code> in place of the window.</p>
+<p>Whether the key is held now — a level.  The two differ only in the answer&rsquo;s
+type: <code>windowKeyDown</code> answers 1 or 0, <code>windowKeyPressed</code> <code>true</code> or
+<code>false</code>.  Despite its name, <code>windowKeyPressed</code> is not an edge: it is
+<code>true</code> on every pass while the key stays down.  A code that names no key
+answers 0 or <code>false</code>.</p>
+<p><code>holding</code> colours a box amber while the space bar is down and shows
+<code>windowKeyDown</code>&rsquo;s answer in it — the &ldquo;space 1&rdquo; box in the screenshot,
+taken with the space bar down:</p>
+<p><img src="/docs/manual/diagrams/73-holding.svg" alt="holding: KEY_SPACE into windowKeyPressed and windowKeyDown; both to spaceTile" loading="lazy">
+</p>
+<h3 id="keyhit-and-windowkeyclicked"><code>keyHit</code> and <code>windowKeyClicked</code><a hidden class="anchor" aria-hidden="true" href="#keyhit-and-windowkeyclicked">#</a></h3>
+<p><code>keyHit(window: Window, key: i64) -&gt; boolean</code></p>
+<p><code>windowKeyClicked(window: Window, keyCode: i64) -&gt; boolean</code></p>
+<p><code>windowKeyClicked(handle: i64, keyCode: i64) -&gt; boolean</code></p>
+<p>Whether the key went down — an edge, for a command that should happen once
+per press rather than repeat while the key is held.  <code>keyHit</code> is
+<code>windowKeyClicked</code> under a shorter name, for a <code>Window</code>.</p>
+<p>The window remembers, for each key, whether it was down the last time
+that key was asked about.  The answer is <code>true</code> when the key is down now
+and was not then.  So asking about the same key twice in one pass answers
+<code>true</code> at most once — <code>keyHit</code> and <code>windowKeyClicked</code> share the memory,
+so ask about a key in one place — and asking about different keys is
+independent.</p>
+<h3 id="windowkeymods"><code>windowKeyMods</code><a hidden class="anchor" aria-hidden="true" href="#windowkeymods">#</a></h3>
+<p><code>windowKeyMods(window: Window) -&gt; i64</code></p>
+<p><code>windowKeyMods(handle: i64) -&gt; i64</code></p>
+<p>The modifier keys held now, one bit each, added together: 1 Shift, 2
+Control, 4 Option (Alt), 8 Command, 16 Caps Lock and 32 Num Lock.  8 is
+the primary modifier, the one shortcuts are made with: ⌘ on the Mac, Ctrl
+on Linux and Windows, where 2 is then the Super or Windows key (Chapter
+74, <code>CMD</code>).  The left and right keys of a pair are not
+told apart.  It is a level: pair it with <code>keyHit</code> to ask &ldquo;was S pressed
+with Command held&rdquo;.  <code>modBit</code> (Chapter 60) tests one of the bits.</p>
+<p><code>keys</code> prints a line each time the space bar goes down, with the modifiers
+held at the time:</p>
+<p><img src="/docs/manual/diagrams/73-keys.svg" alt="keys: KEY_SPACE into keyHit; windowKeyMods into &ldquo;space hit, mods m&rdquo;, printed when keyHit" loading="lazy">
+</p>
+<p>Pressing the space bar, then pressing it again with Shift held:</p>
+<pre tabindex="0"><code>space hit, mods 0
+space hit, mods 1
+</code></pre><hr>
+<h2 id="the-scroll-wheel">The scroll wheel<a hidden class="anchor" aria-hidden="true" href="#the-scroll-wheel">#</a></h2>
+<h3 id="windowscrolldelta-and-windowscrolldeltax"><code>windowScrollDelta</code> and <code>windowScrollDeltaX</code><a hidden class="anchor" aria-hidden="true" href="#windowscrolldelta-and-windowscrolldeltax">#</a></h3>
+<p><code>windowScrollDelta(window: Window) -&gt; i64</code></p>
+<p><code>windowScrollDeltaX(window: Window) -&gt; i64</code></p>
+<p>Each also takes a <code>handle: i64</code>.</p>
+<p>How far the wheel or trackpad has scrolled, in whole notches: vertically
+for <code>windowScrollDelta</code>, horizontally for <code>windowScrollDeltaX</code>.  Each
+answers the total since it was last called and starts again from 0, so a
+second call in the same pass answers 0.  The signs are the system&rsquo;s:
+positive is up for the vertical wheel and right for the horizontal one.</p>
+<p>Read them from a scroll region&rsquo;s closure (below), which runs when the
+wheel turns over the region; <code>wheel</code> is that closure in this chapter&rsquo;s
+program.</p>
+<hr>
+<h2 id="regions">Regions<a hidden class="anchor" aria-hidden="true" href="#regions">#</a></h2>
+<p>A region is a rectangle registered with closures to run when something
+happens inside it.  All four kinds work the same way:</p>
+<ul>
+<li><strong>The view registers them as it draws, every time it draws.</strong>  The loop
+empties every region list just before the view runs, so a region lasts
+until the next redraw.  Registering the region where its drawing is
+makes the two agree.</li>
+<li><strong>Inside</strong> means <code>x ≤ px &lt; x + w</code> and <code>y ≤ py &lt; y + h</code>: a box at x 20,
+130 wide, takes a click at x 149 and not at 150.  The <code>f64</code> forms drop
+the fractions of their four numbers.</li>
+<li><strong>Where two regions overlap, the one registered later is on top</strong> and is
+the one that answers.</li>
+<li><strong>A closure receives nothing.</strong>  It asks what it needs — the pointer
+with <code>windowMouseX</code>, the wheel with <code>windowScrollDelta</code>.  Every handler
+is a closure value (Chapter 12), so it can capture values from the view
+that registered it.</li>
+<li><strong>After a handler runs, the window is redrawn</strong>, so the view shows what
+the handler changed.</li>
+</ul>
+<p>A window holds up to 1024 regions of each kind, and 256 drag regions;
+registrations past that are ignored.  The keyboard focus regions, the
+fifth kind, are in Chapter 69.</p>
+<h3 id="windowhittestregister-windowhittestfindclick-and-windowhittestclear"><code>windowHitTestRegister</code>, <code>windowHitTestFindClick</code> and <code>windowHitTestClear</code><a hidden class="anchor" aria-hidden="true" href="#windowhittestregister-windowhittestfindclick-and-windowhittestclear">#</a></h3>
+<p><code>windowHitTestRegister(x: f64, y: f64, w: f64, h: f64, handler: Callback)</code></p>
+<p><code>windowHitTestRegister(x: i64, y: i64, w: i64, h: i64, handler: Callback)</code></p>
+<p><code>windowHitTestFindClick(mx: i64, my: i64) -&gt; Callback</code></p>
+<p><code>windowHitTestClear()</code></p>
+<p>A click region: <code>handler</code> runs on the pass the left button goes down
+inside it — once, for the region on top at that point.  A press that
+starts a drag in a drag region (below) is not a click.</p>
+<p><code>windowHitTestFindClick</code> answers the handler that a click at (<code>mx</code>, <code>my</code>)
+would run, without running it, or the empty closure when no region is
+there; invoking the empty closure does nothing.  <code>windowHitTestClear</code>
+empties the list, which the loop does before every redraw.</p>
+<p><code>clicking</code> registers the teal box; its handler, <code>clicked</code>, prints where
+the click was:</p>
+<p><img src="/docs/manual/diagrams/73-clicking.svg" alt="clicking: four literals and the closure {clicked()} into windowHitTestRegister" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-clicked.svg" alt="clicked: windowMouseClickX and windowMouseClickY, printed as &ldquo;clicked at x,y&rdquo;" loading="lazy">
+</p>
+<p>A click at (85, 55):</p>
+<pre tabindex="0"><code>clicked at 85,55
+</code></pre><h3 id="windowhittestfirebubble-and-windowhittestfirecapture"><code>windowHitTestFireBubble</code> and <code>windowHitTestFireCapture</code><a hidden class="anchor" aria-hidden="true" href="#windowhittestfirebubble-and-windowhittestfirecapture">#</a></h3>
+<p><code>windowHitTestFireBubble(mx: i64, my: i64) -&gt; i64</code></p>
+<p><code>windowHitTestFireCapture(mx: i64, my: i64) -&gt; i64</code></p>
+<p>Run <strong>every</strong> click handler whose region contains (<code>mx</code>, <code>my</code>), not only
+the one on top, and answer how many ran.  <code>windowHitTestFireBubble</code> runs
+them from the last registered back to the first; <code>windowHitTestFireCapture</code>
+in the order they were registered.  A handler can stop the walk with <code>windowStopPropagation</code>
+(Chapter 69).  The loops never call these: a click runs one handler, and a
+program that wants an outer region to hear a click inside an inner one
+calls <code>windowHitTestFireBubble</code> itself.  The view layer (Chapter 75)
+registers a view&rsquo;s region before the regions of the views inside it, so
+the last region under a point is the innermost: a click runs it, and
+&ldquo;bubble&rdquo; runs it first, as its name suggests.</p>
+<p><code>nesting</code> registers a large region and then a smaller one inside it, the
+order the view layer uses, each printing its name; <code>walking</code> fires both
+ways at a point inside both, and then asks <code>windowHitTestFindClick</code> which
+handler a click there would run:</p>
+<p><img src="/docs/manual/diagrams/73-nesting.svg" alt="nesting: an outer region with {say(&ldquo;outer&rdquo;)}, then an inner one inside it with {say(&ldquo;inner&rdquo;)}" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-walking.svg" alt="walking: windowHitTestFireBubble and windowHitTestFireCapture at (530, 230), each count printed; windowHitTestFindClick there, invoked" loading="lazy">
+</p>
+<pre tabindex="0"><code>inner
+outer
+2
+outer
+inner
+2
+inner
+</code></pre><p>The last line is a plain click&rsquo;s answer: the inner region was registered
+last, so it is on top.  A point no region contains runs nothing and
+answers 0.</p>
+<h3 id="windowhovertestregister-windowhovertestfindhover-and-windowhovertestclear"><code>windowHoverTestRegister</code>, <code>windowHoverTestFindHover</code> and <code>windowHoverTestClear</code><a hidden class="anchor" aria-hidden="true" href="#windowhovertestregister-windowhovertestfindhover-and-windowhovertestclear">#</a></h3>
+<p><code>windowHoverTestRegister(x: f64, y: f64, w: f64, h: f64, enter: Callback, leave: Callback)</code></p>
+<p><code>windowHoverTestRegister(x: i64, y: i64, w: i64, h: i64, enter: Callback, leave: Callback)</code></p>
+<p><code>windowHoverTestFindHover(mx: i64, my: i64) -&gt; Callback</code></p>
+<p><code>windowHoverTestClear()</code></p>
+<p>A hover region: <code>enter</code> runs when the pointer comes into it, and <code>leave</code>
+when the pointer goes out of it — or onto another hover region on top of
+it, which then gets its own <code>enter</code>.  Moving about inside the region runs
+neither.  The region is recognised from one redraw to the next by its
+rectangle, so a view that registers it again in the same place keeps it
+entered; the <code>leave</code> that runs is the one registered when the pointer came
+in.</p>
+<p><code>windowHoverTestFindHover</code> answers the <code>enter</code> closure of the region on top
+at (<code>mx</code>, <code>my</code>), or the empty closure; <code>windowHoverTestClear</code> empties the
+list.</p>
+<p><code>hovering</code> registers the green box with two closures that call <code>sayAt</code>,
+which prints a word and the pointer&rsquo;s position:</p>
+<p><img src="/docs/manual/diagrams/73-hovering.svg" alt="hovering: four literals, {sayAt(&ldquo;enter&rdquo;)} and {sayAt(&ldquo;leave&rdquo;)} into windowHoverTestRegister" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-say-at.svg" alt="sayAt: the word, windowMouseX and windowMouseY, printed as &ldquo;word at x,y&rdquo;" loading="lazy">
+</p>
+<p>Moving the pointer into the box at (200, 50), on to (260, 60), and out at
+(310, 50):</p>
+<pre tabindex="0"><code>enter at 200,50
+leave at 310,50
+</code></pre><h3 id="windowdragtestregister-windowdragtestfindstart-and-windowdragtestclear"><code>windowDragTestRegister</code>, <code>windowDragTestFindStart</code> and <code>windowDragTestClear</code><a hidden class="anchor" aria-hidden="true" href="#windowdragtestregister-windowdragtestfindstart-and-windowdragtestclear">#</a></h3>
+<p><code>windowDragTestRegister(x: f64, y: f64, w: f64, h: f64, start: Callback, move: Callback, end: Callback)</code></p>
+<p><code>windowDragTestRegister(x: i64, y: i64, w: i64, h: i64, start: Callback, move: Callback, end: Callback)</code></p>
+<p><code>windowDragTestFindStart(mx: i64, my: i64) -&gt; i64</code></p>
+<p><code>windowDragTestClear()</code></p>
+<p>A drag region: <code>start</code> runs on the pass the left button goes down inside
+it.  From then until the button comes up, <code>move</code> runs on every pass —
+wherever the pointer is, inside the region or not; under
+<code>runReactiveApp</code> that is each time the pointer moves.  On the pass that
+sees the button come up, <code>move</code> runs once more and then <code>end</code>.  One drag
+happens at a time, and the closures it runs are the ones registered when
+it started.  Pass <code>noClosure()</code> (Chapter 61) for a closure with nothing to
+do.</p>
+<p><code>windowDragTestFindStart</code> answers which drag region a press at
+(<code>mx</code>, <code>my</code>) would start — its place in the list, counting from 1 — or 0
+when none would; <code>windowDragTestClear</code> empties the list.</p>
+<p><code>dragging</code> registers the violet box:</p>
+<p><img src="/docs/manual/diagrams/73-dragging.svg" alt="dragging: four literals and {sayAt(&ldquo;drag start&rdquo;)}, {sayAt(&ldquo;drag move&rdquo;)}, {sayAt(&ldquo;drag end&rdquo;)} into windowDragTestRegister" loading="lazy">
+</p>
+<p>Pressing at (340, 40), moving to (380, 60) and then (420, 80), and letting
+go:</p>
+<pre tabindex="0"><code>drag start at 340,40
+drag move at 380,60
+drag move at 420,80
+drag move at 420,80
+drag end at 420,80
+</code></pre><p>Chapter 31 shows a box that follows the drag.</p>
+<h3 id="windowscrolltestregister-windowscrolltestfindat-windowscrollfireat-and-windowscrolltestclear"><code>windowScrollTestRegister</code>, <code>windowScrollTestFindAt</code>, <code>windowScrollFireAt</code> and <code>windowScrollTestClear</code><a hidden class="anchor" aria-hidden="true" href="#windowscrolltestregister-windowscrolltestfindat-windowscrollfireat-and-windowscrolltestclear">#</a></h3>
+<p><code>windowScrollTestRegister(x: f64, y: f64, w: f64, h: f64, onScroll: Callback)</code></p>
+<p><code>windowScrollTestRegister(x: i64, y: i64, w: i64, h: i64, onScroll: Callback)</code></p>
+<p><code>windowScrollTestFindAt(mx: i64, my: i64) -&gt; Callback</code></p>
+<p><code>windowScrollFireAt(mx: i64, my: i64)</code></p>
+<p><code>windowScrollTestClear()</code></p>
+<p>A scroll region: <code>onScroll</code> runs when the wheel turns while the pointer is
+over it, and reads how far with <code>windowScrollDelta</code> and
+<code>windowScrollDeltaX</code>.  Turning the wheel where there is no scroll region
+runs nothing.</p>
+<p><code>windowScrollTestFindAt</code> answers the closure of the scroll region on top
+at (<code>mx</code>, <code>my</code>), or the empty closure; <code>windowScrollFireAt</code> runs it, and
+does nothing where there is none.  <code>windowScrollTestClear</code> empties the
+list.</p>
+<p><code>scrolling</code> registers the blue box, and its closure, <code>wheel</code>, prints both
+deltas:</p>
+<p><img src="/docs/manual/diagrams/73-scrolling.svg" alt="scrolling: four literals and {wheel()} into windowScrollTestRegister" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-wheel.svg" alt="wheel: windowScrollDelta and windowScrollDeltaX, printed as &ldquo;scroll dy dx&rdquo;" loading="lazy">
+</p>
+<p>Two notches down and one to the right, over the box:</p>
+<pre tabindex="0"><code>scroll -2 1
+</code></pre><hr>
+<h2 id="shortcuts">Shortcuts<a hidden class="anchor" aria-hidden="true" href="#shortcuts">#</a></h2>
+<p>A shortcut ties a key and a set of modifiers to a number, the <strong>tag</strong>.
+When that combination is pressed, its tag joins a queue, and the program
+takes tags off the queue with <code>windowPollShortcut</code>.  Bindings and the queue
+belong to the program, not to one window.  Chapter 74&rsquo;s menus are built on
+the same queue: a menu item made with a tag rather than an action closure
+puts its tag there when it is chosen.</p>
+<h3 id="windowbindshortcut-windowunbindshortcut-windowclearshortcuts-and-windowshortcutbindingcount"><code>windowBindShortcut</code>, <code>windowUnbindShortcut</code>, <code>windowClearShortcuts</code> and <code>windowShortcutBindingCount</code><a hidden class="anchor" aria-hidden="true" href="#windowbindshortcut-windowunbindshortcut-windowclearshortcuts-and-windowshortcutbindingcount">#</a></h3>
+<p><code>windowBindShortcut(scancode: i64, mods: i64, tag: i64)</code></p>
+<p><code>windowUnbindShortcut(tag: i64)</code></p>
+<p><code>windowClearShortcuts()</code></p>
+<p><code>windowShortcutBindingCount() -&gt; i64</code></p>
+<p><code>windowBindShortcut</code> binds the key <code>scancode</code> — a <code>KEY_…</code> constant — held
+with exactly the modifiers <code>mods</code> — <code>SHIFT</code>, <code>CTRL</code>, <code>OPT</code> and <code>CMD</code>
+added together, or 0 for none — to <code>tag</code>.  A press matches only when the
+modifiers held are exactly those (Caps Lock and Num Lock are not counted).
+Tag 0 means &ldquo;nothing&rdquo; and cannot be bound.  Binding a tag that is already
+bound moves it to the new combination; binding a combination that is
+already bound gives it the new tag.  Up to 64 bindings are kept; more are
+ignored.  <code>CMD</code> is the primary modifier, so a binding of <code>KEY_S</code> with
+<code>CMD</code> is ⌘S on the Mac and Ctrl+S on Linux and Windows (Chapter 74).  A
+binding comes before a menu item on the same keys there (Chapter 74, &ldquo;On
+Linux and Windows&rdquo;).</p>
+<p>A matched press still reaches <code>keyHit</code> and the other key methods as well;
+the binding only adds its tag to the queue.</p>
+<p><code>windowUnbindShortcut</code> removes the binding with that tag, if there is one.
+<code>windowClearShortcuts</code> removes every binding and empties the queue too.
+<code>windowShortcutBindingCount</code> answers how many bindings there are.</p>
+<h3 id="windowpollshortcut-windowshortcutqueuedepth-and-windowfireshortcut"><code>windowPollShortcut</code>, <code>windowShortcutQueueDepth</code> and <code>windowFireShortcut</code><a hidden class="anchor" aria-hidden="true" href="#windowpollshortcut-windowshortcutqueuedepth-and-windowfireshortcut">#</a></h3>
+<p><code>windowPollShortcut() -&gt; i64</code></p>
+<p><code>windowShortcutQueueDepth() -&gt; i64</code></p>
+<p><code>windowFireShortcut(tag: i64)</code></p>
+<p><code>windowPollShortcut</code> takes the oldest tag off the queue and answers it, or
+answers 0 when the queue is empty.  It takes one tag per call: a program
+that may have several waiting calls it until it answers 0.
+<code>windowShortcutQueueDepth</code> answers how many are waiting.  The queue holds
+32; when it is full, a new tag pushes out the oldest.</p>
+<p><code>windowFireShortcut</code> puts a tag on the queue as though its combination had
+been pressed — for testing, or to run a shortcut&rsquo;s action from elsewhere.
+It does not look at the bindings, so any tag but 0 is accepted.</p>
+<p><code>bindKeys</code> binds Command-S to 1 and Command-O to 2, then fires tag 2 by
+hand; <code>shortcuts</code>, in the view, takes one tag off the queue each time the
+view runs and prints it:</p>
+<p><img src="/docs/manual/diagrams/73-bind-keys.svg" alt="bindKeys: windowBindShortcut KEY_S CMD 1 and KEY_O CMD 2; windowShortcutBindingCount printed; windowFireShortcut 2; windowShortcutQueueDepth printed" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-shortcuts.svg" alt="shortcuts: windowPollShortcut, printed as &ldquo;shortcut tag&rdquo; when it is not 0" loading="lazy">
+</p>
+<p><code>bindKeys</code> prints the two counts, and the view&rsquo;s first run takes the fired
+tag:</p>
+<pre tabindex="0"><code>2
+1
+shortcut 2
+</code></pre><p>Pressing Command-S afterwards puts tag 1 on the queue, and the view
+prints <code>shortcut 1</code>.</p>
+<h3 id="windowshortcutclaimed"><code>windowShortcutClaimed</code><a hidden class="anchor" aria-hidden="true" href="#windowshortcutclaimed">#</a></h3>
+<p><code>windowShortcutClaimed() -&gt; boolean</code></p>
+<p><code>true</code> while the key press being handled matched a binding — from the
+press until that key is released.  A widget that handles a combination
+itself, such as a text field&rsquo;s Command-V, asks this and stands down when a
+shortcut (an Edit menu&rsquo;s Paste, say) has already claimed the press, so
+that one press does not act twice.</p>
+<hr>
+<h2 id="the-clipboard">The clipboard<a hidden class="anchor" aria-hidden="true" href="#the-clipboard">#</a></h2>
+<h3 id="windowclipboardset-windowclipboardget-and-windowclipboardhastext"><code>windowClipboardSet</code>, <code>windowClipboardGet</code> and <code>windowClipboardHasText</code><a hidden class="anchor" aria-hidden="true" href="#windowclipboardset-windowclipboardget-and-windowclipboardhastext">#</a></h3>
+<p><code>windowClipboardSet(s: String)</code></p>
+<p><code>windowClipboardGet() -&gt; String</code></p>
+<p><code>windowClipboardHasText() -&gt; i64</code></p>
+<p>The system clipboard&rsquo;s text, shared with every other application.
+<code>windowClipboardSet</code> replaces it; setting the empty string empties it.
+<code>windowClipboardGet</code> answers it, or the empty string when the clipboard
+holds no text.  <code>windowClipboardHasText</code> answers 1 when it holds text and
+0 otherwise.</p>
+<p>These need a window: the clipboard is reached through the windowing
+system, and a program that has not opened a window reads an empty
+clipboard and cannot set it.</p>
+<p>The orange box is a click region whose handler is <code>copy</code>:</p>
+<p><img src="/docs/manual/diagrams/73-copy.svg" alt="copy: windowClipboardSet &ldquo;copied from LQ&rdquo;; windowClipboardHasText and windowClipboardGet printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>clipboard 1: copied from LQ
+</code></pre><hr>
+<h2 id="dropped-files">Dropped files<a hidden class="anchor" aria-hidden="true" href="#dropped-files">#</a></h2>
+<h3 id="windowdroppedfile-windowdroppedfilecount-and-windowfiredrop"><code>windowDroppedFile</code>, <code>windowDroppedFileCount</code> and <code>windowFireDrop</code><a hidden class="anchor" aria-hidden="true" href="#windowdroppedfile-windowdroppedfilecount-and-windowfiredrop">#</a></h3>
+<p><code>windowDroppedFile() -&gt; String</code></p>
+<p><code>windowDroppedFileCount() -&gt; i64</code></p>
+<p><code>windowFireDrop(path: String)</code></p>
+<p>Files dragged from the desktop onto a window join a queue, one path per
+file, in the window they were dropped on.  <code>windowDroppedFile</code> takes the
+oldest path off the queue and answers it, or answers the empty string when
+there is none; <code>windowDroppedFileCount</code> answers how many are waiting.  The
+queue holds 16; past that, a new path pushes out the oldest.</p>
+<p><code>windowFireDrop</code> puts a path on the queue as though a file had been
+dropped — for testing.  An empty path is ignored.</p>
+<p>The example stands in for a drop: the magenta box&rsquo;s handler, <code>fakeDrop</code>,
+fires two paths, and <code>takeDrops</code>, in the view, takes every waiting path —
+it counts them, and an each over that many runs <code>takeDrop</code> once for each:</p>
+<p><img src="/docs/manual/diagrams/73-fake-drop.svg" alt="fakeDrop: windowFireDrop &ldquo;/tmp/notes.txt&rdquo;, then &ldquo;/tmp/plan.svg&rdquo;" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-take-drops.svg" alt="takeDrops: windowDroppedFileCount, and takeDrop for each number from 0 up to it" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-take-drop.svg" alt="takeDrop: windowDroppedFile, printed with the number" loading="lazy">
+</p>
+<pre tabindex="0"><code>file 0: /tmp/notes.txt
+file 1: /tmp/plan.svg
+</code></pre><hr>
+<h2 id="file-dialogs">File dialogs<a hidden class="anchor" aria-hidden="true" href="#file-dialogs">#</a></h2>
+<p>The panels these show are the operating system&rsquo;s, so this section is
+described from the runtime&rsquo;s source: a scripted session cannot operate a
+system panel, and the example&rsquo;s output is not shown.</p>
+<h3 id="windowopenfiledialog-and-windowsavefiledialog"><code>windowOpenFileDialog</code> and <code>windowSaveFileDialog</code><a hidden class="anchor" aria-hidden="true" href="#windowopenfiledialog-and-windowsavefiledialog">#</a></h3>
+<p><code>windowOpenFileDialog(window: Window, defaultPath: String)</code></p>
+<p><code>windowSaveFileDialog(window: Window, defaultPath: String)</code></p>
+<p>Each also takes a <code>handle: i64</code> in place of the window.</p>
+<p>Show the system&rsquo;s panel for choosing one file to open, or for naming a
+file to save, attached to the window.  <code>defaultPath</code> is where the panel
+starts; the empty string leaves it to the system.  The open panel offers
+every kind of file.</p>
+<p>Both <strong>return at once</strong>, before anyone has chosen; the answer arrives
+later through <code>windowDialogStatus</code> and <code>windowDialogResult</code>.  While one
+dialog is showing, asking for another does nothing, and so does asking
+with a window that is not open.  <code>windowOpenFolderDialog</code> (Chapter 69) is
+the third kind, for choosing a directory.</p>
+<h3 id="windowdialogstatus-windowdialogresult-and-windowdialogkind"><code>windowDialogStatus</code>, <code>windowDialogResult</code> and <code>windowDialogKind</code><a hidden class="anchor" aria-hidden="true" href="#windowdialogstatus-windowdialogresult-and-windowdialogkind">#</a></h3>
+<p><code>windowDialogStatus() -&gt; i64</code></p>
+<p><code>windowDialogResult() -&gt; String</code></p>
+<p><code>windowDialogKind() -&gt; i64</code></p>
+<p><code>windowDialogStatus</code> answers 0 when no dialog has an answer waiting, 1
+while a dialog is showing, and 2 once it has been answered — a file chosen
+or the panel cancelled.</p>
+<p><code>windowDialogResult</code> answers the chosen path, or the empty string after a
+cancel, and puts the status back to 0.  Called at any other time it
+answers the empty string and changes nothing, so call it when the status
+is 2.</p>
+<p><code>windowDialogKind</code> answers which kind of dialog was shown last: 1 to open
+(the folder dialog too), 2 to save, 0 before any.  Reading the result does
+not reset it, so a program with both kinds can tell which one answered.</p>
+<p>The midnight box&rsquo;s handler, <code>openDialog</code>, opens the panel; <code>dialogs</code>, in
+the view, watches the status and calls <code>chosen</code> when there is an answer:</p>
+<p><img src="/docs/manual/diagrams/73-open-dialog.svg" alt="openDialog: windowOpenFileDialog with currentWindow and the empty string" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-dialogs.svg" alt="dialogs: windowDialogStatus == 2 decides whether chosen runs" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-chosen.svg" alt="chosen: windowDialogKind and windowDialogResult, printed as &ldquo;dialog kind: path&rdquo;" loading="lazy">
+</p>
+<hr>
+<h2 id="saving-the-window">Saving the window<a hidden class="anchor" aria-hidden="true" href="#saving-the-window">#</a></h2>
+<h3 id="windowsavepng"><code>windowSavePng</code><a hidden class="anchor" aria-hidden="true" href="#windowsavepng">#</a></h3>
+<p><code>windowSavePng(window: Window, path: String)</code></p>
+<p><code>windowSavePng(handle: i64, path: String)</code></p>
+<p>Writes the picture on the window to a PNG file at <code>path</code>, relative to the
+program&rsquo;s working directory, replacing a file already there.  The image is
+the window&rsquo;s pixels, so on a display with two pixels to the point — a
+Retina display — a window 620 points wide makes an image 1240 pixels wide.
+A path that cannot be written writes nothing, without a message, and so
+does a handle that is not an open window.</p>
+<p>Call it from a handler: a handler runs before the view redraws, so the
+picture it saves is the one on the screen when, for example, a button was
+clicked.  The red box&rsquo;s handler is <code>savePicture</code>:</p>
+<p><img src="/docs/manual/diagrams/73-save-picture.svg" alt="savePicture: windowSavePng with currentWindow and &ldquo;input.png&rdquo;; the path printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>saved input.png
+</code></pre><hr>
+<h2 id="accessibility">Accessibility<a hidden class="anchor" aria-hidden="true" href="#accessibility">#</a></h2>
+<p>A window keeps a description of the thing it presents for assistive
+technology such as a screen reader: a <strong>role</strong>, a <strong>label</strong>, a <strong>value</strong>,
+a <strong>selection</strong> within the value, and an <strong>announcement</strong> waiting to be
+spoken.  The roles are Apple&rsquo;s names — <code>AXButton</code>, <code>AXTextField</code>,
+<code>AXStaticText</code>, <code>AXGroup</code> and so on.</p>
+<p>Today the description is <strong>stored and nothing more</strong>: the runtime does not
+yet pass it to the operating system, so no screen reader hears it.  A
+program that sets it now will be described once that connection exists;
+until then, the get methods are the only readers.</p>
+<p>There is one description per window — the window being drawn or handled.
+The methods take a <code>handle</code>, but do not use it.</p>
+<h3 id="windowseta11yrole-windowseta11ylabel-windowseta11yvalue-and-windowseta11yselection"><code>windowSetA11yRole</code>, <code>windowSetA11yLabel</code>, <code>windowSetA11yValue</code> and <code>windowSetA11ySelection</code><a hidden class="anchor" aria-hidden="true" href="#windowseta11yrole-windowseta11ylabel-windowseta11yvalue-and-windowseta11yselection">#</a></h3>
+<p><code>windowSetA11yRole(handle: i64, role: String)</code></p>
+<p><code>windowSetA11yLabel(handle: i64, label: String)</code></p>
+<p><code>windowSetA11yValue(handle: i64, value: String)</code></p>
+<p><code>windowSetA11ySelection(handle: i64, start: i64, end: i64)</code></p>
+<p>Each replaces one part of the description; the empty string clears a
+text part.  The text is kept to a limit, and what is past it is dropped:
+64 bytes of role, 256 of label, 4096 of value.  The selection is a range
+of positions in the value; a negative <code>start</code> becomes 0, and an <code>end</code>
+before <code>start</code> becomes <code>start</code>.</p>
+<h3 id="windowgeta11yrole-windowgeta11ylabel-windowgeta11yvalue-windowgeta11yselectionstart-and-windowgeta11yselectionend"><code>windowGetA11yRole</code>, <code>windowGetA11yLabel</code>, <code>windowGetA11yValue</code>, <code>windowGetA11ySelectionStart</code> and <code>windowGetA11ySelectionEnd</code><a hidden class="anchor" aria-hidden="true" href="#windowgeta11yrole-windowgeta11ylabel-windowgeta11yvalue-windowgeta11yselectionstart-and-windowgeta11yselectionend">#</a></h3>
+<p><code>windowGetA11yRole(handle: i64) -&gt; String</code></p>
+<p><code>windowGetA11yLabel(handle: i64) -&gt; String</code></p>
+<p><code>windowGetA11yValue(handle: i64) -&gt; String</code></p>
+<p><code>windowGetA11ySelectionStart(handle: i64) -&gt; i64</code></p>
+<p><code>windowGetA11ySelectionEnd(handle: i64) -&gt; i64</code></p>
+<p>Answer each part as last set: the empty string, or 0, when it never was.</p>
+<p><code>describing</code> describes a text field holding a name, with the surname
+selected, and <code>reading</code> reads the description back:</p>
+<p><img src="/docs/manual/diagrams/73-describing.svg" alt="describing: windowSetA11yRole &ldquo;AXTextField&rdquo;, windowSetA11yLabel &ldquo;Name&rdquo;, windowSetA11yValue &ldquo;Ada Lovelace&rdquo;, windowSetA11ySelection 4 to 12; then reading" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/73-reading.svg" alt="reading: the five get methods made into one line and printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>AXTextField &#34;Name&#34; = &#34;Ada Lovelace&#34; selected 4..12
+</code></pre><h3 id="windowannouncea11y-and-windowdraina11yannouncement"><code>windowAnnounceA11y</code> and <code>windowDrainA11yAnnouncement</code><a hidden class="anchor" aria-hidden="true" href="#windowannouncea11y-and-windowdraina11yannouncement">#</a></h3>
+<p><code>windowAnnounceA11y(handle: i64, message: String)</code></p>
+<p><code>windowDrainA11yAnnouncement(handle: i64) -&gt; String</code></p>
+<p><code>windowAnnounceA11y</code> sets the announcement — a short message for a screen
+reader to speak, such as &ldquo;Saved&rdquo; — replacing one not yet taken.
+<code>windowDrainA11yAnnouncement</code> answers it and clears it, so a second call
+answers the empty string:</p>
+<p><img src="/docs/manual/diagrams/73-announcing.svg" alt="announcing: windowAnnounceA11y &ldquo;Saved&rdquo;; windowDrainA11yAnnouncement twice — the first printed, the length of the second printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>Saved
+0
+</code></pre><hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>windowKeyEdge() -&gt; i64</code> — 1 when a key was pressed or text typed since
+it was last called, else 0, and it clears; each loop calls it once a
+pass to decide whether to run the focused region&rsquo;s key handler
+(<code>windowFocusRegister</code>, Chapter 69).  A program calling it takes that
+signal away from the loop.</li>
+<li><code>windowScrollEdge() -&gt; i64</code> — 1 when the wheel turned since it was last
+called, else 0, and it clears; each loop calls it once a pass to decide
+whether to run a scroll region&rsquo;s closure (<code>windowScrollTestRegister</code>).
+It does not touch the deltas <code>windowScrollDelta</code> reads.</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibInput</code>, one window.
+What it prints depends on what is done to it; the lines quoted were
+printed by the program as it was driven by a scripted session of pointer
+moves, presses, keys and the wheel (<code>LQ_INPUT_SCRIPT</code>, described in
+<code>tests/input_script/run.sh</code>), with the actions given beside each block.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

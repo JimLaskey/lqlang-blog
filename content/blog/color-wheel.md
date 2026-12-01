@@ -21,7 +21,7 @@ The `main` method sets up the window and handles the event loop.
 
 The `runReactiveApp` expression node constructs a new window with the title "ColorWheel" and a size of 640×640, then invokes the abutted closure to handle events.
 
-The `drawRing` method has a forEach input terminal, iterating through the range `0..4` — one invocation for each value `0, 1, 2, 3`, representing the four concentric rings. This is the iteration model from [Iteration Through Terminal Annotation](/blog/iteration-through-terminal-annotation) put to practical use: a single terminal annotation turns a method call into a loop.
+The `drawRing` method has a forEach input terminal, iterating through the range `0..4` — one invocation for each value `0, 1, 2, 3`, representing the four concentric rings. This is the iteration model from [Iteration Through Terminal Annotation](/blog/iteration-though-annotation/) put to practical use: a single terminal annotation turns a method call into a loop.
 
 ## Drawing a Ring
 
@@ -79,7 +79,7 @@ The color wheel is a small program, but it exercises a surprising range of LQ fe
 
 **Closures.** The `runReactiveApp` event handler is an abutted closure — the application's event loop expressed as a closure attached to the window constructor.
 
-**String interpolation.** The SVG path string is assembled from computed coordinates using `\{...}` interpolation — the same feature introduced in [The LQ Type System](/blog/lq-type-system).
+**String interpolation.** The SVG path string is assembled from computed coordinates using `\{...}` interpolation — the same feature introduced in [The LQ Type System](/blog/the-lq-type-system/).
 
 **Parallelism.** The `polar` method's `cos` and `sin` computations are visibly independent. The `drawRing` method's lightness and distance computations are independent. The graph shows the parallelism. The compiler can exploit it.
 

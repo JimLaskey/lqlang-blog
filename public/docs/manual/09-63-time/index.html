@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>63. Date and Time | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Dates as ISO text and the arithmetic on them, writing and reading dates in
+other forms, the clocks — the time of day, and a clock for measuring
+elapsed time — and timers, which run a closure later or repeatedly.
+Chapter 26 introduces all of them; this chapter is the detail.
+Part VIII · Contents of the manual
+
+Dates as text
+A date, or a date and a time, is a String in ISO 8601 form:
+2026-10-05T14:30:00Z.  There is no separate date type.  Every answer is
+in exactly that form — year, month and day, a T, hours, minutes and
+seconds, and a Z — and always in UTC, which is what the Z says.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-63-time/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-63-time/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-63-time/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="63. Date and Time">
+  <meta property="og:description" content="Dates as ISO text and the arithmetic on them, writing and reading dates in other forms, the clocks — the time of day, and a clock for measuring elapsed time — and timers, which run a closure later or repeatedly. Chapter 26 introduces all of them; this chapter is the detail.
+Part VIII · Contents of the manual
+Dates as text A date, or a date and a time, is a String in ISO 8601 form: 2026-10-05T14:30:00Z. There is no separate date type. Every answer is in exactly that form — year, month and day, a T, hours, minutes and seconds, and a Z — and always in UTC, which is what the Z says.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="63. Date and Time">
+<meta name="twitter:description" content="Dates as ISO text and the arithmetic on them, writing and reading dates in
+other forms, the clocks — the time of day, and a clock for measuring
+elapsed time — and timers, which run a closure later or repeatedly.
+Chapter 26 introduces all of them; this chapter is the detail.
+Part VIII · Contents of the manual
+
+Dates as text
+A date, or a date and a time, is a String in ISO 8601 form:
+2026-10-05T14:30:00Z.  There is no separate date type.  Every answer is
+in exactly that form — year, month and day, a T, hours, minutes and
+seconds, and a Z — and always in UTC, which is what the Z says.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "63. Date and Time",
+      "item": "https://lqlang.org/docs/manual/09-63-time/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "63. Date and Time",
+  "name": "63. Date and Time",
+  "description": "Dates as ISO text and the arithmetic on them, writing and reading dates in other forms, the clocks — the time of day, and a clock for measuring elapsed time — and timers, which run a closure later or repeatedly. Chapter 26 introduces all of them; this chapter is the detail.\nPart VIII · Contents of the manual\nDates as text A date, or a date and a time, is a String in ISO 8601 form: 2026-10-05T14:30:00Z. There is no separate date type. Every answer is in exactly that form — year, month and day, a T, hours, minutes and seconds, and a Z — and always in UTC, which is what the Z says.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Dates as ISO text and the arithmetic on them, writing and reading dates in other forms, the clocks — the time of day, and a clock for measuring elapsed time — and timers, which run a closure later or repeatedly. Chapter 26 introduces all of them; this chapter is the detail.\nPart VIII · Contents of the manual\nDates as text A date, or a date and a time, is a String in ISO 8601 form: 2026-10-05T14:30:00Z. There is no separate date type. Every answer is in exactly that form — year, month and day, a T, hours, minutes and seconds, and a Z — and always in UTC, which is what the Z says.\nAn input may be shorter. It is read from the left: the date, then optionally a T and the time, then optionally the Z. A part that is left out counts as zero, so 2026-10-05 is midnight at the start of that day; a fraction of a second is dropped; the month and day may be written with one digit (2026-9-5). The separator must be T — with a space in its place the time is not read.\nThe methods read UTC only: a time zone offset such as +02:00 is not applied, so convert a time to UTC before handing it to them. Text that does not begin with a date answers an empty string — and diffSeconds answers 0 — so check a date that comes from outside the program before relying on it. Any year counts, before 1900 as well as after: the calendar is the Gregorian one, extended backwards.\nformatDate, described below, can write back exactly what was read:\n[2026-10-05 00:00:00, 2026-10-05 14:30:00, 2026-10-05 14:30:15] addDays and addHours addDays(isoDate: String, days: i64 = 1) -\u003e String\naddHours(isoDate: String, hours: i64 = 1) -\u003e String\nMove a date forward by a number of days or hours — or back, when the number is negative — and answer the new date in full ISO form. The month, the year and leap years are taken care of: a day after 28 February 2024 is the 29th, and a day before 1 March 2026 is 28 February. With the count unconnected, it is 1.\n2024-02-29T00:00:00Z 2026-02-28T00:00:00Z Hours carry into the date, in either direction:\n2026-10-06T01:15:00Z 2026-10-03T18:00:00Z A day is always 86,400 seconds here: in UTC there is no daylight saving to skip an hour.\ndiffSeconds diffSeconds(date1: String, date2: String) -\u003e i64\nThe number of seconds from date2 to date1 — that is, date1 minus date2. It is positive when date1 is the later of the two and negative when it is the earlier; swapping the arguments changes only the sign. The two dates may be written in different forms:\n43200 -43200 Whole days are the seconds divided by 86,400 — here, the days from 5 October to Christmas:\n81 Integer division drops a part day, so a difference that is not a whole number of days counts the whole days only.\nFormatting and parsing Both methods take a pattern of strftime codes: each code, a % and a letter, stands for one part of the date, and any other character in the pattern stands for itself. The codes most often wanted:\nCode Meaning 2026-10-05T14:30:00Z %Y the year 2026 %y the year in two digits 26 %m the month number, two digits 10 %B, %b the month’s name, full and short October, Oct %d the day of the month, two digits 05 %e the day of the month, padded with a space 5 %A, %a the weekday’s name, full and short Monday, Mon %u the weekday as a number, Monday 1 to Sunday 7 1 %j the day of the year, 001 to 366 278 %H, %M, %S hours (24-hour clock), minutes, seconds 14, 30, 00 %I, %p hours on the 12-hour clock, and AM or PM 02, PM %F, %T %Y-%m-%d and %H:%M:%S 2026-10-05, 14:30:00 %Z, %z the time zone, by name and as an offset UTC, +0000 %s seconds since 1970-01-01T00:00:00Z 1791210600 %% a % % Names are in English.\nformatDate formatDate(isoDate: String, format: String = \"%Y-%m-%d\") -\u003e String\nWrites isoDate in the form format describes. The date is read as described under Dates as text, and the answer is in UTC. With the pattern unconnected, the answer is the date alone, 2026-10-05; an empty pattern answers an empty string, and a pattern with no codes answers itself. The answer may be any length. One date in six patterns:\n[05/10/2026, Monday 05 October 2026, Mon Oct 05, 02:30 PM, 278, UTC] parseDate parseDate(formatted: String, format: String) -\u003e String\nThe reverse: reads formatted against the pattern format and answers the date in ISO form. Each code in the pattern reads that part of the text; a space in the pattern matches any run of spaces, and other characters must match themselves.\n2026-10-05T00:00:00Z 2026-10-05T14:30:00Z What the pattern does not mention counts as zero — except the day, which counts as the first — so a pattern with no time gives midnight and parseDate(\"2026-10\", \"%Y-%m\") the first of October. Text that does not match the pattern answers an empty string. Month names are read in any case (oct, OCTOBER), and a number may have fewer digits than it is written with (5 for %d). %y reads a two-digit year as 1969 to 1999 for 69 to 99, and 2000 to 2068 for 00 to 68. A weekday read with %A is not checked against the date. Text left over after the pattern ends is ignored.\nThe clocks There are two kinds of clock. now and nowEpoch tell the time of day, as a date; the now… family with a unit in its name reads a clock for measuring, whose readings mean nothing on their own. A program that prints a reading of either prints something different every time it runs, so the examples here print facts about the readings instead.\nnow and nowEpoch now() -\u003e String\nnowEpoch() -\u003e i64\nnow answers the current date and time as an ISO string, in UTC, to the second. nowEpoch answers the same moment as whole seconds since the start of 1 January 1970, UTC — the Unix time. Both follow the computer’s clock, so they move if the clock is set. now’s answer has the shape of every other date in this chapter:\ntrue and it is the same moment as nowEpoch: the seconds between now and the start of 1970 equal nowEpoch, or are one less when the second changes between the two calls:\ntrue The comparison relies on now running before nowEpoch — they run in reading order, top to bottom (Chapter 10).\nnowSec, nowMilli, nowMicro and nowNano nowSec() -\u003e i64\nnowMilli() -\u003e i64\nnowMicro() -\u003e i64\nnowNano() -\u003e i64\nOne clock read in four units: seconds, milliseconds, microseconds and nanoseconds. It starts at an arbitrary moment and only ever moves forward; setting the computer’s clock does not change it. Take a reading before some work and another after it — the difference is how long the work took. The four are the same clock, so readings taken one after another agree once they are brought to one unit:\ntrue Use the unit the measurement needs: nowSec truncates to whole seconds, so two readings a moment apart usually differ by nothing.\nsleepMilli sleepMilli(millis: i64)\nWaits millis milliseconds before the program goes on. The wait is at least that long, and a signal arriving during it does not cut it short:\ntrue A duration of zero or less returns at once — the right behaviour when the duration is a deadline minus the time now, and the deadline has passed:\ntrue sleepMilli holds up the thread it runs on. In a windowed program that thread draws the window and answers the user, so wait with a timer instead.\nTimers A timer runs a closure later — once, or again and again. Timers belong to a windowed program’s loop (Chapter 29): the closure runs on the loop’s own thread, between frames, so it can read and change globals without locking, and each firing asks the window to redraw. A timer can be set up before the loop starts; it fires once the loop is running. A program with no window has no loop, and its timers never fire.\nIn a diagram the timer call sits above the closure it runs, as a group (Chapter 11), and answers a Timer — a value that names the timer, for cancelTimer and timerValid. Keep it in a global to reach it from elsewhere (Chapter 17).\nAny number of timers can be armed at once. For a duration of zero or less, runEvery and runAfter schedule nothing and answer a Timer that is not valid.\nrunEvery runEvery(milliseconds: i64, body: Callback) -\u003e Timer\nRuns body every milliseconds, until the timer is cancelled or the window closes. The example arms a timer every 30 milliseconds and keeps it in the global TICKER; it is valid as soon as it is armed:\ntrue Each tick adds one to a count and prints it, then calls stopAtThird, which cancels the timer on the third tick and then arms the one-shot below, by calling oneShot. A repeating timer is still valid while its own closure runs, until it is cancelled:\ntick 1 true tick 2 true tick 3 false There is no fourth tick: a firing already on its way when a timer is cancelled is dropped.\nrunAfter runAfter(milliseconds: i64, body: Callback) -\u003e Timer\nRuns body once, milliseconds from now. The example is armed by stopAtThird, on the third tick, so its line follows the ticks. Until it fires the timer is valid:\ntrue Why arm it there rather than beside the repeat? A timer fires when it is due, and the time a repeat is next due counts from its last tick. If the computer is busy and the ticks run late, a one-shot armed at the start for 300 milliseconds could come due between two ticks. Armed from the third tick, it cannot fire before that tick, however late the ticks run.\nBy the time the closure runs, the timer is spent — no longer valid, even inside its own closure. fired also sets done, which ends the example window below:\nonce false cancelTimer and timerValid cancelTimer(timer: Timer)\ntimerValid(timer: Timer) -\u003e boolean\ncancelTimer stops a timer: its closure does not run again, and a firing already on its way is dropped. Cancelling a timer that has already fired or been cancelled does nothing, so it is safe to cancel twice. timerValid answers true while the timer is armed, and false once a one-shot has fired, once it has been cancelled, and for a timer that was never scheduled. A one-shot cancelled at once never runs — never would print a line if it did:\nfalse A duration of zero is not “at once”; nothing is scheduled:\nfalse Timers and the window The timers above fire while this window is open. It draws nothing; its view closes it once done is set, when the one-shot fires 300 milliseconds after the third tick:\nClosing the window cancels every timer still armed. lasting arms a timer every minute before the window opens — it never fires, since the window closes sooner — and afterwards, which runs when the loop has ended, finds it no longer valid:\nfalse The examples are the methods of tests/projects/LibTime, run in order; the timers run inside the window that waiting opens.\n",
+  "wordCount" : "1906",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-63-time/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      63. Date and Time
+    </h1>
+  </header> 
+  <div class="post-content"><p>Dates as ISO text and the arithmetic on them, writing and reading dates in
+other forms, the clocks — the time of day, and a clock for measuring
+elapsed time — and timers, which run a closure later or repeatedly.
+Chapter 26 introduces all of them; this chapter is the detail.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="dates-as-text">Dates as text<a hidden class="anchor" aria-hidden="true" href="#dates-as-text">#</a></h2>
+<p>A date, or a date and a time, is a <code>String</code> in ISO 8601 form:
+<code>2026-10-05T14:30:00Z</code>.  There is no separate date type.  Every answer is
+in exactly that form — year, month and day, a <code>T</code>, hours, minutes and
+seconds, and a <code>Z</code> — and always in UTC, which is what the <code>Z</code> says.</p>
+<p>An input may be shorter.  It is read from the left: the date, then
+optionally a <code>T</code> and the time, then optionally the <code>Z</code>.  A part that is
+left out counts as zero, so <code>2026-10-05</code> is midnight at the start of that
+day; a fraction of a second is dropped; the month and day may be written
+with one digit (<code>2026-9-5</code>).  The separator must be <code>T</code> — with a space in
+its place the time is not read.</p>
+<p>The methods read UTC only: a time zone offset such as <code>+02:00</code> is not
+applied, so convert a time to UTC before handing it to them.  Text that
+does not begin with a date answers an empty string — and <code>diffSeconds</code>
+answers 0 — so check a date that comes from outside the program before
+relying on it.  Any year counts, before 1900 as well as after: the
+calendar is the Gregorian one, extended backwards.</p>
+<p><code>formatDate</code>, described below, can write back exactly what was read:</p>
+<p><img src="/docs/manual/diagrams/63-forms.svg" alt="formatDate with &ldquo;%Y-%m-%d %H:%M:%S&rdquo; over a date alone, a date with hours and minutes, and a full time with a fraction of a second" loading="lazy">
+</p>
+<pre tabindex="0"><code>[2026-10-05 00:00:00, 2026-10-05 14:30:00, 2026-10-05 14:30:15]
+</code></pre><h3 id="adddays-and-addhours"><code>addDays</code> and <code>addHours</code><a hidden class="anchor" aria-hidden="true" href="#adddays-and-addhours">#</a></h3>
+<p><code>addDays(isoDate: String, days: i64 = 1) -&gt; String</code></p>
+<p><code>addHours(isoDate: String, hours: i64 = 1) -&gt; String</code></p>
+<p>Move a date forward by a number of days or hours — or back, when the
+number is negative — and answer the new date in full ISO form.  The
+month, the year and leap years are taken care of: a day after 28
+February 2024 is the 29th, and a day before 1 March 2026 is 28 February.
+With the count unconnected, it is 1.</p>
+<p><img src="/docs/manual/diagrams/63-days.svg" alt="addDays 1 to &ldquo;2024-02-28&rdquo;; addDays -1 to &ldquo;2026-03-01&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>2024-02-29T00:00:00Z
+2026-02-28T00:00:00Z
+</code></pre><p>Hours carry into the date, in either direction:</p>
+<p><img src="/docs/manual/diagrams/63-hours.svg" alt="addHours 2 to &ldquo;2026-10-05T23:15:00Z&rdquo;; addHours -36 to &ldquo;2026-10-05T06:00:00Z&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>2026-10-06T01:15:00Z
+2026-10-03T18:00:00Z
+</code></pre><p>A day is always 86,400 seconds here: in UTC there is no daylight saving
+to skip an hour.</p>
+<h3 id="diffseconds"><code>diffSeconds</code><a hidden class="anchor" aria-hidden="true" href="#diffseconds">#</a></h3>
+<p><code>diffSeconds(date1: String, date2: String) -&gt; i64</code></p>
+<p>The number of seconds from <code>date2</code> to <code>date1</code> — that is, <code>date1</code> minus
+<code>date2</code>.  It is positive when <code>date1</code> is the later of the two and
+negative when it is the earlier; swapping the arguments changes only the
+sign.  The two dates may be written in different forms:</p>
+<p><img src="/docs/manual/diagrams/63-between.svg" alt="diffSeconds of noon on 2026-10-05 and that date, both ways round" loading="lazy">
+</p>
+<pre tabindex="0"><code>43200
+-43200
+</code></pre><p>Whole days are the seconds divided by 86,400 — here, the days from 5
+October to Christmas:</p>
+<p><img src="/docs/manual/diagrams/63-days-until.svg" alt="diffSeconds(&ldquo;2026-12-25&rdquo;, &ldquo;2026-10-05&rdquo;) divided by 86400" loading="lazy">
+</p>
+<pre tabindex="0"><code>81
+</code></pre><p>Integer division drops a part day, so a difference that is not a whole
+number of days counts the whole days only.</p>
+<hr>
+<h2 id="formatting-and-parsing">Formatting and parsing<a hidden class="anchor" aria-hidden="true" href="#formatting-and-parsing">#</a></h2>
+<p>Both methods take a <strong>pattern</strong> of <code>strftime</code> codes: each code, a <code>%</code> and
+a letter, stands for one part of the date, and any other character in the
+pattern stands for itself.  The codes most often wanted:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Code</th>
+          <th>Meaning</th>
+          <th>2026-10-05T14:30:00Z</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>%Y</code></td>
+          <td>the year</td>
+          <td><code>2026</code></td>
+      </tr>
+      <tr>
+          <td><code>%y</code></td>
+          <td>the year in two digits</td>
+          <td><code>26</code></td>
+      </tr>
+      <tr>
+          <td><code>%m</code></td>
+          <td>the month number, two digits</td>
+          <td><code>10</code></td>
+      </tr>
+      <tr>
+          <td><code>%B</code>, <code>%b</code></td>
+          <td>the month&rsquo;s name, full and short</td>
+          <td><code>October</code>, <code>Oct</code></td>
+      </tr>
+      <tr>
+          <td><code>%d</code></td>
+          <td>the day of the month, two digits</td>
+          <td><code>05</code></td>
+      </tr>
+      <tr>
+          <td><code>%e</code></td>
+          <td>the day of the month, padded with a space</td>
+          <td><code> 5</code></td>
+      </tr>
+      <tr>
+          <td><code>%A</code>, <code>%a</code></td>
+          <td>the weekday&rsquo;s name, full and short</td>
+          <td><code>Monday</code>, <code>Mon</code></td>
+      </tr>
+      <tr>
+          <td><code>%u</code></td>
+          <td>the weekday as a number, Monday 1 to Sunday 7</td>
+          <td><code>1</code></td>
+      </tr>
+      <tr>
+          <td><code>%j</code></td>
+          <td>the day of the year, 001 to 366</td>
+          <td><code>278</code></td>
+      </tr>
+      <tr>
+          <td><code>%H</code>, <code>%M</code>, <code>%S</code></td>
+          <td>hours (24-hour clock), minutes, seconds</td>
+          <td><code>14</code>, <code>30</code>, <code>00</code></td>
+      </tr>
+      <tr>
+          <td><code>%I</code>, <code>%p</code></td>
+          <td>hours on the 12-hour clock, and <code>AM</code> or <code>PM</code></td>
+          <td><code>02</code>, <code>PM</code></td>
+      </tr>
+      <tr>
+          <td><code>%F</code>, <code>%T</code></td>
+          <td><code>%Y-%m-%d</code> and <code>%H:%M:%S</code></td>
+          <td><code>2026-10-05</code>, <code>14:30:00</code></td>
+      </tr>
+      <tr>
+          <td><code>%Z</code>, <code>%z</code></td>
+          <td>the time zone, by name and as an offset</td>
+          <td><code>UTC</code>, <code>+0000</code></td>
+      </tr>
+      <tr>
+          <td><code>%s</code></td>
+          <td>seconds since 1970-01-01T00:00:00Z</td>
+          <td><code>1791210600</code></td>
+      </tr>
+      <tr>
+          <td><code>%%</code></td>
+          <td>a <code>%</code></td>
+          <td><code>%</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>Names are in English.</p>
+<h3 id="formatdate"><code>formatDate</code><a hidden class="anchor" aria-hidden="true" href="#formatdate">#</a></h3>
+<p><code>formatDate(isoDate: String, format: String = &quot;%Y-%m-%d&quot;) -&gt; String</code></p>
+<p>Writes <code>isoDate</code> in the form <code>format</code> describes.  The date is read as
+described under <em>Dates as text</em>, and the answer is in UTC.  With the
+pattern unconnected, the answer is the date alone, <code>2026-10-05</code>; an empty
+pattern answers an empty string, and a pattern with no codes answers
+itself.  The answer may be any length.  One date in six patterns:</p>
+<p><img src="/docs/manual/diagrams/63-formatting.svg" alt="formatDate of &ldquo;2026-10-05T14:30:00Z&rdquo; with each of six patterns" loading="lazy">
+</p>
+<pre tabindex="0"><code>[05/10/2026, Monday 05 October 2026, Mon Oct 05, 02:30 PM, 278, UTC]
+</code></pre><h3 id="parsedate"><code>parseDate</code><a hidden class="anchor" aria-hidden="true" href="#parsedate">#</a></h3>
+<p><code>parseDate(formatted: String, format: String) -&gt; String</code></p>
+<p>The reverse: reads <code>formatted</code> against the pattern <code>format</code> and answers
+the date in ISO form.  Each code in the pattern reads that part of the
+text; a space in the pattern matches any run of spaces, and other
+characters must match themselves.</p>
+<p><img src="/docs/manual/diagrams/63-parsing.svg" alt="parseDate &ldquo;05/10/2026&rdquo; with &ldquo;%d/%m/%Y&rdquo;; parseDate &ldquo;Oct 5 2026, 2:30 PM&rdquo; with &ldquo;%b %d %Y, %I:%M %p&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>2026-10-05T00:00:00Z
+2026-10-05T14:30:00Z
+</code></pre><p>What the pattern does not mention counts as zero — except the day, which
+counts as the first — so a pattern with no time gives midnight and
+<code>parseDate(&quot;2026-10&quot;, &quot;%Y-%m&quot;)</code> the first of October.  Text that does
+not match the pattern answers an empty string.  Month names are read in any case (<code>oct</code>, <code>OCTOBER</code>), and a
+number may have fewer digits than it is written with (<code>5</code> for <code>%d</code>).
+<code>%y</code> reads a two-digit year as 1969 to 1999 for <code>69</code> to <code>99</code>, and 2000
+to 2068 for <code>00</code> to <code>68</code>.  A weekday read with <code>%A</code> is not checked against
+the date.  Text left over after the pattern ends is ignored.</p>
+<hr>
+<h2 id="the-clocks">The clocks<a hidden class="anchor" aria-hidden="true" href="#the-clocks">#</a></h2>
+<p>There are two kinds of clock.  <code>now</code> and <code>nowEpoch</code> tell the time of
+day, as a date; the <code>now…</code> family with a unit in its name reads a clock
+for <strong>measuring</strong>, whose readings mean nothing on their own.  A program
+that prints a reading of either prints something different every time it
+runs, so the examples here print facts about the readings instead.</p>
+<h3 id="now-and-nowepoch"><code>now</code> and <code>nowEpoch</code><a hidden class="anchor" aria-hidden="true" href="#now-and-nowepoch">#</a></h3>
+<p><code>now() -&gt; String</code></p>
+<p><code>nowEpoch() -&gt; i64</code></p>
+<p><code>now</code> answers the current date and time as an ISO string, in UTC, to the
+second.  <code>nowEpoch</code> answers the same moment as whole seconds since the
+start of 1 January 1970, UTC — the Unix time.  Both follow the
+computer&rsquo;s clock, so they move if the clock is set.  <code>now</code>&rsquo;s answer has
+the shape of every other date in this chapter:</p>
+<p><img src="/docs/manual/diagrams/63-wall-clock.svg" alt="now matched against the pattern of an ISO date" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>and it is the same moment as <code>nowEpoch</code>: the seconds between <code>now</code> and
+the start of 1970 equal <code>nowEpoch</code>, or are one less when the second
+changes between the two calls:</p>
+<p><img src="/docs/manual/diagrams/63-epoch-clock.svg" alt="diffSeconds of now and &ldquo;1970-01-01&rdquo; compared with nowEpoch" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>The comparison relies on <code>now</code> running before <code>nowEpoch</code> — they run in
+reading order, top to bottom (Chapter 10).</p>
+<h3 id="nowsec-nowmilli-nowmicro-and-nownano"><code>nowSec</code>, <code>nowMilli</code>, <code>nowMicro</code> and <code>nowNano</code><a hidden class="anchor" aria-hidden="true" href="#nowsec-nowmilli-nowmicro-and-nownano">#</a></h3>
+<p><code>nowSec() -&gt; i64</code></p>
+<p><code>nowMilli() -&gt; i64</code></p>
+<p><code>nowMicro() -&gt; i64</code></p>
+<p><code>nowNano() -&gt; i64</code></p>
+<p>One clock read in four units: seconds, milliseconds, microseconds and
+nanoseconds.  It starts at an arbitrary moment and only ever moves
+forward; setting the computer&rsquo;s clock does not change it.  Take a reading
+before some work and another after it — the difference is how long the
+work took.  The four are the same clock, so readings taken one after
+another agree once they are brought to one unit:</p>
+<p><img src="/docs/manual/diagrams/63-monotonic.svg" alt="nowSec, nowMilli, nowMicro and nowNano read in turn; each, scaled down, is no less than the one before" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>Use the unit the measurement needs: <code>nowSec</code> truncates to whole seconds,
+so two readings a moment apart usually differ by nothing.</p>
+<h3 id="sleepmilli"><code>sleepMilli</code><a hidden class="anchor" aria-hidden="true" href="#sleepmilli">#</a></h3>
+<p><code>sleepMilli(millis: i64)</code></p>
+<p>Waits <code>millis</code> milliseconds before the program goes on.  The wait is at
+least that long, and a signal arriving during it does not cut it short:</p>
+<p><img src="/docs/manual/diagrams/63-sleeping.svg" alt="nowMicro, sleepMilli 25, nowMicro; the difference is at least 25000 microseconds" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>A duration of zero or less returns at once — the right behaviour when the
+duration is a deadline minus the time now, and the deadline has passed:</p>
+<p><img src="/docs/manual/diagrams/63-not-sleeping.svg" alt="nowMicro, sleepMilli -1000, nowMicro; the difference is under a second" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p><code>sleepMilli</code> holds up the thread it runs on.  In a windowed program that
+thread draws the window and answers the user, so wait with a timer
+instead.</p>
+<hr>
+<h2 id="timers">Timers<a hidden class="anchor" aria-hidden="true" href="#timers">#</a></h2>
+<p>A timer runs a closure later — once, or again and again.  Timers belong
+to a windowed program&rsquo;s loop (Chapter 29): the closure runs on the loop&rsquo;s
+own thread, between frames, so it can read and change globals without
+locking, and each firing asks the window to redraw.  A timer can be set
+up before the loop starts; it fires once the loop is running.  A program
+with no window has no loop, and its timers never fire.</p>
+<p>In a diagram the timer call sits above the closure it runs, as a group
+(Chapter 11), and answers a <code>Timer</code> — a value that names the timer, for
+<code>cancelTimer</code> and <code>timerValid</code>.  Keep it in a global to reach it from
+elsewhere (Chapter 17).</p>
+<p>Any number of timers can be armed at once.  For a duration of zero or
+less, <code>runEvery</code> and <code>runAfter</code> schedule nothing and answer a <code>Timer</code>
+that is not valid.</p>
+<h3 id="runevery"><code>runEvery</code><a hidden class="anchor" aria-hidden="true" href="#runevery">#</a></h3>
+<p><code>runEvery(milliseconds: i64, body: Callback) -&gt; Timer</code></p>
+<p>Runs <code>body</code> every <code>milliseconds</code>, until the timer is cancelled or the
+window closes.  The example arms a timer every 30 milliseconds and keeps
+it in the global <code>TICKER</code>; it is valid as soon as it is armed:</p>
+<p><img src="/docs/manual/diagrams/63-repeating.svg" alt="runEvery 30 above a closure calling tick; the Timer kept in the global TICKER; timerValid of it" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>Each tick adds one to a count and prints it, then calls <code>stopAtThird</code>,
+which cancels the timer on the third tick and then arms the one-shot
+below, by calling <code>oneShot</code>.  A repeating timer is still valid while its
+own closure runs, until it is cancelled:</p>
+<p><img src="/docs/manual/diagrams/63-tick.svg" alt="tick: the global ticks read, one added, written back, and printed; then stopAtThird" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/63-stop-at-third.svg" alt="stopAtThird: cancelTimer on TICKER when n is 3; timerValid of TICKER; oneShot when n is 3" loading="lazy">
+</p>
+<pre tabindex="0"><code>tick 1
+true
+tick 2
+true
+tick 3
+false
+</code></pre><p>There is no fourth tick: a firing already on its way when a timer is
+cancelled is dropped.</p>
+<h3 id="runafter"><code>runAfter</code><a hidden class="anchor" aria-hidden="true" href="#runafter">#</a></h3>
+<p><code>runAfter(milliseconds: i64, body: Callback) -&gt; Timer</code></p>
+<p>Runs <code>body</code> once, <code>milliseconds</code> from now.  The example is armed by
+<code>stopAtThird</code>, on the third tick, so its line follows the ticks.  Until
+it fires the timer is valid:</p>
+<p><img src="/docs/manual/diagrams/63-one-shot.svg" alt="runAfter 300 above a closure calling fired; the Timer kept in the global ONCE; timerValid of it" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>Why arm it there rather than beside the repeat?  A timer fires when it is
+due, and the time a repeat is next due counts from its last tick.  If
+the computer is busy and the ticks run late, a one-shot armed at the
+start for 300 milliseconds could come due between two ticks.  Armed
+from the third tick, it cannot fire before that tick, however late the
+ticks run.</p>
+<p>By the time the closure runs, the timer is spent — no longer valid, even
+inside its own closure.  <code>fired</code> also sets <code>done</code>, which ends the example
+window below:</p>
+<p><img src="/docs/manual/diagrams/63-fired.svg" alt="fired: println &ldquo;once&rdquo;; timerValid of ONCE; set done to true" loading="lazy">
+</p>
+<pre tabindex="0"><code>once
+false
+</code></pre><h3 id="canceltimer-and-timervalid"><code>cancelTimer</code> and <code>timerValid</code><a hidden class="anchor" aria-hidden="true" href="#canceltimer-and-timervalid">#</a></h3>
+<p><code>cancelTimer(timer: Timer)</code></p>
+<p><code>timerValid(timer: Timer) -&gt; boolean</code></p>
+<p><code>cancelTimer</code> stops a timer: its closure does not run again, and a
+firing already on its way is dropped.  Cancelling a timer that has
+already fired or been cancelled does nothing, so it is safe to cancel
+twice.  <code>timerValid</code> answers <code>true</code> while the timer is armed, and <code>false</code>
+once a one-shot has fired, once it has been cancelled, and for a timer
+that was never scheduled.  A one-shot cancelled at once never runs —
+<code>never</code> would print a line if it did:</p>
+<p><img src="/docs/manual/diagrams/63-cancelling.svg" alt="runAfter 50 above a closure calling never; cancelTimer twice; timerValid" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+</code></pre><p>A duration of zero is not &ldquo;at once&rdquo;; nothing is scheduled:</p>
+<p><img src="/docs/manual/diagrams/63-refused.svg" alt="runAfter 0 above a closure calling never; timerValid" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+</code></pre><h3 id="timers-and-the-window">Timers and the window<a hidden class="anchor" aria-hidden="true" href="#timers-and-the-window">#</a></h3>
+<p>The timers above fire while this window is open.  It draws nothing; its
+view closes it once <code>done</code> is set, when the one-shot fires 300
+milliseconds after the third tick:</p>
+<p><img src="/docs/manual/diagrams/63-waiting.svg" alt="waiting: runReactiveApp &ldquo;Timers&rdquo; at 320 by 120 above a closure calling frame" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/63-frame.svg" alt="frame: windowRequestClose on the current window when the global done is set" loading="lazy">
+</p>
+<p>Closing the window cancels every timer still armed.  <code>lasting</code> arms a
+timer every minute before the window opens — it never fires, since the
+window closes sooner — and <code>afterwards</code>, which runs when the loop has
+ended, finds it no longer valid:</p>
+<p><img src="/docs/manual/diagrams/63-lasting.svg" alt="lasting: runEvery 60000 above a closure calling never, kept in the global FOREVER" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/63-afterwards.svg" alt="afterwards: timerValid of FOREVER" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+</code></pre><hr>
+<p>The examples are the methods of <code>tests/projects/LibTime</code>, run in order;
+the timers run inside the window that <code>waiting</code> opens.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

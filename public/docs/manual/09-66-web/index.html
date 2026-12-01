@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>66. The Web and SQLite | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="HTTP requests, the bridge a web host uses to call back into a program, the
+methods a web page&rsquo;s program is written with, and SQLite databases.
+Chapter 27 introduces HTTP and SQLite, and Appendix I where a web
+program runs (the Web target, Open in Browser); this chapter gives
+every method&rsquo;s parameters, results and edge cases.  The HTML and URL
+encoders that prepare text for the web are in Chapter 58.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-66-web/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-66-web/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-66-web/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="66. The Web and SQLite">
+  <meta property="og:description" content="HTTP requests, the bridge a web host uses to call back into a program, the methods a web page’s program is written with, and SQLite databases. Chapter 27 introduces HTTP and SQLite, and Appendix I where a web program runs (the Web target, Open in Browser); this chapter gives every method’s parameters, results and edge cases. The HTML and URL encoders that prepare text for the web are in Chapter 58.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="66. The Web and SQLite">
+<meta name="twitter:description" content="HTTP requests, the bridge a web host uses to call back into a program, the
+methods a web page&rsquo;s program is written with, and SQLite databases.
+Chapter 27 introduces HTTP and SQLite, and Appendix I where a web
+program runs (the Web target, Open in Browser); this chapter gives
+every method&rsquo;s parameters, results and edge cases.  The HTML and URL
+encoders that prepare text for the web are in Chapter 58.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "66. The Web and SQLite",
+      "item": "https://lqlang.org/docs/manual/09-66-web/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "66. The Web and SQLite",
+  "name": "66. The Web and SQLite",
+  "description": "HTTP requests, the bridge a web host uses to call back into a program, the methods a web page\u0026rsquo;s program is written with, and SQLite databases. Chapter 27 introduces HTTP and SQLite, and Appendix I where a web program runs (the Web target, Open in Browser); this chapter gives every method\u0026rsquo;s parameters, results and edge cases. The HTML and URL encoders that prepare text for the web are in Chapter 58.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "HTTP requests, the bridge a web host uses to call back into a program, the methods a web page’s program is written with, and SQLite databases. Chapter 27 introduces HTTP and SQLite, and Appendix I where a web program runs (the Web target, Open in Browser); this chapter gives every method’s parameters, results and edge cases. The HTML and URL encoders that prepare text for the web are in Chapter 58.\nPart VIII · Contents of the manual\nHTTP The HTTP methods make their requests by running curl, which must be installed. curl follows redirects and stays silent: nothing it does appears on the program’s output. Any URL curl understands will do, including file://.\nIn a browser (Open in Browser, below) the request is the browser’s own fetch, and the methods answer exactly as they do here. A fetch answers later, so the page parks the whole program until the response arrives, then lets it go on; the program never knows. The page stays live meanwhile, and an event that arrives waits its turn.\nWhat it needs: the browser’s WebAssembly JavaScript Promise Integration. Chrome has it. A browser without it answers each request with status 0 and says why on its console. What it can reach: only what the browser’s own rules let a page fetch. There is no file://, and another site must allow the request (CORS). The examples here run without a network, so they show only the parts of a request that do not need a server: the answer from a file:// URL, and the answer when nothing answers at all. What a server receives — the method, the headers, the body — and the status codes a server sends back cannot be shown offline. Those parts are described in the text; they were checked against a server on the local machine when this chapter was written.\nThe file:// examples write their file first, with a small helper method, scratchFile, which puts the text in the temporary directory (Chapter 64) and answers both the path and the URL:\nhttpGet httpGet(url: String) -\u003e String\nFetches url and answers the body of the response:\nline one line two The answer is the body and nothing else. A server that answers with an error — a 404 page, say — gives that page’s text, exactly as if it were what was asked for, and a request that gets no response at all answers an empty string, the same as a response with an empty body. When the difference matters, use httpRequest, which answers the status too.\nhttpPost, httpPut and httpDelete httpPost(url: String, body: String = \"\") -\u003e String\nhttpPut(url: String, body: String = \"\") -\u003e String\nhttpDelete(url: String) -\u003e String\nThe same request with another method. httpPost and httpPut send body with the header Content-Type: application/json; with body left unconnected they send an empty body, still marked as JSON. httpDelete sends no body. Each answers the response body, under the same rules as httpGet.\nThe method and the body mean something only to an HTTP server. A file:// URL ignores both, so every one of these reads the file:\nthe file the file the file To send a body that is not JSON, or any other header, use httpRequest.\nhttpRequest httpRequest(config: Map) -\u003e Map\nA request described by a map, answering the status as well as the body. The config’s keys:\nKey Value url the URL to request method \"GET\", \"PATCH\", … — any method name headers a map of header names to values; each is sent as one header body the text to send Only url is needed. With no method, the request is a GET, or a POST when there is a body. A body sent without a Content-Type header is marked application/x-www-form-urlencoded (form data); put a Content-Type in headers to say otherwise. Every value is passed to curl as data, never as shell text, so a value holding quotes is sent exactly as written.\nThe answer is a map with two keys: status, an i64, and body, a String. After a redirect, status is the final response’s. A status of 0 means there was no HTTP status: either nothing answered, or the URL is not an HTTP one — a file:// URL has a body but no status:\n0 {\"ok\": true} From a server, the status is the server’s own — 200, 404, and so on — and the body is whatever text came with it, error pages included.\nWhen nothing answers — here, a port on the local machine where nothing listens — httpGet answers an empty string and httpRequest a status of 0 with an empty body:\n0 [status: 0, body: ] A config with no url also answers status 0; curl writes its complaint to standard error.\nA JSON response is read with readJSON (Chapter 62); text going into a URL is prepared with urlEncode (Chapter 58).\nThe web host bridge A web host runs an LQ program behind a web page and reads the program’s standard output as commands, one JSON object per line — Chapter 65 describes eval and evalRef, which send JavaScript to the page. registerCallback is the way back, from the page to the program.\nregisterCallback registerCallback(handler: Closure) -\u003e String\nRegisters handler, a closure (Chapter 12) with one String input, and answers the JavaScript name the page calls it by: LQCallbacks[0] for the first closure registered, then LQCallbacks[1], and so on. At the same time it writes the command that creates that function in the page. Run without a host, as here, the command simply appears on standard output and nothing calls the closure:\n{\"cmd\":\"eval\",\"code\":\"addLQCallback(0)\"} LQCallbacks[0] The closure runs when the page calls the function. Its input is the event’s detail text: whatever the page passes to LQCallbacks[n], or the empty string when it passes nothing. How the call reaches the program depends on how the host runs it. A program loaded into the host as a library has its closure called directly. A program run as a separate process is sent a line on its standard input for each event — {\"type\":\"event\",\"hid\":0,\"detail\":\"ok\"} runs closure 0 with the input \"ok\" — and the program reads those lines with runLoop (Chapter 69), which runs each event’s closure in turn and returns when the input ends. A line naming a closure that was never registered is ignored.\nAny number of closures can be registered; each call answers the next reference.\nWeb pages A web program is built for the web target — choose Web as the project’s target, or lqc build --target web — and runs behind a page in LQWeb, the host in web-framework/.\nThe page. A project may bring its own page, page.html beside its .lqp. Without one the page starts empty, and the program builds it with page. When the program starts. The host starts it once the page has loaded, and from then on everything is events: the page calls the program’s closures, and the closures change the page. When a closure fails. An exception a closure does not catch is reported as any uncaught exception is, and the program goes on: the next event runs as usual. An exit ends the program. In a browser. Execute › Open in Browser (⇧⌘R), or lqc build --target wasm, compiles the program to WebAssembly and writes .build/wasm/index.html. It is one file: the program, the page (page.html or an empty one), and the JavaScript that connects them. Open it by double-clicking; it needs no server. The program’s printing goes to the browser’s console. A console program opens the same way and prints into the page. A page has no files, no processes and no windows; Chapter 69’s drawing does not run there. Generators run there as here, by the same parking as the HTTP methods. The methods below are written in LQ (runtime/Runtime/Web.lqs) on the three primitives above. Each quotes what it puts into the page’s JavaScript, and each answers at once, because the bridge never waits for the page. A program reads the page in one way only: through a closure’s detail. Four complete programs show the shape:\ntests/projects/WebCounter: buttons and a count. WebTodo: a list kept in LQ, with an input field and per-item delete. WebConverter: two linked fields. WebBarGraph: a hand-written page with its own drawing script, driven by LQ. page page(html: String)\nMakes html the page’s body.\nsetText, setHTML and setValue setText(selector: String, text: String) · setHTML(selector: String, html: String) · setValue(selector: String, value: String)\nSet the text, the markup or an input field’s value of the element a CSS selector names (\"#total\", \"li.done\", the first match). setText shows its text as text, so \u003c and \u0026 appear as themselves. setHTML reads its markup as HTML: escape anything a user typed with htmlEscape (Chapter 58) before putting it there.\naddClass and removeClass addClass(selector: String, name: String) · removeClass(selector: String, name: String)\nAdd or remove a CSS class on the element, the usual way to restyle part of a page.\nonClick onClick(selector: String, handler: Closure())\nRuns handler each time the element is clicked. Written above a closure, the closure is the handler:\nadd = \"#add\" group { onClick(add) closure { n: i64 = count ... } } onInput onInput(selector: String, handler: Closure(String))\nRuns handler with the field’s text each time an input field changes. This is how a program learns what the user typed. Keep the text if a button will need it later: WebTodo keeps it in a global, and its Add button reads it from there.\njsQuote jsQuote(text: String) -\u003e String\ntext as a JavaScript string literal, quoted and escaped, which is what the methods above put into the code they send. Use it with eval when you write your own: \"updateTitle(\\{jsQuote(t)})\".\nTesting a web program without a page tests/web/run.sh builds each project that has a web_events file and runs it under tools/web/lqwebhost, which takes the page’s part.\nThe script. It plays the file’s events: click #add, input #title Buy milk, or call 0 2 for a page script’s own call of LQCallbacks[0](\"2\"). The transcript. It prints every line of JavaScript the program sends (eval: …), everything it prints, and each event as \u003e …. The result must equal the project’s expected_transcript. Repeatable. The host seeds the random numbers first, so a program that draws them gives the same transcript every run. In WebAssembly too. The gate also builds each program for the browser and plays the same events through tools/web/lqwebhost.mjs, which runs the page’s own JavaScript in Node. That transcript must be the same file. SQLite A Database is an open SQLite database. Statements are SQLite’s own SQL, passed as text; the methods never throw. A statement that fails answers -1 or no rows, and dbError says why.\ndbOpen and dbClose dbOpen(path: String) -\u003e Database\ndbClose(db: Database) -\u003e boolean\ndbOpen opens the database file at path, creating it when it does not exist. The path \":memory:\" opens a database held in memory, which disappears when it is closed or the program ends; every \":memory:\" open is a new, empty database of its own. dbClose closes the database and answers true. A closed Database must not be used again.\nA file database keeps what was written to it. Here one method writes a row and closes the database; another opens the same file and reads it back:\n[[text: kept on disk]] When the file cannot be opened or created — its directory does not exist, say — dbOpen answers a Database that is not open. Every method given it fails: dbExecute and dbInsert answer -1, dbQuery answers [], dbClose answers false, and dbError answers null database handle (the last example of this chapter shows it). A file that exists but is not a database opens without complaint; the first statement fails, and dbError answers file is not a database.\ndbExecute dbExecute(db: Database, sql: String) -\u003e i64\nRuns sql and answers how many rows it inserted, changed or deleted, or -1 when it failed. sql may hold several statements separated by ;; they run in order and the answer is the last one’s count. Use dbExecute for statements that return no rows — creating tables, inserting, updating and deleting:\n0 3 2 3 For a statement that changes no rows, such as CREATE TABLE, test the answer only against -1. Values that come from outside the program go in through dbInsert’s placeholders, never into sql itself.\ndbInsert dbInsert(db: Database, sql: String, values: [Any]) -\u003e i64\nRuns one statement whose ? placeholders are filled from values, in order, and answers the new row’s id — or -1 when it failed. A placeholder’s value is never read as SQL, whatever text it holds, so this is the safe way to put data into a statement.\nIntegers are stored as integers and so are booleans (true is 1); f32 and f64 are stored as reals and Strings as text. A value of any other type is stored as NULL, and so is every placeholder past the end of values — here Alan has no born, which reads back as Null (Chapter 61), printed NULL. A Null value is stored as NULL too. Values past the last placeholder are ignored. Only the first statement of sql runs.\nThe examples that follow open their database with a helper, openPeople:\n1 2 [[name: Ada, born: 1815], [name: Alan, born: NULL]] An insert the database refuses answers -1. Here the name column is UNIQUE, and Ada is inserted twice:\n-1 UNIQUE constraint failed: people.name dbInsert runs any statement, so an UPDATE or DELETE with placeholders works through it too, but its answer is then the id of the most recent insert on that database, not a count: test it only against -1.\ndbQuery dbQuery(db: Database, sql: String) -\u003e [Any]\nRuns a query and answers every row as a map from column name to value. The column name is the one the query gives — the AS name when there is one. Integers come back as i64, reals as f64, text as String; NULL comes back as Null (Chapter 61), which prints NULL and reads as \"\" or 0 where a type is declared; a binary (blob) value comes back as an empty string. When two columns have the same name, the map keeps the last. A map prints its keys in its own order, not the query’s, so read a value by its name — r.name, here through an each input (Chapter 14):\n[[name: Ada, ratio: 1.5, gap: NULL, age: 36]] [Ada] A query that fails answers [], the same as a query with no rows; ask dbError to tell them apart. Only the first statement of sql runs. A statement that is not a query runs all the same — an INSERT given to dbQuery inserts — and answers [].\ndbQueryOne dbQueryOne(db: Database, sql: String) -\u003e Any\nThe first row of a query, as one map; the rows after it are not read. When the query has no rows, or fails, the answer holds no map at all, and reading a field from it gives the field type’s default — 0 for a number, an empty string for text:\n42 0 Where “no row” must be told apart from a row whose value is 0, use dbQuery and test the result’s length.\ndbError dbError(db: Database) -\u003e String\nSQLite’s message for the most recent call on db. After a call that succeeded it is not an error, so read it straight after the call that failed:\n0 near \"SELEC\": syntax error true null database handle The examples are the methods of tests/projects/LibWeb, run in order.\n",
+  "wordCount" : "2591",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-66-web/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      66. The Web and SQLite
+    </h1>
+  </header> 
+  <div class="post-content"><p>HTTP requests, the bridge a web host uses to call back into a program, the
+methods a web page&rsquo;s program is written with, and SQLite databases.
+Chapter 27 introduces HTTP and SQLite, and Appendix I where a web
+program runs (the Web target, Open in Browser); this chapter gives
+every method&rsquo;s parameters, results and edge cases.  The HTML and URL
+encoders that prepare text for the web are in Chapter 58.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="http">HTTP<a hidden class="anchor" aria-hidden="true" href="#http">#</a></h2>
+<p>The HTTP methods make their requests by running <code>curl</code>, which must be
+installed.  <code>curl</code> follows redirects and stays silent: nothing it does
+appears on the program&rsquo;s output.  Any URL <code>curl</code> understands will do,
+including <code>file://</code>.</p>
+<p><strong>In a browser</strong> (<em>Open in Browser</em>, below) the request is the browser&rsquo;s
+own <code>fetch</code>, and the methods answer exactly as they do here.  A fetch
+answers later, so the page parks the whole program until the response
+arrives, then lets it go on; the program never knows.  The page stays
+live meanwhile, and an event that arrives waits its turn.</p>
+<ul>
+<li><strong>What it needs:</strong> the browser&rsquo;s WebAssembly JavaScript Promise
+Integration.  Chrome has it.  A browser without it answers each request
+with status 0 and says why on its console.</li>
+<li><strong>What it can reach:</strong> only what the browser&rsquo;s own rules let a page
+fetch.  There is no <code>file://</code>, and another site must allow the request
+(CORS).</li>
+</ul>
+<p>The examples here run without a network, so they show only the parts of
+a request that do not need a server: the answer from a <code>file://</code> URL,
+and the answer when nothing answers at all.  What a server <em>receives</em> —
+the method, the headers, the body — and the status codes a server sends
+back cannot be shown offline.  Those parts are described in the text;
+they were checked against a server on the local machine when this
+chapter was written.</p>
+<p>The <code>file://</code> examples write their file first, with a small helper
+method, <code>scratchFile</code>, which puts the text in the temporary directory
+(Chapter 64) and answers both the path and the URL:</p>
+<p><img src="/docs/manual/diagrams/66-scratch-file.svg" alt="scratchFile: pathJoin tempDirectory and name, writeFile, then &ldquo;file://{path}&rdquo;" loading="lazy">
+</p>
+<h3 id="httpget"><code>httpGet</code><a hidden class="anchor" aria-hidden="true" href="#httpget">#</a></h3>
+<p><code>httpGet(url: String) -&gt; String</code></p>
+<p>Fetches <code>url</code> and answers the body of the response:</p>
+<p><img src="/docs/manual/diagrams/66-fetching.svg" alt="write a file, httpGet its file:// URL, print the body, remove the file" loading="lazy">
+</p>
+<pre tabindex="0"><code>line one
+line two
+</code></pre><p>The answer is the body and nothing else.  A server that answers with an
+error — a 404 page, say — gives that page&rsquo;s text, exactly as if it were
+what was asked for, and a request that gets no response at all answers
+an empty string, the same as a response with an empty body.  When the
+difference matters, use <code>httpRequest</code>, which answers the status too.</p>
+<h3 id="httppost-httpput-and-httpdelete"><code>httpPost</code>, <code>httpPut</code> and <code>httpDelete</code><a hidden class="anchor" aria-hidden="true" href="#httppost-httpput-and-httpdelete">#</a></h3>
+<p><code>httpPost(url: String, body: String = &quot;&quot;) -&gt; String</code></p>
+<p><code>httpPut(url: String, body: String = &quot;&quot;) -&gt; String</code></p>
+<p><code>httpDelete(url: String) -&gt; String</code></p>
+<p>The same request with another method.  <code>httpPost</code> and <code>httpPut</code> send
+<code>body</code> with the header <code>Content-Type: application/json</code>; with <code>body</code>
+left unconnected they send an empty body, still marked as JSON.
+<code>httpDelete</code> sends no body.  Each answers the response body, under the
+same rules as <code>httpGet</code>.</p>
+<p>The method and the body mean something only to an HTTP server.  A
+<code>file://</code> URL ignores both, so every one of these reads the file:</p>
+<p><img src="/docs/manual/diagrams/66-file-verbs.svg" alt="httpPost, httpPut and httpDelete on the same file:// URL" loading="lazy">
+</p>
+<pre tabindex="0"><code>the file
+the file
+the file
+</code></pre><p>To send a body that is not JSON, or any other header, use
+<code>httpRequest</code>.</p>
+<h3 id="httprequest"><code>httpRequest</code><a hidden class="anchor" aria-hidden="true" href="#httprequest">#</a></h3>
+<p><code>httpRequest(config: Map) -&gt; Map</code></p>
+<p>A request described by a map, answering the status as well as the body.
+The config&rsquo;s keys:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Key</th>
+          <th>Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>url</code></td>
+          <td>the URL to request</td>
+      </tr>
+      <tr>
+          <td><code>method</code></td>
+          <td><code>&quot;GET&quot;</code>, <code>&quot;PATCH&quot;</code>, … — any method name</td>
+      </tr>
+      <tr>
+          <td><code>headers</code></td>
+          <td>a map of header names to values; each is sent as one header</td>
+      </tr>
+      <tr>
+          <td><code>body</code></td>
+          <td>the text to send</td>
+      </tr>
+  </tbody>
+</table>
+<p>Only <code>url</code> is needed.  With no <code>method</code>, the request is a <code>GET</code>, or a
+<code>POST</code> when there is a <code>body</code>.  A <code>body</code> sent without a <code>Content-Type</code>
+header is marked <code>application/x-www-form-urlencoded</code> (form data); put a
+<code>Content-Type</code> in <code>headers</code> to say otherwise.  Every value is passed to
+<code>curl</code> as data, never as shell text, so a value holding quotes is sent
+exactly as written.</p>
+<p>The answer is a map with two keys: <code>status</code>, an <code>i64</code>, and <code>body</code>, a
+<code>String</code>.  After a redirect, <code>status</code> is the final response&rsquo;s.  A status
+of 0 means there was no HTTP status: either nothing answered, or the URL
+is not an HTTP one — a <code>file://</code> URL has a body but no status:</p>
+<p><img src="/docs/manual/diagrams/66-requesting.svg" alt="build headers and a config map with url, method and headers; httpRequest; print status and body" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+{&#34;ok&#34;: true}
+</code></pre><p>From a server, the status is the server&rsquo;s own — 200, 404, and so on —
+and the body is whatever text came with it, error pages included.</p>
+<p>When nothing answers — here, a port on the local machine where nothing
+listens — <code>httpGet</code> answers an empty string and <code>httpRequest</code> a status
+of 0 with an empty body:</p>
+<p><img src="/docs/manual/diagrams/66-no-answer.svg" alt="httpGet and httpRequest on http://127.0.0.1:9/" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+[status: 0, body: ]
+</code></pre><p>A config with no <code>url</code> also answers status 0; <code>curl</code> writes its
+complaint to standard error.</p>
+<p>A JSON response is read with <code>readJSON</code> (Chapter 62); text going into a
+URL is prepared with <code>urlEncode</code> (Chapter 58).</p>
+<hr>
+<h2 id="the-web-host-bridge">The web host bridge<a hidden class="anchor" aria-hidden="true" href="#the-web-host-bridge">#</a></h2>
+<p>A <strong>web host</strong> runs an LQ program behind a web page and reads the
+program&rsquo;s standard output as commands, one JSON object per line —
+Chapter 65 describes <code>eval</code> and <code>evalRef</code>, which send JavaScript to the
+page.  <code>registerCallback</code> is the way back, from the page to the program.</p>
+<h3 id="registercallback"><code>registerCallback</code><a hidden class="anchor" aria-hidden="true" href="#registercallback">#</a></h3>
+<p><code>registerCallback(handler: Closure) -&gt; String</code></p>
+<p>Registers <code>handler</code>, a closure (Chapter 12) with one <code>String</code> input,
+and answers the JavaScript name the page calls it by: <code>LQCallbacks[0]</code>
+for the first closure registered, then <code>LQCallbacks[1]</code>, and so on.  At
+the same time it writes the command that creates that function in the
+page.  Run without a host, as here, the command simply appears on
+standard output and nothing calls the closure:</p>
+<p><img src="/docs/manual/diagrams/66-registering.svg" alt="registerCallback above a closure that prints &ldquo;clicked: {detail}&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;cmd&#34;:&#34;eval&#34;,&#34;code&#34;:&#34;addLQCallback(0)&#34;}
+LQCallbacks[0]
+</code></pre><p>The closure runs when the page calls the function.  Its input is the
+event&rsquo;s detail text: whatever the page passes to <code>LQCallbacks[n]</code>, or the
+empty string when it passes nothing.  How the call reaches
+the program depends on how the host runs it.  A program loaded into the
+host as a library has its closure called directly.  A program run as a
+separate process is sent a line on its standard input for each event —
+<code>{&quot;type&quot;:&quot;event&quot;,&quot;hid&quot;:0,&quot;detail&quot;:&quot;ok&quot;}</code> runs closure 0 with the input
+<code>&quot;ok&quot;</code> — and the program reads those lines with <code>runLoop</code> (Chapter 69),
+which runs each event&rsquo;s closure in turn and returns when the input ends.
+A line naming a closure that was never registered is ignored.</p>
+<p>Any number of closures can be registered; each call answers the next
+reference.</p>
+<hr>
+<h2 id="web-pages">Web pages<a hidden class="anchor" aria-hidden="true" href="#web-pages">#</a></h2>
+<p>A <strong>web program</strong> is built for the web target — choose <em>Web</em> as the
+project&rsquo;s target, or <code>lqc build --target web</code> — and runs behind a page
+in LQWeb, the host in <code>web-framework/</code>.</p>
+<ul>
+<li><strong>The page.</strong> A project may bring its own page, <code>page.html</code> beside its
+<code>.lqp</code>.  Without one the page starts empty, and the program builds it
+with <code>page</code>.</li>
+<li><strong>When the program starts.</strong> The host starts it once the page has
+loaded, and from then on everything is events: the page calls the
+program&rsquo;s closures, and the closures change the page.</li>
+<li><strong>When a closure fails.</strong> An exception a closure does not catch is
+reported as any uncaught exception is, and the program goes on: the
+next event runs as usual.  An <code>exit</code> ends the program.</li>
+<li><strong>In a browser.</strong> <em>Execute › Open in Browser</em> (⇧⌘R), or
+<code>lqc build --target wasm</code>, compiles the program to WebAssembly and
+writes <code>.build/wasm/index.html</code>.  It is one file: the program, the page
+(<code>page.html</code> or an empty one), and the JavaScript that connects them.
+Open it by double-clicking; it needs no server.  The program&rsquo;s printing
+goes to the browser&rsquo;s console.  A console program opens the same way
+and prints into the page.  A page has no files, no processes and no
+windows; Chapter 69&rsquo;s drawing does not run there.  Generators run there
+as here, by the same parking as the HTTP methods.</li>
+</ul>
+<p>The methods below are written in LQ (<code>runtime/Runtime/Web.lqs</code>) on the
+three primitives above.  Each quotes what it puts into the page&rsquo;s
+JavaScript, and each answers at once, because the bridge never waits for
+the page.  A program reads the page in one way only: through a closure&rsquo;s
+detail.  Four complete programs show the shape:</p>
+<ul>
+<li><code>tests/projects/WebCounter</code>: buttons and a count.</li>
+<li><code>WebTodo</code>: a list kept in LQ, with an input field and per-item delete.</li>
+<li><code>WebConverter</code>: two linked fields.</li>
+<li><code>WebBarGraph</code>: a hand-written page with its own drawing script, driven
+by LQ.</li>
+</ul>
+<h3 id="page"><code>page</code><a hidden class="anchor" aria-hidden="true" href="#page">#</a></h3>
+<p><code>page(html: String)</code></p>
+<p>Makes <code>html</code> the page&rsquo;s body.</p>
+<h3 id="settext-sethtml-and-setvalue"><code>setText</code>, <code>setHTML</code> and <code>setValue</code><a hidden class="anchor" aria-hidden="true" href="#settext-sethtml-and-setvalue">#</a></h3>
+<p><code>setText(selector: String, text: String)</code> · <code>setHTML(selector: String, html: String)</code> · <code>setValue(selector: String, value: String)</code></p>
+<p>Set the text, the markup or an input field&rsquo;s value of the element a CSS
+selector names (<code>&quot;#total&quot;</code>, <code>&quot;li.done&quot;</code>, the first match).  <code>setText</code>
+shows its text as text, so <code>&lt;</code> and <code>&amp;</code> appear as themselves.  <code>setHTML</code>
+reads its markup as HTML: escape anything a user typed with
+<code>htmlEscape</code> (Chapter 58) before putting it there.</p>
+<h3 id="addclass-and-removeclass"><code>addClass</code> and <code>removeClass</code><a hidden class="anchor" aria-hidden="true" href="#addclass-and-removeclass">#</a></h3>
+<p><code>addClass(selector: String, name: String)</code> · <code>removeClass(selector: String, name: String)</code></p>
+<p>Add or remove a CSS class on the element, the usual way to restyle part
+of a page.</p>
+<h3 id="onclick"><code>onClick</code><a hidden class="anchor" aria-hidden="true" href="#onclick">#</a></h3>
+<p><code>onClick(selector: String, handler: Closure())</code></p>
+<p>Runs <code>handler</code> each time the element is clicked.  Written above a
+closure, the closure is the handler:</p>
+<pre tabindex="0"><code>add = &#34;#add&#34;
+group {
+  onClick(add)
+  closure {
+    n: i64 = count
+    ...
+  }
+}
+</code></pre><h3 id="oninput"><code>onInput</code><a hidden class="anchor" aria-hidden="true" href="#oninput">#</a></h3>
+<p><code>onInput(selector: String, handler: Closure(String))</code></p>
+<p>Runs <code>handler</code> with the field&rsquo;s text each time an input field changes.
+This is how a program learns what the user typed.  Keep the text if a
+button will need it later: WebTodo keeps it in a global, and its Add
+button reads it from there.</p>
+<h3 id="jsquote"><code>jsQuote</code><a hidden class="anchor" aria-hidden="true" href="#jsquote">#</a></h3>
+<p><code>jsQuote(text: String) -&gt; String</code></p>
+<p><code>text</code> as a JavaScript string literal, quoted and escaped, which is what
+the methods above put into the code they send.  Use it with <code>eval</code> when
+you write your own: <code>&quot;updateTitle(\{jsQuote(t)})&quot;</code>.</p>
+<h3 id="testing-a-web-program-without-a-page">Testing a web program without a page<a hidden class="anchor" aria-hidden="true" href="#testing-a-web-program-without-a-page">#</a></h3>
+<p><code>tests/web/run.sh</code> builds each project that has a <code>web_events</code> file and
+runs it under <code>tools/web/lqwebhost</code>, which takes the page&rsquo;s part.</p>
+<ul>
+<li><strong>The script.</strong> It plays the file&rsquo;s events: <code>click #add</code>,
+<code>input #title Buy milk</code>, or <code>call 0 2</code> for a page script&rsquo;s own call of
+<code>LQCallbacks[0](&quot;2&quot;)</code>.</li>
+<li><strong>The transcript.</strong> It prints every line of JavaScript the program sends
+(<code>eval: …</code>), everything it prints, and each event as <code>&gt; …</code>.  The result
+must equal the project&rsquo;s <code>expected_transcript</code>.</li>
+<li><strong>Repeatable.</strong> The host seeds the random numbers first, so a program
+that draws them gives the same transcript every run.</li>
+<li><strong>In WebAssembly too.</strong> The gate also builds each program for the
+browser and plays the same events through <code>tools/web/lqwebhost.mjs</code>,
+which runs the page&rsquo;s own JavaScript in Node.  That transcript must be
+the same file.</li>
+</ul>
+<hr>
+<h2 id="sqlite">SQLite<a hidden class="anchor" aria-hidden="true" href="#sqlite">#</a></h2>
+<p>A <code>Database</code> is an open SQLite database.  Statements are SQLite&rsquo;s own
+SQL, passed as text; the methods never throw.  A statement that fails
+answers -1 or no rows, and <code>dbError</code> says why.</p>
+<h3 id="dbopen-and-dbclose"><code>dbOpen</code> and <code>dbClose</code><a hidden class="anchor" aria-hidden="true" href="#dbopen-and-dbclose">#</a></h3>
+<p><code>dbOpen(path: String) -&gt; Database</code></p>
+<p><code>dbClose(db: Database) -&gt; boolean</code></p>
+<p><code>dbOpen</code> opens the database file at <code>path</code>, creating it when it does
+not exist.  The path <code>&quot;:memory:&quot;</code> opens a database held in memory, which
+disappears when it is closed or the program ends; every <code>&quot;:memory:&quot;</code>
+open is a new, empty database of its own.  <code>dbClose</code> closes the
+database and answers <code>true</code>.  A closed <code>Database</code> must not be used
+again.</p>
+<p>A file database keeps what was written to it.  Here one method writes a
+row and closes the database; another opens the same file and reads it
+back:</p>
+<p><img src="/docs/manual/diagrams/66-storing.svg" alt="storing: path in the temporary directory; saveNote; readNotes; print; removeFile" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/66-save-note.svg" alt="saveNote: dbOpen, CREATE TABLE, dbInsert one row, dbClose" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/66-read-notes.svg" alt="readNotes: dbOpen, dbQuery the rows, dbClose" loading="lazy">
+</p>
+<pre tabindex="0"><code>[[text: kept on disk]]
+</code></pre><p>When the file cannot be opened or created — its directory does not
+exist, say — <code>dbOpen</code> answers a <code>Database</code> that is not open.  Every
+method given it fails: <code>dbExecute</code> and <code>dbInsert</code> answer -1, <code>dbQuery</code>
+answers <code>[]</code>, <code>dbClose</code> answers <code>false</code>, and <code>dbError</code> answers
+<code>null database handle</code> (the last example of this chapter shows it).  A
+file that exists but is not a database opens without complaint; the
+first statement fails, and <code>dbError</code> answers <code>file is not a database</code>.</p>
+<h3 id="dbexecute"><code>dbExecute</code><a hidden class="anchor" aria-hidden="true" href="#dbexecute">#</a></h3>
+<p><code>dbExecute(db: Database, sql: String) -&gt; i64</code></p>
+<p>Runs <code>sql</code> and answers how many rows it inserted, changed or deleted,
+or -1 when it failed.  <code>sql</code> may hold several statements separated by
+<code>;</code>; they run in order and the answer is the last one&rsquo;s count.  Use
+<code>dbExecute</code> for statements that return no rows — creating tables,
+inserting, updating and deleting:</p>
+<p><img src="/docs/manual/diagrams/66-executing.svg" alt="dbExecute: CREATE TABLE, INSERT three rows, UPDATE two, DELETE all" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+3
+2
+3
+</code></pre><p>For a statement that changes no rows, such as <code>CREATE TABLE</code>, test the
+answer only against -1.  Values that come from outside the program go
+in through <code>dbInsert</code>&rsquo;s placeholders, never into <code>sql</code> itself.</p>
+<h3 id="dbinsert"><code>dbInsert</code><a hidden class="anchor" aria-hidden="true" href="#dbinsert">#</a></h3>
+<p><code>dbInsert(db: Database, sql: String, values: [Any]) -&gt; i64</code></p>
+<p>Runs <strong>one</strong> statement whose <code>?</code> placeholders are filled from <code>values</code>,
+in order, and answers the new row&rsquo;s id — or -1 when it failed.  A
+placeholder&rsquo;s value is never read as SQL, whatever text it holds, so
+this is the safe way to put data into a statement.</p>
+<p>Integers are stored as integers and so are booleans (<code>true</code> is 1); <code>f32</code>
+and <code>f64</code> are stored as reals and <code>String</code>s as text.  A value of any
+other type is stored as <code>NULL</code>, and so is every placeholder past the end
+of <code>values</code> — here Alan has no <code>born</code>, which reads back as <code>Null</code>
+(Chapter 61), printed <code>NULL</code>.  A <code>Null</code> value is stored as <code>NULL</code> too.  Values
+past the last placeholder are ignored.  Only the first
+statement of <code>sql</code> runs.</p>
+<p>The examples that follow open their database with a helper,
+<code>openPeople</code>:</p>
+<p><img src="/docs/manual/diagrams/66-open-people.svg" alt="openPeople: dbOpen &ldquo;:memory:&rdquo;, CREATE TABLE people with a UNIQUE name" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/66-inserting.svg" alt="dbInsert Ada with two values and Alan with one; dbQuery the table" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+2
+[[name: Ada, born: 1815], [name: Alan, born: NULL]]
+</code></pre><p>An insert the database refuses answers -1.  Here the <code>name</code> column is
+<code>UNIQUE</code>, and Ada is inserted twice:</p>
+<p><img src="/docs/manual/diagrams/66-refusing.svg" alt="dbInsert the same row twice; print the second answer and dbError" loading="lazy">
+</p>
+<pre tabindex="0"><code>-1
+UNIQUE constraint failed: people.name
+</code></pre><p><code>dbInsert</code> runs any statement, so an <code>UPDATE</code> or <code>DELETE</code> with
+placeholders works through it too, but its answer is then the id of the
+most recent insert on that database, not a count: test it only against
+-1.</p>
+<h3 id="dbquery"><code>dbQuery</code><a hidden class="anchor" aria-hidden="true" href="#dbquery">#</a></h3>
+<p><code>dbQuery(db: Database, sql: String) -&gt; [Any]</code></p>
+<p>Runs a query and answers every row as a map from column name to value.
+The column name is the one the query gives — the <code>AS</code> name when there
+is one.  Integers come back as <code>i64</code>, reals as <code>f64</code>, text as <code>String</code>;
+<code>NULL</code> comes back as <code>Null</code> (Chapter 61), which prints <code>NULL</code> and reads as
+<code>&quot;&quot;</code> or <code>0</code> where a type is declared; a binary (blob) value comes back as an
+empty string.
+When two columns have the same name, the map keeps the last.  A map
+prints its keys in its own order, not the query&rsquo;s, so read a value by
+its name — <code>r.name</code>, here through an each input (Chapter 14):</p>
+<p><img src="/docs/manual/diagrams/66-querying.svg" alt="dbQuery a row of four kinds of value; print it; r.name over the rows" loading="lazy">
+</p>
+<pre tabindex="0"><code>[[name: Ada, ratio: 1.5, gap: NULL, age: 36]]
+[Ada]
+</code></pre><p>A query that fails answers <code>[]</code>, the same as a query with no rows; ask
+<code>dbError</code> to tell them apart.  Only the first statement of <code>sql</code> runs.
+A statement that is not a query runs all the same — an <code>INSERT</code> given to
+<code>dbQuery</code> inserts — and answers <code>[]</code>.</p>
+<h3 id="dbqueryone"><code>dbQueryOne</code><a hidden class="anchor" aria-hidden="true" href="#dbqueryone">#</a></h3>
+<p><code>dbQueryOne(db: Database, sql: String) -&gt; Any</code></p>
+<p>The first row of a query, as one map; the rows after it are not read.
+When the query has no rows, or fails, the answer holds no map at all,
+and reading a field from it gives the field type&rsquo;s default — 0 for a
+number, an empty string for text:</p>
+<p><img src="/docs/manual/diagrams/66-querying-one.svg" alt="dbQueryOne &ldquo;SELECT 6 * 7 AS answer&rdquo;, then the same query with WHERE 0" loading="lazy">
+</p>
+<pre tabindex="0"><code>42
+0
+</code></pre><p>Where &ldquo;no row&rdquo; must be told apart from a row whose value is 0, use
+<code>dbQuery</code> and test the result&rsquo;s <code>length</code>.</p>
+<h3 id="dberror"><code>dbError</code><a hidden class="anchor" aria-hidden="true" href="#dberror">#</a></h3>
+<p><code>dbError(db: Database) -&gt; String</code></p>
+<p>SQLite&rsquo;s message for the most recent call on <code>db</code>.  After a call that
+succeeded it is <code>not an error</code>, so read it straight after the call that
+failed:</p>
+<p><img src="/docs/manual/diagrams/66-failing.svg" alt="a query with a syntax error: length of rows, dbError, dbClose; dbError on a database that did not open" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+near &#34;SELEC&#34;: syntax error
+true
+null database handle
+</code></pre><hr>
+<p>The examples are the methods of <code>tests/projects/LibWeb</code>, run in order.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

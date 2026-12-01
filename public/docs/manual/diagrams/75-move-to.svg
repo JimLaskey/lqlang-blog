@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="739" height="226" viewBox="0 0 739 226">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 63 46 C 63 79.33, 63.67 113.67, 63.67 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 94 102 C 94 122, 94.83 127, 94.83 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 126 46 C 126 79.33, 126 113.67, 126 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 269 102 C 269 141.78, 157.17 107.22, 157.17 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 188 102 C 188 122, 188.33 127, 188.33 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 302 171 C 302 191, 302 183, 302 203" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 440 171 C 440 191, 440 183, 440 203" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="323.50" y="78.50" width="407" height="37" fill="#FFFFFF" stroke="none"/>
+  <text x="327.50" y="95.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">What&#160;a&#160;Keyed&#160;view's&#160;paint&#160;does&#160;around&#160;its&#160;child:&#160;push&#160;the&#160;key&#160;with</text>
+  <text x="327.50" y="108.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">the&#160;bounds&#160;the&#160;layout&#160;gave&#160;it,&#160;read&#160;where&#160;it&#160;is&#160;drawn,&#160;pop.</text>
+    </g>
+    <g>
+  <polygon points="63,32 56,46 70,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="63" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="126,32 119,46 133,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="126" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="64" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 64 102 L 124 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="94" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0.0</text>
+  <circle cx="94" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="239" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 239 102 L 299 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="269" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">100.0</text>
+  <circle cx="269" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="158" y="78" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 158 102 L 218 102" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="188" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">40.0</text>
+  <circle cx="188" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="147" width="187" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="126" y="163" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">viewKeyPush(key, x, y, w, h)</text>
+  <circle cx="63.67" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="94.83" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="126" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="157.17" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="188.33" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="251.50" y="147" width="101" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="302" y="163" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">keyedMoving</text>
+  <circle cx="302" cy="171" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="384" y="147" width="112" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="440" y="163" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">viewKeyDrawY</text>
+  <circle cx="440" cy="171" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="557" y="147" width="96" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="605" y="163" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">viewKeyPop</text>
+    </g>
+    <g>
+  <polygon points="302,217 295,203 309,203" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="302" cy="203" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="440,217 433,203 447,203" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="440" cy="203" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

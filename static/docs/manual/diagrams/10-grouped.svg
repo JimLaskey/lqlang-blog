@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="453" height="193" viewBox="0 0 453 193">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 85 56 C 85 76, 85 68, 85 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 397 56 C 397 76, 397 68, 397 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="49.50" y="32" width="71" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 49.50 56 L 120.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="85" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;before&quot;</text>
+  <circle cx="85" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="88" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="85" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(before)</text>
+  <circle cx="85" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+    </g>
+    <g>
+  <rect x="367" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 367 56 L 427 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="397" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;after&quot;</text>
+  <circle cx="397" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="349.50" y="88" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="397" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(after)</text>
+  <circle cx="397" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="169" y="88" width="148" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 169 112 L 317 112" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="243" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;first in the group&quot;</text>
+  <circle cx="243" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="169" y="112" width="148" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="243" y="128" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+    </g>
+    <g>
+  <rect x="169" y="136" width="148" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 169 160 L 317 160" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="243" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;second in the group&quot;</text>
+  <circle cx="243" cy="160" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="169" y="160" width="148" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="243" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+    </g>
+  </g>
+  </g>
+</svg>

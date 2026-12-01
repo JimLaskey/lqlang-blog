@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="591" height="289" viewBox="0 0 591 289">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 116 56 C 116 92.86, 223 51.14, 223 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 269 56 C 269 76, 269 68, 269 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 246 112 C 246 141.04, 246 170.96, 246 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 397 168 C 397 188, 396.83 180, 396.83 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 552 168 C 552 204.17, 447.17 163.83, 447.17 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 422 224 C 422 244, 422 236, 422 256" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32.50" y="32" width="167" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 56 L 199.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="116" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;2026-10-05T23:15:00Z&quot;</text>
+  <circle cx="116" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="239" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 239 56 L 299 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="269" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">2</text>
+  <circle cx="269" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="177" y="88" width="138" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="246" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">addHours(late, two)</text>
+  <circle cx="223" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="269" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="246" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="199" y="200" width="94" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="246" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(later)</text>
+  <circle cx="246" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="313.50" y="144" width="167" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 313.50 168 L 480.50 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="397" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;2026-10-05T06:00:00Z&quot;</text>
+  <circle cx="397" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="522" y="144" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 522 168 L 582 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="552" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">-36</text>
+  <circle cx="552" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="346.50" y="200" width="151" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="422" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">addHours(early, back)</text>
+  <circle cx="396.83" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="447.17" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="422" cy="224" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="369.50" y="256" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="422" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(earlier)</text>
+  <circle cx="422" cy="256" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

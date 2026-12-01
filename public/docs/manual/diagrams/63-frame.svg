@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="177" viewBox="0 0 244 177">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 205 56 C 205 76, 171 68, 171 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 88 56 C 88 87.01, 121 112.99, 121 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 171 112 C 171 132, 171 124, 171 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32.50" y="32" width="111" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="88" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">currentWindow</text>
+  <circle cx="88" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="175,42 185,32 225,32 235,42 235,46 225,56 185,56 175,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="205" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">global</text>
+  <circle cx="205" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="141,88 141,88 191,88 201,98 201,102 191,112 141,112 141,112" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="171" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">done</text>
+  <circle cx="171" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="171" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="71" y="144" width="150" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="146" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowRequestClose</text>
+  <circle cx="121" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="166,139 176,139 171,149" fill="#3D6699" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

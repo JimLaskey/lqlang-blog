@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Part III: The Runtime Library | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="What the runtime provides and how its parts fit together: text, arrays and
+maps, numbers, types at run time, files and processes, data formats, time,
+the web and databases, and concurrency.  Each chapter explains the concepts
+and shows the methods at work; every method is listed, with its signatures,
+in the generated references —
+LQ-CORE-REFERENCE and
+LQ-UI-REFERENCE — and in the IDE&rsquo;s Method
+Reference (⇧⌘M).
+Contents of the manual
+Part III is complete: Chapters 20–28.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/03-runtime/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/03-runtime/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/03-runtime/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Part III: The Runtime Library">
+  <meta property="og:description" content="What the runtime provides and how its parts fit together: text, arrays and maps, numbers, types at run time, files and processes, data formats, time, the web and databases, and concurrency. Each chapter explains the concepts and shows the methods at work; every method is listed, with its signatures, in the generated references — LQ-CORE-REFERENCE and LQ-UI-REFERENCE — and in the IDE’s Method Reference (⇧⌘M).
+Contents of the manual
+Part III is complete: Chapters 20–28.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Part III: The Runtime Library">
+<meta name="twitter:description" content="What the runtime provides and how its parts fit together: text, arrays and
+maps, numbers, types at run time, files and processes, data formats, time,
+the web and databases, and concurrency.  Each chapter explains the concepts
+and shows the methods at work; every method is listed, with its signatures,
+in the generated references —
+LQ-CORE-REFERENCE and
+LQ-UI-REFERENCE — and in the IDE&rsquo;s Method
+Reference (⇧⌘M).
+Contents of the manual
+Part III is complete: Chapters 20–28.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Part III: The Runtime Library",
+      "item": "https://lqlang.org/docs/manual/03-runtime/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Part III: The Runtime Library",
+  "name": "Part III: The Runtime Library",
+  "description": "What the runtime provides and how its parts fit together: text, arrays and maps, numbers, types at run time, files and processes, data formats, time, the web and databases, and concurrency. Each chapter explains the concepts and shows the methods at work; every method is listed, with its signatures, in the generated references — LQ-CORE-REFERENCE and LQ-UI-REFERENCE — and in the IDE\u0026rsquo;s Method Reference (⇧⌘M).\nContents of the manual\nPart III is complete: Chapters 20–28.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "What the runtime provides and how its parts fit together: text, arrays and maps, numbers, types at run time, files and processes, data formats, time, the web and databases, and concurrency. Each chapter explains the concepts and shows the methods at work; every method is listed, with its signatures, in the generated references — LQ-CORE-REFERENCE and LQ-UI-REFERENCE — and in the IDE’s Method Reference (⇧⌘M).\nContents of the manual\nPart III is complete: Chapters 20–28.\n20. Strings and Text Chapter 49 shows the everyday string tasks — joining, splitting, cutting at a separator, replacing, building a string in a loop. This chapter explains the model underneath them and covers the rest of the library: searching, comparing, characters, patterns, encodings and editable text.\nWhat a String is A String is a sequence of Unicode characters stored as UTF-8. length counts characters; byteLength counts the bytes that hold them, which is larger when a character needs more than one:\n5 6 A String value is a slice: a view of a stretch of text, not a copy of it. Operations that return part of a string — find, before, after, trim, the items split returns — return slices of the original, so they cost nothing however long the text is. Strings never change, so a slice can never see its text change underneath it.\nSlices of slices find returns the slice of the text where the needle occurs. That slice still knows where it sits in the text, and the slice operations use that: withBefore extends it back to the start of the text, withAfter forward to the end:\na= =b=c before and after (Chapter 49) are the same pair without the slice itself. findNext searches onward from a slice, so a chain of them walks through the text; here the second = is found and the text after it taken:\nc The second argument of these operations must be a slice of the first — a result of find or of another slice operation. A separate string that merely has the same characters is somewhere else in memory, and before(line, \"=\") with a freshly written \"=\" answers an empty string. Find it first, then cut.\nWhen nothing is found A search that finds nothing returns an empty string. Test for it with empty (or notEmpty):\ntrue Searching The search family differs in which occurrence it returns:\nMethod Returns find / findFirst the first occurrence findLast the last occurrence findNext, findPrev the next or previous occurrence from a slice findAll every non-overlapping occurrence, as an array contains, startsWith, endsWith a boolean answer Each find… has an …Insensitive twin that ignores case. What it returns is still a slice of the text, spelled as the text spells it:\n[the, the] the Changing text trim drops leading and trailing whitespace (spaces, tabs, line breaks), upper and lower change case, replace substitutes every occurrence of one string with another, and repeat joins a string to itself a number of times. Each returns a new string (or, for trim, a slice); the original is untouched.\nComparing == and != compare two strings’ contents. The ordering operators (\u003c, \u003e, …) are not defined for strings; compare answers a number that is negative, zero or positive as the first string sorts before, the same as, or after the second. It compares by character code, so every capital sorts before every lower-case letter; compareInsensitive ignores case:\n31 -1 Only the sign of the result is meaningful.\nCharacters A string under an each input yields its characters one at a time, each as its Unicode code point, an i64 (Chapter 14):\n65 233 Patterns match, captureGroups, replacePattern and splitPattern take a regular expression — Perl-compatible syntax (Chapter 58): [0-9], \\d, {3}, +, *, ?, | and parentheses for groups. captureGroups returns the text of each parenthesised group in the first match; replacePattern replaces every match:\n[555, 1234] call ###-#### or ###-#### splitPattern splits wherever the pattern matches — on \" +\", for example, to split on runs of spaces. Use the plain methods (find, replace, split) when the text you are looking for is fixed; they are faster and nothing in the needle needs escaping.\nEncodings and hashes Method Does base64Encode, base64Decode Base64, for binary data carried as text urlEncode, urlDecode percent-encoding for URLs htmlEscape, htmlUnescape \u003c, \u003e, \u0026 and quotes as HTML entities md5, sha256 a hex digest of the text inflate decompress zlib data, as [u8] (Chapter 58) hash a 64-bit hash of any value, for tables and caches Each encoding has its inverse, so a round trip gives back what went in:\naGkgdGhlcmU= hi there Editable text A TextBuf is text that changes in place: it has a cursor, a selection and an undo history. It is what the view layer’s text fields and the example editors are built on (Chapter 32), but it works without a window. textBufNew makes one; methods named textBuf… insert and delete at the cursor, move it by character, word or line, select, and undo; and textBufValue reads the whole text:\n\u003ehello hello The calls on one buffer run in the order they are written (Chapter 10). The full list is under “Text buffer” in the core reference.\nFixture: ManualStrings.\n21. Arrays and Maps An array holds values of one type in order; a map holds values looked up by key. Chapter 45 shows the loops that work over them — mapping, filtering, folding, sorting, chunking. This chapter covers what the library does with them directly.\nArrays are slices An array value is a slice, exactly like a String (Chapter 20): a view of a run of elements. The same operations work on it. find returns the slice where a run of elements occurs, and before, after, withBefore and withAfter cut around it:\n[3, 1, 4] [1, 5, 9] As with strings, the second argument must be a slice of the first. skipNext drops a number of elements from the front and skipPrev from the end:\n[4, 1, 5, 9] [3, 1, 4, 1] None of these copies the elements. Arrays never change once made: a node that “changes” an array — joining it, mapping over it — makes a new one.\nJoining join with two arrays makes one array of the first’s elements followed by the second’s:\n[1, 2, 3] With a single array of arrays, join flattens it one level:\n[1, 2, 3, 4, 5] Length and indexing length counts the elements. at reads the element at a position, counting from 0; a position outside the array throws an outOfRange exception (Chapter 18):\n3 20 at is for reading one element whose position you know. To visit every element, use an each input (Chapter 14) — not at over a range of positions, which does the same work less directly and can go out of range.\nnext takes an array apart from the front: its outputs are the first element and the rest of the array, which can be taken apart again:\n10 [20, 30] prev does the same from the end.\nMaps A map from keys to values is built from a table whose type is Map, with key and value columns (Chapter 6), or with map(keys, values) from two arrays of equal length. get looks a key up. A key that is not there answers the default value of the type the output is declared as — 0 here — so use contains when absence matters:\n85 0 false When absence matters, declare a second output on the get: it answers the value and whether the key was there, `get(m, k)` -\u003e (value: i64, found: boolean). found is a boolean, so a control mark can sit on it — continueNot found skips an element whose key is missing (Chapter 14). contains asks the same question on its own.\ncount is the number of entries, and keys and values return them as arrays.\nA map is a value put returns a new map with a key added or replaced, and remove a new map without a key. Neither changes the map it was given, so anything else reading that map still sees it as it was:\n[y: 2, x: 1] [y: 2, x: 1, z: 3] A put that nothing else reads the old map of — the update of a fold (reduce), or one in a chain of updates — is made in place, so a map built one put at a time is as cheap as one built in a step. Anywhere else each put copies the map — and a fold that still copies its accumulator every step says so with a warning, naming the reason: the accumulator is read elsewhere in the step, each step’s result is kept too, or a continue or break may drop a step after its update.\nWalking a map To visit every entry, take the keys and put them under an each input:\ny = 2 x = 1 The keys come back in the map’s own order, which is not the order they were added in; sort them first if the order matters (Chapter 45).\nentries(m) answers the key and the value together, as (key, value) tuples, in the same order — read as e.key and e.value under each e, or as bare names: `\"\\{key} = \\{value}\"`(each pack e \u003c- entries(m)).\nFixture: ManualCollections.\nTyped maps A map whose keys and values are all of one type each can say so: its type is written {String, i64} — key type, then value type. The key is an integer type or String; the value can be anything, another map included. A typed map keeps its keys and values as they are rather than in boxes, so a lookup is about four times faster.\nA map becomes typed where its type is written: `map(none, none)` -\u003e (m: {String, i64}) makes an empty one, and a declared {String, i64} — on a call’s output, a method’s output, or a cast — converts a Map to one. The conversion is CHECKED: an entry of another type throws a type exception rather than being read as something it is not.\nA typed map is a Map: it passes wherever a Map is declared, and every Map method reads it. The other way needs that conversion — a Map handed to a parameter declared {String, i64} finds no method to call. Its own get, put, remove, contains, keys, values and entries are typed: get answers a V and found, keys a [K], entries (key: K, value: V) tuples.\nlqc infer suggests the type where a method builds a map whose keys and values all agree: map(…) and the puts and removes that follow it, a fold of them included. In the IDE the suggestion is a repair (Chapter 41): Apply types the whole map at once, and nothing changes until you do. From the command line, lqc infer --write-typed-maps writes it into the file.\nFixtures: TypedMapBasics, TypedMapOps, TypedMapInfer.\n22. Numbers, Math and Ranges Chapter 8 covers the numeric types and Chapter 9 the operators. This chapter covers the math library and what can be done with a range as a value. Converting between types is Chapter 23.\nRounding floor rounds down and ceil rounds up, both to an i64. Down means toward negative infinity, so floor(-2.7) is -3:\n2 3 -3 Limits min and max pick the smaller or larger of two values, clamp keeps a value between a low and a high bound, and abs drops the sign. Each has an i64 and an f64 form:\n10 3 Powers, roots and logarithms pow(base, exponent), sqrt, log (natural) and log10 work on f64:\n1024 1.41421 Printing an f64 shows at most six significant digits, and no decimal point when the value is whole. The value itself keeps its full precision; only the printed form is short.\nAngles The trigonometric functions — sin, cos, tan and their inverses asin, acos, atan — work in radians; pi() is π. atan2(y, x) gives the angle of the point (x, y), using both signs to place it in the right quadrant:\n1 0.785398 Blending and easing lerp(a, b, t) is the value a fraction t of the way from a to b. smoothstep and smootherstep rise from 0 to 1 along an S-shaped curve between two edges. The ease… family — easeInQuad, easeOutCubic, easeInOutSine and the rest — reshape a progress value between 0 and 1, for animation (Part IV):\n2.5 0.0625 Random numbers random() is an f64 from 0 up to but not including 1. randomInt(lo, hi) is an integer from lo to hi, both included. There is no seed: a program gets different numbers on every run, so test the properties of a random result rather than its value:\ntrue Ranges as values A range (Chapter 9) is a value like any other: it can be connected, printed and passed to methods. length counts its values and in asks whether a value is one of them — for a stepped range, that means landing on a step:\n0..10:3 4 true false Under an each input a range yields its values one at a time (Chapter 14); that is how to count, or to repeat something a number of times (Chapter 45).\nA range becomes an array by cast, chosen like every cast by the type the output declares: numbers: [i64] = cast(0...3) is [0, 1, 2, 3], the values an each input would yield, in that order. Nothing converts a range on its own — a method that takes an array is handed cast(r), so the array is made where it is written (Chapter 23).\nBits The operators \u0026, |, ^, ~, \u003c\u003c, \u003e\u003e and #\u003e\u003e (Chapter 9) work on whole integers, and each has a function form (bitAnd, bitShl, bitUShr, …). For single bits, counting from 0 at the lowest, there are bitSet, bitClear, bitToggle and bitTest, and bitCount counts the bits that are set:\n14 3 Fixture: ManualNumbers.\n23. Types, Casting and Any at Runtime Chapter 8 introduced cast and Any. This chapter is the reference for converting between types and for inspecting a value’s type while the program runs.\nHow cast chooses its target There is one name, cast, and many methods behind it — one for each pair of types it converts between. The argument’s type is known; the target comes from the type the output is declared as (Chapter 19). Under an each input, the target is the element type of the declared array: a cast whose output is [boolean] converts each value to a boolean. In the middle of an expression, such as cast(x) * 0.5, the other operand decides.\nNumbers to numbers Floating point to integer drops the fraction, which moves toward zero: cast(-2.7) is -2, where floor(-2.7) (Chapter 22) is -3.\n-2 -3 A value too large for a narrower integer type keeps only the bits that fit, so it wraps: 300 as a u8 is 44 (300 − 256).\n44 Widening — a smaller integer to a larger, an integer to floating point — happens by itself where it is needed (Chapter 8) and never loses a value.\nText to numbers cast from a String to a number reads the number at the start of the text. Text with digits and then something else gives the digits; text that does not start with a number gives 0, with no error:\n[42, 4, 0] 3.5 So 0 can mean “the text said 0” or “the text was not a number”. When the text comes from outside the program, check it first — with match and a pattern such as \"^-?[0-9]+$\" (Chapter 20).\nAnything to text cast to String gives the same text println would print, and so does a string literal’s hole (\"\\{x}\"). For a floating-point number that means at most six significant digits:\n0.333333 8 Booleans true casts to 1 and false to 0. A number casts to false when it is 0 and true otherwise:\n[false, true, true] 1 A guard (Chapter 13) never does this conversion for you: it takes a boolean, so compare first — count \u003e 0.\nAsking a value its type typeOf returns a value’s type as a Type, and name gives the type’s name as text. Comparing a Type with a string compares the name, so typeOf(x) == \"i64\" is the usual test:\n[i64, String, f64] [true, false, false] The test is fast: it compares the type itself, not text.\nTaking a value out of Any A value in an Any is unboxed by declaring the type wanted on the output of the node that produces it. The value is converted where a conversion exists, the same conversions cast makes. Where none does, a number or text read as a Map or a struct, it throws type:\n7 8 2 An i64 7 read as f64 is 7; the text \"8\" read as i64 is parsed, as cast would; 2.5 read as i64 drops the fraction. When the kinds of value in an Any vary, look at typeOf first and choose with if or case (Chapter 13); when a call on it has overloads, the dispatcher chooses for you (Chapter 19).\nAn array is not converted: an Any holding a [[i64]] or a [String] read as a [i64] raises a type exception naming both types, which a try can catch (Chapter 18).\nFixture: ManualCasting.\n24. Files, Processes and the Environment A program talks to the rest of the computer through files, its command line, its environment variables, standard input and output, and the programs it starts.\nReading and writing files writeFile(path, text) replaces a file’s contents, creating the file if it is missing; appendFile adds to the end. Both answer a status code, 0 for success. readFile gives back the whole text; readLines gives it as an array of lines:\n0 [one, two, three] true false A newline ends a line, so a file that ends with a newline has no empty line after it. These calls act on the file in the order they are written (Chapter 10). readBytes and writeBytes do the same with the raw bytes, as an array of i64. To read a JSON file, read its text and parse that with readJSON (Chapter 25).\nWhen a file cannot be read readFile has two outputs: the text, and a status code that is 0 when the read worked and the system’s error number when it did not. A file that cannot be read gives empty text, so test the status, not the text:\n0 true The other file calls say what happened with a boolean — removeFile, removeDirectory, makeExecutable, copyFile, moveFile, createDirectory — or answer an empty result, as readLines does. scratchDirectory(name) makes a directory of the program’s own in the temporary directory and answers its path (Chapter 64).\nPaths A path is a String. The path… methods take one apart without looking at the disk:\n/home/ada/notes today.md today md [/, home, ada, notes, today.md] pathJoin(dir, name) puts two parts together with the separator, normalizePath removes . and .. steps (and, for a path that exists, follows symbolic links), and isAbsolutePath says whether a path starts from the root. exists, isFile, isDirectory and fileSize ask the disk.\nA relative path is relative to the program’s current directory. lqc run starts a program in its project’s directory, so a relative path names a file beside the .lqs files. currentDirectory says where that is, and tempDirectory names a place for files nobody needs to keep.\nListing a directory listDirectory gives the names of the entries in a directory, and glob(dir, pattern) the paths that match a pattern — * for any run of characters, ? for one. Both come back sorted:\n[ManualFiles.lqp, ManualFiles.lqs] The command line and the environment ARGS is the program’s command line as an array of strings. Its first element is the path of the program itself, and the arguments follow:\n1 lqc run -- a b passes arguments on, and so does lq tool.lqs a b, which runs a program as a tool (Appendix D). env(name) reads an environment variable, empty when it is not set, and setEnv(name, value) sets one for this program and the programs it starts:\nyes Standard input and output println writes a line to standard output and print writes text without ending the line. error writes text to standard error, which is where messages about a problem belong; like print, it does not end the line, so finish the text with \\n. It does not stop the program (to stop work in progress, throw an exception — Chapter 18). eprint and eprintln are the same for text, eprintln ending the line. exit(status) ends the program there, with that status, which is how a tool says it failed. readLine reads a line from standard input, and stdinEOF says whether the input has run out.\nThis program asks for a name and greets with it. When the name is empty the greeting is skipped: its println is guarded by whenNot (Chapter 13), so it runs only when empty says false. trim makes a line of spaces count as empty.\nGiven Ada:\nWhat is your name? Hello World! My name is Ada Given an empty line it prints only the prompt. (A terminal shows the newline you type after the name, so there the greeting starts on a line of its own.)\nRunning other programs exec(program, arguments, variables) runs a program and waits for it. It has three outputs: the text it wrote to standard output, the text it wrote to standard error, and its exit status. variables adds to the environment it inherits, for it alone, each element written NAME=value, and is [] for none:\nhello world 0 The arguments go to the program exactly as given, one element each, with no quoting to get wrong. exec(line) takes the program and its arguments together, split at white space, with no shell either: exec(\"echo hello world\") is the same run. shell(command) instead hands a whole command line to the system shell, so pipes and wildcards work, and answers what it printed:\nLQ Prefer exec for anything built from data: with shell, text that contains spaces, quotes or ; becomes part of the command.\nA program run any of these ways has no standard input: one that reads it finds the end at once. exec(program, arguments, variables, input, limitMs) gives it a file for standard input and a time limit, killing it at the limit with status -2; with a sixth input, directory, it runs somewhere other than here. Two more methods cover the rest, in Chapter 65:\nMethod Does execReplace a program in this one’s place: the same process, standard streams and directory alarm ends the process after some seconds, even after execReplace Fixture: ManualFiles.\n25. Data Formats The runtime reads and writes three text formats: JSON, CSV (and its tab-separated cousin), and INI, plus simple key=value lists. All of them work on text; to read a file, read its text first (Chapter 24).\nReading JSON readJSON parses JSON text into LQ values: an object becomes a Map, an array an [Any], a string a String, a whole number an i64, a number with a fraction or exponent an f64, and true/false a boolean. null becomes an empty Any, which reads as the default value of whatever type it is declared as. Text that is not JSON throws format; for text that may not be, declare a second output, -\u003e (value, ok), and test it (Chapter 62).\nA field of an object is read with a dot, as for any map (Chapter 21); declare the type you expect on the output:\nAda 1815 [Analytical, Note G] Reaching into nested values jsonGet(value, path) follows a dotted path through nested objects and arrays in one step — a name for an object’s field, a number for an array’s position (\"langs.1\"). Any step that does not exist answers an empty Any:\nLondon Changing JSON values jsonSet(value, path, new) returns a copy with the value at the path replaced, creating the objects along the way that are missing. Like put (Chapter 21), it does not change the value it was given:\n{\"a\":1} {\"a\":1, \"b\":{\"c\":2}} Writing JSON writeJSON(value, indent) turns a value into JSON text — on one line when the indent is 0, or indented by that many spaces a level. toPrettyJSON(value) is the indented form with two spaces. Maps become objects and arrays arrays; a struct becomes an object of its fields:\n{ \"name\": \"Ada\", \"tags\": [ \"x\", \"y\" ] } CSV and TSV parseCSV splits CSV text into rows of fields, a [[String]]. A field in double quotes may contain the separator. An optional second argument names a separator other than a comma, and parseTSV splits on tabs. toCSV goes back the other way, quoting the fields that need it:\n",
+  "wordCount" : "5597",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/03-runtime/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Part III: The Runtime Library
+    </h1>
+  </header> 
+  <div class="post-content"><p>What the runtime provides and how its parts fit together: text, arrays and
+maps, numbers, types at run time, files and processes, data formats, time,
+the web and databases, and concurrency.  Each chapter explains the concepts
+and shows the methods at work; every method is listed, with its signatures,
+in the generated references —
+<a href="/docs/runtime/lq-core-reference/">LQ-CORE-REFERENCE</a> and
+<a href="/docs/ui/lq-ui-reference/">LQ-UI-REFERENCE</a> — and in the IDE&rsquo;s Method
+Reference (⇧⌘M).</p>
+<p><a href="/docs/manual/">Contents of the manual</a></p>
+<p><em>Part III is complete: Chapters 20–28.</em></p>
+<hr>
+<h2 id="20-strings-and-text">20. Strings and Text<a hidden class="anchor" aria-hidden="true" href="#20-strings-and-text">#</a></h2>
+<p>Chapter 49 shows the everyday string tasks — joining, splitting, cutting
+at a separator, replacing, building a string in a loop.  This chapter
+explains the model underneath them and covers the rest of the library:
+searching, comparing, characters, patterns, encodings and editable text.</p>
+<h3 id="what-a-string-is">What a String is<a hidden class="anchor" aria-hidden="true" href="#what-a-string-is">#</a></h3>
+<p>A <code>String</code> is a sequence of Unicode characters stored as UTF-8.  <code>length</code>
+counts characters; <code>byteLength</code> counts the bytes that hold them, which is
+larger when a character needs more than one:</p>
+<p><img src="/docs/manual/diagrams/20-measuring.svg" alt="length and byteLength of &ldquo;héllo&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>5
+6
+</code></pre><p>A String value is a <strong>slice</strong>: a view of a stretch of text, not a copy of
+it.  Operations that return part of a string — <code>find</code>, <code>before</code>, <code>after</code>,
+<code>trim</code>, the items <code>split</code> returns — return slices of the original, so they
+cost nothing however long the text is.  Strings never change, so a slice
+can never see its text change underneath it.</p>
+<h3 id="slices-of-slices">Slices of slices<a hidden class="anchor" aria-hidden="true" href="#slices-of-slices">#</a></h3>
+<p><code>find</code> returns the slice of the text where the needle occurs.  That slice
+still knows where it sits in the text, and the slice operations use that:
+<code>withBefore</code> extends it back to the start of the text, <code>withAfter</code> forward
+to the end:</p>
+<p><img src="/docs/manual/diagrams/20-slicing.svg" alt="find &ldquo;=&rdquo; in &ldquo;a=b=c&rdquo;, then withBefore and withAfter the result" loading="lazy">
+</p>
+<pre tabindex="0"><code>a=
+=b=c
+</code></pre><p><code>before</code> and <code>after</code> (Chapter 49) are the same pair without the slice
+itself.  <code>findNext</code> searches onward from a slice, so a chain of them walks
+through the text; here the second <code>=</code> is found and the text after it
+taken:</p>
+<p><img src="/docs/manual/diagrams/20-walking.svg" alt="find the first &ldquo;=&rdquo;, findNext from it, then after the second" loading="lazy">
+</p>
+<pre tabindex="0"><code>c
+</code></pre><p>The second argument of these operations must be a slice <strong>of the first</strong>
+— a result of <code>find</code> or of another slice operation.  A separate string
+that merely has the same characters is somewhere else in memory, and
+<code>before(line, &quot;=&quot;)</code> with a freshly written <code>&quot;=&quot;</code> answers an empty string.
+Find it first, then cut.</p>
+<h3 id="when-nothing-is-found">When nothing is found<a hidden class="anchor" aria-hidden="true" href="#when-nothing-is-found">#</a></h3>
+<p>A search that finds nothing returns an empty string.  Test for it with
+<code>empty</code> (or <code>notEmpty</code>):</p>
+<p><img src="/docs/manual/diagrams/20-missing.svg" alt="find &ldquo;?&rdquo; in &ldquo;a=b=c&rdquo;, then empty on the result" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><h3 id="searching">Searching<a hidden class="anchor" aria-hidden="true" href="#searching">#</a></h3>
+<p>The search family differs in which occurrence it returns:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Method</th>
+          <th>Returns</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>find</code> / <code>findFirst</code></td>
+          <td>the first occurrence</td>
+      </tr>
+      <tr>
+          <td><code>findLast</code></td>
+          <td>the last occurrence</td>
+      </tr>
+      <tr>
+          <td><code>findNext</code>, <code>findPrev</code></td>
+          <td>the next or previous occurrence from a slice</td>
+      </tr>
+      <tr>
+          <td><code>findAll</code></td>
+          <td>every non-overlapping occurrence, as an array</td>
+      </tr>
+      <tr>
+          <td><code>contains</code>, <code>startsWith</code>, <code>endsWith</code></td>
+          <td>a <code>boolean</code> answer</td>
+      </tr>
+  </tbody>
+</table>
+<p>Each <code>find…</code> has an <code>…Insensitive</code> twin that ignores case.  What it
+returns is still a slice of the text, spelled as the text spells it:</p>
+<p><img src="/docs/manual/diagrams/20-searching.svg" alt="findAll &ldquo;the&rdquo; in a sentence; findInsensitive &ldquo;THE&rdquo; in the same sentence" loading="lazy">
+</p>
+<pre tabindex="0"><code>[the, the]
+the
+</code></pre><h3 id="changing-text">Changing text<a hidden class="anchor" aria-hidden="true" href="#changing-text">#</a></h3>
+<p><code>trim</code> drops leading and trailing whitespace (spaces, tabs, line breaks), <code>upper</code> and <code>lower</code> change
+case, <code>replace</code> substitutes every occurrence of one string with another,
+and <code>repeat</code> joins a string to itself a number of times.  Each returns a
+new string (or, for <code>trim</code>, a slice); the original is untouched.</p>
+<h3 id="comparing">Comparing<a hidden class="anchor" aria-hidden="true" href="#comparing">#</a></h3>
+<p><code>==</code> and <code>!=</code> compare two strings&rsquo; contents.  The ordering operators
+(<code>&lt;</code>, <code>&gt;</code>, …) are not defined for strings; <code>compare</code> answers a number that
+is negative, zero or positive as the first string sorts before, the same
+as, or after the second.  It compares by character code, so every
+capital sorts before every lower-case letter; <code>compareInsensitive</code> ignores
+case:</p>
+<p><img src="/docs/manual/diagrams/20-comparing.svg" alt="compare and compareInsensitive of &ldquo;apple&rdquo; and &ldquo;Banana&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>31
+-1
+</code></pre><p>Only the sign of the result is meaningful.</p>
+<h3 id="characters">Characters<a hidden class="anchor" aria-hidden="true" href="#characters">#</a></h3>
+<p>A string under an each input yields its characters one at a time, each as
+its Unicode code point, an <code>i64</code> (Chapter 14):</p>
+<p><img src="/docs/manual/diagrams/20-characters.svg" alt="A string into println through an each input" loading="lazy">
+</p>
+<pre tabindex="0"><code>65
+233
+</code></pre><h3 id="patterns">Patterns<a hidden class="anchor" aria-hidden="true" href="#patterns">#</a></h3>
+<p><code>match</code>, <code>captureGroups</code>, <code>replacePattern</code> and <code>splitPattern</code> take a
+<strong>regular expression</strong> — Perl-compatible syntax (Chapter 58): <code>[0-9]</code>,
+<code>\d</code>, <code>{3}</code>, <code>+</code>, <code>*</code>, <code>?</code>, <code>|</code> and parentheses for groups.  <code>captureGroups</code>
+returns the text of each parenthesised group in the first match; <code>replacePattern</code> replaces
+every match:</p>
+<p><img src="/docs/manual/diagrams/20-patterns.svg" alt="captureGroups and replacePattern with a phone-number pattern" loading="lazy">
+</p>
+<pre tabindex="0"><code>[555, 1234]
+call ###-#### or ###-####
+</code></pre><p><code>splitPattern</code> splits wherever the pattern matches — on <code>&quot; +&quot;</code>, for
+example, to split on runs of spaces.  Use the plain methods (<code>find</code>,
+<code>replace</code>, <code>split</code>) when the text you are looking for is fixed; they are
+faster and nothing in the needle needs escaping.</p>
+<h3 id="encodings-and-hashes">Encodings and hashes<a hidden class="anchor" aria-hidden="true" href="#encodings-and-hashes">#</a></h3>
+<table>
+  <thead>
+      <tr>
+          <th>Method</th>
+          <th>Does</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>base64Encode</code>, <code>base64Decode</code></td>
+          <td>Base64, for binary data carried as text</td>
+      </tr>
+      <tr>
+          <td><code>urlEncode</code>, <code>urlDecode</code></td>
+          <td>percent-encoding for URLs</td>
+      </tr>
+      <tr>
+          <td><code>htmlEscape</code>, <code>htmlUnescape</code></td>
+          <td><code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> and quotes as HTML entities</td>
+      </tr>
+      <tr>
+          <td><code>md5</code>, <code>sha256</code></td>
+          <td>a hex digest of the text</td>
+      </tr>
+      <tr>
+          <td><code>inflate</code></td>
+          <td>decompress zlib data, as <code>[u8]</code> (Chapter 58)</td>
+      </tr>
+      <tr>
+          <td><code>hash</code></td>
+          <td>a 64-bit hash of any value, for tables and caches</td>
+      </tr>
+  </tbody>
+</table>
+<p>Each encoding has its inverse, so a round trip gives back what went in:</p>
+<p><img src="/docs/manual/diagrams/20-encoding.svg" alt="base64Encode then base64Decode of &ldquo;hi there&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>aGkgdGhlcmU=
+hi there
+</code></pre><h3 id="editable-text">Editable text<a hidden class="anchor" aria-hidden="true" href="#editable-text">#</a></h3>
+<p>A <code>TextBuf</code> is text that changes in place: it has a cursor, a selection
+and an undo history.  It is what the view layer&rsquo;s text fields and the
+example editors are built on (Chapter 32), but it works without a window.
+<code>textBufNew</code> makes one; methods named <code>textBuf…</code> insert and delete at the
+cursor, move it by character, word or line, select, and undo; and
+<code>textBufValue</code> reads the whole text:</p>
+<p><img src="/docs/manual/diagrams/20-editing.svg" alt="A TextBuf: insert &ldquo;hello&rdquo;, move home, insert &ldquo;&gt;&rdquo;, read it; undo, read it again" loading="lazy">
+</p>
+<pre tabindex="0"><code>&gt;hello
+hello
+</code></pre><p>The calls on one buffer run in the order they are written (Chapter 10).
+The full list is under &ldquo;Text buffer&rdquo; in the core reference.</p>
+<p>Fixture: <code>ManualStrings</code>.</p>
+<h2 id="21-arrays-and-maps">21. Arrays and Maps<a hidden class="anchor" aria-hidden="true" href="#21-arrays-and-maps">#</a></h2>
+<p>An array holds values of one type in order; a map holds values looked up
+by key.  Chapter 45 shows the loops that work over them — mapping,
+filtering, folding, sorting, chunking.  This chapter covers what the
+library does with them directly.</p>
+<h3 id="arrays-are-slices">Arrays are slices<a hidden class="anchor" aria-hidden="true" href="#arrays-are-slices">#</a></h3>
+<p>An array value is a slice, exactly like a String (Chapter 20): a view of a
+run of elements.  The same operations work on it.  <code>find</code> returns the
+slice where a run of elements occurs, and <code>before</code>, <code>after</code>, <code>withBefore</code>
+and <code>withAfter</code> cut around it:</p>
+<p><img src="/docs/manual/diagrams/21-slicing.svg" alt="find [1, 5] in an array; before and withAfter the result" loading="lazy">
+</p>
+<pre tabindex="0"><code>[3, 1, 4]
+[1, 5, 9]
+</code></pre><p>As with strings, the second argument must be a slice of the first.
+<code>skipNext</code> drops a number of elements from the front and <code>skipPrev</code> from
+the end:</p>
+<p><img src="/docs/manual/diagrams/21-trimming.svg" alt="skipNext and skipPrev by 2" loading="lazy">
+</p>
+<pre tabindex="0"><code>[4, 1, 5, 9]
+[3, 1, 4, 1]
+</code></pre><p>None of these copies the elements.  Arrays never change once made: a node
+that &ldquo;changes&rdquo; an array — joining it, mapping over it — makes a new one.</p>
+<h3 id="joining">Joining<a hidden class="anchor" aria-hidden="true" href="#joining">#</a></h3>
+<p><code>join</code> with two arrays makes one array of the first&rsquo;s elements followed
+by the second&rsquo;s:</p>
+<p><img src="/docs/manual/diagrams/21-joining.svg" alt="join [1, 2] and [3]" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 2, 3]
+</code></pre><p>With a single array of arrays, <code>join</code> flattens it one level:</p>
+<p><img src="/docs/manual/diagrams/21-flattening.svg" alt="join on [[1, 2], [3], [4, 5]]" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 2, 3, 4, 5]
+</code></pre><h3 id="length-and-indexing">Length and indexing<a hidden class="anchor" aria-hidden="true" href="#length-and-indexing">#</a></h3>
+<p><code>length</code> counts the elements.  <code>at</code> reads the element at a position,
+counting from 0; a position outside the array throws an <code>outOfRange</code>
+exception (Chapter 18):</p>
+<p><img src="/docs/manual/diagrams/21-indexing.svg" alt="length of [10, 20, 30], and at position 1" loading="lazy">
+</p>
+<pre tabindex="0"><code>3
+20
+</code></pre><p><code>at</code> is for reading one element whose position you know.  To visit every
+element, use an each input (Chapter 14) — not <code>at</code> over a range of
+positions, which does the same work less directly and can go out of range.</p>
+<p><code>next</code> takes an array apart from the front: its outputs are the first
+element and the rest of the array, which can be taken apart again:</p>
+<p><img src="/docs/manual/diagrams/21-stepping.svg" alt="next on [10, 20, 30]" loading="lazy">
+</p>
+<pre tabindex="0"><code>10
+[20, 30]
+</code></pre><p><code>prev</code> does the same from the end.</p>
+<h3 id="maps">Maps<a hidden class="anchor" aria-hidden="true" href="#maps">#</a></h3>
+<p>A map from keys to values is built from a table whose type is <code>Map</code>, with
+<code>key</code> and <code>value</code> columns (Chapter 6), or with <code>map(keys, values)</code> from two
+arrays of equal length.  <code>get</code> looks a key up.  A key that is not there
+answers the default value of the type the output is declared as — <code>0</code>
+here — so use <code>contains</code> when absence matters:</p>
+<p><img src="/docs/manual/diagrams/21-lookup.svg" alt="A Map table of ages; get &ldquo;Grace&rdquo;, get &ldquo;Alan&rdquo;, contains &ldquo;Alan&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>85
+0
+false
+</code></pre><p>When absence matters, declare a second output on the <code>get</code>: it answers the
+value and whether the key was there, <code>`get(m, k)` -&gt; (value: i64, found: boolean)</code>.  <code>found</code> is a boolean, so a control mark can sit on it —
+<code>continueNot found</code> skips an element whose key is missing (Chapter 14).
+<code>contains</code> asks the same question on its own.</p>
+<p><code>count</code> is the number of entries, and <code>keys</code> and <code>values</code> return them as
+arrays.</p>
+<h3 id="a-map-is-a-value">A map is a value<a hidden class="anchor" aria-hidden="true" href="#a-map-is-a-value">#</a></h3>
+<p><code>put</code> returns a new map with a key added or replaced, and <code>remove</code> a new
+map without a key.  Neither changes the map it was given, so anything else
+reading that map still sees it as it was:</p>
+<p><img src="/docs/manual/diagrams/21-values.svg" alt="map from two arrays; put &ldquo;z&rdquo; makes a second map; both printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>[y: 2, x: 1]
+[y: 2, x: 1, z: 3]
+</code></pre><p>A <code>put</code> that nothing else reads the old map of — the update of a fold
+(<code>reduce</code>), or one in a chain of updates — is made in place, so a map built
+one <code>put</code> at a time is as cheap as one built in a step.  Anywhere else each
+<code>put</code> copies the map — and a fold that still copies its accumulator every
+step says so with a warning, naming the reason: the accumulator is read
+elsewhere in the step, each step&rsquo;s result is kept too, or a <code>continue</code> or
+<code>break</code> may drop a step after its update.</p>
+<h3 id="walking-a-map">Walking a map<a hidden class="anchor" aria-hidden="true" href="#walking-a-map">#</a></h3>
+<p>To visit every entry, take the keys and put them under an each input:</p>
+<p><img src="/docs/manual/diagrams/21-walking.svg" alt="keys of a map, each one formatted with get into a line" loading="lazy">
+</p>
+<pre tabindex="0"><code>y = 2
+x = 1
+</code></pre><p>The keys come back in the map&rsquo;s own order, which is not the order they
+were added in; sort them first if the order matters (Chapter 45).</p>
+<p><code>entries(m)</code> answers the key and the value together, as <code>(key, value)</code>
+tuples, in the same order — read as <code>e.key</code> and <code>e.value</code> under <code>each e</code>,
+or as bare names: <code>`&quot;\{key} = \{value}&quot;`(each pack e &lt;- entries(m))</code>.</p>
+<p>Fixture: <code>ManualCollections</code>.</p>
+<h3 id="typed-maps">Typed maps<a hidden class="anchor" aria-hidden="true" href="#typed-maps">#</a></h3>
+<p>A map whose keys and values are all of one type each can say so: its type
+is written <code>{String, i64}</code> — key type, then value type.  The key is an
+integer type or <code>String</code>; the value can be anything, another map included.
+A typed map keeps its keys and values as they are rather than in boxes, so
+a lookup is about four times faster.</p>
+<p>A map becomes typed where its type is written: <code>`map(none, none)` -&gt; (m: {String, i64})</code> makes an empty one, and a declared <code>{String, i64}</code> — on a
+call&rsquo;s output, a method&rsquo;s output, or a <code>cast</code> — converts a Map to one.  The
+conversion is CHECKED: an entry of another type throws a <code>type</code> exception
+rather than being read as something it is not.</p>
+<p>A typed map is a Map: it passes wherever a Map is declared, and every Map
+method reads it.  The other way needs that conversion — a Map handed to a
+parameter declared <code>{String, i64}</code> finds no method to call.  Its own <code>get</code>,
+<code>put</code>, <code>remove</code>, <code>contains</code>, <code>keys</code>, <code>values</code> and <code>entries</code> are typed: <code>get</code>
+answers a <code>V</code> and <code>found</code>, <code>keys</code> a <code>[K]</code>, <code>entries</code> <code>(key: K, value: V)</code>
+tuples.</p>
+<p><code>lqc infer</code> suggests the type where a method builds a map whose keys and
+values all agree: <code>map(…)</code> and the <code>put</code>s and <code>remove</code>s that follow it, a
+fold of them included.  In the IDE the suggestion is a repair (Chapter 41):
+Apply types the whole map at once, and nothing changes until you do.  From
+the command line, <code>lqc infer --write-typed-maps</code> writes it into the file.</p>
+<p>Fixtures: <code>TypedMapBasics</code>, <code>TypedMapOps</code>, <code>TypedMapInfer</code>.</p>
+<h2 id="22-numbers-math-and-ranges">22. Numbers, Math and Ranges<a hidden class="anchor" aria-hidden="true" href="#22-numbers-math-and-ranges">#</a></h2>
+<p>Chapter 8 covers the numeric types and Chapter 9 the operators.  This
+chapter covers the math library and what can be done with a range as a
+value.  Converting between types is Chapter 23.</p>
+<h3 id="rounding">Rounding<a hidden class="anchor" aria-hidden="true" href="#rounding">#</a></h3>
+<p><code>floor</code> rounds down and <code>ceil</code> rounds up, both to an <code>i64</code>.  Down means
+toward negative infinity, so <code>floor(-2.7)</code> is -3:</p>
+<p><img src="/docs/manual/diagrams/22-rounding.svg" alt="floor and ceil of 2.7, and floor of -2.7" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+3
+-3
+</code></pre><h3 id="limits">Limits<a hidden class="anchor" aria-hidden="true" href="#limits">#</a></h3>
+<p><code>min</code> and <code>max</code> pick the smaller or larger of two values, <code>clamp</code> keeps a
+value between a low and a high bound, and <code>abs</code> drops the sign.  Each has
+an <code>i64</code> and an <code>f64</code> form:</p>
+<p><img src="/docs/manual/diagrams/22-limits.svg" alt="clamp 15 to 0..10; abs of -3" loading="lazy">
+</p>
+<pre tabindex="0"><code>10
+3
+</code></pre><h3 id="powers-roots-and-logarithms">Powers, roots and logarithms<a hidden class="anchor" aria-hidden="true" href="#powers-roots-and-logarithms">#</a></h3>
+<p><code>pow(base, exponent)</code>, <code>sqrt</code>, <code>log</code> (natural) and <code>log10</code> work on <code>f64</code>:</p>
+<p><img src="/docs/manual/diagrams/22-powers.svg" alt="pow(2.0, 10.0) and sqrt(2.0)" loading="lazy">
+</p>
+<pre tabindex="0"><code>1024
+1.41421
+</code></pre><p>Printing an <code>f64</code> shows at most six significant digits, and no decimal
+point when the value is whole.  The value itself keeps its full precision;
+only the printed form is short.</p>
+<h3 id="angles">Angles<a hidden class="anchor" aria-hidden="true" href="#angles">#</a></h3>
+<p>The trigonometric functions — <code>sin</code>, <code>cos</code>, <code>tan</code> and their inverses
+<code>asin</code>, <code>acos</code>, <code>atan</code> — work in radians; <code>pi()</code> is π.  <code>atan2(y, x)</code>
+gives the angle of the point (x, y), using both signs to place it in the
+right quadrant:</p>
+<p><img src="/docs/manual/diagrams/22-angles.svg" alt="sin of pi()/2; atan2(1.0, 1.0)" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+0.785398
+</code></pre><h3 id="blending-and-easing">Blending and easing<a hidden class="anchor" aria-hidden="true" href="#blending-and-easing">#</a></h3>
+<p><code>lerp(a, b, t)</code> is the value a fraction <code>t</code> of the way from <code>a</code> to <code>b</code>.
+<code>smoothstep</code> and <code>smootherstep</code> rise from 0 to 1 along an S-shaped curve
+between two edges.  The <code>ease…</code> family — <code>easeInQuad</code>, <code>easeOutCubic</code>,
+<code>easeInOutSine</code> and the rest — reshape a progress value between 0 and 1,
+for animation (Part IV):</p>
+<p><img src="/docs/manual/diagrams/22-blending.svg" alt="lerp from 0.0 to 10.0 by 0.25; easeInQuad of 0.25" loading="lazy">
+</p>
+<pre tabindex="0"><code>2.5
+0.0625
+</code></pre><h3 id="random-numbers">Random numbers<a hidden class="anchor" aria-hidden="true" href="#random-numbers">#</a></h3>
+<p><code>random()</code> is an <code>f64</code> from 0 up to but not including 1.  <code>randomInt(lo, hi)</code> is an integer from <code>lo</code> to <code>hi</code>, both included.  There is no seed: a
+program gets different numbers on every run, so test the properties of a
+random result rather than its value:</p>
+<p><img src="/docs/manual/diagrams/22-chance.svg" alt="randomInt(1, 6), checked to be between 1 and 6" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><h3 id="ranges-as-values">Ranges as values<a hidden class="anchor" aria-hidden="true" href="#ranges-as-values">#</a></h3>
+<p>A range (Chapter 9) is a value like any other: it can be connected,
+printed and passed to methods.  <code>length</code> counts its values and <code>in</code> asks
+whether a value is one of them — for a stepped range, that means landing
+on a step:</p>
+<p><img src="/docs/manual/diagrams/22-ranges.svg" alt="The range 0..10:3 printed, its length, and in with 6 and 5" loading="lazy">
+</p>
+<pre tabindex="0"><code>0..10:3
+4
+true
+false
+</code></pre><p>Under an each input a range yields its values one at a time (Chapter 14);
+that is how to count, or to repeat something a number of times
+(Chapter 45).</p>
+<p>A range becomes an array by <code>cast</code>, chosen like every cast by the type the
+output declares: <code>numbers: [i64] = cast(0...3)</code> is <code>[0, 1, 2, 3]</code>, the
+values an each input would yield, in that order.  Nothing converts a range
+on its own — a method that takes an array is handed <code>cast(r)</code>, so the
+array is made where it is written (Chapter 23).</p>
+<h3 id="bits">Bits<a hidden class="anchor" aria-hidden="true" href="#bits">#</a></h3>
+<p>The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> and <code>#&gt;&gt;</code> (Chapter 9) work on
+whole integers, and each has a function form (<code>bitAnd</code>, <code>bitShl</code>,
+<code>bitUShr</code>, …).  For single bits, counting from 0 at the lowest, there are
+<code>bitSet</code>, <code>bitClear</code>, <code>bitToggle</code> and <code>bitTest</code>, and <code>bitCount</code> counts the
+bits that are set:</p>
+<p><img src="/docs/manual/diagrams/22-bits.svg" alt="bitSet bit 2 of 16#0A; bitCount of the result" loading="lazy">
+</p>
+<pre tabindex="0"><code>14
+3
+</code></pre><p>Fixture: <code>ManualNumbers</code>.</p>
+<h2 id="23-types-casting-and-any-at-runtime">23. Types, Casting and <code>Any</code> at Runtime<a hidden class="anchor" aria-hidden="true" href="#23-types-casting-and-any-at-runtime">#</a></h2>
+<p>Chapter 8 introduced <code>cast</code> and <code>Any</code>.  This chapter is the reference for
+converting between types and for inspecting a value&rsquo;s type while the
+program runs.</p>
+<h3 id="how-cast-chooses-its-target">How <code>cast</code> chooses its target<a hidden class="anchor" aria-hidden="true" href="#how-cast-chooses-its-target">#</a></h3>
+<p>There is one name, <code>cast</code>, and many methods behind it — one for each pair
+of types it converts between.  The argument&rsquo;s type is known; the target
+comes from the type the output is declared as (Chapter 19).  Under an each
+input, the target is the element type of the declared array: a <code>cast</code>
+whose output is <code>[boolean]</code> converts each value to a <code>boolean</code>.  In the
+middle of an expression, such as <code>cast(x) * 0.5</code>, the other operand
+decides.</p>
+<h3 id="numbers-to-numbers">Numbers to numbers<a hidden class="anchor" aria-hidden="true" href="#numbers-to-numbers">#</a></h3>
+<p>Floating point to integer drops the fraction, which moves toward zero:
+<code>cast(-2.7)</code> is -2, where <code>floor(-2.7)</code> (Chapter 22) is -3.</p>
+<p><img src="/docs/manual/diagrams/23-truncating.svg" alt="cast and floor of -2.7" loading="lazy">
+</p>
+<pre tabindex="0"><code>-2
+-3
+</code></pre><p>A value too large for a narrower integer type keeps only the bits that
+fit, so it wraps: 300 as a <code>u8</code> is 44 (300 − 256).</p>
+<p><img src="/docs/manual/diagrams/23-narrowing.svg" alt="300 cast to u8" loading="lazy">
+</p>
+<pre tabindex="0"><code>44
+</code></pre><p>Widening — a smaller integer to a larger, an integer to floating point —
+happens by itself where it is needed (Chapter 8) and never loses a value.</p>
+<h3 id="text-to-numbers">Text to numbers<a hidden class="anchor" aria-hidden="true" href="#text-to-numbers">#</a></h3>
+<p><code>cast</code> from a <code>String</code> to a number reads the number at the start of the
+text.  Text with digits and then something else gives the digits; text
+that does not start with a number gives 0, with no error:</p>
+<p><img src="/docs/manual/diagrams/23-parsing.svg" alt="cast of &ldquo;42&rdquo;, &ldquo;4x&rdquo; and &ldquo;abc&rdquo; to i64 through an each input; &ldquo;3.5&rdquo; to f64" loading="lazy">
+</p>
+<pre tabindex="0"><code>[42, 4, 0]
+3.5
+</code></pre><p>So 0 can mean &ldquo;the text said 0&rdquo; or &ldquo;the text was not a number&rdquo;.  When the
+text comes from outside the program, check it first — with <code>match</code> and a
+pattern such as <code>&quot;^-?[0-9]+$&quot;</code> (Chapter 20).</p>
+<h3 id="anything-to-text">Anything to text<a hidden class="anchor" aria-hidden="true" href="#anything-to-text">#</a></h3>
+<p><code>cast</code> to <code>String</code> gives the same text <code>println</code> would print, and so does
+a string literal&rsquo;s hole (<code>&quot;\{x}&quot;</code>).  For a floating-point number that
+means at most six significant digits:</p>
+<p><img src="/docs/manual/diagrams/23-rendering.svg" alt="1.0 / 3.0 cast to String; its text and its length" loading="lazy">
+</p>
+<pre tabindex="0"><code>0.333333
+8
+</code></pre><h3 id="booleans">Booleans<a hidden class="anchor" aria-hidden="true" href="#booleans">#</a></h3>
+<p><code>true</code> casts to 1 and <code>false</code> to 0.  A number casts to <code>false</code> when it is
+0 and <code>true</code> otherwise:</p>
+<p><img src="/docs/manual/diagrams/23-truth.svg" alt="0, 1 and 5 cast to boolean through an each input; true cast to i64" loading="lazy">
+</p>
+<pre tabindex="0"><code>[false, true, true]
+1
+</code></pre><p>A guard (Chapter 13) never does this conversion for you: it takes a
+<code>boolean</code>, so compare first — <code>count &gt; 0</code>.</p>
+<h3 id="asking-a-value-its-type">Asking a value its type<a hidden class="anchor" aria-hidden="true" href="#asking-a-value-its-type">#</a></h3>
+<p><code>typeOf</code> returns a value&rsquo;s type as a <code>Type</code>, and <code>name</code> gives the type&rsquo;s
+name as text.  Comparing a <code>Type</code> with a string compares the name, so
+<code>typeOf(x) == &quot;i64&quot;</code> is the usual test:</p>
+<p><img src="/docs/manual/diagrams/23-inspecting.svg" alt="typeOf each element of [1, &ldquo;two&rdquo;, 3.5], and a test for i64" loading="lazy">
+</p>
+<pre tabindex="0"><code>[i64, String, f64]
+[true, false, false]
+</code></pre><p>The test is fast: it compares the type itself, not text.</p>
+<h3 id="taking-a-value-out-of-any">Taking a value out of <code>Any</code><a hidden class="anchor" aria-hidden="true" href="#taking-a-value-out-of-any">#</a></h3>
+<p>A value in an <code>Any</code> is unboxed by declaring the type wanted on the output
+of the node that produces it.  The value is converted where a conversion exists, the same
+conversions <code>cast</code> makes.  Where none does, a number or text read as a <code>Map</code> or a struct,
+it throws <code>type</code>:</p>
+<p><img src="/docs/manual/diagrams/23-unboxing.svg" alt="Elements of [7, &ldquo;8&rdquo;, 2.5] read with at, declared f64, i64 and i64" loading="lazy">
+</p>
+<pre tabindex="0"><code>7
+8
+2
+</code></pre><p>An <code>i64</code> 7 read as <code>f64</code> is 7; the text <code>&quot;8&quot;</code> read as <code>i64</code> is parsed, as
+<code>cast</code> would; 2.5 read as <code>i64</code> drops the fraction.  When the kinds of
+value in an <code>Any</code> vary, look at <code>typeOf</code> first and choose with <code>if</code> or
+<code>case</code> (Chapter 13); when a call on it has overloads, the dispatcher
+chooses for you (Chapter 19).</p>
+<p>An array is not converted: an <code>Any</code> holding a <code>[[i64]]</code> or a <code>[String]</code>
+read as a <code>[i64]</code> raises a <code>type</code> exception naming both types, which a
+<code>try</code> can catch (Chapter 18).</p>
+<p>Fixture: <code>ManualCasting</code>.</p>
+<h2 id="24-files-processes-and-the-environment">24. Files, Processes and the Environment<a hidden class="anchor" aria-hidden="true" href="#24-files-processes-and-the-environment">#</a></h2>
+<p>A program talks to the rest of the computer through files, its command
+line, its environment variables, standard input and output, and the
+programs it starts.</p>
+<h3 id="reading-and-writing-files">Reading and writing files<a hidden class="anchor" aria-hidden="true" href="#reading-and-writing-files">#</a></h3>
+<p><code>writeFile(path, text)</code> replaces a file&rsquo;s contents, creating the file if
+it is missing; <code>appendFile</code> adds to the end.  Both answer a status code,
+0 for success.  <code>readFile</code> gives back the whole text; <code>readLines</code> gives it
+as an array of lines:</p>
+<p><img src="/docs/manual/diagrams/24-writing.svg" alt="Write two lines to a file in the temporary directory, append a third, read the lines back, remove the file, and check it is gone" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+[one, two, three]
+true
+false
+</code></pre><p>A newline ends a line, so a file that ends with a newline has no empty
+line after it.  These calls act on the file in the order they are written
+(Chapter 10).  <code>readBytes</code> and <code>writeBytes</code> do the same with the raw bytes,
+as an array of <code>i64</code>.  To read a JSON file, read its text and parse that
+with <code>readJSON</code> (Chapter 25).</p>
+<h3 id="when-a-file-cannot-be-read">When a file cannot be read<a hidden class="anchor" aria-hidden="true" href="#when-a-file-cannot-be-read">#</a></h3>
+<p><code>readFile</code> has two outputs: the text, and a status code that is 0 when
+the read worked and the system&rsquo;s error number when it did not.  A file
+that cannot be read gives empty text, so test the status, not the text:</p>
+<p><img src="/docs/manual/diagrams/24-missing.svg" alt="readFile of a path that does not exist; the length of its text, and whether its status is non-zero" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+true
+</code></pre><p>The other file calls say what happened with a <code>boolean</code> — <code>removeFile</code>,
+<code>removeDirectory</code>, <code>makeExecutable</code>,
+<code>copyFile</code>, <code>moveFile</code>, <code>createDirectory</code> — or answer an empty result, as
+<code>readLines</code> does.  <code>scratchDirectory(name)</code> makes a directory of the program&rsquo;s
+own in the temporary directory and answers its path (Chapter 64).</p>
+<h3 id="paths">Paths<a hidden class="anchor" aria-hidden="true" href="#paths">#</a></h3>
+<p>A path is a <code>String</code>.  The <code>path…</code> methods take one apart without looking
+at the disk:</p>
+<p><img src="/docs/manual/diagrams/24-paths.svg" alt="pathParent, pathFilename, pathStem, pathExtension and pathComponents of &ldquo;/home/ada/notes/today.md&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>/home/ada/notes
+today.md
+today
+md
+[/, home, ada, notes, today.md]
+</code></pre><p><code>pathJoin(dir, name)</code> puts two parts together with the separator,
+<code>normalizePath</code> removes <code>.</code> and <code>..</code> steps (and, for a path that exists,
+follows symbolic links), and <code>isAbsolutePath</code> says
+whether a path starts from the root.  <code>exists</code>, <code>isFile</code>, <code>isDirectory</code>
+and <code>fileSize</code> ask the disk.</p>
+<p>A relative path is relative to the program&rsquo;s current directory.
+<code>lqc run</code> starts a program in its project&rsquo;s directory, so a relative path
+names a file beside the <code>.lqs</code> files.  <code>currentDirectory</code> says where that
+is, and <code>tempDirectory</code> names a place for files nobody needs to keep.</p>
+<h3 id="listing-a-directory">Listing a directory<a hidden class="anchor" aria-hidden="true" href="#listing-a-directory">#</a></h3>
+<p><code>listDirectory</code> gives the names of the entries in a directory, and
+<code>glob(dir, pattern)</code> the paths that match a pattern — <code>*</code> for any run of
+characters, <code>?</code> for one.  Both come back sorted:</p>
+<p><img src="/docs/manual/diagrams/24-listing.svg" alt="glob &ldquo;*.lq?&rdquo; in the project&rsquo;s own directory; the file name of each match" loading="lazy">
+</p>
+<pre tabindex="0"><code>[ManualFiles.lqp, ManualFiles.lqs]
+</code></pre><h3 id="the-command-line-and-the-environment">The command line and the environment<a hidden class="anchor" aria-hidden="true" href="#the-command-line-and-the-environment">#</a></h3>
+<p><code>ARGS</code> is the program&rsquo;s command line as an array of strings.  Its first
+element is the path of the program itself, and the arguments follow:</p>
+<p><img src="/docs/manual/diagrams/24-args.svg" alt="length of ARGS" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+</code></pre><p><code>lqc run &lt;project&gt; -- a b</code> passes arguments on, and so does <code>lq tool.lqs a b</code>,
+which runs a program as a tool (Appendix D).  <code>env(name)</code> reads an
+environment variable, empty when it is not set, and <code>setEnv(name, value)</code>
+sets one for this program and the programs it starts:</p>
+<p><img src="/docs/manual/diagrams/24-environment.svg" alt="setEnv then env of &ldquo;LQ_MANUAL&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>yes
+</code></pre><h3 id="standard-input-and-output">Standard input and output<a hidden class="anchor" aria-hidden="true" href="#standard-input-and-output">#</a></h3>
+<p><code>println</code> writes a line to standard output and <code>print</code> writes text without
+ending the line.  <code>error</code> writes text to standard error, which is where
+messages about a problem belong; like <code>print</code>, it does not end the line,
+so finish the text with <code>\n</code>.  It does not stop the program (to stop
+work in progress, throw an exception — Chapter 18).  <code>eprint</code> and <code>eprintln</code>
+are the same for text, <code>eprintln</code> ending the line.  <code>exit(status)</code> ends the
+program there, with that status, which is how a tool says it failed.
+<code>readLine</code> reads a line from standard input, and <code>stdinEOF</code> says whether the
+input has run out.</p>
+<p>This program asks for a name and greets with it.  When the name is empty
+the greeting is skipped: its <code>println</code> is guarded by <code>whenNot</code> (Chapter
+13), so it runs only when <code>empty</code> says <code>false</code>.  <code>trim</code> makes a line of
+spaces count as empty.</p>
+<p><img src="/docs/manual/diagrams/24-hello-name.svg" alt="print a prompt, readLine, trim; empty guards the println of the greeting with whenNot" loading="lazy">
+</p>
+<p>Given <code>Ada</code>:</p>
+<pre tabindex="0"><code>What is your name? Hello World! My name is Ada
+</code></pre><p>Given an empty line it prints only the prompt.  (A terminal shows the
+newline you type after the name, so there the greeting starts on a line of
+its own.)</p>
+<h3 id="running-other-programs">Running other programs<a hidden class="anchor" aria-hidden="true" href="#running-other-programs">#</a></h3>
+<p><code>exec(program, arguments, variables)</code> runs a program and waits for it.  It has
+three outputs: the text it wrote to standard output, the text it wrote to
+standard error, and its exit status.  <code>variables</code> adds to the environment it
+inherits, for it alone, each element written <code>NAME=value</code>, and is <code>[]</code> for none:</p>
+<p><img src="/docs/manual/diagrams/24-running.svg" alt="exec &ldquo;echo&rdquo; with &ldquo;hello&rdquo; and &ldquo;world&rdquo;; print its stdout and its status" loading="lazy">
+</p>
+<pre tabindex="0"><code>hello world
+0
+</code></pre><p>The arguments go to the program exactly as given, one element each, with
+no quoting to get wrong.  <code>exec(line)</code> takes the program and its arguments
+together, split at white space, with no shell either: <code>exec(&quot;echo hello world&quot;)</code>
+is the same run.  <code>shell(command)</code> instead hands a whole command
+line to the system shell, so pipes and wildcards work, and answers what
+it printed:</p>
+<p><img src="/docs/manual/diagrams/24-shelling.svg" alt="shell &ldquo;echo lq | tr a-z A-Z&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>LQ
+</code></pre><p>Prefer <code>exec</code> for anything built from data: with <code>shell</code>, text that
+contains spaces, quotes or <code>;</code> becomes part of the command.</p>
+<p>A program run any of these ways has no standard input: one that reads it finds
+the end at once.  <code>exec(program, arguments, variables, input, limitMs)</code> gives it
+a file for standard input and a time limit, killing it at the limit with status
+-2; with a sixth input, <code>directory</code>, it runs somewhere other than here.  Two
+more methods cover the rest, in Chapter 65:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Method</th>
+          <th>Does</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>execReplace</code></td>
+          <td>a program in this one&rsquo;s place: the same process, standard streams and directory</td>
+      </tr>
+      <tr>
+          <td><code>alarm</code></td>
+          <td>ends the process after some seconds, even after <code>execReplace</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>Fixture: <code>ManualFiles</code>.</p>
+<h2 id="25-data-formats">25. Data Formats<a hidden class="anchor" aria-hidden="true" href="#25-data-formats">#</a></h2>
+<p>The runtime reads and writes three text formats: JSON, CSV (and its
+tab-separated cousin), and INI, plus simple <code>key=value</code> lists.  All of
+them work on text; to read a file, read its text first (Chapter 24).</p>
+<h3 id="reading-json">Reading JSON<a hidden class="anchor" aria-hidden="true" href="#reading-json">#</a></h3>
+<p><code>readJSON</code> parses JSON text into LQ values: an object becomes a <code>Map</code>, an
+array an <code>[Any]</code>, a string a <code>String</code>, a whole number an <code>i64</code>, a number
+with a fraction or exponent an <code>f64</code>, and <code>true</code>/<code>false</code> a <code>boolean</code>.
+<code>null</code> becomes an empty <code>Any</code>, which reads as the default value of
+whatever type it is declared as.  Text that is not JSON throws <code>format</code>; for
+text that may not be, declare a second output, <code>-&gt; (value, ok)</code>, and test it
+(Chapter 62).</p>
+<p>A field of an object is read with a dot, as for any map (Chapter 21);
+declare the type you expect on the output:</p>
+<p><img src="/docs/manual/diagrams/25-parsing.svg" alt="readJSON of an object; its name, born and langs fields" loading="lazy">
+</p>
+<pre tabindex="0"><code>Ada
+1815
+[Analytical, Note G]
+</code></pre><h3 id="reaching-into-nested-values">Reaching into nested values<a hidden class="anchor" aria-hidden="true" href="#reaching-into-nested-values">#</a></h3>
+<p><code>jsonGet(value, path)</code> follows a dotted path through nested objects and
+arrays in one step — a name for an object&rsquo;s field, a number for an
+array&rsquo;s position (<code>&quot;langs.1&quot;</code>).  Any step that does not exist answers an
+empty <code>Any</code>:</p>
+<p><img src="/docs/manual/diagrams/25-reaching.svg" alt="jsonGet with the path &ldquo;user.address.city&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>London
+</code></pre><h3 id="changing-json-values">Changing JSON values<a hidden class="anchor" aria-hidden="true" href="#changing-json-values">#</a></h3>
+<p><code>jsonSet(value, path, new)</code> returns a copy with the value at the path
+replaced, creating the objects along the way that are missing.  Like
+<code>put</code> (Chapter 21), it does not change the value it was given:</p>
+<p><img src="/docs/manual/diagrams/25-setting.svg" alt="jsonSet &ldquo;b.c&rdquo; to 2 on {&ldquo;a&rdquo;: 1}; both written out" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;a&#34;:1}
+{&#34;a&#34;:1, &#34;b&#34;:{&#34;c&#34;:2}}
+</code></pre><h3 id="writing-json">Writing JSON<a hidden class="anchor" aria-hidden="true" href="#writing-json">#</a></h3>
+<p><code>writeJSON(value, indent)</code> turns a value into JSON text — on one line
+when the indent is 0, or indented by that many spaces a level.
+<code>toPrettyJSON(value)</code> is the indented form with two spaces.  Maps become
+objects and arrays arrays; a struct becomes an object of its fields:</p>
+<p><img src="/docs/manual/diagrams/25-writing.svg" alt="A map of a name and an array of tags, written with toPrettyJSON" loading="lazy">
+</p>
+<pre tabindex="0"><code>{
+  &#34;name&#34;: &#34;Ada&#34;,
+  &#34;tags&#34;: [
+    &#34;x&#34;,
+    &#34;y&#34;
+  ]
+}
+</code></pre><h3 id="csv-and-tsv">CSV and TSV<a hidden class="anchor" aria-hidden="true" href="#csv-and-tsv">#</a></h3>
+<p><code>parseCSV</code> splits CSV text into rows of fields, a <code>[[String]]</code>.  A field
+in double quotes may contain the separator.  An optional second argument
+names a separator other than a comma, and <code>parseTSV</code> splits on tabs.
+<code>toCSV</code> goes back the other way, quoting the fields that need it:</p>
+<p><img src="/docs/manual/diagrams/25-csv.svg" alt="parseCSV of three lines; each row joined with &quot; | &quot; and printed; toCSV of the rows" loading="lazy">
+</p>
+<pre tabindex="0"><code>name | age
+Ada | 36
+Hopper, Grace | 85
+name,age
+Ada,36
+&#34;Hopper, Grace&#34;,85
+</code></pre><p>Every field is a <code>String</code>; convert the ones that hold numbers with <code>cast</code>
+(Chapter 23).</p>
+<h3 id="ini-files">INI files<a hidden class="anchor" aria-hidden="true" href="#ini-files">#</a></h3>
+<p><code>parseINI</code> reads the <code>[section]</code> and <code>key = value</code> format of many
+configuration files into a map of maps — one entry per section, each a
+map of its keys.  Values are <code>String</code>s.  <code>toINI</code> writes such a map back:</p>
+<p><img src="/docs/manual/diagrams/25-ini.svg" alt="parseINI of a [server] section; its host" loading="lazy">
+</p>
+<pre tabindex="0"><code>example.org
+</code></pre><h3 id="keyvalue-lists">Key/value lists<a hidden class="anchor" aria-hidden="true" href="#keyvalue-lists">#</a></h3>
+<p><code>parseKeyValue(text, &quot;=&quot;, &quot;&amp;&quot;)</code> reads lists such as a URL&rsquo;s query,
+<code>a=1&amp;b=two</code>, into a map of <code>String</code>s.  The first separator comes between a
+key and its value, the second between one pair and the next; each is one
+character:</p>
+<p><img src="/docs/manual/diagrams/25-pairs.svg" alt="parseKeyValue of &ldquo;a=1&amp;b=two&rdquo; with &ldquo;=&rdquo; and &ldquo;&amp;&rdquo;; the value of b" loading="lazy">
+</p>
+<pre tabindex="0"><code>two
+</code></pre><p>Fixture: <code>ManualFormats</code>.</p>
+<h2 id="26-time-and-timers">26. Time and Timers<a hidden class="anchor" aria-hidden="true" href="#26-time-and-timers">#</a></h2>
+<p>The runtime keeps dates as ISO text, measures elapsed time with a clock
+that only moves forward, and runs closures later with timers.</p>
+<h3 id="dates-are-iso-text">Dates are ISO text<a hidden class="anchor" aria-hidden="true" href="#dates-are-iso-text">#</a></h3>
+<p>A date or a date and time is a <code>String</code> in ISO form —
+<code>2026-09-29T22:30:00Z</code> — always in UTC, which is what the <code>Z</code> says.
+<code>addDays</code> and <code>addHours</code> move one along, and <code>diffSeconds(later, earlier)</code> says how far apart two are.  An input may leave out the time or
+the <code>Z</code>; the answer always has both:</p>
+<p><img src="/docs/manual/diagrams/26-arithmetic.svg" alt="addDays 3 to &ldquo;2026-09-29&rdquo;; addHours 2 to &ldquo;2026-09-29T22:30:00&rdquo;, and the seconds between them" loading="lazy">
+</p>
+<pre tabindex="0"><code>2026-10-02T00:00:00Z
+2026-09-30T00:30:00Z
+7200
+</code></pre><p>Adding two hours to 22:30 crosses midnight, and the date moves with it.</p>
+<h3 id="formatting-and-reading-dates">Formatting and reading dates<a hidden class="anchor" aria-hidden="true" href="#formatting-and-reading-dates">#</a></h3>
+<p><code>formatDate(date, pattern)</code> writes a date in any form, and
+<code>parseDate(text, pattern)</code> reads one back into ISO form.  The pattern
+uses <code>strftime</code> codes: <code>%Y</code> the year, <code>%m</code> the month number, <code>%d</code> the day,
+<code>%H</code>, <code>%M</code> and <code>%S</code> the time, <code>%A</code> the weekday&rsquo;s name and <code>%B</code> the
+month&rsquo;s:</p>
+<p><img src="/docs/manual/diagrams/26-formatting.svg" alt="formatDate &ldquo;2026-09-29&rdquo; with &ldquo;%A %d %B %Y&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>Tuesday 29 September 2026
+</code></pre><p><img src="/docs/manual/diagrams/26-parsing.svg" alt="parseDate &ldquo;29/09/2026&rdquo; with &ldquo;%d/%m/%Y&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>2026-09-29T00:00:00Z
+</code></pre><h3 id="the-current-time">The current time<a hidden class="anchor" aria-hidden="true" href="#the-current-time">#</a></h3>
+<p><code>now()</code> is the current date and time in the same ISO form, in UTC, and
+<code>nowEpoch()</code> the same moment as whole seconds since 1 January 1970:</p>
+<p><img src="/docs/manual/diagrams/26-wallclock.svg" alt="now ends with &ldquo;Z&rdquo;; nowEpoch is past 1700000000" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+true
+</code></pre><h3 id="measuring-elapsed-time">Measuring elapsed time<a hidden class="anchor" aria-hidden="true" href="#measuring-elapsed-time">#</a></h3>
+<p><code>nowMilli()</code>, <code>nowMicro()</code>, <code>nowNano()</code> and <code>nowSec()</code> read a clock that
+only moves forward, at different resolutions.  Its readings mean nothing
+alone — only the difference between two of them does — and unlike the
+time of day it never jumps when the computer&rsquo;s clock is set.
+<code>sleepMilli(ms)</code> waits:</p>
+<p><img src="/docs/manual/diagrams/26-timing.svg" alt="nowMilli, sleepMilli 50, nowMilli; the difference is at least 50" loading="lazy">
+</p>
+<pre tabindex="0"><code>true
+</code></pre><p>The three calls run in the order they are written, left to right, which
+is what makes the measurement mean anything (Chapter 10).  A sleep holds
+up everything else the program&rsquo;s thread would do; in a windowed program,
+use a timer.</p>
+<h3 id="timers">Timers<a hidden class="anchor" aria-hidden="true" href="#timers">#</a></h3>
+<p><code>runAfter(ms, closure)</code> runs a closure once, that many milliseconds from
+now; <code>runEvery(ms, closure)</code> runs it repeatedly until <code>cancelTimer</code> stops
+it.  Both return a <code>Timer</code>, which <code>cancelTimer</code> takes and <code>timerValid</code>
+asks about:</p>
+<p><img src="/docs/manual/diagrams/26-timers.svg" alt="runEvery 30 {tick()}, runAfter 400 {once()}, and a runAfter 100 cancelled at once" loading="lazy">
+</p>
+<p>Timers belong to a windowed program&rsquo;s event loop (Part IV).  The closure
+runs on the loop&rsquo;s own thread, between frames, so it can read and change
+the program&rsquo;s state without any locking, and each firing redraws the
+window.  A program with no window has no loop, and its timers never fire.</p>
+<p>Fixture: <code>ManualTime</code>; the timers are <code>TimerDemo</code>&rsquo;s.</p>
+<h2 id="27-web-http-and-sqlite">27. Web, HTTP and SQLite<a hidden class="anchor" aria-hidden="true" href="#27-web-http-and-sqlite">#</a></h2>
+<h3 id="http-requests">HTTP requests<a hidden class="anchor" aria-hidden="true" href="#http-requests">#</a></h3>
+<p><code>httpGet(url)</code> fetches a URL and answers the response body; <code>httpPost</code>,
+<code>httpPut</code> and <code>httpDelete</code> do the same with the other methods, the first
+two sending a JSON body.  The requests are made by <code>curl</code>, which must be
+installed, and any URL <code>curl</code> understands will do — including <code>file://</code>,
+which is how this example runs without a network:</p>
+<p><img src="/docs/manual/diagrams/27-fetching.svg" alt="Write a file to the temporary directory, then httpGet its file:// URL" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;ok&#34;: true}
+</code></pre><p>The simple calls answer only the body.  When the status code matters, or
+the request needs headers, use <code>httpRequest(config)</code>.  The config is a map
+with <code>url</code>, and optionally <code>method</code>, <code>headers</code> (a map of header names to
+values) and <code>body</code>; the answer is a map with <code>status</code> and <code>body</code>.  A
+request that got no response at all has status 0.  Every part of the
+config is passed to <code>curl</code> as data, never as shell text.</p>
+<p><code>urlEncode</code> and <code>urlDecode</code> (Chapter 20) prepare text for a URL, and
+<code>readJSON</code> (Chapter 25) reads a JSON response.</p>
+<h3 id="sqlite-databases">SQLite databases<a hidden class="anchor" aria-hidden="true" href="#sqlite-databases">#</a></h3>
+<p><code>dbOpen(path)</code> opens a SQLite database file, creating it if it does not
+exist; the path <code>&quot;:memory:&quot;</code> gives a database that lives only as long as
+the program.  <code>dbExecute</code> runs a statement that returns no rows — creating
+a table, deleting rows — and answers how many rows it changed.
+<code>dbInsert(db, sql, values)</code> runs an <code>INSERT</code> whose <code>?</code> placeholders are
+filled from an array, and answers the new row&rsquo;s id.  <code>dbQuery</code> answers
+every row of a query as an array of maps, one entry per column:</p>
+<p><img src="/docs/manual/diagrams/27-storing.svg" alt="dbOpen &ldquo;:memory:&rdquo;, create a table, insert a row with placeholders, query it, close" loading="lazy">
+</p>
+<pre tabindex="0"><code>1
+[[name: Ada, born: 1815]]
+</code></pre><p>Fill values in through placeholders rather than by building the SQL text
+from them: a placeholder&rsquo;s value is never read as SQL, whatever it
+contains.  <code>dbClose</code> closes the database.</p>
+<p><code>dbQueryOne</code> answers just the first row, as a map.  A statement that fails
+does not throw.  A query answers no rows, and <code>dbExecute</code> and <code>dbInsert</code>
+answer -1; <code>dbError</code> says what went wrong:</p>
+<p><img src="/docs/manual/diagrams/27-querying.svg" alt="dbQueryOne &ldquo;SELECT 6 * 7 AS answer&rdquo;; a query of a missing table, then dbError" loading="lazy">
+</p>
+<pre tabindex="0"><code>42
+no such table: nowhere
+</code></pre><p>Fixture: <code>ManualWeb</code>.</p>
+<h2 id="28-memory-and-concurrency">28. Memory and Concurrency<a hidden class="anchor" aria-hidden="true" href="#28-memory-and-concurrency">#</a></h2>
+<h3 id="values-sharing-and-memory">Values, sharing and memory<a hidden class="anchor" aria-hidden="true" href="#values-sharing-and-memory">#</a></h3>
+<p>Strings, arrays, maps and structs never change once made (Chapters 20,
+21 and 15).  A node that &ldquo;changes&rdquo; one makes a new one, and everything
+still connected to the old value sees it exactly as it was.  So a value
+can be handed to any number of nodes — or threads — without being copied
+and without any locking.</p>
+<p>Memory is reclaimed by a garbage collector: a value that nothing can reach
+any more is freed on its own.  <code>gcCollect()</code> asks for a collection now;
+a program rarely needs it.</p>
+<h3 id="parallel-loops">Parallel loops<a hidden class="anchor" aria-hidden="true" href="#parallel-loops">#</a></h3>
+<p>An each input marked <strong>parallel</strong> (Chapter 14) lets the runs happen at the
+same time on several threads.  The output is still collected in order:</p>
+<p><img src="/docs/manual/diagrams/28-parallelMap.svg" alt="v * v over [1..8] through a parallel each input" loading="lazy">
+</p>
+<pre tabindex="0"><code>[1, 4, 9, 16, 25, 36, 49, 64]
+</code></pre><p>Parallelism is a request.  It is declined, and the loop runs one element
+at a time with the same result, when the body has side effects — printing,
+writing a file, setting a global — or when the input is a range or a
+string rather than an array; the compiler says so with a warning.</p>
+<p>The compiler also forks work on its own, where it can prove it safe.
+Calls that read nothing of each other, to a method with no side effects
+whose work grows with what it is given — the two halves of a merge sort —
+run at the same time when the arrays they are handed are large, and one
+after the other when they are small; the method tests the size once, when
+it is called.  The answer never depends on which happened.
+<code>--no-auto-parallel</code> on <code>lqc run</code>, <code>build</code> or <code>compile</code> turns these forks
+off (a debug build never makes them), and <code>LQ_FORK_MIN=&lt;n&gt;</code> in the
+environment moves the size from which they happen (Chapter 67).</p>
+<h3 id="background-work-async-and-await">Background work: <code>async</code> and <code>await</code><a hidden class="anchor" aria-hidden="true" href="#background-work-async-and-await">#</a></h3>
+<p><code>async</code> is a header above a closure (Chapter 11).  The closure starts on
+another thread straight away, and <code>async</code>&rsquo;s output is a <code>Future</code> for its
+result.  <code>await</code> waits for the closure to finish and answers its output:</p>
+<p><img src="/docs/manual/diagrams/28-background.svg" alt="async above a closure calling sumTo 1000; await the future, print it" loading="lazy">
+</p>
+<pre tabindex="0"><code>500500
+</code></pre><p>The program goes on while the closure runs, until it reaches the
+<code>await</code>.  An <code>async</code> body can hold anything a closure body can — a loop
+directly inside it works too — but a method, as <code>sumTo</code> here, keeps the
+background work named and testable on its own.  The <code>async</code> and its
+<code>await</code> can themselves sit in any closure body — a <code>try</code> body, a <code>do</code>, an
+<code>if</code> arm — as well as in a method.</p>
+<h3 id="shared-state-across-threads">Shared state across threads<a hidden class="anchor" aria-hidden="true" href="#shared-state-across-threads">#</a></h3>
+<p>An update that reads a global and writes a new value is two steps
+(Chapter 17), and another thread may change the global between them.
+The atomic setter <code>set~</code> makes the update safe to share.  It sits above a
+closure that is given the current value and returns the new one; if
+another thread changed the value in the meantime, the closure runs again
+with the fresh value, so no update is lost:</p>
+<p><img src="/docs/manual/diagrams/28-bump.svg" alt="bump: set~ hits above a closure turning old into old &#43; 1" loading="lazy">
+</p>
+<p>Two <code>async</code> tasks each call <code>bump</code> fifty times; no update is lost:</p>
+<p><img src="/docs/manual/diagrams/28-counting.svg" alt="two async tasks calling bumpMany 50, both awaited, then hits printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>100
+</code></pre><p><code>set!</code> changes a value in place without that protection; it is for state
+only one thread touches.</p>
+<h3 id="talking-to-another-program">Talking to another program<a hidden class="anchor" aria-hidden="true" href="#talking-to-another-program">#</a></h3>
+<p><code>exec</code> (Chapter 24) runs a program to completion.  <code>spawn(program, arguments, errorFile, variables)</code> starts one and keeps it running, for a conversation, with
+<code>&quot;&quot;</code> and <code>[]</code> for no error file and no variables (a fifth input, <code>directory</code>,
+says where it runs: Chapter 65):
+<code>send(child, line)</code> writes a line to its input, <code>readLine(child)</code> waits
+for a line of its output, <code>alive(child)</code> says whether it is still running,
+and <code>closeProcess(child)</code> ends the conversation and answers its exit
+status:</p>
+<p><img src="/docs/manual/diagrams/28-talking.svg" alt="spawn cat, send &ldquo;hello&rdquo;, readLine, closeProcess" loading="lazy">
+</p>
+<pre tabindex="0"><code>hello
+0
+</code></pre><p><code>readLine</code> waits until the child answers, so a child that never does
+holds the program up.  <code>readLineWithin(child, limitMs)</code> waits only so long and
+says whether it got a line, nothing yet, or the end.  <code>killProcess(child)</code> ends
+a child at once, and <code>processSignal(child)</code> says which signal ended it (Chapters
+65 and 67).</p>
+<p>Fixture: <code>ManualConcurrency</code>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

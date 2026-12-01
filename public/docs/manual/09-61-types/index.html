@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>61. Types, Casting, Closures and Exceptions | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Converting values with cast, asking a value its type, and reading inside
+an Any; running closures, and the constructs — do, invoke, if,
+case, guard, break, continue, next — that the compiler builds
+from them; generators; and making, throwing and catching exceptions.  Chapter 23
+teaches casting and Any as concepts, Chapter 12 closures, Chapter 13 the
+conditionals and Chapter 18 exceptions; this chapter is the reference for
+the methods behind them.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-61-types/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-61-types/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-61-types/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="61. Types, Casting, Closures and Exceptions">
+  <meta property="og:description" content="Converting values with cast, asking a value its type, and reading inside an Any; running closures, and the constructs — do, invoke, if, case, guard, break, continue, next — that the compiler builds from them; generators; and making, throwing and catching exceptions. Chapter 23 teaches casting and Any as concepts, Chapter 12 closures, Chapter 13 the conditionals and Chapter 18 exceptions; this chapter is the reference for the methods behind them.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="61. Types, Casting, Closures and Exceptions">
+<meta name="twitter:description" content="Converting values with cast, asking a value its type, and reading inside
+an Any; running closures, and the constructs — do, invoke, if,
+case, guard, break, continue, next — that the compiler builds
+from them; generators; and making, throwing and catching exceptions.  Chapter 23
+teaches casting and Any as concepts, Chapter 12 closures, Chapter 13 the
+conditionals and Chapter 18 exceptions; this chapter is the reference for
+the methods behind them.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "61. Types, Casting, Closures and Exceptions",
+      "item": "https://lqlang.org/docs/manual/09-61-types/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "61. Types, Casting, Closures and Exceptions",
+  "name": "61. Types, Casting, Closures and Exceptions",
+  "description": "Converting values with cast, asking a value its type, and reading inside an Any; running closures, and the constructs — do, invoke, if, case, guard, break, continue, next — that the compiler builds from them; generators; and making, throwing and catching exceptions. Chapter 23 teaches casting and Any as concepts, Chapter 12 closures, Chapter 13 the conditionals and Chapter 18 exceptions; this chapter is the reference for the methods behind them.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Converting values with cast, asking a value its type, and reading inside an Any; running closures, and the constructs — do, invoke, if, case, guard, break, continue, next — that the compiler builds from them; generators; and making, throwing and catching exceptions. Chapter 23 teaches casting and Any as concepts, Chapter 12 closures, Chapter 13 the conditionals and Chapter 18 exceptions; this chapter is the reference for the methods behind them.\nPart VIII · Contents of the manual\nConverting with cast cast cast(value: T) -\u003e U\nOne name for every conversion: the runtime has a cast for each pair of types it converts between — the numeric types, boolean, String and Any in any combination, plus Map, Range, StepRange, Type and every array of a basic type to String. The argument’s type is known; the result type comes from what the node’s output is declared as, or, inside an expression, from the other operand (Chapter 23). The sections below give the rules for each family.\nNumber to number. An integer converted to a narrower integer type keeps only the low bits that fit, so it wraps; a negative number converted to an unsigned type does the same. A floating-point number converted to an integer drops the fraction, toward zero:\n255 4464 2 -1 is all ones, and its low eight bits are 255; 70000 is 4464 more than 65536. Widening — to a larger integer, or from an integer to floating point — happens by itself where it is needed (Chapter 8), and to a larger integer it never loses a value. A floating-point value outside the range of the integer type — 1e30 into an i64, a negative number into an unsigned type — gives no meaningful result; check the range first.\nText to number. The number at the start of the text is read; spaces before it and a sign are allowed, and anything after it is ignored. Text that does not start with a number gives 0, with no error (Chapter 23). What counts as “a number” depends on the target: an integer reads digits only, so \"1e3\" as an i64 is 1, while an f64 reads the exponent too:\n",
+  "wordCount" : "3719",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-61-types/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      61. Types, Casting, Closures and Exceptions
+    </h1>
+  </header> 
+  <div class="post-content"><p>Converting values with <code>cast</code>, asking a value its type, and reading inside
+an <code>Any</code>; running closures, and the constructs — <code>do</code>, <code>invoke</code>, <code>if</code>,
+<code>case</code>, <code>guard</code>, <code>break</code>, <code>continue</code>, <code>next</code> — that the compiler builds
+from them; generators; and making, throwing and catching exceptions.  Chapter 23
+teaches casting and <code>Any</code> as concepts, Chapter 12 closures, Chapter 13 the
+conditionals and Chapter 18 exceptions; this chapter is the reference for
+the methods behind them.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="converting-with-cast">Converting with <code>cast</code><a hidden class="anchor" aria-hidden="true" href="#converting-with-cast">#</a></h2>
+<h3 id="cast"><code>cast</code><a hidden class="anchor" aria-hidden="true" href="#cast">#</a></h3>
+<p><code>cast(value: T) -&gt; U</code></p>
+<p>One name for every conversion: the runtime has a <code>cast</code> for each pair of
+types it converts between — the numeric types, <code>boolean</code>, <code>String</code> and
+<code>Any</code> in any combination, plus <code>Map</code>, <code>Range</code>, <code>StepRange</code>, <code>Type</code> and
+every array of a basic type to <code>String</code>.  The argument&rsquo;s type is known; the
+result type comes from what the node&rsquo;s output is declared as, or, inside an
+expression, from the other operand (Chapter 23).  The sections below give
+the rules for each family.</p>
+<p><strong>Number to number.</strong>  An integer converted to a narrower integer type
+keeps only the low bits that fit, so it wraps; a negative number converted
+to an unsigned type does the same.  A floating-point number converted to
+an integer drops the fraction, toward zero:</p>
+<p><img src="/docs/manual/diagrams/61-cast-numbers.svg" alt="-1 cast to u8, 70000 cast to i16, 2.99 cast to i32" loading="lazy">
+</p>
+<pre tabindex="0"><code>255
+4464
+2
+</code></pre><p>-1 is all ones, and its low eight bits are 255; 70000 is 4464 more than
+65536.  Widening — to a larger integer, or from an integer to floating
+point — happens by itself where it is needed (Chapter 8), and to a larger
+integer it never loses a value.  A floating-point value outside the range of the integer type
+— <code>1e30</code> into an <code>i64</code>, a negative number into an unsigned type — gives no
+meaningful result; check the range first.</p>
+<p><strong>Text to number.</strong>  The number at the start of the text is read; spaces
+before it and a sign are allowed, and anything after it is ignored.  Text
+that does not start with a number gives 0, with no error (Chapter 23).
+What counts as &ldquo;a number&rdquo; depends on the target: an integer reads digits
+only, so <code>&quot;1e3&quot;</code> as an <code>i64</code> is 1, while an <code>f64</code> reads the exponent too:</p>
+<p><img src="/docs/manual/diagrams/61-cast-parsing.svg" alt="&quot; 42&quot; and &ldquo;&#43;7&rdquo; cast to i64; &ldquo;1e3&rdquo; cast to i64 and to f64" loading="lazy">
+</p>
+<pre tabindex="0"><code>42
+7
+1
+1000
+</code></pre><p>Text naming a number too large for the target gives the largest value of
+the type for <code>i64</code> and <code>u64</code>; for a narrower type it wraps, as a number
+would — <code>&quot;300&quot;</code> as a <code>u8</code> is 44.</p>
+<p><strong>Text to boolean.</strong>  Only the exact text <code>&quot;true&quot;</code> is <code>true</code>.  Every other
+text is <code>false</code> — the capitalised <code>&quot;TRUE&quot;</code> and <code>&quot;1&quot;</code> included:</p>
+<p><img src="/docs/manual/diagrams/61-cast-booleans.svg" alt="cast of &ldquo;true&rdquo;, &ldquo;TRUE&rdquo; and &ldquo;1&rdquo; to boolean through an each input" loading="lazy">
+</p>
+<pre tabindex="0"><code>[true, false, false]
+</code></pre><p>Between numbers and booleans, <code>true</code> is 1 and <code>false</code> 0, and a number is
+<code>true</code> when it is not 0 (Chapter 23).</p>
+<p><strong>Anything to text.</strong>  The text is what <code>println</code> prints.  A
+floating-point number has at most six significant digits, and a large or
+small one is written with an exponent.  A map lists its entries as
+<code>key: value</code>:</p>
+<p><img src="/docs/manual/diagrams/61-cast-text.svg" alt="1000000.0 cast to String; a map of a: 1, b: 2 cast to String" loading="lazy">
+</p>
+<pre tabindex="0"><code>1e+06
+[a: 1, b: 2]
+</code></pre><p>A range is written in its inclusive form — <code>1..5</code> holds 1 to 4, so it
+reads <code>1...4</code> — which is valid LQ for the same range; an empty range such
+as <code>5..5</code> is written as it is.  A <code>StepRange</code> is written <code>lo..hi:step</code>.  A
+struct is its name and its fields; a <code>Type</code> is its name:</p>
+<p><img src="/docs/manual/diagrams/61-cast-shapes.svg" alt="The range 1..5, the step range 0..10:3 and Point(1.5, 2.0) cast to String" loading="lazy">
+</p>
+<pre tabindex="0"><code>1...4
+0..10:3
+Point(x: 1.5, y: 2)
+</code></pre><p>An array is its elements in brackets, separated by commas: <code>[1, two, [3]]</code>
+for an <code>[Any]</code> holding 1, <code>&quot;two&quot;</code> and <code>[3]</code>.  A string inside an array or a
+map is written without quotes.</p>
+<p><strong>From <code>Any</code>.</strong>  The conversion is chosen by what the <code>Any</code> holds, at run
+time: a number converts as a number, a <code>boolean</code> as 1 or 0, a <code>String</code> is
+parsed as above.  A map, an array or a struct has no number to give, and
+converts to 0:</p>
+<p><img src="/docs/manual/diagrams/61-cast-from-any.svg" alt="An Any holding &ldquo;12&rdquo;, true and a map, each cast to i64" loading="lazy">
+</p>
+<pre tabindex="0"><code>12
+1
+0
+</code></pre><p>To a <code>boolean</code>, an <code>Any</code> holding text is <code>true</code> only for <code>&quot;true&quot;</code>, and one
+holding a number is <code>true</code> when it is not 0.  Declaring the type wanted on
+a node&rsquo;s output does the same conversion without a <code>cast</code> node (Chapter
+23).  An <code>Any</code> holding an array is not converted to a different array: read
+as the wrong array type, it throws a <code>type</code> exception.</p>
+<hr>
+<h2 id="types-at-run-time">Types at run time<a hidden class="anchor" aria-hidden="true" href="#types-at-run-time">#</a></h2>
+<h3 id="typeof"><code>typeOf</code><a hidden class="anchor" aria-hidden="true" href="#typeof">#</a></h3>
+<p><code>typeOf(value: Any) -&gt; Type</code></p>
+<p>The type of the value, as a <code>Type</code>.  Any value can be connected — it is
+boxed into an <code>Any</code> on the way in — so the answer is the value&rsquo;s own type,
+not <code>Any</code>.  Printed or cast to <code>String</code>, a <code>Type</code> is its name: <code>u8</code>,
+<code>[[i64]]</code>, <code>Map</code>, or a struct&rsquo;s name.  Two <code>Type</code>s compare equal when they
+are the same type, and a <code>Type</code> compared with a string compares its name
+(<code>typeOf(x) == &quot;i64&quot;</code>, Chapter 23):</p>
+<p><img src="/docs/manual/diagrams/61-typing.svg" alt="typeOf a u8 and an [[i64]]; typeOf two Points compared" loading="lazy">
+</p>
+<pre tabindex="0"><code>u8
+[[i64]]
+true
+</code></pre><p>An <code>Any</code> with nothing in it — a key missing from a map read through
+<code>getMapAny</code>, below — has the type <code>Unknown</code>, and prints as <code>[unknown]</code>.</p>
+<h3 id="null"><code>Null</code><a hidden class="anchor" aria-hidden="true" href="#null">#</a></h3>
+<p><code>Null() -&gt; Null</code></p>
+<p>The one value of the type <code>Null</code> — what JSON&rsquo;s <code>null</code> and SQL&rsquo;s <code>NULL</code> arrive
+as.  Every call answers the same value; written as a bare <code>Null</code> it reads like
+a constant.  It prints as <code>NULL</code>, is equal to every other <code>Null</code>, <code>typeOf</code>
+names it <code>Null</code>, and <code>writeJSON</code> writes it as <code>null</code>.  No other type includes
+it: a <code>String</code> is never <code>Null</code>.  It is held where an <code>Any</code> or a union admits it,
+and <code>String | Null</code> says in the type that one can arrive — a type-<code>case</code> over
+that union has a <code>Null</code> arm (Chapter 13).</p>
+<p>It is not the empty <code>Any</code>: in <code>{&quot;a&quot;: null}</code>, <code>get</code> finds <code>a</code> and answers a
+<code>Null</code>, while in <code>{}</code> it finds nothing.  Read as a declared type, though, the
+two are the same — the type&rsquo;s default: <code>&quot;&quot;</code> for a <code>String</code>, <code>0</code> for a number,
+the empty map for a <code>Map</code>, and a struct whose fields are all zero
+(<code>tests/projects/JsonNull</code>).  A <code>Null</code> bound to a database statement&rsquo;s <code>?</code> is
+stored as <code>NULL</code> (<code>tests/projects/SqlNull</code>).</p>
+<h3 id="getmapany"><code>getMapAny</code><a hidden class="anchor" aria-hidden="true" href="#getmapany">#</a></h3>
+<p><code>getMapAny(mapAny: Any, key: Any) -&gt; Any</code></p>
+<p>Reads one value out of an <code>Any</code> that holds a map or a struct.  For a map it
+is the value stored under <code>key</code>; for a struct, <code>key</code> is a field&rsquo;s name and
+the result is that field&rsquo;s value.  This is what <code>x.name</code> means when <code>x</code> is
+an <code>Any</code> — a map from <code>readJSON</code>, an element of an <code>[Any]</code> — and it can be
+called directly when the key is a value rather than a name written in the
+diagram:</p>
+<p><img src="/docs/manual/diagrams/61-reading-any.svg" alt="getMapAny reading &ldquo;age&rdquo; and &ldquo;zip&rdquo; from a map, and &ldquo;y&rdquo; from a Point, all held as Any" loading="lazy">
+</p>
+<pre tabindex="0"><code>36
+Unknown
+4
+</code></pre><p>The result is an <code>Any</code>; declare the type wanted on the output, as with
+<code>age</code> and <code>y</code> here.  A key that is not in the map, a field the struct does
+not have, or an <code>Any</code> holding anything other than a map or a struct gives
+an empty <code>Any</code>.</p>
+<hr>
+<h2 id="running-closures">Running closures<a hidden class="anchor" aria-hidden="true" href="#running-closures">#</a></h2>
+<p>A closure value (Chapter 12) is run by a method named for what it returns.
+The closure is one object that carries its captured values with it; the
+method calls its code with those values.</p>
+<h3 id="invokel-invoked-invokes-invoket-and-invokev"><code>invokeL</code>, <code>invokeD</code>, <code>invokeS</code>, <code>invokeT</code> and <code>invokeV</code><a hidden class="anchor" aria-hidden="true" href="#invokel-invoked-invokes-invoket-and-invokev">#</a></h3>
+<p><code>invokeL(cb: Callback) -&gt; i64</code> · <code>invokeL(cb: Callback, a: Any) -&gt; i64</code> ·
+<code>invokeL(thunk_ptr: i64) -&gt; i64</code></p>
+<p><code>invokeD(cb: Callback) -&gt; f64</code> · <code>invokeD(cb: Callback, a: Any) -&gt; f64</code> ·
+<code>invokeD(thunk_ptr: i64) -&gt; f64</code></p>
+<p><code>invokeS(cb: Callback) -&gt; String</code> · <code>invokeS(cb: Callback, a: Any) -&gt; String</code> ·
+<code>invokeS(thunk_ptr: i64) -&gt; String</code></p>
+<p><code>invokeT(cb: Callback) -&gt; boolean</code> · <code>invokeT(cb: Callback, a: Any) -&gt; boolean</code> ·
+<code>invokeT(thunk_ptr: i64) -&gt; boolean</code></p>
+<p><code>invokeV(cb: Callback)</code> · <code>invokeV(cb: Callback, a: Any)</code> ·
+<code>invokeV(thunk_ptr: i64)</code></p>
+<p>The letter after <code>invoke</code> is the type the closure returns, in the mangling
+code of the signature tables: <strong>L</strong> <code>i64</code>, <strong>D</strong> <code>f64</code>, <strong>S</strong> <code>String</code>,
+<strong>T</strong> <code>boolean</code>, <strong>V</strong> nothing.  Choose the one that matches what the
+closure returns.</p>
+<p>When the closure&rsquo;s signature is known — a parameter declared, or inferred,
+as <code>Closure(i64 -&gt; i64)</code> (Chapter 12) — the letter and the argument are
+checked against it, and the closure is called directly.  When it is not,
+the argument is boxed, and the closure unboxes it to the type it declares.</p>
+<p>Each comes in three forms.  With the closure alone, it runs a closure that
+takes no parameter.  With a second argument, it runs a closure that
+declares one parameter, <code>{x -&gt; …}</code>, and passes the argument to it.  The
+third form takes a bare code pointer, an <code>i64</code> — see <code>closureCode</code> below.
+<code>Callback</code> and <code>Closure</code> are the same type, so a <code>Closure</code> connects
+directly:</p>
+<p><img src="/docs/manual/diagrams/61-invoking.svg" alt="invokeS of {who -&gt; &ldquo;hi, {who}&rdquo;} with &ldquo;Bob&rdquo;; invokeT of {v -&gt; v &gt; 0} with -5; invokeD of {v -&gt; v / 2.0} with 3.0" loading="lazy">
+</p>
+<pre tabindex="0"><code>hi, Bob
+false
+1.5
+</code></pre><p>For a closure with more than one parameter, or several outputs, use a
+closure frame under <code>do</code> or <code>invoke</code> (below).</p>
+<h3 id="noclosure"><code>noClosure</code><a hidden class="anchor" aria-hidden="true" href="#noclosure">#</a></h3>
+<p><code>noClosure() -&gt; Callback</code></p>
+<p>The absent closure.  Every <code>invoke</code> method treats it as a closure that does
+nothing: the value-returning ones answer their type&rsquo;s default — 0, 0.0,
+<code>false</code> or an empty string — and <code>invokeV</code> returns at once.  It is the
+default value of an optional closure parameter, such as a button&rsquo;s action:</p>
+<p><img src="/docs/manual/diagrams/61-absent-closure.svg" alt="invokeL and invokeS of noClosure(), and invokeV of it" loading="lazy">
+</p>
+<pre tabindex="0"><code>0
+0
+</code></pre><p>The empty string&rsquo;s length is the second line; <code>invokeV</code> prints nothing.</p>
+<h3 id="closurecode-closurefromcode-and-callback"><code>closureCode</code>, <code>closureFromCode</code> and <code>callback</code><a hidden class="anchor" aria-hidden="true" href="#closurecode-closurefromcode-and-callback">#</a></h3>
+<p><code>closureCode(cb: Callback) -&gt; i64</code></p>
+<p><code>closureFromCode(fp: i64) -&gt; Callback</code></p>
+<p><code>callback(c: Closure) -&gt; Callback</code></p>
+<p><code>closureCode</code> takes the code out of a closure as an <code>i64</code>, dropping its
+captured values; <code>closureFromCode</code> makes a closure from such an <code>i64</code>, with
+no captured values.  Some of the runtime&rsquo;s older handler slots take an
+<code>i64</code>, and these convert between the two forms — the compiler inserts them
+where one form meets the other, so a program rarely calls them.  For a
+closure that captures nothing, the round trip gives back the same closure,
+and the <code>i64</code> can be run with the <code>thunk_ptr</code> form of <code>invokeL</code>.
+<code>closureFromCode(0)</code> is the absent closure.</p>
+<p><code>callback</code> returns its argument unchanged, as a <code>Callback</code>.  It is needed
+where a parameter is declared <code>Callback</code> and the call is not matched with
+a <code>Closure</code> — <code>closureCode</code> is one:</p>
+<p><img src="/docs/manual/diagrams/61-peeling.svg" alt="{40 &#43; 2} through callback and closureCode, run as an i64 with invokeL, then rebuilt with closureFromCode and run" loading="lazy">
+</p>
+<pre tabindex="0"><code>42
+42
+</code></pre><p>A closure that captures values cannot be reduced to an <code>i64</code>: its code
+would run without them.  Declaring a capturing closure&rsquo;s output as <code>i64</code> is
+a compile error, and <code>closureCode</code> checks when it runs — given a capturing
+closure, from an <code>[Any]</code> here, it throws a <code>closure</code> exception:</p>
+<p><img src="/docs/manual/diagrams/61-peel-capturing.svg" alt="A capturing closure {n &#43; 1} taken out of an [Any] and passed to closureCode, in a try" loading="lazy">
+</p>
+<pre tabindex="0"><code>closure
+</code></pre><hr>
+<h2 id="constructs-the-compiler-builds">Constructs the compiler builds<a hidden class="anchor" aria-hidden="true" href="#constructs-the-compiler-builds">#</a></h2>
+<p>The next names are in the library so that the IDE can show their
+terminals, but each is a <strong>construct</strong>: the compiler recognises the node
+and generates the code for it, the way a text language compiles a keyword.
+The method behind the name (in the <code>Control</code> space of the runtime) is a
+placeholder that is never called when the program runs.</p>
+<h3 id="do"><code>do</code><a hidden class="anchor" aria-hidden="true" href="#do">#</a></h3>
+<p><code>do()</code> above a closure</p>
+<p>Runs the closure placed directly below it in a group (Chapter 11),
+once.  The <code>do</code> node&rsquo;s inputs become the closure&rsquo;s inputs, in order, and the
+closure&rsquo;s outputs become the <code>do</code> node&rsquo;s outputs — so a <code>do</code> and its
+closure read as one compound statement that produces values:</p>
+<p><img src="/docs/manual/diagrams/61-do-block.svg" alt="3 into do, above a closure that outputs k * 3 and the text &ldquo;k={k}&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>9
+k=3
+</code></pre><p>With an each input, <code>do</code> runs its closure once per element — a loop body
+(Chapter 14); with no each input and a <code>break</code> or <code>stop</code> inside, it repeats
+until one fires (Chapter 45).</p>
+<h3 id="gpu"><code>gpu</code><a hidden class="anchor" aria-hidden="true" href="#gpu">#</a></h3>
+<p><code>gpu()</code> above a closure</p>
+<p>Written where <code>do</code> would be, with each inputs, and runs the closure once per
+element <strong>on the GPU</strong> — one thread per element, all at once.  Each inputs
+are arrays of one length; a plain input is one value every thread sees.
+The outputs are each outputs, one element per thread:</p>
+<p><img src="/docs/manual/diagrams/61-gpu-map.svg" alt="1.0 to 5.0 and 3.0 into gpu, above a closure computing x * x * k &#43; 1.0" loading="lazy">
+</p>
+<pre tabindex="0"><code>4
+13
+28
+49
+76
+</code></pre><p>The closure body is translated into a Metal kernel, so it may use only what
+a GPU has: numbers and booleans (not <code>f64</code> — Apple GPUs have no 64-bit
+float, so use <code>f32</code>), arithmetic, comparisons, <code>cast</code> and the math methods
+(<code>sqrt</code>, <code>sin</code>, <code>pow</code>, <code>min</code> …).  A string, a call to any other method, a
+<code>println</code>, or a value the closure did not receive through <code>gpu</code>&rsquo;s inputs is
+a compile error naming the node — the body runs on the GPU or not at all.</p>
+<h3 id="invoke"><code>invoke</code><a hidden class="anchor" aria-hidden="true" href="#invoke">#</a></h3>
+<p><code>invoke(inputs: [Any], closure: Closure) -&gt; [Any]</code></p>
+<p>Runs a closure with its arguments given as an array: the elements of
+<code>inputs</code> are spread over the closure&rsquo;s parameters, in order, and the
+closure&rsquo;s outputs are gathered into the <code>[Any]</code> result:</p>
+<p><img src="/docs/manual/diagrams/61-invoke-args.svg" alt="A closure frame adding its two parameters, invoked with [10, 20]" loading="lazy">
+</p>
+<pre tabindex="0"><code>[30]
+</code></pre><p>The result is an <code>[Any]</code> whatever form the closure is written in: a
+<code>{…}</code> closure gives a one-element array, and a closure with no outputs
+gives <code>[]</code>.  Declaring the result as anything but an array (or <code>Any</code>) is
+an error — take an element with <code>at</code>.  With a closure frame, as here, the
+compiler calls the frame&rsquo;s code directly.  A closure <em>value</em> — a
+parameter, an array element, a call&rsquo;s result — runs the same way: every
+closure carries a generic entry that unboxes each argument to the type the
+closure itself declares, so <code>invoke</code> needs to know nothing about it.  A
+method can take the closure as a parameter and invoke it, as a home-made
+<code>do</code> would.  The <code>invoke</code> method for the result type (above) answers that
+type instead of an array.</p>
+<h3 id="if-case-and-guard"><code>if</code>, <code>case</code> and <code>guard</code><a hidden class="anchor" aria-hidden="true" href="#if-case-and-guard">#</a></h3>
+<p><code>if(truth, {then}, {else})</code></p>
+<p><code>case(index, {arm0}, {arm1}, …)</code></p>
+<p><code>guard([conditions], {arm0}, …, {default})</code></p>
+<p>The three conditionals of Chapter 13, as expressions or as a header above
+a stack of closure frames.  <code>if</code> runs its first arm when <code>truth</code> is <code>true</code>
+and its second otherwise.  <code>case</code> runs the arm at position <code>index</code>,
+counting from 0.  <code>guard</code> takes an array of N conditions and N + 1 arms,
+and runs the arm of the first true condition, or the last arm when none is
+true.  Only the chosen arm runs, and its output is the node&rsquo;s output.</p>
+<p>An index that names no arm — negative, or as large as the number of arms —
+throws an <code>outOfRange</code> exception:</p>
+<p><img src="/docs/manual/diagrams/61-case-out-of-range.svg" alt="case(three, {&ldquo;zero&rdquo;}, {&ldquo;one&rdquo;}, {&ldquo;two&rdquo;}) with 3 connected, in a try" loading="lazy">
+</p>
+<pre tabindex="0"><code>outOfRange
+</code></pre><p>The manifest&rsquo;s signatures, <code>if(truth: boolean, inputs: [Any], closures: [Closure]) -&gt; Any</code> and the like, describe the placeholder methods, not how
+the constructs are written.</p>
+<h3 id="break-continue-and-next"><code>break</code>, <code>continue</code> and <code>next</code><a hidden class="anchor" aria-hidden="true" href="#break-continue-and-next">#</a></h3>
+<p><code>break(active: boolean)</code></p>
+<p><code>continue(active: boolean)</code></p>
+<p><code>next(active: boolean)</code></p>
+<p>These are not nodes: each is a <strong>mark</strong> on the boolean output that decides
+it (Chapter 14) — <code>`x == 0`(x &lt;- x) -&gt; (break)</code> — and the placeholders
+exist so the names have a reference entry.  A node reading <code>break</code>,
+<code>continue</code>, <code>stop</code> or <code>next</code> is an error that says what to write instead, as
+is a call inside an expression, <code>`break(done)`</code>.</p>
+<p>Loop control inside a loop body — a closure below a <code>do</code> with an each
+input, or a method called through an each input.  When its output is
+<code>true</code>, <code>continue</code> drops this run&rsquo;s outputs and goes on with the next
+element, and <code>break</code> drops them and ends the loop.  (<code>stop</code>, which keeps
+them, is the third of the family.)  Each has a <code>…Not</code> form that fires on
+<code>false</code>.  Here a method called through an each input skips negative
+numbers and stops at 0:</p>
+<p><img src="/docs/manual/diagrams/61-keep-until-zero.svg" alt="The keepUntilZero method: x &lt; 0 marked continue, x == 0 marked break, output x" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/61-loop-control.svg" alt="[3, -1, 4, 0, 5] into keepUntilZero through an each input" loading="lazy">
+</p>
+<pre tabindex="0"><code>[3, 4]
+</code></pre><p>A mark inside an arm of an <code>if</code>, <code>case</code> or <code>guard</code>, in a <code>try</code> or in a <code>do</code>
+is in the body like any other, and acts on the same loop — for a <code>guard</code>
+whose arms loop, on that loop.</p>
+<p>A mark in a method that the loop body CALLS — rather than the body itself —
+ends that method at once and still reaches the loop, so a helper can end
+its caller&rsquo;s loop.  With no loop around it, it is a run-time exception of
+category <code>control</code>, &ldquo;break with no loop to leave&rdquo;.  <code>break</code> and <code>stop</code> in
+an <code>each parallel</code> body, and any mark in a <code>gpu</code> body, are compile errors; so
+is a mark in an <code>async</code> body.  A mark, or a <code>return</code>, that leaves a <code>try</code> runs
+its finally on the way.</p>
+<p><code>next</code> is the same kind of mark for a <code>guard</code> drawn as a closure stack
+(Chapter 13): inside an arm, when the output is <code>true</code>, the arm stops there
+and the next arm runs instead.  <code>MergeSort</code>&rsquo;s <code>mergeSort</code> method is the
+example: its first arm opens with <code>length(array) &lt; 2</code> marked <code>next</code>, so an
+array of zero or one element falls through to the last arm, which hands it
+back unchanged.  (A literal with a connected input compares and gives a
+boolean, which a mark takes like any other: <code>&quot;a&quot;(in0 &lt;- p) -&gt; (nextNot)</code>
+moves on when <code>p</code> is not <code>&quot;a&quot;</code>.  Without a mark it does nothing, and the
+compiler warns.)  It means the same in a <code>guard</code> whose arms loop — reduce
+inputs on the header, as in <code>MergeSort</code>&rsquo;s <code>merge</code>, whose first arm takes
+from the left unless <code>l &lt;= r</code> is <code>false</code> (<code>nextNot</code>).  It is unrelated to
+the <code>next</code> that takes a collection apart (Chapter 59).</p>
+<h3 id="expect"><code>expect</code><a hidden class="anchor" aria-hidden="true" href="#expect">#</a></h3>
+<p><code>expect(ok: boolean, message: String)</code></p>
+<p><code>expect(ok: boolean, message: String, got: Any)</code></p>
+<p>A test.  Written as a mark too — <code>`x &lt; 4`(x &lt;- x) -&gt; (expect)</code> — on the
+boolean it tests, and it does not move control: when the output is <code>false</code>
+(<code>true</code>, for <code>expectNot</code>) the run says so on standard error and goes on, so
+one run reports every failure, and when <code>main</code> returns a run with a failure
+ends with status 1 and the count.  On a literal that compares, or a comparison
+that starts with a value by name, the line
+says what it got:</p>
+<pre tabindex="0"><code>v = 8
+7(x &lt;- v) -&gt; (expect)
+v &gt; 10 -&gt; (expect)
+xs = [1, 2, 4]
+xs == [1, 2, 3] -&gt; (expect)
+</code></pre><pre tabindex="0"><code>expect failed in Probe.main: x == 7, got 8
+expect failed in Probe.main: v &gt; 10, got 8
+expect failed in Probe.main: xs == [1, 2, 3], got [1, 2, 4]
+3 expectations failed
+</code></pre><p>A method written <code>test name { … }</code> is a test, run by <code>lqc test</code> or the IDE&rsquo;s
+Execute ▸ Test (Chapter 40), each on its own: one whose <code>expect</code> fails, or
+that throws, fails, and the others run on.  In an IDE the node that failed is ringed, and Next Issue (⌘&rsquo;) goes to it
+(Chapter 41).  The mark calls <code>expectAt</code>, this method with the marked node
+added, with the method&rsquo;s name and what was expected
+as the message; <code>expect</code> may be called directly too.  A passing one costs
+its test and nothing more.  Being a report, it is an effect: in an <code>each parallel</code> body the loop runs sequentially, and in a <code>gpu</code> body it is an
+error.</p>
+<h3 id="expectat"><code>expectAt</code><a hidden class="anchor" aria-hidden="true" href="#expectat">#</a></h3>
+<p><code>expectAt(ok: boolean, message: String, node: String)</code></p>
+<p><code>expectAt(ok: boolean, message: String, node: String, got: Any)</code></p>
+<p>What an <code>expect</code> mark calls: <code>expect</code>, with the node marked, as the compiler
+and the IDE know it.  A run in an IDE shows the failure on that node; a run
+outside one says the same line <code>expect</code> does.  Not for calling by hand — the
+mark fills in the node.</p>
+<hr>
+<h2 id="generators">Generators<a hidden class="anchor" aria-hidden="true" href="#generators">#</a></h2>
+<h3 id="yield"><code>yield</code><a hidden class="anchor" aria-hidden="true" href="#yield">#</a></h3>
+<p><code>yield(value: Any)</code></p>
+<p>Hands <code>value</code> to the each loop that is running the current generator, and
+suspends the generator until the loop asks for the next element (Chapter
+14).  A closure that yields, wired to an each input, is a generator; every
+<code>yield</code> it reaches is one element — in the closure itself, in an arm or a
+loop inside it, or in a method it calls.  The values arrive as <code>Any</code>; the
+type written on the each input is the element type:</p>
+<p><img src="/docs/manual/diagrams/61-generating.svg" alt="A closure yielding &ldquo;red&rdquo; and &ldquo;green&rdquo;, wired to upper(c) under an each input declared String" loading="lazy">
+</p>
+<pre tabindex="0"><code>[RED, GREEN]
+</code></pre><p>A <code>yield</code> with no generator running throws a <code>yield</code> exception:</p>
+<p><img src="/docs/manual/diagrams/61-yield-outside.svg" alt="A yield of 9 in a try body, outside any generator" loading="lazy">
+</p>
+<pre tabindex="0"><code>yield
+</code></pre><hr>
+<h2 id="exceptions">Exceptions<a hidden class="anchor" aria-hidden="true" href="#exceptions">#</a></h2>
+<p>An exception is a value of the struct <code>Exception</code> (Chapter 18), with three
+<code>String</code> fields: <code>category</code>, a short word for the kind of failure;
+<code>message</code>, a sentence about this one; and <code>stack</code>, where it happened.</p>
+<h3 id="exception-and-exception"><code>Exception</code> and <code>exception</code><a hidden class="anchor" aria-hidden="true" href="#exception-and-exception">#</a></h3>
+<p><code>Exception(category: String, message: String, stack: String) -&gt; Exception</code></p>
+<p><code>exception(message: String) -&gt; Exception</code></p>
+<p>Both build an exception without throwing it.  <code>Exception</code> takes all three
+fields; <code>stack</code> may be left unconnected and is then empty.  <code>exception</code>
+takes only a message, and gives the category <code>general</code> and an empty
+<code>stack</code>:</p>
+<p><img src="/docs/manual/diagrams/61-building.svg" alt="Exception(&ldquo;io&rdquo;, &ldquo;disk full&rdquo;, &ldquo;save&rdquo;) and exception(&ldquo;plain&rdquo;), each printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>Exception(category: io, message: disk full, stack: save)
+Exception(category: general, message: plain, stack: )
+</code></pre><p>Throw one with <code>throwException</code> or <code>throw</code>.</p>
+<h3 id="throw"><code>throw</code><a hidden class="anchor" aria-hidden="true" href="#throw">#</a></h3>
+<p><code>throw(value: Any)</code></p>
+<p><code>throw(fire: boolean, value: Any)</code></p>
+<p>Throws <code>value</code>, from anywhere: a <code>try</code> body, an arm of a conditional, a
+method called from either.  The nearest <code>try</code>&rsquo;s handler receives the value
+itself when its input is declared as the type thrown, or as <code>Any</code>.  A
+handler whose input is declared <code>Exception</code> always receives an
+<code>Exception</code>: one thrown is passed unchanged, and any other value arrives
+wrapped, with category <code>general</code> and the value as text for its message —
+<code>throw(&quot;boom&quot;)</code> reaches it as <code>general: boom</code>.  The two-input form throws
+only when <code>fire</code> is <code>true</code>, and otherwise does nothing:</p>
+<p><img src="/docs/manual/diagrams/61-throwing-values.svg" alt="A try body: throw guarded by false, println &ldquo;still running&rdquo;, then throw [3, 1, 2]; the handler prints the value and its type" loading="lazy">
+</p>
+<pre tabindex="0"><code>still running
+caught [3, 1, 2] of type [i64]
+</code></pre><p>A value that nothing catches ends the program with <code>[lq uncaught] general:</code>
+and the value as text on the error output.</p>
+<h3 id="throwcategory"><code>throwCategory</code><a hidden class="anchor" aria-hidden="true" href="#throwcategory">#</a></h3>
+<p><code>throwCategory(category: String, message: String)</code></p>
+<p>Throws a new <code>Exception</code> with this category and message, and <code>stack</code> set
+to where it was thrown.  This is the usual way to report a failure; give
+the node a guard to throw only when something is wrong (Chapter 18).
+Uncaught, it ends the program with <code>[lq uncaught] </code> followed by the
+category and the message.</p>
+<h3 id="throwexception"><code>throwException</code><a hidden class="anchor" aria-hidden="true" href="#throwexception">#</a></h3>
+<p><code>throwException(e: Any)</code></p>
+<p>Throws an <code>Exception</code> you already have — one built with <code>Exception</code>, or
+one a handler received, to pass it on to the next <code>try</code> out (Chapter 18).
+It is thrown unchanged, <code>stack</code> included, so the report still says where
+the failure first happened.  Anything that is not an <code>Exception</code> is
+refused with a <code>typeError</code> exception instead:</p>
+<p><img src="/docs/manual/diagrams/61-throw-wrong-kind.svg" alt="throwException given the text &ldquo;oops&rdquo;, in a try" loading="lazy">
+</p>
+<pre tabindex="0"><code>typeError
+</code></pre><p>To throw a value that is not an <code>Exception</code>, use <code>throw</code>.</p>
+<hr>
+<h2 id="machinery">Machinery<a hidden class="anchor" aria-hidden="true" href="#machinery">#</a></h2>
+<ul>
+<li><code>exceptionCurrent() -&gt; Any</code> — the value being thrown.  The code the
+compiler generates for a <code>try</code> reads it to fill the handler&rsquo;s input;
+by the time the handler&rsquo;s own nodes run it has been cleared, so a
+program that calls it gets an empty <code>Any</code>.  Use the handler&rsquo;s input.</li>
+<li><code>invokeCtxL</code>, <code>invokeCtxD</code>, <code>invokeCtxS</code>, <code>invokeCtxT</code>, <code>invokeCtxV</code>
+<code>(thunk_ptr: i64, ctx: i64)</code> — run the chosen arm of an <code>if</code>, <code>case</code> or
+<code>guard</code> with the capture object its arms share; emitted by the compiler
+for those constructs.  The letter is the arm&rsquo;s result type, as for the
+<code>invoke</code> methods.</li>
+<li><code>invokeBuilder(arg: Any, thunk_ptr: i64)</code> — runs a capture-free view
+builder body given as a bare code pointer, passing it the view being
+built; the older form of a view constructor&rsquo;s trailing closure
+(Chapter 75).</li>
+<li><code>fail(active: boolean)</code> — a reserved control word with no meaning yet:
+a <code>fail</code>, as a node or a call, is a compile error.  To abandon work,
+throw (above).</li>
+</ul>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibTypes</code>, run in order.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

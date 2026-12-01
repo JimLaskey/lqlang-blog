@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="267" height="303" viewBox="0 0 267 303">
+  <g transform="translate(-32 -32)">
+  <g id="connections">
+    <path d="M 165 182 C 165 202, 165 194, 165 214" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 165 238 C 165 258, 165 250, 165 270" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+    </g>
+    <g>
+  <rect x="52" y="52" width="226" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="165" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">try</text>
+    </g>
+    <g>
+  <rect x="52" y="76" width="226" height="72" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="52" y="148" width="226" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="126.50" y="100" width="77" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="165" y="116" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">cleanup2</text>
+    </g>
+    <g>
+  <polygon points="165,168 158,182 172,182" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="165" cy="182" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="72" y="214" width="186" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 72 214 L 258 214" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 72 238 L 258 238" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="165" y="230" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;outer caught \{e.message}&quot;</text>
+  <circle cx="165" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="165" cy="238" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="120.50" y="270" width="89" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="165" y="286" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(line)</text>
+  <circle cx="165" cy="270" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

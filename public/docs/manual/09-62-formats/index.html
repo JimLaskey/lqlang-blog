@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>62. Data Formats | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Reaching into and changing JSON values, writing them out indented; CSV and
+TSV; INI configuration text; and simple key/value lists.  Every method here
+works on text already in memory — to read a file, read its text first
+(Chapter 64).  None has state, so all are safe to call from parallel work.
+Chapter 25 introduces the formats; this chapter is the detail.
+Part VIII · Contents of the manual
+
+JSON
+readJSON and writeJSON (Chapter 64) convert between JSON text and LQ
+values: an object is a Map of String keys, an array an [Any], a
+whole number an i64, a number with a fraction or exponent an f64,
+true and false a boolean, and null an empty Any — one that holds
+no value, whose typeOf is &quot;Unknown&quot;.  The methods below take such a
+value as Any, so they also accept maps and structs built in LQ.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-62-formats/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-62-formats/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-62-formats/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="62. Data Formats">
+  <meta property="og:description" content="Reaching into and changing JSON values, writing them out indented; CSV and TSV; INI configuration text; and simple key/value lists. Every method here works on text already in memory — to read a file, read its text first (Chapter 64). None has state, so all are safe to call from parallel work. Chapter 25 introduces the formats; this chapter is the detail.
+Part VIII · Contents of the manual
+JSON readJSON and writeJSON (Chapter 64) convert between JSON text and LQ values: an object is a Map of String keys, an array an [Any], a whole number an i64, a number with a fraction or exponent an f64, true and false a boolean, and null an empty Any — one that holds no value, whose typeOf is &#34;Unknown&#34;. The methods below take such a value as Any, so they also accept maps and structs built in LQ.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="62. Data Formats">
+<meta name="twitter:description" content="Reaching into and changing JSON values, writing them out indented; CSV and
+TSV; INI configuration text; and simple key/value lists.  Every method here
+works on text already in memory — to read a file, read its text first
+(Chapter 64).  None has state, so all are safe to call from parallel work.
+Chapter 25 introduces the formats; this chapter is the detail.
+Part VIII · Contents of the manual
+
+JSON
+readJSON and writeJSON (Chapter 64) convert between JSON text and LQ
+values: an object is a Map of String keys, an array an [Any], a
+whole number an i64, a number with a fraction or exponent an f64,
+true and false a boolean, and null an empty Any — one that holds
+no value, whose typeOf is &quot;Unknown&quot;.  The methods below take such a
+value as Any, so they also accept maps and structs built in LQ.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "62. Data Formats",
+      "item": "https://lqlang.org/docs/manual/09-62-formats/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "62. Data Formats",
+  "name": "62. Data Formats",
+  "description": "Reaching into and changing JSON values, writing them out indented; CSV and TSV; INI configuration text; and simple key/value lists. Every method here works on text already in memory — to read a file, read its text first (Chapter 64). None has state, so all are safe to call from parallel work. Chapter 25 introduces the formats; this chapter is the detail.\nPart VIII · Contents of the manual\nJSON readJSON and writeJSON (Chapter 64) convert between JSON text and LQ values: an object is a Map of String keys, an array an [Any], a whole number an i64, a number with a fraction or exponent an f64, true and false a boolean, and null an empty Any — one that holds no value, whose typeOf is \u0026quot;Unknown\u0026quot;. The methods below take such a value as Any, so they also accept maps and structs built in LQ.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Reaching into and changing JSON values, writing them out indented; CSV and TSV; INI configuration text; and simple key/value lists. Every method here works on text already in memory — to read a file, read its text first (Chapter 64). None has state, so all are safe to call from parallel work. Chapter 25 introduces the formats; this chapter is the detail.\nPart VIII · Contents of the manual\nJSON readJSON and writeJSON (Chapter 64) convert between JSON text and LQ values: an object is a Map of String keys, an array an [Any], a whole number an i64, a number with a fraction or exponent an f64, true and false a boolean, and null an empty Any — one that holds no value, whose typeOf is \"Unknown\". The methods below take such a value as Any, so they also accept maps and structs built in LQ.\nKey order. A map’s keys are written in the map’s own order, which is neither the order they were added nor alphabetical. It repeats when the same keys are added in the same order, but it can differ from one kind of processor to another, so it is not something to rely on: when the order of the fields matters, write a struct, whose fields are written in the order they are declared.\njsonGet jsonGet(root: Any, path: String) -\u003e Any\nFollows path through nested objects and arrays and returns the value at its end. The path is a list of steps separated by dots: a step into an object names a field, and a step into an array is a position counted from 0, written in digits (\"users.1.name\"). A field whose name is a number is reached the same way — \"0\" on an object is the field named \"0\".\nWhen any step does not exist — a missing field, a position past the end, a negative or non-numeric position on an array, or a step into a value that is neither an object nor an array — the result is an empty Any. Declared as a number, an empty Any reads as 0; test for it with typeOf:\nGrace Unknown An empty path returns root itself, and empty steps are skipped, so \"users..1\" is \"users.1\". The array steps work on the [Any] arrays that readJSON makes; to index an array you built yourself, use at (Chapter 59).\njsonSet jsonSet(root: Any, path: String, newValue: Any) -\u003e Any\nReturns a copy of root with the value at path replaced by newValue. Like put (Chapter 59), it never changes the value it was given — the original still holds what it held:\n{\"server\":{\"port\":80}} {\"server\":{\"port\":8080}} A step of the path names an object field, or, where the value is an array, an element by its index — the copy keeps the other elements, and the index one past the last element adds one. Fields that are missing along the way are created as new objects, so a path can be built from nothing:\n{\"a\":{\"b\":{\"c\":true}}} An empty path returns newValue itself.\ntoPrettyJSON toPrettyJSON(value: Any) -\u003e String\nWrites value as JSON text indented two spaces a level, one field or element to a line — the same text as writeJSON(value, 2). A map becomes an object, an array an array, and a struct an object of its fields in declaration order; strings are quoted, with \", \\ and control characters escaped, and other characters, accents included, are written as they are. Here Book is a struct of a title, a year and a list of tags:\n{ \"title\": \"Notes on the \\\"Engine\\\"\", \"year\": 1843, \"tags\": [ \"engine\", \"Note G\" ] } An empty array is [] and an empty map {}. An empty Any, and an f64 that is not a number or is infinite, are written as null. An f64 with no fraction is written without a decimal point — 2.0 is 2 — so it reads back as an i64.\nWhen the text is not valid JSON With one output, readJSON throws format on anything that is not one JSON value and nothing else, so a program never goes on with what happened to parse. Declare a second output and it never throws: the second is true when the text was JSON throughout, and the first is as much as it could read.\nWhatever is still open when the text ends is closed. Anything after the first complete value is ignored. Where a comma should come and does not, the array or object ends there; so does an object whose next key is not in quotes. Where a value should start and something else is there, the value is null — so a trailing comma, [1, 2,], adds a null element. Text with no value at all — empty, or nothing it recognises — gives an empty Any, written as null. {\"a\":[1, 2]} [1] {\"a\":1} null [false, false, false, false] So a damaged document gives a value with parts missing and a false beside it. Use the two-output form for text that may well not be JSON, a line of a program’s output, say, and test the flag before trusting the value.\nCSV and TSV parseCSV and parseTSV parseCSV(str: String) -\u003e [[String]]\nparseCSV(str: String, delim: String) -\u003e [[String]]\nparseTSV(str: String) -\u003e [[String]]\nSplits the text into rows, and each row into fields, following RFC 4180: one row per line, the line ending in \\n, \\r\\n or \\r. A field in double quotes may contain the separator and line breaks, and a quote inside it is written twice (\"\"). The quotes are removed; nothing else is — spaces around a field are part of it:\n",
+  "wordCount" : "1648",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-62-formats/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      62. Data Formats
+    </h1>
+  </header> 
+  <div class="post-content"><p>Reaching into and changing JSON values, writing them out indented; CSV and
+TSV; INI configuration text; and simple key/value lists.  Every method here
+works on text already in memory — to read a file, read its text first
+(Chapter 64).  None has state, so all are safe to call from parallel work.
+Chapter 25 introduces the formats; this chapter is the detail.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="json">JSON<a hidden class="anchor" aria-hidden="true" href="#json">#</a></h2>
+<p><code>readJSON</code> and <code>writeJSON</code> (Chapter 64) convert between JSON text and LQ
+values: an object is a <code>Map</code> of <code>String</code> keys, an array an <code>[Any]</code>, a
+whole number an <code>i64</code>, a number with a fraction or exponent an <code>f64</code>,
+<code>true</code> and <code>false</code> a <code>boolean</code>, and <code>null</code> an empty <code>Any</code> — one that holds
+no value, whose <code>typeOf</code> is <code>&quot;Unknown&quot;</code>.  The methods below take such a
+value as <code>Any</code>, so they also accept maps and structs built in LQ.</p>
+<p><strong>Key order.</strong>  A map&rsquo;s keys are written in the map&rsquo;s own order, which is
+neither the order they were added nor alphabetical.  It repeats when the
+same keys are added in the same order, but it can differ from one kind of
+processor to another, so it is not something to rely on: when the order
+of the fields matters, write a struct, whose fields are written in the
+order they are declared.</p>
+<h3 id="jsonget"><code>jsonGet</code><a hidden class="anchor" aria-hidden="true" href="#jsonget">#</a></h3>
+<p><code>jsonGet(root: Any, path: String) -&gt; Any</code></p>
+<p>Follows <code>path</code> through nested objects and arrays and returns the value at
+its end.  The path is a list of steps separated by dots: a step into an
+object names a field, and a step into an array is a position counted from
+0, written in digits (<code>&quot;users.1.name&quot;</code>).  A field whose name is a number
+is reached the same way — <code>&quot;0&quot;</code> on an object is the field named <code>&quot;0&quot;</code>.</p>
+<p>When any step does not exist — a missing field, a position past the end,
+a negative or non-numeric position on an array, or a step into a value
+that is neither an object nor an array — the result is an empty <code>Any</code>.
+Declared as a number, an empty <code>Any</code> reads as 0; test for it with
+<code>typeOf</code>:</p>
+<p><img src="/docs/manual/diagrams/62-reaching.svg" alt="jsonGet &ldquo;users.1.name&rdquo;, then &ldquo;users.2.name&rdquo; past the end" loading="lazy">
+</p>
+<pre tabindex="0"><code>Grace
+Unknown
+</code></pre><p>An empty path returns <code>root</code> itself, and empty steps are skipped, so
+<code>&quot;users..1&quot;</code> is <code>&quot;users.1&quot;</code>.  The array steps work on the <code>[Any]</code> arrays
+that <code>readJSON</code> makes; to index an array you built yourself, use <code>at</code>
+(Chapter 59).</p>
+<h3 id="jsonset"><code>jsonSet</code><a hidden class="anchor" aria-hidden="true" href="#jsonset">#</a></h3>
+<p><code>jsonSet(root: Any, path: String, newValue: Any) -&gt; Any</code></p>
+<p>Returns a copy of <code>root</code> with the value at <code>path</code> replaced by <code>newValue</code>.
+Like <code>put</code> (Chapter 59), it never changes the value it was given — the
+original still holds what it held:</p>
+<p><img src="/docs/manual/diagrams/62-setting.svg" alt="jsonSet &ldquo;server.port&rdquo; to 8080; the original and the copy written out" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;server&#34;:{&#34;port&#34;:80}}
+{&#34;server&#34;:{&#34;port&#34;:8080}}
+</code></pre><p>A step of the path names an object field, or, where the value is an
+array, an element by its index — the copy keeps the other elements, and
+the index one past the last element adds one.  Fields that are missing
+along the way are created as new objects, so a path can be built from
+nothing:</p>
+<p><img src="/docs/manual/diagrams/62-creating.svg" alt="jsonSet &ldquo;a.b.c&rdquo; to true on an empty object" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;a&#34;:{&#34;b&#34;:{&#34;c&#34;:true}}}
+</code></pre><p>An empty path returns <code>newValue</code> itself.</p>
+<h3 id="toprettyjson"><code>toPrettyJSON</code><a hidden class="anchor" aria-hidden="true" href="#toprettyjson">#</a></h3>
+<p><code>toPrettyJSON(value: Any) -&gt; String</code></p>
+<p>Writes <code>value</code> as JSON text indented two spaces a level, one field or
+element to a line — the same text as <code>writeJSON(value, 2)</code>.  A map
+becomes an object, an array an array, and a struct an object of its
+fields in declaration order; strings are quoted, with <code>&quot;</code>, <code>\</code> and
+control characters escaped, and other characters, accents included, are
+written as they are.  Here <code>Book</code> is a struct of a <code>title</code>, a <code>year</code> and
+a list of <code>tags</code>:</p>
+<p><img src="/docs/manual/diagrams/62-pretty.svg" alt="toPrettyJSON of a Book struct" loading="lazy">
+</p>
+<pre tabindex="0"><code>{
+  &#34;title&#34;: &#34;Notes on the \&#34;Engine\&#34;&#34;,
+  &#34;year&#34;: 1843,
+  &#34;tags&#34;: [
+    &#34;engine&#34;,
+    &#34;Note G&#34;
+  ]
+}
+</code></pre><p>An empty array is <code>[]</code> and an empty map <code>{}</code>.  An empty <code>Any</code>, and an
+<code>f64</code> that is not a number or is infinite, are written as <code>null</code>.  An
+<code>f64</code> with no fraction is written without a decimal point — <code>2.0</code> is <code>2</code>
+— so it reads back as an <code>i64</code>.</p>
+<h3 id="when-the-text-is-not-valid-json">When the text is not valid JSON<a hidden class="anchor" aria-hidden="true" href="#when-the-text-is-not-valid-json">#</a></h3>
+<p>With one output, <code>readJSON</code> throws <code>format</code> on anything that is not one JSON
+value and nothing else, so a program never goes on with what happened to parse.
+Declare a second output and it never throws: the second is <code>true</code> when the text
+was JSON throughout, and the first is as much as it could read.</p>
+<ul>
+<li>Whatever is still open when the text ends is closed.</li>
+<li>Anything after the first complete value is ignored.</li>
+<li>Where a comma should come and does not, the array or object ends
+there; so does an object whose next key is not in quotes.</li>
+<li>Where a value should start and something else is there, the value is
+<code>null</code> — so a trailing comma, <code>[1, 2,]</code>, adds a <code>null</code> element.</li>
+<li>Text with no value at all — empty, or nothing it recognises — gives an
+empty <code>Any</code>, written as <code>null</code>.</li>
+</ul>
+<p><img src="/docs/manual/diagrams/62-damaged-json.svg" alt="readJSON of four damaged texts with two outputs; each value written back out, then the flags" loading="lazy">
+</p>
+<pre tabindex="0"><code>{&#34;a&#34;:[1, 2]}
+[1]
+{&#34;a&#34;:1}
+null
+[false, false, false, false]
+</code></pre><p>So a damaged document gives a value with parts missing and a <code>false</code> beside it.
+Use the two-output form for text that may well not be JSON, a line of a program&rsquo;s
+output, say, and test the flag before trusting the value.</p>
+<hr>
+<h2 id="csv-and-tsv">CSV and TSV<a hidden class="anchor" aria-hidden="true" href="#csv-and-tsv">#</a></h2>
+<h3 id="parsecsv-and-parsetsv"><code>parseCSV</code> and <code>parseTSV</code><a hidden class="anchor" aria-hidden="true" href="#parsecsv-and-parsetsv">#</a></h3>
+<p><code>parseCSV(str: String) -&gt; [[String]]</code></p>
+<p><code>parseCSV(str: String, delim: String) -&gt; [[String]]</code></p>
+<p><code>parseTSV(str: String) -&gt; [[String]]</code></p>
+<p>Splits the text into rows, and each row into fields, following RFC 4180:
+one row per line, the line ending in <code>\n</code>, <code>\r\n</code> or <code>\r</code>.  A field in
+double quotes may contain the separator and line breaks, and a quote
+inside it is written twice (<code>&quot;&quot;</code>).  The quotes are removed; nothing else
+is — spaces around a field are part of it:</p>
+<p><img src="/docs/manual/diagrams/62-csv.svg" alt="parseCSV of three lines with \r\n endings; each row joined with &quot; | &ldquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>name | note
+Ada | said &#34;hi&#34;
+Hopper, Grace | 85
+</code></pre><p>Every field is a <code>String</code>; convert the ones that hold numbers with <code>cast</code>
+(Chapter 61).</p>
+<p><code>delim</code> names the separator: its first character is used, and an empty
+<code>delim</code> means a comma.  <code>parseTSV</code> is <code>parseCSV</code> with a tab.  With another
+separator a comma is ordinary text:</p>
+<p><img src="/docs/manual/diagrams/62-separators.svg" alt="parseCSV with &ldquo;;&rdquo; and parseTSV" loading="lazy">
+</p>
+<pre tabindex="0"><code>[[item, price], [tea, 2,50]]
+[[item, price], [tea, 2.50]]
+</code></pre><p>Rows are not padded to the same length — each has the fields its line
+has, and a separator at the end of a line is followed by one more, empty,
+field.  An empty line is a row of one empty field; a newline at the end of
+the text does not start another row; and empty text has no rows:</p>
+<p><img src="/docs/manual/diagrams/62-ragged.svg" alt="row lengths of &ldquo;a,b\n\nc\n&rdquo;; the row count of &ldquo;&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>[2, 1, 1]
+0
+</code></pre><h3 id="malformed-csv">Malformed CSV<a hidden class="anchor" aria-hidden="true" href="#malformed-csv">#</a></h3>
+<p><code>parseCSV</code> never fails.  Text straight after a closing quote starts the
+next field, and a quote that is never closed takes the rest of the text,
+separators and line breaks included, as one field:</p>
+<p><img src="/docs/manual/diagrams/62-damaged-csv.svg" alt="parseCSV of x,&ldquo;ab&quot;c,d and an unclosed quote" loading="lazy">
+</p>
+<pre tabindex="0"><code>x | ab | c | d
+open,e,f
+</code></pre><h3 id="tocsv"><code>toCSV</code><a hidden class="anchor" aria-hidden="true" href="#tocsv">#</a></h3>
+<p><code>toCSV(rows: [[String]]) -&gt; String</code></p>
+<p><code>toCSV(rows: [[String]], delim: String) -&gt; String</code></p>
+<p>Writes rows of fields as CSV text, every row ending in <code>\n</code>.  A field is
+quoted only when it must be — when it contains the separator, a double
+quote or a line break — and a quote inside it is doubled.  Spaces do not
+cause quoting.  <code>delim</code> works as in <code>parseCSV</code>, so which fields need
+quotes depends on it:</p>
+<p><img src="/docs/manual/diagrams/62-writing-csv.svg" alt="toCSV of three rows, with &ldquo;,&rdquo; and with &ldquo;;&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>name,note
+Ada,&#34;said &#34;&#34;hi&#34;&#34;&#34;
+&#34;Hopper, Grace&#34;,85
+name;note
+Ada;&#34;said &#34;&#34;hi&#34;&#34;&#34;
+Hopper, Grace;85
+</code></pre><p>No rows give an empty string.</p>
+<hr>
+<h2 id="ini">INI<a hidden class="anchor" aria-hidden="true" href="#ini">#</a></h2>
+<h3 id="parseini"><code>parseINI</code><a hidden class="anchor" aria-hidden="true" href="#parseini">#</a></h3>
+<p><code>parseINI(str: String) -&gt; Map</code></p>
+<p>Reads INI text into a map of sections: each <code>[name]</code> header starts a
+section, and the result maps each section&rsquo;s name to a map of its keys.
+Each <code>key = value</code> line adds a key to the current section; keys before
+the first header go into a section named <code>&quot;&quot;</code>.  Every value is a
+<code>String</code>.</p>
+<ul>
+<li>Spaces and tabs around the key and the value are removed; quotes are
+not, so <code>name = &quot;main&quot;</code> gives <code>&quot;main&quot;</code> with its quotes.</li>
+<li>A line whose first character (after spaces) is <code>;</code> or <code>#</code> is a
+comment.  A <code>;</code> later in a line is part of the value.</li>
+<li>The section name is exactly what is between <code>[</code> and <code>]</code>, spaces
+included.  Without a <code>]</code>, it is the rest of the line.</li>
+<li>A line with no <code>=</code> is ignored.  When a key appears twice in a section,
+the later value is kept.</li>
+<li>A header that appears again continues its section: the keys under both
+headers are in it.</li>
+</ul>
+<p><img src="/docs/manual/diagrams/62-ini.svg" alt="parseINI; server.host, server.mode, and name from the section &ldquo;&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>example.org
+fast ; not a comment
+demo
+</code></pre><p>Empty text gives an empty map.</p>
+<h3 id="toini"><code>toINI</code><a hidden class="anchor" aria-hidden="true" href="#toini">#</a></h3>
+<p><code>toINI(map: Map) -&gt; String</code></p>
+<p>Writes a map of sections back as INI text: a <code>[name]</code> header for each
+section, then a <code>key = value</code> line for each of its keys.  The section
+named <code>&quot;&quot;</code> comes first and has no header, so its keys read back as its
+own; the other sections and all keys come in the map&rsquo;s own order (see Key
+order, above).  Only <code>String</code> values are written — convert numbers with
+<code>cast</code> (Chapter 61) first, or they are left out.  Writing and reading back
+gives the same values:</p>
+<p><img src="/docs/manual/diagrams/62-writing-ini.svg" alt="toINI of a map with one section; the text read back with parseINI" loading="lazy">
+</p>
+<pre tabindex="0"><code>[server]
+host = example.org
+example.org
+</code></pre><p>An empty map gives an empty string.</p>
+<hr>
+<h2 id="keyvalue-lists">Key/value lists<a hidden class="anchor" aria-hidden="true" href="#keyvalue-lists">#</a></h2>
+<h3 id="parsekeyvalue"><code>parseKeyValue</code><a hidden class="anchor" aria-hidden="true" href="#parsekeyvalue">#</a></h3>
+<p><code>parseKeyValue(str: String, kvSep: String, pairSep: String) -&gt; Map</code></p>
+<p>Reads a list of pairs — a URL query <code>a=1&amp;b=2</code>, a header block, a
+<code>key:value;…</code> setting — into a map of <code>String</code>s.  <code>pairSep</code> separates one
+pair from the next and <code>kvSep</code> a key from its value; each uses its first
+character, and an empty one means <code>=</code> and <code>&amp;</code>.  A pair is split at its
+first <code>kvSep</code>, so the value may contain more.  A pair with no <code>kvSep</code> is
+a key with an empty value, and when a key appears twice the later value
+is kept.  The example prints <code>ver</code>, the length of <code>flag</code>&rsquo;s empty value,
+and <code>expr</code>:</p>
+<p><img src="/docs/manual/diagrams/62-pairs.svg" alt="parseKeyValue of &ldquo;lang=LQ&amp;ver=2&amp;flag&amp;expr=a=b&rdquo;" loading="lazy">
+</p>
+<pre tabindex="0"><code>2
+0
+a=b
+</code></pre><p>Nothing is trimmed or decoded: the keys and values are exactly the text
+between the separators.  Remove spaces with <code>trim</code> (Chapter 56), and
+decode a URL query&rsquo;s <code>%20</code> and the like with <code>urlDecode</code> (Chapter 58):</p>
+<p><img src="/docs/manual/diagrams/62-headers.svg" alt="parseKeyValue of two header lines with &ldquo;:&rdquo; and &ldquo;\n&rdquo;; the Host value, then trimmed" loading="lazy">
+</p>
+<pre tabindex="0"><code>[ example.org]
+example.org
+</code></pre><p>Empty text gives an empty map.</p>
+<hr>
+<p>The examples are the methods of <code>tests/projects/LibFormats</code>, run in
+order.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

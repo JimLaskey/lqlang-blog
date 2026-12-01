@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="171" height="233" viewBox="0 0 171 233">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 97 56 C 97 76, 97 68, 97 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 97 112 C 97 132, 97 124, 97 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 97 168 C 97 188, 97 180, 97 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="67,42 77,32 117,32 127,42 127,46 117,56 77,56 67,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="97" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">global</text>
+  <circle cx="97" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="53.50,88 53.50,88 130.50,88 140.50,98 140.50,102 130.50,112 53.50,112 53.50,112" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="97" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">FOREVER</text>
+  <circle cx="97" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="97" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="144" width="130" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="97" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">timerValid(forever)</text>
+  <circle cx="97" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="97" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="44.50" y="200" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="97" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(armed)</text>
+  <circle cx="97" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

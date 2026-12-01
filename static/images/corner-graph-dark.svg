@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0.203"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="240" height="200" fill="url(#f)"/></mask>
+  </defs>
+  <g mask="url(#m)" stroke="#8FB0D9" stroke-width="0.75" stroke-linecap="round">
+    <g fill="none">
+      <path d="M34 34 C34 54 70 46 70 66"/>
+      <path d="M104 26 C104 46 78 46 78 66"/>
+      <path d="M74 80 C74 98 46 92 46 110"/>
+      <path d="M74 80 C74 100 118 96 118 116"/>
+      <path d="M160 58 C160 80 126 94 126 116"/>
+      <path d="M122 130 C122 148 98 146 98 164"/>
+      <path d="M46 124 C46 142 90 148 90 164"/>
+    </g>
+    <g fill="#1F2B3A">
+      <rect x="14" y="20" width="40" height="14" rx="7"/>
+      <rect x="84" y="12" width="40" height="14" rx="7"/>
+      <rect x="50" y="66" width="48" height="14" rx="7"/>
+      <rect x="140" y="44" width="40" height="14" rx="7"/>
+      <rect x="24" y="110" width="44" height="14" rx="7"/>
+      <rect x="98" y="116" width="48" height="14" rx="7"/>
+      <rect x="72" y="164" width="44" height="14" rx="7"/>
+    </g>
+    <g fill="#1D1E20">
+      <circle cx="34" cy="34" r="2"/><circle cx="104" cy="26" r="2"/>
+      <circle cx="70" cy="66" r="2"/><circle cx="78" cy="66" r="2"/><circle cx="74" cy="80" r="2"/>
+      <circle cx="160" cy="58" r="2"/><circle cx="46" cy="110" r="2"/><circle cx="46" cy="124" r="2"/>
+      <circle cx="118" cy="116" r="2"/><circle cx="126" cy="116" r="2"/><circle cx="122" cy="130" r="2"/>
+      <circle cx="90" cy="164" r="2"/><circle cx="98" cy="164" r="2"/>
+    </g>
+  </g>
+</svg>

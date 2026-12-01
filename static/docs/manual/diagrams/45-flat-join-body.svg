@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="55" height="101" viewBox="0 0 55 101">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 39 46 C 39 66, 39 58, 39 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="39,32 32,46 46,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="33,43 45,43 45,49 33,46" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 33 46 L 45 46" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="39,92 32,78 46,78" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="39" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

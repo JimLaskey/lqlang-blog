@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="373" height="269" viewBox="0 0 373 269">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 311 46 C 311 66, 311 58, 311 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 311 102 C 311 162.79, 149.17 129.21, 149.17 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 125 158 C 125 182.16, 190.83 165.84, 190.83 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 311 102 C 311 131.04, 312 160.96, 312 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 170 214 C 170 234, 170 226, 170 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="311,32 304,46 318,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="311" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="258.50" y="78" width="105" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="311" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbOpen(path)</text>
+  <circle cx="311" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="311" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="134" width="186" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 158 L 218 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="125" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;SELECT text FROM notes&quot;</text>
+  <circle cx="125" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="107.50" y="190" width="125" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="170" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbQuery(db, ask)</text>
+  <circle cx="149.17" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="190.83" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="170" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="264.50" y="190" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="312" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">dbClose(db)</text>
+  <circle cx="312" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="170,260 163,246 177,246" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="170" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Part V: The IDE | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Entering, arranging, running and debugging diagrams in the LQ IDE.  The
+language itself is Parts I–IV; this part is about the tool.  Every menu
+command with a key is listed in Appendix F.  The
+part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+browser, and the places a program runs, are
+Appendix I.
+Contents of the manual
+Part V: Chapters 36–41.
+
+36. A Tour of the IDE
+When no project is open, the IDE offers to create one or open one:">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/05-ide/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/05-ide/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/05-ide/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Part V: The IDE">
+  <meta property="og:description" content="Entering, arranging, running and debugging diagrams in the LQ IDE. The language itself is Parts I–IV; this part is about the tool. Every menu command with a key is listed in Appendix F. The part describes LiquidIDE on the Mac; the same IDE on an iPad and in a browser, and the places a program runs, are Appendix I.
+Contents of the manual
+Part V: Chapters 36–41.
+36. A Tour of the IDE When no project is open, the IDE offers to create one or open one:">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Part V: The IDE">
+<meta name="twitter:description" content="Entering, arranging, running and debugging diagrams in the LQ IDE.  The
+language itself is Parts I–IV; this part is about the tool.  Every menu
+command with a key is listed in Appendix F.  The
+part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+browser, and the places a program runs, are
+Appendix I.
+Contents of the manual
+Part V: Chapters 36–41.
+
+36. A Tour of the IDE
+When no project is open, the IDE offers to create one or open one:">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Part V: The IDE",
+      "item": "https://lqlang.org/docs/manual/05-ide/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Part V: The IDE",
+  "name": "Part V: The IDE",
+  "description": "Entering, arranging, running and debugging diagrams in the LQ IDE. The language itself is Parts I–IV; this part is about the tool. Every menu command with a key is listed in Appendix F. The part describes LiquidIDE on the Mac; the same IDE on an iPad and in a browser, and the places a program runs, are Appendix I.\nContents of the manual\nPart V: Chapters 36–41.\n36. A Tour of the IDE When no project is open, the IDE offers to create one or open one:\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Entering, arranging, running and debugging diagrams in the LQ IDE. The language itself is Parts I–IV; this part is about the tool. Every menu command with a key is listed in Appendix F. The part describes LiquidIDE on the Mac; the same IDE on an iPad and in a browser, and the places a program runs, are Appendix I.\nContents of the manual\nPart V: Chapters 36–41.\n36. A Tour of the IDE When no project is open, the IDE offers to create one or open one:\nA project is a folder holding a .lqp file and its spaces, one .lqs file each. Each open project is a window; several open projects are tabs of one window.\nThe window Area Holds Navigator (left) the project’s spaces, the open space’s methods, and the build Target (CLI or Web) Canvas (middle) the diagram of one method Right sidebar the mode palette (Chapter 37) above the details pane (Chapter 39); while debugging, the debugger (Chapter 40) Console (bottom) a program’s output, and one line for commands or a running program’s input (Chapter 40) The two buttons at the ends of the title bar show and hide the sidebars.\nBetween them is the focus button. Most of the work of entering a diagram happens on the canvas and the palette, and one press puts the navigator and the console away together, leaving those two; a second press brings back what the first put away. It is also View ▸ Focus on Diagram (⌥⌘/). A sidebar opened or closed by its own button stays as you left it.\nView ▸ Zoom In (⇧⌘=), Zoom Out (⇧⌘-) and Actual Size (⌘0) draw the canvas larger or smaller, and so does a pinch on the trackpad; between 25% and 200%. Zoom changes only how the diagram is shown: nothing moves and nothing is saved, and every click and drag means at 50% what it means at 100%. When the canvas is not at 100%, its size shows in the corner; click it for Actual Size. Zoom to Fit (⌥⌘0) zooms out just far enough to show the whole method in the window; a method that already fits stays at 100%.\nSpaces and methods The upper list is the project’s spaces. + adds a space file or a folder, the trash can removes the selection, and the filter box narrows the list. Selecting a space shows its methods below.\nThe Methods list shows each method with the number of nodes in it. Clicking a method puts its diagram on the canvas. The list starts in document order, the order the methods are written in the file; the sort button chooses another order for viewing without changing the file, and + adds a method (so does File ▸ New Method, ⌘N). Right-click a method to rename, duplicate or delete it. Delete asks first when the method has nodes. Each of these — adding, renaming, duplicating and deleting — is undone by Edit ▸ Undo (⌘Z).\nRenaming a method does not change the calls to it. A call names its method as text, so after a rename the old calls fail at the next build and say which method they could not find.\nTo rename the calls as well, choose Rename Method and Calls… from the same menu. It renames the method and every call to it anywhere in the project, in every space, and saves each space it changed; one Undo puts them all back. Which calls are calls to this method is the compiler’s answer, not a search for the name, so a method of the same name that takes other arguments keeps its own calls, and a value that only shares the name is left alone. When it finishes it says how many calls it renamed, and lists any it would not rewrite — for instance a call inside a natural node’s body — for you to look at.\nFollowing a call To see the method a node calls, select the node and choose Find ▸ Jump to Definition (⌃⌘J), or right-click it and choose the same. The method opens on the canvas, in whatever space it is in. As with Rename Method and Calls…, the compiler says which method the call reaches: an overload that takes other arguments, or a method of the same name in another space, is not mistaken for it. A node such as println(helper(5)) opens helper, the first method of your program it calls. A node that calls only the runtime’s methods (println alone) stays where it is and says so; the Method Reference describes those.\nThe other way round, Find ▸ Find Callers (⌃⇧⌘J) finds the nodes that call the method on the canvas, in every space, again as the compiler resolved them. With one caller it opens it; with several it lists them, each with the expression that makes the call, and you choose one or type to narrow the list; with none it says so.\nFind ▸ Back (⌃⌘←) returns to the method you jumped from, and Forward (⌃⌘→) goes again, as a browser’s buttons do. Only jumps are remembered; choosing a method from the list is not.\nTo go to a method by its name, choose Find ▸ Open Quickly… (⇧⌘O) and type part of it: the methods of every space in the project are listed under the field, the closest first — the name itself, then names it begins, then a word inside a name (sort finds mergeSort), then the letters in order. Type Board.mov for the methods of the space Board. ↑ and ↓ choose, Return opens, Escape closes; Back returns from it, as from a jump. With nothing typed, the methods you were in most recently come first, so ⇧⌘O and Return take you back to the method you just left; among equally good matches, the more recently visited comes first.\nTo find text anywhere in the project — a node’s expression, a terminal’s name, a method — choose Find ▸ Find All (⇧⌘F): it searches every space, and each result shows the space and method it is in. Choosing one in another space opens that space; Back returns. Find (⌘F) searches the method on the canvas.\nTo change text, choose Find ▸ Replace… (⌥⌘F). Type the text to find and its replacement, and choose where: This Method or the whole Project. The panel lists every node the replacement would change, its text before and after, before anything is changed. A replacement is exact, case and all; Whole Words leaves an occurrence that is part of a longer name, so count leaves counter alone. It changes the text of expressions, literals, notes and text literals, and nothing else. Replace All edits each node as typing would: when a name in an expression changes, the input takes the new name, and a new name is wired to the value it names. Every space it changed is saved, and one Undo puts them all back.\nSeveral methods at once Command-click or Shift-click more methods in the list to see their diagrams one above another:\nThis view is for reading. Every diagram in it is read-only; click a single method to edit it again.\nComparing with an earlier commit When the project is kept in a git repository, Git ▸ Compare with Commit (⇧⌘D), or the clock button in the title bar, puts the open method beside an earlier version of itself. The two diagrams are drawn one over the other, and the slider fades between them: at the left end the diagram as the commit had it, at the right end the diagram now. What the two versions draw alike stays as it is while the slider moves, so the eye is drawn to what differs.\nThe comparison opens on the last commit when the file has changed since, and on the commit before when it has not. The arrows beside the commit step to an older or a newer one, and the commit’s own menu lists every commit that changed the space.\nA ring marks each node that differs:\nRing The node green was added red was removed orange has a counterpart whose text or terminals differ blue is unchanged, but what feeds it, or the closure or group it is in, differs grey, dashed is unchanged and was moved The bar counts each kind for the method shown. The methods list still chooses the method; the bar’s own list holds every method something happened to, a method the commit had and the file has lost among them.\nA comparison is for reading: nothing in it can be edited, and the Edit and Arrange menus are off until Done (or Escape) brings the editor back.\nThe Git menu The Git menu manages the project’s repository from the IDE. The title bar shows it too, as the branch: main ↑1 ● 2 says the project is on main, one commit ahead of the branch it pushes to, with two files changed. Click it for the same commands; on the iPad, which has no menu bar, it is the way to them.\nItem What it does Commit… (⌥⌘K) Lists every file in the project that has changed, each ticked; untick one to leave it out, write a message, and commit. Discard Changes… Puts the chosen files back as their last commit has them. It cannot be undone. A file that was never committed is not offered: discarding it would delete it. Compare with Commit (⇧⌘D) The open method beside an earlier version of itself (above). Pull Brings in what was pushed to the branch elsewhere. Only when the branch can simply move forward: if both sides have new commits, git says so and nothing changes. Push Sends the branch’s commits to its remote. A new branch is pushed to origin and follows it from then on. New Branch… Makes a branch from where you are, and switches to it. Switch Branch… Lists the branches; choose one to switch to it. git refuses if an uncommitted change would be lost. Create Repository Makes a repository for a project that is in none. Every command works on the project’s directory and nothing outside it, even when the repository holds more. The open space is saved before each one. After Discard, Pull or a switch that changed files, the project is read again from disk. The open method stays open if it still exists. Undo history is cleared, because it was for the files as they were. What a command did is written in the console. Why one failed is written there too, and Pull, Push and Create Repository also show it in an alert.\nA remote that needs a password the system cannot supply fails rather than asking. Set up a credential helper or an ssh key, as for git at the command line.\nThe Method Reference Find ▸ Method Reference (⇧⌘M) lists every method a program can call — the project’s own and the runtime’s — with its signature:\nA method says what it does beneath its signature: a runtime method in one line, and one of the project’s with the note on its first line, if it has one — write note \"…\" as a method’s first line to describe it here, in Calls and to anyone reading the diagram. Type to narrow the list: a method whose name or signature holds what you typed comes first, then one whose description does, so newline finds println. The label on the right names the space a project method is in, or says library for the runtime’s. The runtime’s are documented in the core and UI references.\nThe manual Help ▸ LQ User Manual (⌘?) opens this manual in a window of its own, beside the canvas. Its pages have the search bar and the previous and next links of the HTML build; the window adds Back, Forward, the contents and Open in Browser. Help ▸ Look Up in Manual (⌃⌘?) opens it searching for the method the selected node calls — select a jsonGet node and press ⌃⌘? to read its entry. The item is greyed out when the selection is not one node that calls a method.\nThe window shows the HTML build, build/manual/ in the repository the compiler is built in, and finds it through the project last opened. When it has not been built, the window offers to build it, which needs pandoc.\n37. Entering a Diagram The mode palette The top of the right sidebar is the mode palette:\nIts upper rows are terminal shapes: normal, reduce, the four forms of each (forward, reverse, and the flatmap pair), parallel, their packed variants. Below them are the control marks, in two rows of four — the fires-on-true forms above, the fires-on-false (hollow) forms below, the same glyph in the same column: the triangle, skip-next, the square and the pause bars. Picking a shape sets the shape of terminals created from then on, and also changes every terminal that is selected now.\nThe triangle means what the side of the node says. On an input it is a guard — when (run if true, ▼) and whenNot (run if false, ▽) — and makes the input a boolean, named when if it has no name. On an output it is continue / continueNot. The other three columns — next, break, stop — apply only to outputs. A mark makes the output a boolean that carries no value; picking a mark the output already has takes it off again, and an output may carry several (Chapter 14).\nThe lower rows are node kinds, in this order:\nRow Kinds 1 input parameters (left and top), output parameters (right and bottom) 2 expression, natural, literal, text literal 3 table, enum, sheet 4 getter, and the three setters: copy, mutable, atomic 5 the four special nodes: global, local, thread, window 6 pack, unpack, closure, comment There are two ways to make a node from the palette. Pick a kind, then Option-click an empty place on the canvas; or drag the kind’s button onto the canvas and drop it where the node should go.\nTyping a node Edit ▸ New Node from Expression (⌘T) opens the typing palette: type an expression and press Return.\nOne node is made, its expression the text, with an input for each name the expression reads and an output for each name it assigns:\nA number, a quoted string, true or false makes a literal; anything else makes an expression node. From the menu, the node goes below everything else in the method — it is the last statement.\nDouble-click empty canvas to open the palette there instead: the node goes where you clicked, and stays there (it is pinned, as a dragged node is). Double-clicking empty space inside a closure on the canvas still opens the closure; inside a closure you have opened, it types a node into its body.\nEach input is connected by its name, when the name names one value the node can see: an output of that name, or the one output of a node with that name — x names the literal x: 1. The closure the node is in is looked at first, then the method around it, so a node in a closure body can read a value from outside (a capture). When a name names two or more values, the input is left unconnected rather than guessed at; connect it yourself. Typing z = x + y beside x and y is one step, and Edit ▸ Undo takes the node and its connections away together.\nDouble-click a connection to put the node you type into it: the connection’s value goes into the new node, and the new node’s value goes where the connection went. The value goes in on the input named for it — on the connection from n, n * 2 takes it on n — or, when no input is named for it, on the first input whose name names nothing else, so x + y on that connection takes it on x and still finds y by name. A node with no input or no output (a literal, a println) is made beside the connection, which stays as it was. Undo puts the connection back.\nDrag a node onto a connection to put it in the same way. While the node sits on a connection it could go into, that connection is highlighted; let go and it goes in. Only a node with no connections of its own does this, and only into a connection in the closure it is let go in, so moving a connected node across a busy diagram never picks up a connection on the way.\nEdit \u003e Delete and Reconnect (⌥⌫, or the node’s context menu) takes a node out of its connection: the node is deleted and the value that went into it goes wherever its value went, so k → n * 2 → println becomes k → println. It applies to a node with exactly one connection in, not on a when, and connections out of one output only; with anything else, which connections should rejoin would be a guess, and the command is dimmed. Select a chain of such nodes and the connection that ran through all of them is what remains. Undo puts them back.\nEditing a node’s text Click a selected node, or double-click it, to edit its text; Return or a click elsewhere finishes, Escape cancels. (Double-clicking a closure opens it instead; parameters, packs, unpacks and special nodes have no text to edit there.) Editing the text of an expression edits the graph: the node’s terminals are made to match what the text reads and writes, so typing add(a, b) gives the node inputs a and b. An input whose name is new — one the node had no input called before the edit — is connected by its name, as a typed node’s are, so a node from the palette given x + y arrives connected, and adding + w connects w. An input already there keeps its connection, or its lack of one: an input you left open stays open.\nNaming a node A node’s name — the total of total: a * 3 — is what other nodes read it by. Set it in the Details panel’s Name row, above the node’s text. Or right-click the node (long-press on the iPad) and choose Rename…, or select it and choose Edit ▸ Rename Node… (⌃⌘R). Either one opens the name in place, just above the node. There, Return renames it, and Escape or a click elsewhere leaves it as it was. If the name is refused, the field stays open with the reason under it. A name must be one a wire can use (letters, digits and _, not starting with a digit), and one nothing else in the node’s scope already makes.\nRenaming carries through. Every node the renamed one feeds whose input is called by the old name takes the new one, and its text is rewritten to match: rename a to total and a * 2 + a becomes total * 2 + total, \"a is \\{a}\" becomes \"a is \\{total}\". A call a(…), a member b.a and an input with a name of its own (n \u003c- a) are left alone. A node whose text already reads the new name, or that already has an input of that name, is left as it was, and the panel says so. One Undo puts every node back.\nTerminals Each edge of a node has a narrow halo. Option-click the halo to add a terminal there — an input on the top or left edge, an output on the bottom or right:\nDrag a terminal along its edge to reorder the terminals on that side.\nConnections The quickest way to connect two terminals is to drag from one to the other. A drag that leaves a terminal across its edge — down from an output on the bottom, up from an input on the top — draws a wire, and letting go on a terminal of the other direction connects them. Let go anywhere else and nothing changes. (A drag along the edge still reorders; a terminal alone on its side has nothing to reorder, so any drag from it draws a wire.) The web IDE does not reorder terminals yet; there a drag along the edge does nothing.\nA connection can also be made with Option-clicks. Option-click a terminal to start one; a preview follows the pointer while Option is held:\nOption-click a terminal of the other direction to finish it. The preview stays live after a connection is made, so one output can be connected to several inputs in a row. Option-clicking a node’s halo while a preview is live adds a terminal there and connects it.\nClick a connection to select it, and press Delete to remove it.\nClosures A closure is entered by double-clicking it — on its border, or on empty space inside it — or by selecting it and pressing Return. The canvas then shows only the closure’s contents, and a path across the top says where you are:\nClick a name in the path to go back out to it, or press Escape to go out one level; the closure you leave is left selected, so Tab carries on from it.\nNatural nodes A natural node (Chapter 6) is made from the palette — the pill beside the expression node — and its text is a phrase in English. Typing the phrase adds no terminals: add them on the halo and name them, as on any node, and connect them.\nThe IDE writes the node’s body. After a save that changed the diagram, and when a space is opened, it asks Claude for the body of every natural node that has none, or whose body no longer fits its terminals. That takes some seconds, during which you can go on editing:\na pill whose body is being written is drawn dimmed; when the body arrives it is saved into the file, and the pill is drawn normally. Nothing else on the canvas changes — a body is not drawn; a pill that could not be resolved stays as it is, and says why when the pointer rests on it. Editing the phrase clears the body, and changing a terminal makes it no longer fit; either way the node is resolved again after the next save.\nShow Resolution, on the pill’s context menu and in the details pane, opens a sheet with the phrase, whether its body fits the node as it is now, and the body drawn as a diagram. The diagram is read-only. Copy puts the body on the clipboard, and Paste in a method makes ordinary nodes of it — the way to keep a resolution and edit it by hand.\nA pill that failed is not asked for again at every save: a phrase that was refused would be refused again, at the cost of a call each time. It is asked for again when you change its phrase or a terminal, or when you choose Try Again — on the failed pill’s context menu, and in Show Resolution, which shows the reason. Try Again is what to use when the reason was not in the phrase: the claude command signed out, or no network.\nResolving needs the claude command installed and signed in on the machine the compiler runs on. Without it every pill says so, and the program does not build until each natural node has a body — written by the IDE, or by hand in the .lqs file.\nSelecting, moving and deleting To Do select a node, terminal or connection click it; Shift-click adds, Command-click toggles select an area drag across empty canvas (Shift keeps the existing selection) clear the selection click empty canvas select everything Edit ▸ Select All (⌘A) select the next node, or the one before Tab (⇥), Shift-Tab (⇧⇥) move drag a node; the whole selection moves with it move one node out of a group Option-drag it scroll the whole diagram Command-drag empty canvas delete Delete (⌫) Tab steps the selection to the next node in the order the method runs — the order its nodes are in the file — and Shift-Tab to the one before. A closure is followed by its body; a note and a group’s frame are passed over, and the ends wrap round; in an open closure Tab stays in its body. Where Tab reads in the order the method runs, ⌘↑ (Edit ▸ Select Sources) and ⌘↓ (Select Consumers) follow its wires: ⌘↑ selects the nodes that feed the selection, ⌘↓ the nodes it feeds, and pressed again each walks on — where a value came from, and where it goes. With Return to edit a node’s text and ⌃⌘R to rename it, a diagram can be read and corrected from the keyboard. When the node selected is off screen, the canvas scrolls just far enough to show it — for Tab, for Find ▸ Find Next, and for the debugger stopping at a node; a node already in view does not move the canvas. Find, Next Issue and the debugger open the closure the node is in, too, so a match in a closure’s body is shown inside it.\nA node in a group (Chapters 11 and 38) moves its whole group: the group is one unit. While a node is dragged, light-blue alignment guides appear when it lines up with another node, and it snaps to them:\nDropping a node inside a closure moves it into the closure, and dropping it outside moves it out. A connection from inside a closure to a node outside it is removed when the node is dropped — a closure’s values reach the outside only through its outputs. A connection from outside to inside is kept: it is a capture (Chapter 12).\nDragging a node pins it — records the position — so the layout keeps it where you put it. Right-click a node for Pin Here or Unpin. A diagram nobody has rearranged has no pins; the IDE lays it out on every open.\nCopy, paste and undo Cut, Copy, Paste and Duplicate (⌘X, ⌘C, ⌘V, ⌘D) work on the selected nodes and the connections between them. Undo and Redo (⌘Z, ⇧⌘Z) cover every edit to a diagram, a whole drag being one step. Edits are saved as they are made.\nEdit ▸ Copy as SVG (⌥⌘C) and Copy as Image (⌥⇧⌘C) put the method’s diagram on the clipboard as a picture, for documents like this one.\n38. Arranging a Diagram Where nodes sit never changes what a program does. Among nodes ready to run at the same time, a diagram runs top to bottom, left to right — the order they are written to the file (Chapters 4 and 10) — and the layout is drawn to agree with it. The commands in the Arrange menu tidy the picture or change its structure.\nEach figure here is one program arranged two ways; the fixture ManualArrange runs both and prints the same thing.\nAlign and space Select some nodes and choose Align Vertically (⌘=): each moves sideways onto the x of the top-left one. Align Horizontally (⌥⌘=) puts them on its y. “Vertically” names the line the nodes form, not the direction they move.\nWith a terminal selected rather than nodes, the same command straightens that terminal’s one connection, by moving the node at the other end.\nSpace Vertically (⌘-) and Space Horizontally (⌥⌘-) even out the gaps between the selected nodes: the first and last stay where they are, and those between are spread evenly.\nGroup Group (⌘Y) butts the selected nodes together top to bottom, in the order they stand. A group is one unit (Chapter 11): it moves as one, and the connections between neighbours are no longer drawn, because the adjacency is the connection.\nUngroup (⌘U) separates them again. Option-drag a member to take just that one out.\nClosures Create Closure (⌘[) puts the selected nodes inside a new closure. A connection into the selection from outside becomes an input terminal on the closure’s left edge, and one leaving it an output on the right, named and typed like the terminal at the far end. Remove Closure (⌘]) is the reverse: the closure’s contents move back out and its terminals are replaced by the connections they stood for.\nA closure is a value until something uses it; Chapters 12 and 13 cover putting a header above it.\nCombine Combine (⌘E) folds a connected selection of expressions and literals into one expression node, writing the text the subgraph computes. A value coming from outside the selection becomes an input, named after the terminal it arrived at:\nUncombine (⇧⌘E) breaks an expression node back into a node per operation.\nMethods Create Method (⌥⌘M) moves the selected nodes into a new method, asks for its name, and leaves a call to it in their place. Values coming into the selection become the new method’s inputs and values leaving it become its outputs, in that order:\nInline Method (⌥⇧⌘M) is the reverse: a selected call is replaced by a copy of the body of the method it calls — the one the compiler resolves it to, in this space or another, the overload that runs. The method itself stays. The call’s inputs feed what the method’s parameters fed, in order, and what fed its outputs feeds the call’s consumers; the body goes where the call was, inside a closure if the call was. A node of the body whose name the method already uses is renamed p2, p3 and so on, and a parameter the body reads without a wire — `n / d` reading the parameters n and d — gets one, from the call’s input, so it does not read whatever n means where the call was.\nA call cannot be inlined, and the IDE says why, when it is not one call (an expression such as area(w, h) + 1), when the method is the runtime’s, when it has a when guard, a control mark or an each input, when it is a member of a group, or when an input is left unwired — its value would be a default nobody could see once the call was gone.\nJustify, Tidy and Reset Layout Justify (⌘J) moves the whole diagram so its top-left corner is at the canvas’s margin, without changing the arrangement.\nTidy (⌘L) tightens the arrangement you have made: nodes that are nearly lined up are snapped into line. Nodes stay roughly where they were.\nReset Layout (⌥⌘L) lays the method out again from scratch. The current arrangement still decides one thing — the reading order of nodes that are independent of each other. Use it on a diagram that has become tangled:\nBoth record the result as the method’s arrangement.\n39. The Details Pane and Parameter Tables The lower part of the right sidebar shows details of the selection.\nA node’s details With one node selected, the details pane shows its kind, the group it is in, its text (Name), and one row per terminal:\nAn input that is connected says so. An unconnected input can hold a default — the value used when nothing is connected (Chapter 5). Type it into the input’s row; an empty row shows the placeholder default:\nFor an expression node, Calls lists each method the node calls, in the order it calls them, as the compiler resolved them: the overload that runs, by its signature, and the space it is in. println(helper(5)) lists helper(x: i64) → i64 and the runtime’s println, with what println does beneath it — the description the Method Reference shows: the runtime’s one line, or a method’s first-line note. A method of the program is a link that opens it, as Jump to Definition does, and Back returns. The list follows the file as last saved, so a node typed a moment ago shows its calls once it is saved.\nA method’s parameter tables With nothing selected, or a terminal selected, the pane shows the method: its name, an External switch (a method declared here and implemented in C), and three tables:\nTable Lists Input Parameters the method’s inputs, in signature order Output Parameters its outputs, in signature order Locals every output of every other node in the method Every cell — name, type, default, comment — can be edited, and + adds a row. The order of the parameter rows is the method’s signature: a call binds its arguments by position, so it is the order the parameter nodes are written in the file, not where they sit on the canvas. A Locals row is a node’s output terminal, so it shows that terminal’s name.\nA method whose work is inside closures shows each closure’s tables too, indented under a heading naming the closure’s inputs:\nTypes the IDE fills in When you save, the IDE fills in the types it can work out on terminals left as Any — for example a node’s output whose expression adds two i64s. It does this for a node’s terminals only. A parameter’s type is part of the method’s signature and is never changed for you, and neither is a loop terminal’s.\n40. Running and Debugging Build, run and stop Command Key Does Build ⌘B compile the project into a program Run ⌘R build, then run it Stop ⌘. end the running program Compile ⇧⌘B compile without linking a program Clean ⇧⌘K remove the build products Open in Browser ⇧⌘R build the program as WebAssembly and open it in the browser The Target under the navigator chooses what is built: a command-line program (CLI) or a web program (Web). WebAssembly is not a target but a place to run: Open in Browser builds either kind for it — where each runs is Appendix I.\nBuild, Run, Compile and the debugger first wait for any natural node whose body is still being written, and the console says so (⏳ Waiting for natural nodes to be resolved…). The compiler itself never asks for a body: it compiles the ones in the file.\nTests A test is a method written test name { … } (Chapter 61): it takes nothing, gives nothing and is called by nothing. Its row in the methods list has a diamond with a check in it, and a run button that runs the test alone. Execute ▸ Test (⌃⌘U) runs every test of the project, each on its own: the console says ok or FAILED for each and the count, each row shows how its test last ended — a green check or a red cross — and every node whose expect failed is ringed, as a run rings them. A test fails when an expect in it fails or when it throws; the others run on.\nThe Test switch in the Details panel makes a method a test, or a test a method. A program is built without its tests.\nThe console What a build reports and what a program prints appear in the console:\nEvery line carries the time it arrived. ⌘K clears the console.\nThe line at the bottom of the console has two uses. While a program runs, what you type there is the program’s standard input — Return sends the line — and the line is marked stdin:\nWhen nothing is running it takes commands: run, build, compile, clean, bundle, repair, debug, stop, clear and help, with or without a leading :. Anything else is reported as an unknown command, never sent anywhere.\nBreakpoints Right-click a node and choose Set Breakpoint, or select it and press ⌘:\nRun (⌘R) with a breakpoint set starts the program under the debugger, and it stops at that node. The node carries a red dot, and the node where the program is stopped is highlighted:\nA breakpoint can be set, removed, enabled or disabled while the program runs or is stopped, and it takes effect at once: one set on a node the program has not reached yet stops it there.\nRun to Here (⌥⌘, or on the node’s menu) runs on to the selected node and stops there, as if it held a breakpoint for that one stop: a stopped program continues, and with none running it starts under the debugger. If a breakpoint comes first, the program stops there instead and the Run to Here is over. It adds nothing to the breakpoint list.\nParameters, comments and groups take no breakpoint; neither does a node that compiles to nothing, such as a constant the compiler folded.\nStepping While stopped, the right sidebar is the debugger. Its controls:\nControl Key Does Continue F5 run to the next breakpoint Step Over F6 run this node, stop at the next Step In F7 stop inside the method this node calls Step Out F8 run to the end of this method and stop in its caller Interrupt pause a running program where it is Stop ⌘. end the program Interrupt is a pause you can continue from; Stop ends the session.\nStep In on a natural node goes into its body. A body is not drawn, so the highlight stays on the pill while you step through it, and the Stack Trace names the frame by the phrase.\nAfter Step Over, the highlight moves to the next node:\nFrames and values The Stack Trace lists the calls that led here, innermost first. Variables shows the values at the selected frame, and Breakpoints lists every breakpoint, with Clear All:\nClick a frame to see its values and its place in its method; the canvas follows. While stopped, the labels on connections show the values they carry.\nA program running several threads — a parallel each (Chapter 14), for one — shows a thread chooser above the stack:\n41. Issues, Check and Repair Errors on nodes An error or warning is shown on the node it belongs to — red for an error, orange for a warning — with its message:\nOnly one issue is shown at a time. Next Issue (⌘’) and Previous Issue (⇧⌘’) step through them, opening the space and the method each is in; the overlay counts them. Hide Issue (⌥⌘’) puts the overlay away until the next step.\nA failed build moves to its first error by itself.\nExpectations that failed Run a program, and every node whose expect failed (Chapter 61) has a red ring round it, all of them at once. The run ends on the first, selected, with what it expected and what it got; Next Issue (⌘’) goes to each, opening the closure or the space it is in. An expect in a loop that failed many times is one issue — the console says each. A program run under the debugger rings them as they happen.\nThe rings stay through edits and a Check, so one failure can be mended with the others still in view. The next run starts with none.\nCheck Check (⌥⌘B) looks for errors without building: it first fills in the types it can infer, then validates the program — every space of the project — and works out the types of every expression. The types it fills in include a closure parameter’s signature: a parameter declared as a bare Closure gains the signature its uses agree on, such as Closure(i64 -\u003e i64) (Chapter 12), and the IDE writes it into the file when you save. It is quick, but it stops short of compiling, so some errors are found only by Build or Compile:\na declared type that cannot be converted to; an operation that has no meaning for its operands’ types, such as arithmetic on Strings; anything else found while the program is turned into code. Errors also arrive a phase at a time. A call to a method that does not exist hides the errors a later phase would have found in the same node, until it is fixed. Within a phase, one build reports every error it finds, not just the first: each failing node gets its own message, and the compiler carries on past it.\nWhat the messages are about Each issue has a category:\nCategory About type a value whose type does not fit where it goes, or a type that cannot be worked out connection an input with no connection, two connections into one input, or a connection to a terminal that is gone expression text that does not parse, or an expression node with no text symbol a name that refers to nothing, or a call that matches several methods equally unused an output nothing uses, or a node that can never run literal a literal that is not a valid value of its declared type purity a parallel each whose body has side effects — it runs one element at a time instead control a control mark where it cannot be: on an output that is wired or not boolean, break or stop in a parallel each, any mark in a gpu body, or a control word written as a node; as a warning, a continue in a parallel each, which then runs one element at a time Most warnings say what to change. An expression node with no text is “treating as no-op”: delete it or type into it.\nRepair Repair (⌥⌘R) asks the compiler what it would change. Each proposal appears in the console and on its node with a 🔧, and nothing is changed yet. A proposal’s Apply button makes that change; Execute ▸ Apply Repairs (⌥⇧⌘R) makes all of them. Either is one step for Undo.\nRepairs are of three kinds that can be applied — giving a terminal the type the compiler infers for it, naming a terminal still called by a placeholder like $0, and correcting a special node’s text — and two that are only reported: removing a connection that cannot exist, and inserting a conversion between two types that differ. Like the types filled in on save, a repair never changes a parameter’s type.\nRepair also suggests typed maps (Chapter 21): where a method builds a map whose keys and values all agree, each step of it — the map(…) and the puts and removes that follow — is proposed as {String, i64}, say. They are one change, so Apply on any of them applies them all. Nothing is typed until you apply it.\n",
+  "wordCount" : "7103",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/05-ide/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Part V: The IDE
+    </h1>
+  </header> 
+  <div class="post-content"><p>Entering, arranging, running and debugging diagrams in the LQ IDE.  The
+language itself is Parts I–IV; this part is about the tool.  Every menu
+command with a key is listed in <a href="/docs/manual/08-appendices/">Appendix F</a>.  The
+part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+browser, and the places a program runs, are
+<a href="/docs/manual/08-appendices/#i-other-ides-and-run-modes">Appendix I</a>.</p>
+<p><a href="/docs/manual/">Contents of the manual</a></p>
+<p><em>Part V: Chapters 36–41.</em></p>
+<hr>
+<h2 id="36-a-tour-of-the-ide">36. A Tour of the IDE<a hidden class="anchor" aria-hidden="true" href="#36-a-tour-of-the-ide">#</a></h2>
+<p>When no project is open, the IDE offers to create one or open one:</p>
+<p><img src="/docs/manual/screenshots/36-startup.png" alt="The startup window: Create New Project and Open Existing Project" loading="lazy">
+</p>
+<p>A <strong>project</strong> is a folder holding a <code>.lqp</code> file and its <strong>spaces</strong>, one
+<code>.lqs</code> file each.  Each open project is a window; several open projects
+are tabs of one window.</p>
+<h3 id="the-window">The window<a hidden class="anchor" aria-hidden="true" href="#the-window">#</a></h3>
+<p><img src="/docs/manual/screenshots/36-window.png" alt="The IDE with KanbanBoard open: the navigator on the left, the canvas in the middle, the palette and details on the right, the console below" loading="lazy">
+</p>
+<table>
+  <thead>
+      <tr>
+          <th>Area</th>
+          <th>Holds</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Navigator (left)</td>
+          <td>the project&rsquo;s spaces, the open space&rsquo;s methods, and the build <strong>Target</strong> (CLI or Web)</td>
+      </tr>
+      <tr>
+          <td>Canvas (middle)</td>
+          <td>the diagram of one method</td>
+      </tr>
+      <tr>
+          <td>Right sidebar</td>
+          <td>the mode palette (Chapter 37) above the details pane (Chapter 39); while debugging, the debugger (Chapter 40)</td>
+      </tr>
+      <tr>
+          <td>Console (bottom)</td>
+          <td>a program&rsquo;s output, and one line for commands or a running program&rsquo;s input (Chapter 40)</td>
+      </tr>
+  </tbody>
+</table>
+<p>The two buttons at the ends of the title bar show and hide the sidebars.</p>
+<p>Between them is the <strong>focus</strong> button.  Most of the work of entering a
+diagram happens on the canvas and the palette, and one press puts the
+navigator and the console away together, leaving those two; a second press
+brings back what the first put away.  It is also View ▸ Focus on Diagram
+(⌥⌘/).  A sidebar opened or closed by its own button stays as you left it.</p>
+<p>View ▸ <strong>Zoom In</strong> (⇧⌘=), <strong>Zoom Out</strong> (⇧⌘-) and <strong>Actual Size</strong> (⌘0)
+draw the canvas larger or smaller, and so does a pinch on the trackpad;
+between 25% and 200%.  Zoom changes only how the diagram is shown: nothing
+moves and nothing is saved, and every click and drag means at 50% what it
+means at 100%.  When the canvas is not at 100%, its size shows in the
+corner; click it for Actual Size.  <strong>Zoom to Fit</strong> (⌥⌘0) zooms out just
+far enough to show the whole method in the window; a method that already
+fits stays at 100%.</p>
+<h3 id="spaces-and-methods">Spaces and methods<a hidden class="anchor" aria-hidden="true" href="#spaces-and-methods">#</a></h3>
+<p><img src="/docs/manual/screenshots/36-navigator.png" alt="The navigator: the spaces Board and KanbanBoard above the methods of KanbanBoard" loading="lazy">
+</p>
+<p>The upper list is the project&rsquo;s spaces.  <strong>+</strong> adds a space file or a
+folder, the trash can removes the selection, and the filter box narrows
+the list.  Selecting a space shows its methods below.</p>
+<p>The <strong>Methods</strong> list shows each method with the number of nodes in it.
+Clicking a method puts its diagram on the canvas.  The list starts in
+document order, the order the methods are written in the file; the sort
+button chooses another order for viewing without changing the file, and
+<strong>+</strong> adds a method (so does File ▸ New Method, ⌘N).  Right-click a method
+to rename, duplicate or delete it.  Delete asks first when the method has
+nodes.  Each of these — adding, renaming, duplicating and deleting — is
+undone by Edit ▸ Undo (⌘Z).</p>
+<p>Renaming a method does not change the calls to it.  A call names its method
+as text, so after a rename the old calls fail at the next build and say
+which method they could not find.</p>
+<p>To rename the calls as well, choose <strong>Rename Method and Calls…</strong> from the
+same menu.  It renames the method and every call to it anywhere in the
+project, in every space, and saves each space it changed; one Undo puts
+them all back.  Which calls are calls to <em>this</em> method is the compiler&rsquo;s
+answer, not a search for the name, so a method of the same name that takes
+other arguments keeps its own calls, and a value that only shares the name
+is left alone.  When it finishes it says how many calls it renamed, and
+lists any it would not rewrite — for instance a call inside a natural
+node&rsquo;s body — for you to look at.</p>
+<h3 id="following-a-call">Following a call<a hidden class="anchor" aria-hidden="true" href="#following-a-call">#</a></h3>
+<p>To see the method a node calls, select the node and choose Find ▸ <strong>Jump to
+Definition</strong> (⌃⌘J), or right-click it and choose the same.  The method opens
+on the canvas, in whatever space it is in.  As with Rename Method and Calls…,
+the compiler says which method the call reaches: an overload that takes
+other arguments, or a method of the same name in another space, is not
+mistaken for it.  A node such as <code>println(helper(5))</code> opens <code>helper</code>, the
+first method of your program it calls.  A node that calls only the
+runtime&rsquo;s methods (<code>println</code> alone) stays where it is and says so; the
+Method Reference describes those.</p>
+<p>The other way round, Find ▸ <strong>Find Callers</strong> (⌃⇧⌘J) finds the nodes that
+call the method on the canvas, in every space, again as the compiler
+resolved them.  With one caller it opens it; with several it lists them,
+each with the expression that makes the call, and you choose one or type
+to narrow the list; with none it says so.</p>
+<p>Find ▸ <strong>Back</strong> (⌃⌘←) returns to the method you jumped from, and
+<strong>Forward</strong> (⌃⌘→) goes again, as a browser&rsquo;s buttons do.  Only jumps are
+remembered; choosing a method from the list is not.</p>
+<p>To go to a method by its name, choose Find ▸ <strong>Open Quickly…</strong> (⇧⌘O) and
+type part of it: the methods of every space in the project are listed under
+the field, the closest first — the name itself, then names it begins, then
+a word inside a name (<code>sort</code> finds <code>mergeSort</code>), then the letters in order.
+Type <code>Board.mov</code> for the methods of the space Board.  ↑ and ↓ choose, Return
+opens, Escape closes; Back returns from it, as from a jump.  With nothing
+typed, the methods you were in most recently come first, so ⇧⌘O and Return
+take you back to the method you just left; among equally good matches, the
+more recently visited comes first.</p>
+<p>To find text anywhere in the project — a node&rsquo;s expression, a terminal&rsquo;s
+name, a method — choose Find ▸ <strong>Find All</strong> (⇧⌘F): it searches every
+space, and each result shows the space and method it is in.  Choosing one
+in another space opens that space; Back returns.  Find (⌘F) searches the
+method on the canvas.</p>
+<p>To change text, choose Find ▸ <strong>Replace…</strong> (⌥⌘F).  Type the text to find
+and its replacement, and choose where: <strong>This Method</strong> or the whole
+<strong>Project</strong>.  The panel lists every node the replacement would change, its
+text before and after, before anything is changed.  A replacement is exact,
+case and all; <strong>Whole Words</strong> leaves an occurrence that is part of a longer
+name, so <code>count</code> leaves <code>counter</code> alone.  It changes the text of
+expressions, literals, notes and text literals, and nothing else.
+<strong>Replace All</strong> edits each node as typing would: when a name in an
+expression changes, the input takes the new name, and a new name is wired
+to the value it names.  Every space it changed is saved, and one Undo puts
+them all back.</p>
+<h3 id="several-methods-at-once">Several methods at once<a hidden class="anchor" aria-hidden="true" href="#several-methods-at-once">#</a></h3>
+<p>Command-click or Shift-click more methods in the list to see their
+diagrams one above another:</p>
+<p><img src="/docs/manual/screenshots/36-several-methods.png" alt="Two method diagrams stacked: the end of main, and seeded below it under a &ldquo;read-only&rdquo; banner" loading="lazy">
+</p>
+<p>This view is for reading.  Every diagram in it is <strong>read-only</strong>; click a
+single method to edit it again.</p>
+<h3 id="comparing-with-an-earlier-commit">Comparing with an earlier commit<a hidden class="anchor" aria-hidden="true" href="#comparing-with-an-earlier-commit">#</a></h3>
+<p>When the project is kept in a git repository, Git ▸ Compare with Commit
+(⇧⌘D), or the clock button in the title bar, puts the open method beside
+an earlier version of itself.  The two
+diagrams are drawn one over the other, and the slider fades between them:
+at the left end the diagram as the commit had it, at the right end the
+diagram now.  What the two versions draw alike stays as it is while the
+slider moves, so the eye is drawn to what differs.</p>
+<p>The comparison opens on the last commit when the file has changed since,
+and on the commit before when it has not.  The arrows beside the commit
+step to an older or a newer one, and the commit&rsquo;s own menu lists every
+commit that changed the space.</p>
+<p>A ring marks each node that differs:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Ring</th>
+          <th>The node</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>green</td>
+          <td>was added</td>
+      </tr>
+      <tr>
+          <td>red</td>
+          <td>was removed</td>
+      </tr>
+      <tr>
+          <td>orange</td>
+          <td>has a counterpart whose text or terminals differ</td>
+      </tr>
+      <tr>
+          <td>blue</td>
+          <td>is unchanged, but what feeds it, or the closure or group it is in, differs</td>
+      </tr>
+      <tr>
+          <td>grey, dashed</td>
+          <td>is unchanged and was moved</td>
+      </tr>
+  </tbody>
+</table>
+<p>The bar counts each kind for the method shown.  The methods list still
+chooses the method; the bar&rsquo;s own list holds every method something
+happened to, a method the commit had and the file has lost among them.</p>
+<p>A comparison is for reading: nothing in it can be edited, and the Edit and
+Arrange menus are off until <strong>Done</strong> (or Escape) brings the editor back.</p>
+<h3 id="the-git-menu">The Git menu<a hidden class="anchor" aria-hidden="true" href="#the-git-menu">#</a></h3>
+<p>The Git menu manages the project&rsquo;s repository from the IDE.  The title bar
+shows it too, as the branch: <code>main ↑1 ● 2</code> says the project is on <code>main</code>,
+one commit ahead of the branch it pushes to, with two files changed.  Click
+it for the same commands; on the iPad, which has no menu bar, it is the way
+to them.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Item</th>
+          <th>What it does</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Commit… (⌥⌘K)</td>
+          <td>Lists every file in the project that has changed, each ticked; untick one to leave it out, write a message, and commit.</td>
+      </tr>
+      <tr>
+          <td>Discard Changes…</td>
+          <td>Puts the chosen files back as their last commit has them.  It cannot be undone.  A file that was never committed is not offered: discarding it would delete it.</td>
+      </tr>
+      <tr>
+          <td>Compare with Commit (⇧⌘D)</td>
+          <td>The open method beside an earlier version of itself (above).</td>
+      </tr>
+      <tr>
+          <td>Pull</td>
+          <td>Brings in what was pushed to the branch elsewhere.  Only when the branch can simply move forward: if both sides have new commits, git says so and nothing changes.</td>
+      </tr>
+      <tr>
+          <td>Push</td>
+          <td>Sends the branch&rsquo;s commits to its remote.  A new branch is pushed to <code>origin</code> and follows it from then on.</td>
+      </tr>
+      <tr>
+          <td>New Branch…</td>
+          <td>Makes a branch from where you are, and switches to it.</td>
+      </tr>
+      <tr>
+          <td>Switch Branch…</td>
+          <td>Lists the branches; choose one to switch to it.  git refuses if an uncommitted change would be lost.</td>
+      </tr>
+      <tr>
+          <td>Create Repository</td>
+          <td>Makes a repository for a project that is in none.</td>
+      </tr>
+  </tbody>
+</table>
+<p>Every command works on the project&rsquo;s directory and nothing outside it,
+even when the repository holds more.  The open space is saved before each
+one.  After Discard, Pull or a switch that changed files, the project is
+read again from disk.  The open method stays open if it still exists.
+Undo history is cleared, because it was for the files as they were.  What
+a command did is written in the console.  Why one failed is written there
+too, and Pull, Push and Create Repository also show it in an alert.</p>
+<p>A remote that needs a password the system cannot supply fails rather than
+asking.  Set up a credential helper or an ssh key, as for git at the
+command line.</p>
+<h3 id="the-method-reference">The Method Reference<a hidden class="anchor" aria-hidden="true" href="#the-method-reference">#</a></h3>
+<p>Find ▸ Method Reference (⇧⌘M) lists every method a program can call — the
+project&rsquo;s own and the runtime&rsquo;s — with its signature:</p>
+<p><img src="/docs/manual/screenshots/36-method-reference.png" alt="The Method Reference: a search box over a list of methods, each with its parameters, result type and where it comes from" loading="lazy">
+</p>
+<p>A method says what it does beneath its signature: a runtime method in one
+line, and one of the project&rsquo;s with the note on its first line, if it has
+one — write <code>note &quot;…&quot;</code> as a method&rsquo;s first line to describe it here, in
+Calls and to anyone reading the diagram.
+Type to narrow the list: a method whose name or signature holds what you
+typed comes first, then one whose description does, so <code>newline</code> finds
+<code>println</code>.  The label on the right names the space a project method is in,
+or says <code>library</code> for the runtime&rsquo;s.  The runtime&rsquo;s are documented in the
+<a href="/docs/runtime/lq-core-reference/">core</a> and
+<a href="/docs/ui/lq-ui-reference/">UI</a> references.</p>
+<h3 id="the-manual">The manual<a hidden class="anchor" aria-hidden="true" href="#the-manual">#</a></h3>
+<p>Help ▸ LQ User Manual (⌘?) opens this manual in a window of its own, beside
+the canvas.  Its pages have the search bar and the previous and next links
+of the HTML build; the window adds Back, Forward, the contents and Open in
+Browser.  Help ▸ Look Up in Manual (⌃⌘?) opens it searching for the method
+the selected node calls — select a <code>jsonGet</code> node and press ⌃⌘? to read
+its entry.  The item is greyed out when the selection is not one node that
+calls a method.</p>
+<p>The window shows the HTML build, <code>build/manual/</code> in the repository the
+compiler is built in, and finds it through the project last opened.  When
+it has not been built, the window offers to build it, which needs
+<code>pandoc</code>.</p>
+<hr>
+<h2 id="37-entering-a-diagram">37. Entering a Diagram<a hidden class="anchor" aria-hidden="true" href="#37-entering-a-diagram">#</a></h2>
+<h3 id="the-mode-palette">The mode palette<a hidden class="anchor" aria-hidden="true" href="#the-mode-palette">#</a></h3>
+<p>The top of the right sidebar is the <strong>mode palette</strong>:</p>
+<p><img src="/docs/manual/screenshots/37-mode-palette.png" alt="The mode palette: terminal shapes on top, node kinds below" loading="lazy">
+</p>
+<p>Its upper rows are <strong>terminal shapes</strong>: normal, reduce, the four forms of
+<code>each</code> (forward, reverse, and the flatmap pair), parallel, their packed
+variants.  Below them are the <strong>control marks</strong>, in two rows of four — the
+fires-on-true forms above, the fires-on-false (hollow) forms below, the same
+glyph in the same column: the triangle, skip-next, the square and the pause
+bars.  Picking a shape sets the shape of terminals created from then on,
+and also changes every terminal that is selected now.</p>
+<p>The triangle means what the side of the node says.  On an input it is a
+guard — <code>when</code> (run if true, ▼) and <code>whenNot</code> (run if false, ▽) — and
+makes the input a <code>boolean</code>, named <code>when</code> if it has no name.  On an output
+it is <code>continue</code> / <code>continueNot</code>.  The other three columns — <code>next</code>,
+<code>break</code>, <code>stop</code> — apply only to outputs.  A mark makes the output a
+<code>boolean</code> that carries no value; picking a mark the output already has
+takes it off again, and an output may carry several (Chapter 14).</p>
+<p>The lower rows are <strong>node kinds</strong>, in this order:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Row</th>
+          <th>Kinds</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>input parameters (left and top), output parameters (right and bottom)</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>expression, natural, literal, text literal</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>table, enum, sheet</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>getter, and the three setters: copy, mutable, atomic</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>the four special nodes: <code>global</code>, <code>local</code>, <code>thread</code>, <code>window</code></td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>pack, unpack, closure, comment</td>
+      </tr>
+  </tbody>
+</table>
+<p>There are two ways to make a node from the palette.  Pick a kind, then
+<strong>Option-click</strong> an empty place on the canvas; or drag the kind&rsquo;s button
+onto the canvas and drop it where the node should go.</p>
+<h3 id="typing-a-node">Typing a node<a hidden class="anchor" aria-hidden="true" href="#typing-a-node">#</a></h3>
+<p>Edit ▸ New Node from Expression (⌘T) opens the <strong>typing palette</strong>: type an
+expression and press Return.</p>
+<p><img src="/docs/manual/screenshots/37-typing-palette.png" alt="The typing palette with &ldquo;z = x &#43; y&rdquo; typed in" loading="lazy">
+</p>
+<p>One node is made, its expression the text, with an input for each name the
+expression reads and an output for each name it assigns:</p>
+<p><img src="/docs/manual/screenshots/37-typing-palette-result.png" alt="The node made from &ldquo;z = x &#43; y&rdquo;: inputs x and y on top, output z below" loading="lazy">
+</p>
+<p>A number, a quoted string, <code>true</code> or <code>false</code> makes a literal; anything else
+makes an expression node.  From the menu, the node goes below everything
+else in the method — it is the last statement.</p>
+<p><strong>Double-click empty canvas</strong> to open the palette there instead: the node
+goes where you clicked, and stays there (it is pinned, as a dragged node
+is).  Double-clicking empty space inside a closure on the canvas still
+opens the closure; inside a closure you have opened, it types a node into
+its body.</p>
+<p>Each input is <strong>connected by its name</strong>, when the name names one value the
+node can see: an output of that name, or the one output of a node with that
+name — <code>x</code> names the literal <code>x: 1</code>.  The closure the node is in is looked
+at first, then the method around it, so a node in a closure body can read a
+value from outside (a capture).  When a name names two or more values, the
+input is left unconnected rather than guessed at; connect it yourself.  Typing
+<code>z = x + y</code> beside <code>x</code> and <code>y</code> is one step, and Edit ▸ Undo takes the node
+and its connections away together.</p>
+<p><strong>Double-click a connection</strong> to put the node you type <em>into</em> it: the
+connection&rsquo;s value goes into the new node, and the new node&rsquo;s value goes
+where the connection went.  The value goes in on the input named for it —
+on the connection from <code>n</code>, <code>n * 2</code> takes it on <code>n</code> — or, when no input is
+named for it, on the first input whose name names nothing else, so <code>x + y</code>
+on that connection takes it on <code>x</code> and still finds <code>y</code> by name.  A node with
+no input or no output (a literal, a <code>println</code>) is made beside the
+connection, which stays as it was.  Undo puts the connection back.</p>
+<p><strong>Drag a node onto a connection</strong> to put it in the same way.  While the
+node sits on a connection it could go into, that connection is
+highlighted; let go and it goes in.  Only a node with no connections of its
+own does this, and only into a connection in the closure it is let go in,
+so moving a connected node across a busy diagram never picks up a
+connection on the way.</p>
+<p><strong>Edit &gt; Delete and Reconnect</strong> (⌥⌫, or the node&rsquo;s context menu) takes a
+node <em>out</em> of its connection: the node is deleted and the value that went
+into it goes wherever its value went, so <code>k → n * 2 → println</code> becomes
+<code>k → println</code>.  It applies to a node with exactly one connection in, not on
+a <code>when</code>, and connections out of one output only; with anything else,
+which connections should rejoin would be a guess, and the command is
+dimmed.  Select a chain of such nodes and the connection that ran through
+all of them is what remains.  Undo puts them back.</p>
+<h3 id="editing-a-nodes-text">Editing a node&rsquo;s text<a hidden class="anchor" aria-hidden="true" href="#editing-a-nodes-text">#</a></h3>
+<p>Click a selected node, or double-click it, to edit its text; Return or a
+click elsewhere finishes, Escape cancels.  (Double-clicking a closure opens
+it instead; parameters, packs, unpacks and special nodes have no text to
+edit there.)  Editing the text of an
+expression edits the graph: the node&rsquo;s terminals are made to match what
+the text reads and writes, so typing <code>add(a, b)</code> gives the node inputs <code>a</code>
+and <code>b</code>.  An input whose name is <em>new</em> — one the node had no input called
+before the edit — is connected by its name, as a typed node&rsquo;s are, so a node
+from the palette given <code>x + y</code> arrives connected, and adding <code>+ w</code> connects
+<code>w</code>.  An input already there keeps its connection, or its lack of one: an
+input you left open stays open.</p>
+<h3 id="naming-a-node">Naming a node<a hidden class="anchor" aria-hidden="true" href="#naming-a-node">#</a></h3>
+<p>A node&rsquo;s <strong>name</strong> — the <code>total</code> of <code>total: a * 3</code> — is what other nodes read
+it by.  Set it in the Details panel&rsquo;s <strong>Name</strong> row, above the node&rsquo;s text.
+Or right-click the node (long-press on the iPad) and choose <strong>Rename…</strong>, or
+select it and choose <strong>Edit ▸ Rename Node…</strong> (⌃⌘R).  Either one
+opens the name in place, just above the node.  There, Return renames
+it, and Escape or a click elsewhere leaves it as it was.  If the name is
+refused, the field stays open with the reason under it.
+A name must be one a wire can use (letters, digits and <code>_</code>, not starting
+with a digit), and one nothing else in the node&rsquo;s scope already makes.</p>
+<p>Renaming carries through.  Every node the renamed one feeds whose input is
+called by the old name takes the new one, and its text is rewritten to
+match: rename <code>a</code> to <code>total</code> and <code>a * 2 + a</code> becomes <code>total * 2 + total</code>,
+<code>&quot;a is \{a}&quot;</code> becomes <code>&quot;a is \{total}&quot;</code>.  A call <code>a(…)</code>, a member <code>b.a</code>
+and an input with a name of its own (<code>n &lt;- a</code>) are left alone.  A node
+whose text already reads the new name, or that already has an input of
+that name, is left as it was, and the panel says so.  One Undo puts every
+node back.</p>
+<h3 id="terminals">Terminals<a hidden class="anchor" aria-hidden="true" href="#terminals">#</a></h3>
+<p>Each edge of a node has a narrow <strong>halo</strong>.  Option-click the halo to add a
+terminal there — an input on the top or left edge, an output on the bottom
+or right:</p>
+<p><img src="/docs/manual/screenshots/37-add-terminal.png" alt="The pointer on a node&rsquo;s lower edge, its halo showing" loading="lazy">
+</p>
+<p><img src="/docs/manual/screenshots/37-terminal-added.png" alt="The new output terminal, out0 of type Any" loading="lazy">
+</p>
+<p>Drag a terminal along its edge to reorder the terminals on that side.</p>
+<h3 id="connections">Connections<a hidden class="anchor" aria-hidden="true" href="#connections">#</a></h3>
+<p>The quickest way to connect two terminals is to <strong>drag</strong> from one to the
+other.  A drag that leaves a terminal across its edge — down from an
+output on the bottom, up from an input on the top — draws a wire, and
+letting go on a terminal of the other direction connects them.  Let go
+anywhere else and nothing changes.  (A drag along the edge still reorders;
+a terminal alone on its side has nothing to reorder, so any drag from it
+draws a wire.)  The web IDE does not reorder terminals yet; there a drag
+along the edge does nothing.</p>
+<p>A connection can also be made with Option-clicks.  Option-click a terminal
+to start one; a preview follows the pointer while Option is held:</p>
+<p><img src="/docs/manual/screenshots/37-connect-drag.png" alt="A connection being made from a node&rsquo;s output toward the input of the node below" loading="lazy">
+</p>
+<p>Option-click a terminal of the other direction to finish it.  The preview
+stays live after a connection is made, so one output can be connected to
+several inputs in a row.  Option-clicking a node&rsquo;s halo while a preview is
+live adds a terminal there and connects it.</p>
+<p>Click a connection to select it, and press Delete to remove it.</p>
+<h3 id="closures">Closures<a hidden class="anchor" aria-hidden="true" href="#closures">#</a></h3>
+<p>A closure is entered by <strong>double-clicking</strong> it — on its border, or on empty
+space inside it — or by selecting it and pressing Return.  The canvas then
+shows only the closure&rsquo;s contents, and a path across the top says where you
+are:</p>
+<p><img src="/docs/manual/screenshots/37-closure-inside.png" alt="Inside the closure of merge: the path &ldquo;merge › closure&rdquo; above the closure&rsquo;s body" loading="lazy">
+</p>
+<p>Click a name in the path to go back out to it, or press Escape to go out
+one level; the closure you leave is left selected, so Tab carries on
+from it.</p>
+<h3 id="natural-nodes">Natural nodes<a hidden class="anchor" aria-hidden="true" href="#natural-nodes">#</a></h3>
+<p>A natural node (<a href="/docs/manual/02-language/#natural-nodes">Chapter 6</a>) is made from
+the palette — the pill beside the expression node — and its text is a
+phrase in English.  Typing the phrase adds no terminals: add them on the
+halo and name them, as on any node, and connect them.</p>
+<p>The IDE writes the node&rsquo;s body.  After a save that changed the diagram,
+and when a space is opened, it asks Claude for the body of every natural
+node that has none, or whose body no longer fits its terminals.  That takes
+some seconds, during which you can go on editing:</p>
+<ul>
+<li>a pill whose body is being written is drawn <strong>dimmed</strong>;</li>
+<li>when the body arrives it is saved into the file, and the pill is drawn
+normally.  Nothing else on the canvas changes — a body is not drawn;</li>
+<li>a pill that could not be resolved stays as it is, and says why when the
+pointer rests on it.</li>
+</ul>
+<p>Editing the phrase clears the body, and changing a terminal makes it no
+longer fit; either way the node is resolved again after the next save.</p>
+<p><strong>Show Resolution</strong>, on the pill&rsquo;s context menu and in the details pane,
+opens a sheet with the phrase, whether its body fits the node as it is now,
+and the body drawn as a diagram.  The diagram is read-only.  <strong>Copy</strong> puts
+the body on the clipboard, and Paste in a method makes ordinary nodes of
+it — the way to keep a resolution and edit it by hand.</p>
+<p>A pill that failed is not asked for again at every save: a phrase that was
+refused would be refused again, at the cost of a call each time.  It is
+asked for again when you change its phrase or a terminal, or when you
+choose <strong>Try Again</strong> — on the failed pill&rsquo;s context menu, and in Show
+Resolution, which shows the reason.  Try Again is what to use when the
+reason was not in the phrase: the <code>claude</code> command signed out, or no
+network.</p>
+<p>Resolving needs the <code>claude</code> command installed and signed in on the
+machine the compiler runs on.  Without it every pill says so, and the
+program does not build until each natural node has a body — written by the
+IDE, or by hand in the <code>.lqs</code> file.</p>
+<h3 id="selecting-moving-and-deleting">Selecting, moving and deleting<a hidden class="anchor" aria-hidden="true" href="#selecting-moving-and-deleting">#</a></h3>
+<table>
+  <thead>
+      <tr>
+          <th>To</th>
+          <th>Do</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>select a node, terminal or connection</td>
+          <td>click it; Shift-click adds, Command-click toggles</td>
+      </tr>
+      <tr>
+          <td>select an area</td>
+          <td>drag across empty canvas (Shift keeps the existing selection)</td>
+      </tr>
+      <tr>
+          <td>clear the selection</td>
+          <td>click empty canvas</td>
+      </tr>
+      <tr>
+          <td>select everything</td>
+          <td>Edit ▸ Select All (⌘A)</td>
+      </tr>
+      <tr>
+          <td>select the next node, or the one before</td>
+          <td>Tab (⇥), Shift-Tab (⇧⇥)</td>
+      </tr>
+      <tr>
+          <td>move</td>
+          <td>drag a node; the whole selection moves with it</td>
+      </tr>
+      <tr>
+          <td>move one node out of a group</td>
+          <td>Option-drag it</td>
+      </tr>
+      <tr>
+          <td>scroll the whole diagram</td>
+          <td>Command-drag empty canvas</td>
+      </tr>
+      <tr>
+          <td>delete</td>
+          <td>Delete (⌫)</td>
+      </tr>
+  </tbody>
+</table>
+<p>Tab steps the selection to the next node in the order the method runs —
+the order its nodes are in the file — and Shift-Tab to the one before.
+A closure is followed by its body; a note and a group&rsquo;s frame are passed
+over, and the ends wrap round; in an open closure Tab stays in its body.
+Where Tab reads in the order the method runs, ⌘↑ (Edit ▸ Select Sources)
+and ⌘↓ (Select Consumers) follow its wires: ⌘↑ selects the nodes that feed
+the selection, ⌘↓ the nodes it feeds, and pressed again each walks on —
+where a value came from, and where it goes.
+With Return to edit a node&rsquo;s text and ⌃⌘R to rename it, a diagram can be
+read and corrected from the keyboard.  When the node selected is off screen,
+the canvas scrolls just far enough to show it — for Tab, for Find ▸ Find
+Next, and for the debugger stopping at a node; a node already in view
+does not move the canvas.  Find, Next Issue and the debugger open the closure the node
+is in, too, so a match in a closure&rsquo;s body is shown inside it.</p>
+<p>A node in a group (Chapters 11 and 38) moves its whole group: the group
+is one unit.  While a node is dragged, light-blue <strong>alignment guides</strong>
+appear when it lines up with another node, and it snaps to them:</p>
+<p><img src="/docs/manual/screenshots/37-alignment-guides.png" alt="A node being dragged level with mergeSort, a guide line across both" loading="lazy">
+</p>
+<p>Dropping a node inside a closure moves it into the closure, and dropping
+it outside moves it out.  A connection from inside a closure to a node
+outside it is removed when the node is dropped — a closure&rsquo;s values reach
+the outside only through its outputs.  A connection from outside to
+inside is kept: it is a capture (Chapter 12).</p>
+<p>Dragging a node <strong>pins</strong> it — records the position — so the layout keeps
+it where you put it.  Right-click a node for Pin Here or Unpin.  A diagram
+nobody has rearranged has no pins; the IDE lays it out on every open.</p>
+<h3 id="copy-paste-and-undo">Copy, paste and undo<a hidden class="anchor" aria-hidden="true" href="#copy-paste-and-undo">#</a></h3>
+<p>Cut, Copy, Paste and Duplicate (⌘X, ⌘C, ⌘V, ⌘D) work on the selected nodes
+and the connections between them.  Undo and Redo (⌘Z, ⇧⌘Z) cover every
+edit to a diagram, a whole drag being one step.  Edits are saved as they are
+made.</p>
+<p>Edit ▸ Copy as SVG (⌥⌘C) and Copy as Image (⌥⇧⌘C) put the method&rsquo;s diagram
+on the clipboard as a picture, for documents like this one.</p>
+<hr>
+<h2 id="38-arranging-a-diagram">38. Arranging a Diagram<a hidden class="anchor" aria-hidden="true" href="#38-arranging-a-diagram">#</a></h2>
+<p>Where nodes sit never changes what a program does.  Among nodes ready to
+run at the same time, a diagram runs <strong>top to bottom, left to right</strong> — the
+order they are written to the file (Chapters 4 and 10) — and the layout
+is drawn to agree with it.  The commands in the Arrange menu tidy the
+picture or change its structure.</p>
+<p>Each figure here is one program arranged two ways; the fixture
+<code>ManualArrange</code> runs both and prints the same thing.</p>
+<h3 id="align-and-space">Align and space<a hidden class="anchor" aria-hidden="true" href="#align-and-space">#</a></h3>
+<p>Select some nodes and choose Align Vertically (⌘=): each moves sideways
+onto the x of the top-left one.  Align Horizontally (⌥⌘=) puts them on its
+y.  &ldquo;Vertically&rdquo; names the line the nodes form, not the direction they
+move.</p>
+<p><img src="/docs/manual/diagrams/38-align-before.svg" alt="Before: two literals each feeding a println, set at ragged positions" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/38-align-after.svg" alt="After Align Vertically: all four nodes on one vertical line, the connections straight" loading="lazy">
+</p>
+<p>With a <strong>terminal</strong> selected rather than nodes, the same command
+straightens that terminal&rsquo;s one connection, by moving the node at the
+other end.</p>
+<p>Space Vertically (⌘-) and Space Horizontally (⌥⌘-) even out the gaps
+between the selected nodes: the first and last stay where they are, and
+those between are spread evenly.</p>
+<h3 id="group">Group<a hidden class="anchor" aria-hidden="true" href="#group">#</a></h3>
+<p>Group (⌘Y) butts the selected nodes together top to bottom, in the order
+they stand.  A group is one unit (Chapter 11): it moves as one,
+and the connections between neighbours are no longer drawn, because the
+adjacency is the connection.</p>
+<p><img src="/docs/manual/diagrams/38-group-before.svg" alt="Before: a node computing 6 * 7, connected to a println below it" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/38-group-after.svg" alt="After Group: the two nodes as one unit" loading="lazy">
+</p>
+<p>Ungroup (⌘U) separates them again.  Option-drag a member to take just that
+one out.</p>
+<h3 id="closures-1">Closures<a hidden class="anchor" aria-hidden="true" href="#closures-1">#</a></h3>
+<p>Create Closure (⌘[) puts the selected nodes inside a new closure.  A
+connection into the selection from outside becomes an input terminal on
+the closure&rsquo;s left edge, and one leaving it an output on the right, named
+and typed like the terminal at the far end.  Remove Closure (⌘]) is the
+reverse: the closure&rsquo;s contents move back out and its terminals are
+replaced by the connections they stood for.</p>
+<p>A closure is a value until something uses it; Chapters 12 and 13 cover
+putting a header above it.</p>
+<h3 id="combine">Combine<a hidden class="anchor" aria-hidden="true" href="#combine">#</a></h3>
+<p>Combine (⌘E) folds a connected selection of expressions and literals into
+<strong>one</strong> expression node, writing the text the subgraph computes.  A value
+coming from outside the selection becomes an input, named after the
+terminal it arrived at:</p>
+<p><img src="/docs/manual/diagrams/38-combine-before.svg" alt="Before: 3 and 4 feed a &#43; node, whose result and n feed a * node, which feeds println" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/38-combine-after.svg" alt="After Combine: one node, (3 &#43; 4) * n, fed by n, feeding println" loading="lazy">
+</p>
+<p>Uncombine (⇧⌘E) breaks an expression node back into a node per operation.</p>
+<h3 id="methods">Methods<a hidden class="anchor" aria-hidden="true" href="#methods">#</a></h3>
+<p>Create Method (⌥⌘M) moves the selected nodes into a new method, asks for
+its name, and leaves a call to it in their place.  Values coming into the
+selection become the new method&rsquo;s inputs and values leaving it become its
+outputs, in that order:</p>
+<p><img src="/docs/manual/diagrams/38-method-before.svg" alt="Before: width and height feed width * height, whose area is formatted and printed" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/38-method-after.svg" alt="After Create Method on the multiply and the formatting: width and height feed a call to describe" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/38-method-new.svg" alt="The new method describe: inputs width and height, the moved nodes, output said" loading="lazy">
+</p>
+<p>Inline Method (⌥⇧⌘M) is the reverse: a selected call is replaced by a copy
+of the body of the method it calls — the one the compiler resolves it to,
+in this space or another, the overload that runs.  The method itself stays.
+The call&rsquo;s inputs feed what the method&rsquo;s parameters fed, in order, and what
+fed its outputs feeds the call&rsquo;s consumers; the body goes where the call
+was, inside a closure if the call was.  A node of the body whose name the
+method already uses is renamed <code>p2</code>, <code>p3</code> and so on, and a parameter the
+body reads without a wire — <code>`n / d`</code> reading the parameters <code>n</code> and <code>d</code> —
+gets one, from the call&rsquo;s input, so it does not read whatever <code>n</code> means where
+the call was.</p>
+<p>A call cannot be inlined, and the IDE says why, when it is not one call
+(an expression such as <code>area(w, h) + 1</code>), when the method is the runtime&rsquo;s,
+when it has a <code>when</code> guard, a control mark or an <code>each</code> input, when it is a
+member of a group, or when an input is left unwired — its value
+would be a default nobody could see once the call was gone.</p>
+<h3 id="justify-tidy-and-reset-layout">Justify, Tidy and Reset Layout<a hidden class="anchor" aria-hidden="true" href="#justify-tidy-and-reset-layout">#</a></h3>
+<p><strong>Justify</strong> (⌘J) moves the whole diagram so its top-left corner is at the
+canvas&rsquo;s margin, without changing the arrangement.</p>
+<p><strong>Tidy</strong> (⌘L) tightens the arrangement you have made: nodes that are nearly
+lined up are snapped into line.  Nodes stay roughly where they were.</p>
+<p><strong>Reset Layout</strong> (⌥⌘L) lays the method out again from scratch.  The current
+arrangement still decides one thing — the reading order of nodes that are
+independent of each other.  Use it on a diagram that has become tangled:</p>
+<p><img src="/docs/manual/diagrams/38-reset-before.svg" alt="Before: width, height and the rest placed at random, the connections crossing" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/38-reset-after.svg" alt="After Reset Layout: 3 and 4 side by side above width * height, then the text, then println" loading="lazy">
+</p>
+<p>Both record the result as the method&rsquo;s arrangement.</p>
+<hr>
+<h2 id="39-the-details-pane-and-parameter-tables">39. The Details Pane and Parameter Tables<a hidden class="anchor" aria-hidden="true" href="#39-the-details-pane-and-parameter-tables">#</a></h2>
+<p>The lower part of the right sidebar shows details of the selection.</p>
+<h3 id="a-nodes-details">A node&rsquo;s details<a hidden class="anchor" aria-hidden="true" href="#a-nodes-details">#</a></h3>
+<p>With one node selected, the details pane shows its kind, the group it is
+in, its text (Name), and one row per terminal:</p>
+<p><img src="/docs/manual/screenshots/39-node-details.png" alt="The details of a &#43; node: in0 connected, in1 holding the default 42, and the output out0" loading="lazy">
+</p>
+<p>An input that is connected says so.  An unconnected input can hold a
+<strong>default</strong> — the value used when nothing is connected (Chapter 5).
+Type it into the input&rsquo;s row; an empty row shows the placeholder
+<code>default</code>:</p>
+<p><img src="/docs/manual/screenshots/39-node-details-connected.png" alt="The same node with in1&rsquo;s default cleared" loading="lazy">
+</p>
+<p>For an expression node, <strong>Calls</strong> lists each method the node calls, in the
+order it calls them, as the compiler resolved them: the overload that runs,
+by its signature, and the space it is in.  <code>println(helper(5))</code> lists
+<code>helper(x: i64) → i64</code> and the runtime&rsquo;s <code>println</code>, with what <code>println</code>
+does beneath it — the description the Method Reference shows: the runtime&rsquo;s
+one line, or a method&rsquo;s first-line note.
+A method of the program is a link that opens it, as Jump to Definition does, and Back
+returns.  The list follows the file as last saved, so a node typed a moment
+ago shows its calls once it is saved.</p>
+<h3 id="a-methods-parameter-tables">A method&rsquo;s parameter tables<a hidden class="anchor" aria-hidden="true" href="#a-methods-parameter-tables">#</a></h3>
+<p>With nothing selected, or a terminal selected, the pane shows the method:
+its name, an <strong>External</strong> switch (a method declared here and implemented
+in C), and three tables:</p>
+<p><img src="/docs/manual/screenshots/39-parameter-tables.png" alt="The tables of halve: input array with default [], outputs left and right, and the locals" loading="lazy">
+</p>
+<table>
+  <thead>
+      <tr>
+          <th>Table</th>
+          <th>Lists</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Input Parameters</td>
+          <td>the method&rsquo;s inputs, in signature order</td>
+      </tr>
+      <tr>
+          <td>Output Parameters</td>
+          <td>its outputs, in signature order</td>
+      </tr>
+      <tr>
+          <td>Locals</td>
+          <td>every output of every other node in the method</td>
+      </tr>
+  </tbody>
+</table>
+<p>Every cell — name, type, default, comment — can be edited, and <strong>+</strong> adds
+a row.  The order of the parameter rows is the method&rsquo;s <strong>signature</strong>: a
+call binds its arguments by position, so it is the order the parameter
+nodes are written in the file, not where they sit on the canvas.  A Locals
+row is a node&rsquo;s output terminal, so it shows that terminal&rsquo;s name.</p>
+<p>A method whose work is inside closures shows each closure&rsquo;s tables too,
+indented under a heading naming the closure&rsquo;s inputs:</p>
+<p><img src="/docs/manual/screenshots/39-parameter-tables-closure.png" alt="The tables of a method with a closure: under &ldquo;Closure { left, right }&rdquo;, the closure&rsquo;s inputs, outputs and locals" loading="lazy">
+</p>
+<h3 id="types-the-ide-fills-in">Types the IDE fills in<a hidden class="anchor" aria-hidden="true" href="#types-the-ide-fills-in">#</a></h3>
+<p>When you save, the IDE fills in the types it can work out on terminals
+left as <code>Any</code> — for example a node&rsquo;s output whose expression adds two
+<code>i64</code>s.  It does this for a node&rsquo;s terminals only.  A parameter&rsquo;s type is
+part of the method&rsquo;s signature and is never changed for you, and neither is
+a loop terminal&rsquo;s.</p>
+<hr>
+<h2 id="40-running-and-debugging">40. Running and Debugging<a hidden class="anchor" aria-hidden="true" href="#40-running-and-debugging">#</a></h2>
+<h3 id="build-run-and-stop">Build, run and stop<a hidden class="anchor" aria-hidden="true" href="#build-run-and-stop">#</a></h3>
+<table>
+  <thead>
+      <tr>
+          <th>Command</th>
+          <th>Key</th>
+          <th>Does</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Build</td>
+          <td>⌘B</td>
+          <td>compile the project into a program</td>
+      </tr>
+      <tr>
+          <td>Run</td>
+          <td>⌘R</td>
+          <td>build, then run it</td>
+      </tr>
+      <tr>
+          <td>Stop</td>
+          <td>⌘.</td>
+          <td>end the running program</td>
+      </tr>
+      <tr>
+          <td>Compile</td>
+          <td>⇧⌘B</td>
+          <td>compile without linking a program</td>
+      </tr>
+      <tr>
+          <td>Clean</td>
+          <td>⇧⌘K</td>
+          <td>remove the build products</td>
+      </tr>
+      <tr>
+          <td>Open in Browser</td>
+          <td>⇧⌘R</td>
+          <td>build the program as WebAssembly and open it in the browser</td>
+      </tr>
+  </tbody>
+</table>
+<p>The <strong>Target</strong> under the navigator chooses what is built: a command-line
+program (CLI) or a web program (Web).  WebAssembly is not a target but a
+place to run: <em>Open in Browser</em> builds either kind for it — where each runs
+is <a href="/docs/manual/08-appendices/#i-other-ides-and-run-modes">Appendix I</a>.</p>
+<p>Build, Run, Compile and the debugger first wait for any natural node whose
+body is still being written, and the console says so
+(<code>⏳ Waiting for natural nodes to be resolved…</code>).  The compiler itself
+never asks for a body: it compiles the ones in the file.</p>
+<h3 id="tests">Tests<a hidden class="anchor" aria-hidden="true" href="#tests">#</a></h3>
+<p>A test is a method written <code>test name { … }</code> (Chapter 61): it takes nothing,
+gives nothing and is called by nothing.  Its row in the methods list has a
+diamond with a check in it, and a run button that runs the test alone.
+Execute ▸ Test (⌃⌘U) runs every test of the project, each on its own: the
+console says <code>ok</code> or <code>FAILED</code> for each and the count, each row shows how its
+test last ended — a green check or a red cross — and every node whose
+<code>expect</code> failed is ringed, as a run rings them.  A test fails when an
+<code>expect</code> in it fails or when it throws; the others run on.</p>
+<p>The Test switch in the Details panel makes a method a test, or a test a
+method.  A program is built without its tests.</p>
+<h3 id="the-console">The console<a hidden class="anchor" aria-hidden="true" href="#the-console">#</a></h3>
+<p>What a build reports and what a program prints appear in the console:</p>
+<p><img src="/docs/manual/screenshots/40-console-output.png" alt="The console after running ForEach: the build steps, then the program&rsquo;s output lines" loading="lazy">
+</p>
+<p>Every line carries the time it arrived.  ⌘K clears the console.</p>
+<p>The line at the bottom of the console has two uses.  While a program
+runs, what you type there is the program&rsquo;s <strong>standard input</strong> — Return
+sends the line — and the line is marked <code>stdin</code>:</p>
+<p><img src="/docs/manual/screenshots/40-console-input.png" alt="A program waiting for input: the console&rsquo;s line reads &ldquo;stdin  This is some input&rdquo;" loading="lazy">
+</p>
+<p>When nothing is running it takes <strong>commands</strong>: <code>run</code>, <code>build</code>, <code>compile</code>,
+<code>clean</code>, <code>bundle</code>, <code>repair</code>, <code>debug</code>, <code>stop</code>, <code>clear</code> and <code>help</code>, with or
+without a leading <code>:</code>.  Anything else is reported as an unknown command,
+never sent anywhere.</p>
+<h3 id="breakpoints">Breakpoints<a hidden class="anchor" aria-hidden="true" href="#breakpoints">#</a></h3>
+<p>Right-click a node and choose Set Breakpoint, or select it and press ⌘:</p>
+<p><img src="/docs/manual/screenshots/40-breakpoint.png" alt="The context menu on length(array) / 2, with Set Breakpoint highlighted" loading="lazy">
+</p>
+<p>Run (⌘R) with a breakpoint set starts the program under the debugger, and
+it stops at that node.  The node carries a red dot, and the node where the
+program is stopped is highlighted:</p>
+<p><img src="/docs/manual/screenshots/40-stopped.png" alt="Stopped at the breakpoint on length(array) / 2" loading="lazy">
+</p>
+<p>A breakpoint can be set, removed, enabled or disabled while the program
+runs or is stopped, and it takes effect at once: one set on a node the
+program has not reached yet stops it there.</p>
+<p><strong>Run to Here</strong> (⌥⌘, or on the node&rsquo;s menu) runs on to the selected node
+and stops there, as if it held a breakpoint for that one stop: a stopped
+program continues, and with none running it starts under the debugger.  If
+a breakpoint comes first, the program stops there instead and the Run to
+Here is over.  It adds nothing to the breakpoint list.</p>
+<p>Parameters, comments and groups take no breakpoint; neither does a node
+that compiles to nothing, such as a constant the compiler folded.</p>
+<h3 id="stepping">Stepping<a hidden class="anchor" aria-hidden="true" href="#stepping">#</a></h3>
+<p>While stopped, the right sidebar is the debugger.  Its controls:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Control</th>
+          <th>Key</th>
+          <th>Does</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Continue</td>
+          <td>F5</td>
+          <td>run to the next breakpoint</td>
+      </tr>
+      <tr>
+          <td>Step Over</td>
+          <td>F6</td>
+          <td>run this node, stop at the next</td>
+      </tr>
+      <tr>
+          <td>Step In</td>
+          <td>F7</td>
+          <td>stop inside the method this node calls</td>
+      </tr>
+      <tr>
+          <td>Step Out</td>
+          <td>F8</td>
+          <td>run to the end of this method and stop in its caller</td>
+      </tr>
+      <tr>
+          <td>Interrupt</td>
+          <td></td>
+          <td>pause a running program where it is</td>
+      </tr>
+      <tr>
+          <td>Stop</td>
+          <td>⌘.</td>
+          <td>end the program</td>
+      </tr>
+  </tbody>
+</table>
+<p>Interrupt is a pause you can continue from; Stop ends the session.</p>
+<p>Step In on a natural node goes into its body.  A body is not drawn, so the
+highlight stays on the pill while you step through it, and the Stack Trace
+names the frame by the phrase.</p>
+<p>After Step Over, the highlight moves to the next node:</p>
+<p><img src="/docs/manual/screenshots/40-stepped.png" alt="After Step Over: the highlight on skipNext" loading="lazy">
+</p>
+<h3 id="frames-and-values">Frames and values<a hidden class="anchor" aria-hidden="true" href="#frames-and-values">#</a></h3>
+<p>The <strong>Stack Trace</strong> lists the calls that led here, innermost first.
+<strong>Variables</strong> shows the values at the selected frame, and <strong>Breakpoints</strong>
+lists every breakpoint, with Clear All:</p>
+<p><img src="/docs/manual/screenshots/40-frames.png" alt="The debugger after Step In: halve called from mergeSort called from main; the variable length(array) / 2 is 4" loading="lazy">
+</p>
+<p>Click a frame to see its values and its place in its method; the canvas
+follows.  While stopped, the labels on connections show the values they
+carry.</p>
+<p>A program running several threads — a parallel <code>each</code> (Chapter 14), for
+one — shows a thread chooser above the stack:</p>
+<p><img src="/docs/manual/screenshots/40-threads.png" alt="The thread chooser open: Main and Workers 1 to 7" loading="lazy">
+</p>
+<hr>
+<h2 id="41-issues-check-and-repair">41. Issues, Check and Repair<a hidden class="anchor" aria-hidden="true" href="#41-issues-check-and-repair">#</a></h2>
+<h3 id="errors-on-nodes">Errors on nodes<a hidden class="anchor" aria-hidden="true" href="#errors-on-nodes">#</a></h3>
+<p>An error or warning is shown on the node it belongs to — red for an error,
+orange for a warning — with its message:</p>
+<p><img src="/docs/manual/screenshots/41-error-on-node.png" alt="An error on trim(path): its declared type i64 contradicts what the call returns, String" loading="lazy">
+</p>
+<p>Only one issue is shown at a time.  Next Issue (⌘&rsquo;) and Previous Issue
+(⇧⌘&rsquo;) step through them, opening the space and the method each is in; the overlay counts
+them.  Hide Issue (⌥⌘&rsquo;) puts the overlay away until the next step.</p>
+<p><img src="/docs/manual/screenshots/41-issue-list.png" alt="The second of two errors: &ldquo;y&#43;&rdquo; could not be parsed" loading="lazy">
+</p>
+<p>A failed build moves to its first error by itself.</p>
+<h3 id="expectations-that-failed">Expectations that failed<a hidden class="anchor" aria-hidden="true" href="#expectations-that-failed">#</a></h3>
+<p>Run a program, and every node whose <code>expect</code> failed (Chapter 61) has a red
+ring round it, all of them at once.  The run ends on the first, selected,
+with what it expected and what it got; Next Issue (⌘&rsquo;) goes to each,
+opening the closure or the space it is in.  An <code>expect</code> in a loop that
+failed many times is one issue — the console says each.  A program run
+under the debugger rings them as they happen.</p>
+<p>The rings stay through edits and a Check, so one failure can be mended with
+the others still in view.  The next run starts with none.</p>
+<h3 id="check">Check<a hidden class="anchor" aria-hidden="true" href="#check">#</a></h3>
+<p>Check (⌥⌘B) looks for errors without building: it first fills in the types
+it can infer, then validates the program — every space of the project — and
+works out the types of every
+expression.  The types it fills in include a closure parameter&rsquo;s
+<em>signature</em>: a parameter declared as a bare <code>Closure</code> gains the signature
+its uses agree on, such as <code>Closure(i64 -&gt; i64)</code> (Chapter 12), and the IDE
+writes it into the file when you save.  It is quick, but it stops short of compiling, so some errors
+are found only by Build or Compile:</p>
+<ul>
+<li>a declared type that cannot be converted to;</li>
+<li>an operation that has no meaning for its operands&rsquo; types, such as
+arithmetic on Strings;</li>
+<li>anything else found while the program is turned into code.</li>
+</ul>
+<p>Errors also arrive a phase at a time.  A call to a method that does not
+exist hides the errors a later phase would have found in the same node,
+until it is fixed.  Within a phase, one build reports every error it
+finds, not just the first: each failing node gets its own message, and the
+compiler carries on past it.</p>
+<h3 id="what-the-messages-are-about">What the messages are about<a hidden class="anchor" aria-hidden="true" href="#what-the-messages-are-about">#</a></h3>
+<p>Each issue has a category:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Category</th>
+          <th>About</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>type</td>
+          <td>a value whose type does not fit where it goes, or a type that cannot be worked out</td>
+      </tr>
+      <tr>
+          <td>connection</td>
+          <td>an input with no connection, two connections into one input, or a connection to a terminal that is gone</td>
+      </tr>
+      <tr>
+          <td>expression</td>
+          <td>text that does not parse, or an expression node with no text</td>
+      </tr>
+      <tr>
+          <td>symbol</td>
+          <td>a name that refers to nothing, or a call that matches several methods equally</td>
+      </tr>
+      <tr>
+          <td>unused</td>
+          <td>an output nothing uses, or a node that can never run</td>
+      </tr>
+      <tr>
+          <td>literal</td>
+          <td>a literal that is not a valid value of its declared type</td>
+      </tr>
+      <tr>
+          <td>purity</td>
+          <td>a parallel <code>each</code> whose body has side effects — it runs one element at a time instead</td>
+      </tr>
+      <tr>
+          <td>control</td>
+          <td>a control mark where it cannot be: on an output that is wired or not <code>boolean</code>, <code>break</code> or <code>stop</code> in a parallel <code>each</code>, any mark in a <code>gpu</code> body, or a control word written as a node; as a warning, a <code>continue</code> in a parallel <code>each</code>, which then runs one element at a time</td>
+      </tr>
+  </tbody>
+</table>
+<p>Most warnings say what to change.  An expression node with no text is
+&ldquo;treating as no-op&rdquo;: delete it or type into it.</p>
+<p><img src="/docs/manual/screenshots/41-warning.png" alt="A warning on an empty expression node: &ldquo;expression node has empty text — treating as no-op&rdquo;" loading="lazy">
+</p>
+<h3 id="repair">Repair<a hidden class="anchor" aria-hidden="true" href="#repair">#</a></h3>
+<p>Repair (⌥⌘R) asks the compiler what it would change.  Each proposal
+appears in the console and on its node with a 🔧, and nothing is changed
+yet.  A proposal&rsquo;s <strong>Apply</strong> button makes that change; Execute ▸ Apply
+Repairs (⌥⇧⌘R) makes all of them.  Either is one step for Undo.</p>
+<p><img src="/docs/manual/screenshots/41-repair.png" alt="A repair proposal on println: &ldquo;Set $0 to i64 — Inferred from expression &lsquo;println&rsquo;&rdquo;, with an Apply button, the first of five" loading="lazy">
+</p>
+<p>Repairs are of three kinds that can be applied — giving a terminal the type
+the compiler infers for it, naming a terminal still called by a placeholder
+like <code>$0</code>, and correcting a special node&rsquo;s text — and two that are only
+reported: removing a connection that cannot exist, and inserting a
+conversion between two types that differ.  Like the types filled in on
+save, a repair never changes a parameter&rsquo;s type.</p>
+<p>Repair also suggests <strong>typed maps</strong> (Chapter 21): where a method builds a
+map whose keys and values all agree, each step of it — the <code>map(…)</code> and the
+<code>put</code>s and <code>remove</code>s that follow — is proposed as <code>{String, i64}</code>, say.
+They are one change, so Apply on any of them applies them all.  Nothing is
+typed until you apply it.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

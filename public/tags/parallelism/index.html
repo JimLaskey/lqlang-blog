@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Parallelism | LQ Programming Language</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="Jim Laskey">
-<link rel="canonical" href="http://localhost:1313/tags/parallelism/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.67f688410aaec10fa7185cf97a2cdbf26b1cd35cffc042a39b8c88cc67bc6817.css" integrity="sha256-Z/aIQQquwQ&#43;nGFz5eizb8msc01z/wEKjm4yIzGe8aBc=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://lqlang.org/tags/parallelism/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/tags/parallelism/index.xml" title="rss">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/tags/parallelism/">
+<link rel="alternate" type="application/rss+xml" href="https://lqlang.org/tags/parallelism/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/tags/parallelism/">
 <noscript>
     <style>
         #theme-toggle,
@@ -71,13 +71,21 @@
         document.querySelector("html").dataset.theme = 'light';
     }
 
-</script>
+</script><meta property="og:url" content="https://lqlang.org/tags/parallelism/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Parallelism">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Parallelism">
+<meta name="twitter:description" content="">
+
 </head>
 <body class="list" id="top">
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -103,19 +111,56 @@
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/blog/" title="Blog">
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
                     <span>Blog</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/examples/" title="Examples">
-                    <span>Examples</span>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
                 </a>
             </li>
         </ul>
     </nav>
 </header>
-<main class="main"> 
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main"> 
 <header class="page-header">
   <h1>
     Parallelism
@@ -132,8 +177,8 @@
 This post covers the terminal types, what each one does, and how they combine to express the full range of collection processing.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-05 10:00:00 -0300 ADT'>May 5, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Iteration Through Terminal Annotation" href="http://localhost:1313/blog/iteration-though-annotation/"></a>
+  <footer class="entry-footer"><span title='2026-05-05 10:00:00 -0300 -0300'>May 5, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Iteration Through Terminal Annotation" href="https://lqlang.org/blog/iteration-though-annotation/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -146,8 +191,8 @@ This post covers the terminal types, what each one does, and how they combine to
 This post explains abutting from the ground up, then introduces the deeper concept that makes it powerful: closures.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-07 10:21:11 -0300 ADT'>April 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Abutting and Closures" href="http://localhost:1313/blog/abutting-and-closures/"></a>
+  <footer class="entry-footer"><span title='2026-04-07 10:21:11 -0300 -0300'>April 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Abutting and Closures" href="https://lqlang.org/blog/abutting-and-closures/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -160,8 +205,8 @@ This post explains abutting from the ground up, then introduces the deeper conce
 The Example What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person’s name and age.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-24 11:56:25 -0300 ADT'>March 24, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Thinking in Nodes" href="http://localhost:1313/blog/thinking-in-nodes/"></a>
+  <footer class="entry-footer"><span title='2026-03-24 11:56:25 -0300 -0300'>March 24, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Thinking in Nodes" href="https://lqlang.org/blog/thinking-in-nodes/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -175,8 +220,8 @@ Architecture The LQ toolchain is built around a single persistent process: the l
 IDE Native MacOS AI Agent MCP Browser (pending) lqc server Language Service Autocomplete Verify Compiler Compile, Build, Bundle Runtime Run Debug LLVM Native Code Generation LLDB Debug Engine The lqc server handles three categories of work: language services, compilation, and runtime.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-16 10:03:50 -0300 ADT'>March 16, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to The LQ Tool Chain" href="http://localhost:1313/blog/the-lq-tool-chain/"></a>
+  <footer class="entry-footer"><span title='2026-03-16 10:03:50 -0300 -0300'>March 16, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to The LQ Tool Chain" href="https://lqlang.org/blog/the-lq-tool-chain/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -188,34 +233,8 @@ IDE Native MacOS AI Agent MCP Browser (pending) lqc server Language Service Auto
     <p>Foreword I’ve been thinking about writing another diagrammatic language since my work on Prograph in the 1980s. Life happens — the time and resources to dive in never quite lined up. With the advent of AI, the possibility became a reality. Claude and I are best buds, and I’ve been able to do a brain dump of decades of ideas and actually watch them come together in a remarkably short period of time.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-11 14:20:54 -0300 ADT'>March 11, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Let the Robots Speak" href="http://localhost:1313/blog/let-the-robots-speak/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hello World
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>The first node is a multiline text node, no quotes required. The second node is a call to the “println” method.
-Hello World! Hello World! Hello World! println Hello World! Hello World! Hello World! </p>
-  </div>
-  <footer class="entry-footer"><span title='2026-03-07 12:35:51 -0400 AST'>March 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Hello World" href="http://localhost:1313/examples/hello-world/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Maps
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>This method constructs a map and performs operations on that map. Since LQ objects are immutable, put and remove create new maps as one of the outputs.
-&#34;a&#34; 1 &#34;b&#34; 2 &#34;c&#34; 3 map &#34;b&#34; println get &#34;b&#34; println remove &#34;d&#34; 44 put println [a: 1, b: 2, c: 3] 2 [a: 1, c: 3, d: 44] jlaskey </p>
-  </div>
-  <footer class="entry-footer"><span title='2026-03-07 12:35:51 -0400 AST'>March 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Maps" href="http://localhost:1313/examples/maps/"></a>
+  <footer class="entry-footer"><span title='2026-03-11 14:20:54 -0300 -0300'>March 11, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Let the Robots Speak" href="https://lqlang.org/blog/let-the-robots-speak/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -229,8 +248,8 @@ Now someone asks you to write code.
 And you do something tragic: you take everything you understand — the whole living shape of the solution — and you crush it into lines of text. First this, then this, then this. A multidimensional structure forced through a one-dimensional keyhole. The shape is gone. The simultaneity is gone. What’s left is a lossy translation of what you actually understood.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-07 05:31:11 -0400 AST'>March 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Robots Dream in Dataflow" href="http://localhost:1313/blog/robots-dream-in-dataflow/"></a>
+  <footer class="entry-footer"><span title='2026-03-07 05:31:11 -0400 -0400'>March 7, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Robots Dream in Dataflow" href="https://lqlang.org/blog/robots-dream-in-dataflow/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -243,13 +262,13 @@ And you do something tragic: you take everything you understand — the whole li
 It’s 2026, and we’re still typing if (x &gt; 0) { return true; } into monospaced text editors like it’s a teletype terminal in 1957. We’ve reinvented every other human-computer interface — touch, voice, gesture, spatial computing — and yet the act of programming remains stubbornly anchored to sequential lines of ASCII characters. Rows of glyphs. Typed one keystroke at a time. Into a rectangle.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-03 10:16:58 -0400 AST'>March 3, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
-  <a class="entry-link" aria-label="post link to Mr. Spock Does Not Code in ASCII" href="http://localhost:1313/blog/spock-does-not-code-in-ascii/"></a>
+  <footer class="entry-footer"><span title='2026-03-03 10:16:58 -0400 -0400'>March 3, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span></footer>
+  <a class="entry-link" aria-label="post link to Mr. Spock Does Not Code in ASCII" href="https://lqlang.org/blog/spock-does-not-code-in-ascii/"></a>
 </article>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">LQ Programming Language</a></span> · 
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
 
     <span>
         Powered by

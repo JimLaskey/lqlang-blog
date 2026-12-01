@@ -1,0 +1,43 @@
+{{- define "main" }}
+
+<section class="lq-hero">
+  <h1 class="lq-hero-title">{{ .Title | default site.Title }}</h1>
+  {{- with .Description }}
+  <p class="lq-hero-tagline">{{ . }}</p>
+  {{- end }}
+  <div class="lq-hero-body post-content">
+    {{ .Content }}
+  </div>
+  <div class="lq-hero-actions">
+    <a class="lq-button lq-button-primary" href="{{ "learn/getting-started/" | relURL }}">Get started</a>
+    <a class="lq-button" href="{{ "download/" | relURL }}">Download</a>
+    <a class="lq-button" href="{{ "why-lq/" | relURL }}">Why LQ?</a>
+  </div>
+</section>
+
+<section class="lq-cards">
+  {{- range .Params.cards }}
+  <a class="lq-card" href="{{ .url | relURL }}">
+    <h2>{{ .title }}</h2>
+    <p>{{ .text }}</p>
+  </a>
+  {{- end }}
+</section>
+
+{{- $posts := first 3 (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{- if $posts }}
+<section class="lq-recent">
+  <h2>From the blog</h2>
+  <ul>
+    {{- range $posts }}
+    <li>
+      <a href="{{ .Permalink }}">{{ .Title }}</a>
+      <span class="lq-recent-date">{{ .Date.Format "January 2, 2006" }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  <a href="{{ "blog/" | relURL }}">All posts →</a>
+</section>
+{{- end }}
+
+{{- end }}

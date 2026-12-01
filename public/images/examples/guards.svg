@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="373" viewBox="0 0 156 233">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 107 56 C 107 76, 117 68, 117 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 69 168 C 69 188, 97 180, 97 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 117 112 C 117 141.04, 117 170.96, 117 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="77" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 77 56 L 137 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="107" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">38</text>
+  <circle cx="107" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="87" y="88" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="117" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">t &gt; 30</text>
+  <circle cx="117" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="117" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="144" width="73" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 168 L 105.50 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="69" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;too hot&quot;</text>
+  <circle cx="69" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="77" y="200" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="107" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <circle cx="97" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="112,195 122,195 117,205" fill="#3D6699" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

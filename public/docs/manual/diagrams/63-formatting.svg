@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359" height="285" viewBox="0 0 359 285">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 116 56 C 116 106.94, 181 145.06, 181 196" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 291 164 C 291 188.20, 225 171.80, 225 196" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 203 220 C 203 240, 203 232, 203 252" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32.50" y="32" width="167" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 56 L 199.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="116" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;2026-10-05T14:30:00Z&quot;</text>
+  <circle cx="116" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="231.50" y="32" width="119" height="132" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="231.50" y="32" width="119" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="233.50" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;%d/%m/%Y&quot;</text>
+  <rect x="231.50" y="54" width="119" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="233.50" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;%A %d %B %Y&quot;</text>
+  <rect x="231.50" y="76" width="119" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="233.50" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;%a %b %d&quot;</text>
+  <rect x="231.50" y="98" width="119" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="233.50" y="113.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;%I:%M %p&quot;</text>
+  <rect x="231.50" y="120" width="119" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="233.50" y="135.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;%j&quot;</text>
+  <rect x="231.50" y="142" width="119" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="233.50" y="157.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;%Z&quot;</text>
+  <circle cx="291" cy="164" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="137" y="196" width="132" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="203" y="212" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">formatDate(day, p)</text>
+  <circle cx="181" cy="196" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="219,196 231,193 231,199 219,199" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="197,217 209,217 209,223 197,220" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="155" y="252" width="96" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="203" y="268" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(texts)</text>
+  <circle cx="203" cy="252" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

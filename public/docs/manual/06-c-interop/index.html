@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Part VI: Interoperating with C | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="Calling a C library from LQ, and what the runtime&rsquo;s own C functions look
+like from the LQ side.  Parts I–III are assumed.
+Contents of the manual
+Part VI: Chapter 42.
+
+42. Calling C from LQ
+Every runtime method is a C function (or an LQ method) listed in a
+manifest — a table of names and signatures that the compiler reads to
+resolve calls.  A C library joins the program the same way: lqc import
+reads its header and writes a manifest for it, plus a small bridge of
+C wrappers that convert between LQ&rsquo;s values and C&rsquo;s.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/06-c-interop/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/06-c-interop/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/06-c-interop/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Part VI: Interoperating with C">
+  <meta property="og:description" content="Calling a C library from LQ, and what the runtime’s own C functions look like from the LQ side. Parts I–III are assumed.
+Contents of the manual
+Part VI: Chapter 42.
+42. Calling C from LQ Every runtime method is a C function (or an LQ method) listed in a manifest — a table of names and signatures that the compiler reads to resolve calls. A C library joins the program the same way: lqc import reads its header and writes a manifest for it, plus a small bridge of C wrappers that convert between LQ’s values and C’s.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Part VI: Interoperating with C">
+<meta name="twitter:description" content="Calling a C library from LQ, and what the runtime&rsquo;s own C functions look
+like from the LQ side.  Parts I–III are assumed.
+Contents of the manual
+Part VI: Chapter 42.
+
+42. Calling C from LQ
+Every runtime method is a C function (or an LQ method) listed in a
+manifest — a table of names and signatures that the compiler reads to
+resolve calls.  A C library joins the program the same way: lqc import
+reads its header and writes a manifest for it, plus a small bridge of
+C wrappers that convert between LQ&rsquo;s values and C&rsquo;s.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Part VI: Interoperating with C",
+      "item": "https://lqlang.org/docs/manual/06-c-interop/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Part VI: Interoperating with C",
+  "name": "Part VI: Interoperating with C",
+  "description": "Calling a C library from LQ, and what the runtime\u0026rsquo;s own C functions look like from the LQ side. Parts I–III are assumed.\nContents of the manual\nPart VI: Chapter 42.\n42. Calling C from LQ Every runtime method is a C function (or an LQ method) listed in a manifest — a table of names and signatures that the compiler reads to resolve calls. A C library joins the program the same way: lqc import reads its header and writes a manifest for it, plus a small bridge of C wrappers that convert between LQ\u0026rsquo;s values and C\u0026rsquo;s.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Calling a C library from LQ, and what the runtime’s own C functions look like from the LQ side. Parts I–III are assumed.\nContents of the manual\nPart VI: Chapter 42.\n42. Calling C from LQ Every runtime method is a C function (or an LQ method) listed in a manifest — a table of names and signatures that the compiler reads to resolve calls. A C library joins the program the same way: lqc import reads its header and writes a manifest for it, plus a small bridge of C wrappers that convert between LQ’s values and C’s.\nImporting a header Take a header with the shapes a C library usually has — plain numbers, strings, a pointer to a structure the library keeps private, structures it shares, and buffers:\ntypedef struct mathx_ctx mathx_ctx; int add(int a, int b); const char* greet(const char* name); mathx_ctx* ctxNew(int seed); int ctxGet(mathx_ctx* ctx); void ctxFree(mathx_ctx* ctx); typedef enum { MATHX_SUM, MATHX_MAX } mathx_op; typedef struct { double x; double y; } vec2; typedef struct box_s { vec2 origin; vec2 size; const char* label; int id; } box; vec2 vecAdd(vec2 a, vec2 b); double boxArea(box b); double reduce(const double* values, int count, mathx_op op); void scale(double* values, int count, double by); const float* ramp(void); typedef void (*mathx_visit)(int value, void* data); void visit(int count, mathx_visit fn, void* data); int fold(const int* values, int count, int (*step)(int acc, int value)); int sumAll(int count, ...); Import it into the project’s .build/libs/ directory, where the build looks for libraries:\nlqc import mathx.h --library mathx --output MyProject/.build/libs/mathx --bridge That writes three files:\nFile Holds mathx_manifest.tsv one line per function: its LQ name, its mangled name, its parameter names mathx_bridge.c a wrapper per function, named by its mangled name mathx.lqs the library’s own space: a constructor for each struct the functions use link.txt the linker flag for the library, -lmathx and reports what it could not import — here sumAll, because a function with ... arguments cannot be called through a fixed signature.\nCompile the bridge (and the library itself, if it is not installed where the linker finds it) into object files in the same directory; the build links every .o and .a there, and the flags in link.txt:\nclang -c -I -I/runtime mathx_bridge.c -o mathx_bridge.o Calling it The imported functions are then called like any other method:\n5 Hello, Ada! 41 and the struct and buffer shapes, in the methods main goes on to call (tests/import/Caller has them all):\nvecAdd 3 3 9 lid 1 2 7 How each C type arrives in LQ:\nC LQ int, long, short, signed char, int32_t, int64_t, … and their unsigned forms i32, i64, i16, i8, … and u32, u64, … — the same width and sign size_t u64 bool boolean float, double f32, f64 an enum i32 char*, const char* String — copied in and out by the bridge a struct, by value a struct of the same name, capitalised — vec2 is Vec2 const T*, T a number [T] — the array itself, handed to C without a copy T*, T a number [T] in, and the same [T] out: C writes a copy, which comes back as a result const S*, S a struct [S] S*, S a struct [S] in, and the same [S] out, as for T* T *const *, T a handle [Any] — an array of handles C reads T **, T a handle [Any] in, and the same [Any] out — handles C writes a function pointer a closure — Closure any other pointer Any — the pointer, boxed with the pointed-to type’s name as its type Structs. An LQ struct is declared by its constructor, so the import writes one for every struct the functions use, into mathx.lqs beside the manifest, where the build finds it. The constructor’s inputs are the fields, in C’s order, and an LQ struct lays them out as C does — so a Vec2 is made with Vec2(x, y) and read with v.x, a box’s nested vec2 is b.origin.x, a string field is a String, and a pointer field an Any. The bridge turns one into the other at the call. A struct’s LQ name starts with a capital, as every type name does; one the runtime already has — a library’s own Point or Rect — takes the library’s name in front (MathxPoint), and the import says so.\nBuffers. An LQ array is a C buffer: its elements are laid out side by side, as C’s are. A const double* is therefore given the array’s own storage, and reduce(values, count, op) reads it in place. A double* without const is one C may write, and an LQ array is a value that nothing changes underneath, so the bridge hands C a copy and returns the copy as a second result: scale(values, count, by) answers the scaled array and leaves values as it was. A buffer C returns — ramp() — has no length, so it arrives as an Any, and f32Array(buffer, count) (Chapter 59) reads it as an array in place. An EMPTY array is C’s NULL, which is how a program says “none” to a parameter that allows it; nullPointer() is the same for a single pointer.\nArrays of handles. C passes several handles as an array of pointers — TF_Tensor* const* values — which is an [Any] of handles in LQ. A TF_Tensor** outputs is one C fills in: give it an [Any] of the right length (its contents are not read) and the handles C wrote come back as a result. An array of structs C writes, TF_Output* dy, works the same way.\nConstants. An enum’s constants are named in C and nowhere in a manifest, so the library’s space carries them as well: each constant of an enum the functions use is a method answering its value — TF_FLOAT, MATHX_MAX. So is a macro naming one (#define TF_OK TSL_OK), and, given --prefix, a macro that is an integer (#define SQLITE_OK 0), read as the preprocessor reads it.\nHeaders that include headers need the include path, as the C compiler would: lqc import c_api.h -I /opt/homebrew/include --prefix TF_ (the prefix also keeps the import to the library’s own functions).\nCallbacks. A function pointer is a closure, passed the way any closure is — abutted below the call:\ngroup { `visit`(count \u003c- three, fn: Closure) closure(value: i32) { seen: String = \"visit \\{value}\"(value \u003c- value) println(seen) } } C calls the closure with its own arguments, converted the way a C result is, and takes back what the closure returns (a number, or nothing). The closure captures what it uses, like any other. A callback that takes a void* context is handed it back by C from a void* parameter of the same function — visit(fn, data) calls fn(…, data) — and that parameter is the bridge’s: it carries the closure, and LQ never sees it. A closure passed that way may be kept and called later, after the call has returned, so the bridge keeps it alive for the rest of the program. A callback with no void* context, like fold’s step, can only be called during the call it was passed to; a library that keeps one and calls it later is calling a closure the bridge has already let go of.\nA plain char, a union, a fixed-size array field, and a function pointer anywhere but a parameter are not imported; the import names each function it skips and why. A pointer comes back as an Any that the program passes back to the library unchanged; LQ never looks inside it. Freeing it is the library’s business, as it would be in C — ctxFree here. A string argument, or a string field of a struct argument, lives for the call: C must copy what it keeps.\nMangled names Each method’s full name in a manifest is its mangled name: the method name, then a code for each input type, R, and a code for each output — add$IIRI takes two i32s and returns one; greet$SRS takes a String and returns one. The codes are listed in Appendix B. You meet mangled names in the manifest, in the bridge, in error messages that name a missing symbol, and in the method reference; you never write them in a program.\nWriting runtime functions in C The runtime’s own C functions follow the same conventions, with three more:\nDefaults. A parameter can declare the value used when a call leaves it unconnected, with LQ_DEFAULT(\"…\") after the parameter in the C definition — int64_t days LQ_DEFAULT(\"1\"). The manifest generator reads it from the compiled code, so the default lives next to the function. Structs arrive as their fields. A struct defined in LQ — Point, Rect, Paint — is passed to a C function as its fields, in the order they are declared, with nested structs expanded in place: a Rect arrives as four doubles. The C function takes those fields as separate parameters, not a pointer to a struct. Opaque handles. A resource the C side owns — a window, an image, a database — reaches LQ as a value of its own named type (Window, Image, Database), not as a bare number, so a call cannot be handed the wrong kind of handle. Fixture: tests/import/Caller, run end to end by tests/import/run.sh. A larger one is tests/tensorflow/HelloTensorFlow, which trains a model in TensorFlow through its own C API, tensorflow/c/c_api.h, imported this way with no C of its own.\n",
+  "wordCount" : "1586",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/06-c-interop/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Part VI: Interoperating with C
+    </h1>
+  </header> 
+  <div class="post-content"><p>Calling a C library from LQ, and what the runtime&rsquo;s own C functions look
+like from the LQ side.  Parts I–III are assumed.</p>
+<p><a href="/docs/manual/">Contents of the manual</a></p>
+<p><em>Part VI: Chapter 42.</em></p>
+<hr>
+<h2 id="42-calling-c-from-lq">42. Calling C from LQ<a hidden class="anchor" aria-hidden="true" href="#42-calling-c-from-lq">#</a></h2>
+<p>Every runtime method is a C function (or an LQ method) listed in a
+<strong>manifest</strong> — a table of names and signatures that the compiler reads to
+resolve calls.  A C library joins the program the same way: <code>lqc import</code>
+reads its header and writes a manifest for it, plus a small <strong>bridge</strong> of
+C wrappers that convert between LQ&rsquo;s values and C&rsquo;s.</p>
+<h3 id="importing-a-header">Importing a header<a hidden class="anchor" aria-hidden="true" href="#importing-a-header">#</a></h3>
+<p>Take a header with the shapes a C library usually has — plain numbers,
+strings, a pointer to a structure the library keeps private, structures
+it shares, and buffers:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> mathx_ctx mathx_ctx;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">add</span>(<span style="color:#66d9ef">int</span> a, <span style="color:#66d9ef">int</span> b);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span><span style="color:#f92672">*</span> <span style="color:#a6e22e">greet</span>(<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span><span style="color:#f92672">*</span> name);
+</span></span><span style="display:flex;"><span>mathx_ctx<span style="color:#f92672">*</span> <span style="color:#a6e22e">ctxNew</span>(<span style="color:#66d9ef">int</span> seed);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">ctxGet</span>(mathx_ctx<span style="color:#f92672">*</span> ctx);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">ctxFree</span>(mathx_ctx<span style="color:#f92672">*</span> ctx);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">enum</span> { MATHX_SUM, MATHX_MAX } mathx_op;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> { <span style="color:#66d9ef">double</span> x; <span style="color:#66d9ef">double</span> y; } vec2;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> box_s { vec2 origin; vec2 size; <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span><span style="color:#f92672">*</span> label; <span style="color:#66d9ef">int</span> id; } box;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vec2 <span style="color:#a6e22e">vecAdd</span>(vec2 a, vec2 b);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">double</span> <span style="color:#a6e22e">boxArea</span>(box b);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">double</span> <span style="color:#a6e22e">reduce</span>(<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">double</span><span style="color:#f92672">*</span> values, <span style="color:#66d9ef">int</span> count, mathx_op op);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">scale</span>(<span style="color:#66d9ef">double</span><span style="color:#f92672">*</span> values, <span style="color:#66d9ef">int</span> count, <span style="color:#66d9ef">double</span> by);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">*</span> <span style="color:#a6e22e">ramp</span>(<span style="color:#66d9ef">void</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">typedef</span> <span style="color:#a6e22e">void</span> (<span style="color:#f92672">*</span>mathx_visit)(<span style="color:#66d9ef">int</span> value, <span style="color:#66d9ef">void</span><span style="color:#f92672">*</span> data);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">visit</span>(<span style="color:#66d9ef">int</span> count, mathx_visit fn, <span style="color:#66d9ef">void</span><span style="color:#f92672">*</span> data);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">fold</span>(<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">*</span> values, <span style="color:#66d9ef">int</span> count, <span style="color:#66d9ef">int</span> (<span style="color:#f92672">*</span>step)(<span style="color:#66d9ef">int</span> acc, <span style="color:#66d9ef">int</span> value));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sumAll</span>(<span style="color:#66d9ef">int</span> count, ...);
+</span></span></code></pre></div><p>Import it into the project&rsquo;s <code>.build/libs/</code> directory, where the build
+looks for libraries:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lqc import mathx.h --library mathx --output MyProject/.build/libs/mathx --bridge
+</span></span></code></pre></div><p>That writes three files:</p>
+<table>
+  <thead>
+      <tr>
+          <th>File</th>
+          <th>Holds</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>mathx_manifest.tsv</code></td>
+          <td>one line per function: its LQ name, its mangled name, its parameter names</td>
+      </tr>
+      <tr>
+          <td><code>mathx_bridge.c</code></td>
+          <td>a wrapper per function, named by its mangled name</td>
+      </tr>
+      <tr>
+          <td><code>mathx.lqs</code></td>
+          <td>the library&rsquo;s own space: a constructor for each struct the functions use</td>
+      </tr>
+      <tr>
+          <td><code>link.txt</code></td>
+          <td>the linker flag for the library, <code>-lmathx</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>and reports what it could not import — here <code>sumAll</code>, because a function
+with <code>...</code> arguments cannot be called through a fixed signature.</p>
+<p>Compile the bridge (and the library itself, if it is not installed where
+the linker finds it) into object files in the same directory; the build
+links every <code>.o</code> and <code>.a</code> there, and the flags in <code>link.txt</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>clang -c -I&lt;include path&gt; -I&lt;lqlang&gt;/runtime mathx_bridge.c -o mathx_bridge.o
+</span></span></code></pre></div><h3 id="calling-it">Calling it<a hidden class="anchor" aria-hidden="true" href="#calling-it">#</a></h3>
+<p>The imported functions are then called like any other method:</p>
+<p><img src="/docs/manual/diagrams/42-caller.svg" alt="main: add 2 and 3; greet &ldquo;Ada&rdquo;; ctxNew 41, ctxGet, ctxFree; each result printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>5
+Hello, Ada!
+41
+</code></pre><p>and the struct and buffer shapes, in the methods <code>main</code> goes on to call
+(<code>tests/import/Caller</code> has them all):</p>
+<pre tabindex="0"><code>vecAdd 3 3
+9
+lid 1 2 7
+</code></pre><p>How each C type arrives in LQ:</p>
+<table>
+  <thead>
+      <tr>
+          <th>C</th>
+          <th>LQ</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>int</code>, <code>long</code>, <code>short</code>, <code>signed char</code>, <code>int32_t</code>, <code>int64_t</code>, … and their <code>unsigned</code> forms</td>
+          <td><code>i32</code>, <code>i64</code>, <code>i16</code>, <code>i8</code>, … and <code>u32</code>, <code>u64</code>, … — the same width and sign</td>
+      </tr>
+      <tr>
+          <td><code>size_t</code></td>
+          <td><code>u64</code></td>
+      </tr>
+      <tr>
+          <td><code>bool</code></td>
+          <td><code>boolean</code></td>
+      </tr>
+      <tr>
+          <td><code>float</code>, <code>double</code></td>
+          <td><code>f32</code>, <code>f64</code></td>
+      </tr>
+      <tr>
+          <td>an <code>enum</code></td>
+          <td><code>i32</code></td>
+      </tr>
+      <tr>
+          <td><code>char*</code>, <code>const char*</code></td>
+          <td><code>String</code> — copied in and out by the bridge</td>
+      </tr>
+      <tr>
+          <td>a <code>struct</code>, by value</td>
+          <td>a struct of the same name, capitalised — <code>vec2</code> is <code>Vec2</code></td>
+      </tr>
+      <tr>
+          <td><code>const T*</code>, <code>T</code> a number</td>
+          <td><code>[T]</code> — the array itself, handed to C without a copy</td>
+      </tr>
+      <tr>
+          <td><code>T*</code>, <code>T</code> a number</td>
+          <td><code>[T]</code> in, and the same <code>[T]</code> out: C writes a copy, which comes back as a result</td>
+      </tr>
+      <tr>
+          <td><code>const S*</code>, <code>S</code> a struct</td>
+          <td><code>[S]</code></td>
+      </tr>
+      <tr>
+          <td><code>S*</code>, <code>S</code> a struct</td>
+          <td><code>[S]</code> in, and the same <code>[S]</code> out, as for <code>T*</code></td>
+      </tr>
+      <tr>
+          <td><code>T *const *</code>, <code>T</code> a handle</td>
+          <td><code>[Any]</code> — an array of handles C reads</td>
+      </tr>
+      <tr>
+          <td><code>T **</code>, <code>T</code> a handle</td>
+          <td><code>[Any]</code> in, and the same <code>[Any]</code> out — handles C writes</td>
+      </tr>
+      <tr>
+          <td>a function pointer</td>
+          <td>a closure — <code>Closure</code></td>
+      </tr>
+      <tr>
+          <td>any other pointer</td>
+          <td><code>Any</code> — the pointer, boxed with the pointed-to type&rsquo;s name as its type</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Structs.</strong>  An LQ struct is declared by its constructor, so the import
+writes one for every struct the functions use, into <code>mathx.lqs</code> beside
+the manifest, where the build finds it.  The constructor&rsquo;s inputs are the
+fields, in C&rsquo;s order, and an LQ struct lays them out as C does — so a
+<code>Vec2</code> is made with <code>Vec2(x, y)</code> and read with <code>v.x</code>, a <code>box</code>&rsquo;s nested
+<code>vec2</code> is <code>b.origin.x</code>, a string field is a <code>String</code>, and a pointer field
+an <code>Any</code>.  The bridge turns one into the other at the call.  A struct&rsquo;s
+LQ name starts with a capital, as every type name does; one the runtime
+already has — a library&rsquo;s own <code>Point</code> or <code>Rect</code> — takes the library&rsquo;s name
+in front (<code>MathxPoint</code>), and the import says so.</p>
+<p><strong>Buffers.</strong>  An LQ array is a C buffer: its elements are laid out side
+by side, as C&rsquo;s are.  A <code>const double*</code> is therefore given the array&rsquo;s
+own storage, and <code>reduce(values, count, op)</code> reads it in place.  A
+<code>double*</code> without <code>const</code> is one C may write, and an LQ array is a value
+that nothing changes underneath, so the bridge hands C a copy and returns
+the copy as a second result: <code>scale(values, count, by)</code> answers the scaled
+array and leaves <code>values</code> as it was.  A buffer C returns — <code>ramp()</code> —
+has no length, so it arrives as an <code>Any</code>, and <code>f32Array(buffer, count)</code>
+(Chapter 59) reads it as an array in place.  An EMPTY array is C&rsquo;s
+<code>NULL</code>, which is how a program says &ldquo;none&rdquo; to a parameter that allows
+it; <code>nullPointer()</code> is the same for a single pointer.</p>
+<p><strong>Arrays of handles.</strong>  C passes several handles as an array of pointers
+— <code>TF_Tensor* const* values</code> — which is an <code>[Any]</code> of handles in LQ.  A
+<code>TF_Tensor** outputs</code> is one C fills in: give it an <code>[Any]</code> of the right
+length (its contents are not read) and the handles C wrote come back as
+a result.  An array of structs C writes, <code>TF_Output* dy</code>, works the same
+way.</p>
+<p><strong>Constants.</strong>  An enum&rsquo;s constants are named in C and nowhere in a
+manifest, so the library&rsquo;s space carries them as well: each constant of
+an enum the functions use is a method answering its value — <code>TF_FLOAT</code>,
+<code>MATHX_MAX</code>.  So is a macro naming one (<code>#define TF_OK TSL_OK</code>), and,
+given <code>--prefix</code>, a macro that is an integer (<code>#define SQLITE_OK 0</code>),
+read as the preprocessor reads it.</p>
+<p><strong>Headers that include headers</strong> need the include path, as the C compiler
+would: <code>lqc import c_api.h -I /opt/homebrew/include --prefix TF_</code> (the
+prefix also keeps the import to the library&rsquo;s own functions).</p>
+<p><strong>Callbacks.</strong>  A function pointer is a closure, passed the way any
+closure is — abutted below the call:</p>
+<pre tabindex="0"><code>group {
+  `visit`(count &lt;- three, fn: Closure)
+  closure(value: i32) {
+    seen: String = &#34;visit \{value}&#34;(value &lt;- value)
+    println(seen)
+  }
+}
+</code></pre><p>C calls the closure with its own arguments, converted the way a C result
+is, and takes back what the closure returns (a number, or nothing).  The
+closure captures what it uses, like any other.  A callback that takes a
+<code>void*</code> context is handed it back by C from a <code>void*</code> parameter of the
+same function — <code>visit(fn, data)</code> calls <code>fn(…, data)</code> — and that
+parameter is the bridge&rsquo;s: it carries the closure, and LQ never sees it.
+A closure passed that way may be kept and called later, after the call
+has returned, so the bridge keeps it alive for the rest of the program.
+A callback with no <code>void*</code> context, like <code>fold</code>&rsquo;s <code>step</code>, can only be
+called during the call it was passed to; a library that keeps one and
+calls it later is calling a closure the bridge has already let go of.</p>
+<p>A plain <code>char</code>, a union, a fixed-size array field, and a function
+pointer anywhere but a parameter are not imported; the import names each function it skips and why.  A
+pointer comes back as an <code>Any</code> that the program passes back to the
+library unchanged; LQ never looks inside it.  Freeing it is the library&rsquo;s
+business, as it would be in C — <code>ctxFree</code> here.  A string argument, or a
+string field of a struct argument, lives for the call: C must copy what
+it keeps.</p>
+<h3 id="mangled-names">Mangled names<a hidden class="anchor" aria-hidden="true" href="#mangled-names">#</a></h3>
+<p>Each method&rsquo;s full name in a manifest is its <strong>mangled</strong> name: the method
+name, then a code for each input type, <code>R</code>, and a code for each output —
+<code>add$IIRI</code> takes two <code>i32</code>s and returns one; <code>greet$SRS</code> takes a <code>String</code>
+and returns one.  The codes are listed in Appendix B.  You meet mangled
+names in the manifest, in the bridge, in error messages that name a
+missing symbol, and in the method reference; you never write them in a
+program.</p>
+<h3 id="writing-runtime-functions-in-c">Writing runtime functions in C<a hidden class="anchor" aria-hidden="true" href="#writing-runtime-functions-in-c">#</a></h3>
+<p>The runtime&rsquo;s own C functions follow the same conventions, with three
+more:</p>
+<ul>
+<li><strong>Defaults.</strong>  A parameter can declare the value used when a call
+leaves it unconnected, with <code>LQ_DEFAULT(&quot;…&quot;)</code> after the parameter in
+the C definition — <code>int64_t days LQ_DEFAULT(&quot;1&quot;)</code>.  The manifest
+generator reads it from the compiled code, so the default lives next to
+the function.</li>
+<li><strong>Structs arrive as their fields.</strong>  A struct defined in LQ — <code>Point</code>,
+<code>Rect</code>, <code>Paint</code> — is passed to a C function as its fields, in the order
+they are declared, with nested structs expanded in place: a <code>Rect</code>
+arrives as four <code>double</code>s.  The C function takes those fields as
+separate parameters, not a pointer to a struct.</li>
+<li><strong>Opaque handles.</strong>  A resource the C side owns — a window, an image, a
+database — reaches LQ as a value of its own named type (<code>Window</code>,
+<code>Image</code>, <code>Database</code>), not as a bare number, so a call cannot be handed
+the wrong kind of handle.</li>
+</ul>
+<p>Fixture: <code>tests/import/Caller</code>, run end to end by <code>tests/import/run.sh</code>.
+A larger one is <code>tests/tensorflow/HelloTensorFlow</code>, which trains a model
+in TensorFlow through its own C API, <code>tensorflow/c/c_api.h</code>, imported this
+way with no C of its own.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

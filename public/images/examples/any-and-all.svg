@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="565" viewBox="0 0 341 353">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 182 120 C 182 156.01, 117.50 171.99, 117.50 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 108 176 C 108 196, 146.50 188, 146.50 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 182 120 C 182 152.72, 227.67 175.28, 227.67 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 261 176 C 261 196, 260.33 188, 260.33 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 132 232 C 132 252, 132 244, 132 264" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 244 232 C 244 252, 232 244, 232 264" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 182 288 C 182 308, 182 300, 182 320" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="142" y="32" width="80" height="88" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="142" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="144" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">4</text>
+  <rect x="142" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="144" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">9</text>
+  <rect x="142" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="144" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">2</text>
+  <rect x="142" y="98" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="144" y="113.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">7</text>
+  <circle cx="182" cy="120" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="78" y="152" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 78 176 L 138 176" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="108" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">false</text>
+  <circle cx="108" cy="176" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="88.50" y="208" width="87" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="132" y="224" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">acc || x &gt; 8</text>
+  <polygon points="111.50,208 123.50,205 123.50,211 111.50,211" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <ellipse cx="146.50" cy="208" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 146.50 204 L 150.50 208" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 146.50 212 L 142.50 208" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <ellipse cx="132" cy="232" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 132 228 L 136 232" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 132 236 L 128 232" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="231" y="152" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 231 176 L 291 176" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="261" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">true</text>
+  <circle cx="261" cy="176" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="195" y="208" width="98" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="244" y="224" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">acc &amp;&amp; x &gt; 0</text>
+  <polygon points="221.67,208 233.67,205 233.67,211 221.67,211" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <ellipse cx="260.33" cy="208" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 260.33 204 L 264.33 208" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 260.33 212 L 256.33 208" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <ellipse cx="244" cy="232" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 244 228 L 248 232" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 244 236 L 240 232" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="264" width="300" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 264 L 332 264" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 32 288 L 332 288" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="182" y="280" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;any over 8: \{anyBig}, all positive: \{allPositive}&quot;</text>
+  <circle cx="132" cy="264" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="232" cy="264" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="182" cy="288" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="152" y="320" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="182" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <circle cx="182" cy="320" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

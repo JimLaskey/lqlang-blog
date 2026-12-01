@@ -2,53 +2,52 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Blogs on LQ Programming Language</title>
-    <link>http://localhost:1313/blog/</link>
+    <link>https://lqlang.org/blog/</link>
     <description>Recent content in Blogs on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 03 Nov 2026 11:07:00 -0400</lastBuildDate>
-    <atom:link href="http://localhost:1313/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0400</lastBuildDate>
+    <atom:link href="https://lqlang.org/blog/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Dialects: LQ and AI Interleaved</title>
-      <link>http://localhost:1313/blog/dialects/</link>
+      <link>https://lqlang.org/blog/dialects/</link>
       <pubDate>Tue, 03 Nov 2026 11:07:00 -0400</pubDate>
-      <guid>http://localhost:1313/blog/dialects/</guid>
-      <description>&lt;p&gt;Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&amp;rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in &lt;em&gt;plain language&lt;/em&gt; and let the compiler handle the rest?&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s what dialects do.&lt;/p&gt;</description>
+      <guid>https://lqlang.org/blog/dialects/</guid>
+      <description>&lt;p&gt;Every post in this series has argued from the same premise: text is a translation layer between how people think and how machines execute. Dataflow is the native representation for both. But there&amp;rsquo;s always been an implied question: if the goal is to eliminate translation layers, why stop at visual nodes? Why not state what a node should do in &lt;em&gt;plain language&lt;/em&gt; and let the machine work out the rest?&lt;/p&gt;</description>
     </item>
     <item>
       <title>Color Wheel</title>
-      <link>http://localhost:1313/blog/color-wheel/</link>
+      <link>https://lqlang.org/blog/color-wheel/</link>
       <pubDate>Tue, 01 Sep 2026 13:22:35 -0300</pubDate>
-      <guid>http://localhost:1313/blog/color-wheel/</guid>
+      <guid>https://lqlang.org/blog/color-wheel/</guid>
       <description>&lt;p&gt;Apologies for the gap since the last post. Creating a programming language is a taxing endeavor, but it can also be a lot of fun. The distraction this time: rewriting LQ in itself. Along the way, challenges surface — and those challenges tend to produce nice solutions.&lt;/p&gt;
 &lt;p&gt;This post is one of those solutions: a complete graphical application — a color wheel — written in LQ. Four methods, a handful of nodes, and a result that would take substantially more code in a text language. It also happens to be the first post in this series showing LQ producing graphical output rather than console text.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Packing Spaghetti</title>
-      <link>http://localhost:1313/blog/packing-spaghetti/</link>
+      <link>https://lqlang.org/blog/packing-spaghetti/</link>
       <pubDate>Mon, 01 Jun 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/packing-spaghetti/</guid>
+      <guid>https://lqlang.org/blog/packing-spaghetti/</guid>
       <description>&lt;p&gt;The most common objection to visual programming languages is the spaghetti problem. As programs grow, connections multiply, wires cross, and the diagram that was supposed to be clearer than text becomes a tangled mess. The criticism is fair — it&amp;rsquo;s a real problem. Here&amp;rsquo;s an example of AI-generated LQ code that demonstrates exactly this:&lt;/p&gt;
 &lt;figure style=&#34;text-align: center;&#34;&gt;
-    &lt;img alt=&#34;AI generated code with tangled connections&#34; width=&#34;60%&#34; src=&#34;http://localhost:1313/blog/images/tutorial7.1.png&#34;&gt;
+    &lt;img alt=&#34;AI generated code with tangled connections&#34; width=&#34;60%&#34; src=&#34;https://lqlang.org/blog/images/tutorial7.1.png&#34;&gt;
     &lt;figcaption&gt;the spaghetti problem — connections everywhere&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;LQ takes this problem seriously. The solution isn&amp;rsquo;t to limit the language or hide complexity behind abstractions. The solution is &lt;strong&gt;packing&lt;/strong&gt; — combining multiple values into structured types and letting the terminal system spread them back out where needed.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Iteration Through Terminal Annotation</title>
-      <link>http://localhost:1313/blog/iteration-though-annotation/</link>
+      <link>https://lqlang.org/blog/iteration-though-annotation/</link>
       <pubDate>Tue, 05 May 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/iteration-though-annotation/</guid>
+      <guid>https://lqlang.org/blog/iteration-though-annotation/</guid>
       <description>&lt;p&gt;Earlier posts introduced &lt;code&gt;forEach&lt;/code&gt; as a way to iterate an array — attach a forEach terminal and the node executes once per element. That was the simplified version. The full story is richer: LQ has &lt;strong&gt;seven terminal types&lt;/strong&gt;, and the choice of terminal controls how data enters, exits, and flows through iteration. Iteration, gathering, reduction, and parallelism are all governed at the terminal — not in the node logic.&lt;/p&gt;
 &lt;p&gt;This post covers the terminal types, what each one does, and how they combine to express the full range of collection processing.&lt;/p&gt;</description>
     </item>
     <item>
       <title>The LQ Type System</title>
-      <link>http://localhost:1313/blog/the-lq-type-system/</link>
+      <link>https://lqlang.org/blog/the-lq-type-system/</link>
       <pubDate>Tue, 28 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/the-lq-type-system/</guid>
+      <guid>https://lqlang.org/blog/the-lq-type-system/</guid>
       <description>&lt;blockquote&gt;
 &lt;p&gt;&lt;em&gt;&amp;gt; Apologies for the gap between posts. I&amp;rsquo;ve been away, and the time has gone to heavy lifting — porting Skia to LQ and building an LQ UI library. All good work, and I&amp;rsquo;m excited about where things are headed.&lt;/em&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -56,44 +55,44 @@
     </item>
     <item>
       <title>Spaces, Constructors, and Dispatch</title>
-      <link>http://localhost:1313/blog/spaces-constructors-dispatch/</link>
+      <link>https://lqlang.org/blog/spaces-constructors-dispatch/</link>
       <pubDate>Tue, 21 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/spaces-constructors-dispatch/</guid>
+      <guid>https://lqlang.org/blog/spaces-constructors-dispatch/</guid>
       <description>&lt;p&gt;Previous posts covered how data flows through graphs and how closures provide control flow. This post looks at how LQ organizes code: where methods live, how objects are constructed, how the right method gets called, and how LQ simulates traditional object-oriented dispatch without building it into the language.&lt;/p&gt;
 &lt;h2 id=&#34;spaces&#34;&gt;Spaces&lt;/h2&gt;
 &lt;p&gt;A &lt;strong&gt;space&lt;/strong&gt; is a file containing a set of related methods. Think of it as a module or namespace — a way to group methods that belong together thematically.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Control Flow from Closures</title>
-      <link>http://localhost:1313/blog/control-flow-from-closures/</link>
+      <link>https://lqlang.org/blog/control-flow-from-closures/</link>
       <pubDate>Tue, 14 Apr 2026 10:00:00 -0300</pubDate>
-      <guid>http://localhost:1313/blog/control-flow-from-closures/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;http://localhost:1313/blog/abutting-and-closures&#34;&gt;The previous post&lt;/a&gt; ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/control-flow-from-closures/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;https://lqlang.org/blog/abutting-and-closures&#34;&gt;The previous post&lt;/a&gt; ended with a claim: control flow in LQ is just methods that accept closures. No special syntax. No reserved keywords. Conditionals, loops, error handling — all built from the same pieces as any other operation.&lt;/p&gt;
 &lt;p&gt;This post makes good on that claim. Walking through four fundamental control structures — &lt;code&gt;if&lt;/code&gt;, &lt;code&gt;guard&lt;/code&gt;, &lt;code&gt;case&lt;/code&gt; and &lt;code&gt;try/catch&lt;/code&gt; — each one a regular method, each one a small recombination of closures and abutting.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Abutting and Closures</title>
-      <link>http://localhost:1313/blog/abutting-and-closures/</link>
+      <link>https://lqlang.org/blog/abutting-and-closures/</link>
       <pubDate>Tue, 07 Apr 2026 10:21:11 -0300</pubDate>
-      <guid>http://localhost:1313/blog/abutting-and-closures/</guid>
-      <description>&lt;p&gt;The &lt;a href=&#34;http://localhost:1313/blog/thinking-in-nodes&#34;&gt;previous tutorial&lt;/a&gt; ended with a teaser — a compressed version of the &lt;code&gt;printPerson&lt;/code&gt; method where a string literal physically touched a &lt;code&gt;println&lt;/code&gt; node, merging into a single compact structure. That wasn&amp;rsquo;t just a layout trick. That was &lt;strong&gt;abutting&lt;/strong&gt; — one of the features that makes LQ a shade different from other visual languages.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/abutting-and-closures/</guid>
+      <description>&lt;p&gt;The &lt;a href=&#34;https://lqlang.org/blog/thinking-in-nodes&#34;&gt;previous tutorial&lt;/a&gt; ended with a teaser — a compressed version of the &lt;code&gt;printPerson&lt;/code&gt; method where a string literal physically touched a &lt;code&gt;println&lt;/code&gt; node, merging into a single compact structure. That wasn&amp;rsquo;t just a layout trick. That was &lt;strong&gt;abutting&lt;/strong&gt; — one of the features that makes LQ a shade different from other visual languages.&lt;/p&gt;
 &lt;p&gt;This post explains abutting from the ground up, then introduces the deeper concept that makes it powerful: closures.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Thinking in Nodes</title>
-      <link>http://localhost:1313/blog/thinking-in-nodes/</link>
+      <link>https://lqlang.org/blog/thinking-in-nodes/</link>
       <pubDate>Tue, 24 Mar 2026 11:56:25 -0300</pubDate>
-      <guid>http://localhost:1313/blog/thinking-in-nodes/</guid>
+      <guid>https://lqlang.org/blog/thinking-in-nodes/</guid>
       <description>&lt;p&gt;Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program &lt;em&gt;is&lt;/em&gt; the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.&lt;/p&gt;
 &lt;h2 id=&#34;the-example&#34;&gt;The Example&lt;/h2&gt;
 &lt;p&gt;What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person&amp;rsquo;s name and age.&lt;/p&gt;</description>
     </item>
     <item>
       <title>The LQ Tool Chain</title>
-      <link>http://localhost:1313/blog/the-lq-tool-chain/</link>
+      <link>https://lqlang.org/blog/the-lq-tool-chain/</link>
       <pubDate>Mon, 16 Mar 2026 10:03:50 -0300</pubDate>
-      <guid>http://localhost:1313/blog/the-lq-tool-chain/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;http://localhost:1313/blog/let-the-robots-speak&#34;&gt;Let the Robots Speak&lt;/a&gt; introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.&lt;/p&gt;
+      <guid>https://lqlang.org/blog/the-lq-tool-chain/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;https://lqlang.org/blog/let-the-robots-speak&#34;&gt;Let the Robots Speak&lt;/a&gt; introduced LQ — a visual dataflow language designed for AI agents. This post looks under the hood at how LQ programs go from graph to running code.&lt;/p&gt;
 &lt;h2 id=&#34;architecture&#34;&gt;Architecture&lt;/h2&gt;
 &lt;p&gt;The LQ toolchain is built around a single persistent process: the &lt;strong&gt;lqc server&lt;/strong&gt;. Both the native macOS IDE and (eventually) a browser-based client communicate with lqc through a message-based protocol. One server, multiple clients, same capabilities.&lt;/p&gt;
 &lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; viewBox=&#34;0 20 200 100&#34;&gt;
@@ -154,34 +153,34 @@
     </item>
     <item>
       <title>Let the Robots Speak</title>
-      <link>http://localhost:1313/blog/let-the-robots-speak/</link>
+      <link>https://lqlang.org/blog/let-the-robots-speak/</link>
       <pubDate>Wed, 11 Mar 2026 14:20:54 -0300</pubDate>
-      <guid>http://localhost:1313/blog/let-the-robots-speak/</guid>
+      <guid>https://lqlang.org/blog/let-the-robots-speak/</guid>
       <description>&lt;h2 id=&#34;foreword&#34;&gt;Foreword&lt;/h2&gt;
 &lt;p&gt;&lt;em&gt;I&amp;rsquo;ve been thinking about writing another diagrammatic language since my work on Prograph in the 1980s. Life happens — the time and resources to dive in never quite lined up. With the advent of AI, the possibility became a reality. Claude and I are best buds, and I&amp;rsquo;ve been able to do a brain dump of decades of ideas and actually watch them come together in a remarkably short period of time.&lt;/em&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Coders Dream in Dataflow Too</title>
-      <link>http://localhost:1313/blog/coders-dream-in-dataflow-too/</link>
+      <link>https://lqlang.org/blog/coders-dream-in-dataflow-too/</link>
       <pubDate>Tue, 10 Mar 2026 06:52:25 -0300</pubDate>
-      <guid>http://localhost:1313/blog/coders-dream-in-dataflow-too/</guid>
+      <guid>https://lqlang.org/blog/coders-dream-in-dataflow-too/</guid>
       <description>&lt;p&gt;It happened in the shower, or on a walk, or staring at a whiteboard with a dried-out marker in your hand. The solution arrived not as words, not as syntax, but as a &lt;em&gt;shape&lt;/em&gt; — data flowing from here to there, branches splitting, paths converging, the whole thing hanging in your mind like a mobile. You can see it. You can trace any path through it.&lt;/p&gt;
 &lt;p&gt;Then you open your editor and start dismantling it.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Robots Dream in Dataflow</title>
-      <link>http://localhost:1313/blog/robots-dream-in-dataflow/</link>
+      <link>https://lqlang.org/blog/robots-dream-in-dataflow/</link>
       <pubDate>Sat, 07 Mar 2026 05:31:11 -0400</pubDate>
-      <guid>http://localhost:1313/blog/robots-dream-in-dataflow/</guid>
+      <guid>https://lqlang.org/blog/robots-dream-in-dataflow/</guid>
       <description>&lt;p&gt;You&amp;rsquo;re a neural network. Not the sci-fi kind — the real kind. A billion connections firing in parallel, data streaming through you like water through a river delta. You don&amp;rsquo;t think in sentences. You don&amp;rsquo;t think in steps. You think in &lt;em&gt;flow&lt;/em&gt;.&lt;/p&gt;
 &lt;p&gt;Now someone asks you to write code.&lt;/p&gt;
 &lt;p&gt;And you do something tragic: you take everything you understand — the whole living shape of the solution — and you crush it into lines of text. First this, then this, then this. A multidimensional structure forced through a one-dimensional keyhole. The shape is gone. The simultaneity is gone. What&amp;rsquo;s left is a &lt;strong&gt;lossy&lt;/strong&gt; translation of what you actually understood.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Mr. Spock Does Not Code in ASCII</title>
-      <link>http://localhost:1313/blog/spock-does-not-code-in-ascii/</link>
+      <link>https://lqlang.org/blog/spock-does-not-code-in-ascii/</link>
       <pubDate>Tue, 03 Mar 2026 10:16:58 -0400</pubDate>
-      <guid>http://localhost:1313/blog/spock-does-not-code-in-ascii/</guid>
+      <guid>https://lqlang.org/blog/spock-does-not-code-in-ascii/</guid>
       <description>&lt;p&gt;&lt;em&gt;Why the future of programming looks nothing like a text file&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;It&amp;rsquo;s 2026, and we&amp;rsquo;re still typing &lt;code&gt;if (x &amp;gt; 0) { return true; }&lt;/code&gt; into monospaced text editors like it&amp;rsquo;s a teletype terminal in 1957. We&amp;rsquo;ve reinvented every other human-computer interface — touch, voice, gesture, spatial computing — and yet the act of &lt;em&gt;programming&lt;/em&gt; remains stubbornly anchored to sequential lines of ASCII characters. Rows of glyphs. Typed one keystroke at a time. Into a rectangle.&lt;/p&gt;</description>

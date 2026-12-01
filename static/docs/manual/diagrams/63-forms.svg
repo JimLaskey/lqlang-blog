@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="439" height="219" viewBox="0 0 439 219">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 126 98 C 126 126.95, 207.67 101.05, 207.67 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 341 56 C 341 92.61, 258.33 93.39, 258.33 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 233 154 C 233 174, 233 166, 233 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="188" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="32" y="32" width="188" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;2026-10-05&quot;</text>
+  <rect x="32" y="54" width="188" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;2026-10-05T14:30&quot;</text>
+  <rect x="32" y="76" width="188" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="34" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;2026-10-05T14:30:15.250Z&quot;</text>
+  <circle cx="126" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="252.50" y="32" width="177" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 252.50 56 L 429.50 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="341" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;%Y-%m-%d %H:%M:%S&quot;</text>
+  <circle cx="341" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="157" y="130" width="152" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="233" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">formatDate(d, pattern)</text>
+  <polygon points="201.67,130 213.67,127 213.67,133 201.67,133" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="258.33" cy="130" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="227,151 239,151 239,157 227,154" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="185.50" y="186" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="233" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(read)</text>
+  <circle cx="233" cy="186" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

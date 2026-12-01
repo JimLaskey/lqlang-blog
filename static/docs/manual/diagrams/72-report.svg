@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="947" height="223" viewBox="0 0 947 223">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 129 46 C 129 66, 111 58, 111 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 129 46 C 129 144.58, 426 -20.58, 426 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 77 46 C 77 75.04, 77 104.96, 77 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 111 102 C 111 122, 111 114, 111 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 426 102 C 426 195.33, 145 40.67, 145 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 111 158 C 111 178, 111 170, 111 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="532" y="78" width="406" height="24" fill="#FFFFFF" stroke="none"/>
+  <text x="536" y="95" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">One&#160;line:&#160;the&#160;label,&#160;then&#160;the&#160;width&#160;and&#160;height&#160;the&#160;scene&#160;measures.</text>
+    </g>
+    <g>
+  <polygon points="77,32 70,46 84,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="77" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="129,32 122,46 136,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="129" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="78" width="158" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="111" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneMeasureWidth(s)</text>
+  <circle cx="111" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="111" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="344.50" y="78" width="163" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="426" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">sceneMeasureHeight(s)</text>
+  <circle cx="426" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="426" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="43" y="134" width="136" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 43 134 L 179 134" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 43 158 L 179 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="111" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;\{label}: \{w} x \{h}&quot;</text>
+  <circle cx="77" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="111" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="145" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="111" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="66.50" y="190" width="89" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="111" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(line)</text>
+  <circle cx="111" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

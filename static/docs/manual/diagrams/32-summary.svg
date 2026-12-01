@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="269" viewBox="0 0 484 269">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 161 46 C 161 66, 161 58, 161 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 374 102 C 374 196.26, 90.17 39.74, 90.17 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 161 102 C 161 122, 147.83 114, 147.83 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 119 158 C 119 178, 139.17 170, 139.17 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 294 46 C 294 106.03, 182.83 129.97, 182.83 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 161 214 C 161 234, 161 226, 161 246" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="161,32 154,46 168,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="161" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="294,32 287,46 301,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="294" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="86.50" y="78" width="149" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="161" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">at(colours, cellGet(2))</text>
+  <circle cx="161" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="161" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="272.50" y="78" width="203" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="374" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">textBufValue(textBufEnsure(1))</text>
+  <circle cx="374" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="134" width="173" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 134 L 205.50 134" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 32.50 158 L 205.50 158" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="119" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;\{typed} picked \{picked}&quot;</text>
+  <circle cx="90.17" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="147.83" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="119" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="95.50" y="190" width="131" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="161" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">TextV(line, 18, ink)</text>
+  <circle cx="139.17" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="182.83" cy="190" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="161" cy="214" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="161,260 154,246 168,246" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="161" cy="246" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

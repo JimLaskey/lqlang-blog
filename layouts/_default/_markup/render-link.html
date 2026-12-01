@@ -1,0 +1,29 @@
+{{- /*
+  Links in the docs synced from lqlang are relative .md paths, as on disk
+  ("02-LANGUAGE.md#7-terminals", "../runtime/LQ-CORE-REFERENCE.md").  Turn
+  each into the URL of the page it names.  A link to a page that is not on
+  the site keeps its text and loses the link, with a warning at build time.
+*/ -}}
+{{- $dest := .Destination }}
+{{- $url := urls.Parse $dest }}
+{{- if and (not $url.Scheme) (strings.HasSuffix $url.Path ".md") }}
+  {{- $target := .Page.GetPage $url.Path }}
+  {{- if $target }}
+    {{- $dest = $target.RelPermalink }}
+    {{- with $url.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end }}
+  {{- else }}
+    {{- warnf "%s: link to %q is not a page on this site" .Page.File.Path .Destination }}
+    {{- $dest = "" }}
+  {{- end }}
+{{- else if and (not $url.Scheme) $url.Path (not (strings.HasPrefix $url.Path "/")) .Page.File }}
+  {{- /* Any other relative file (a diagram) under docs/ lives in static/docs/. */ -}}
+  {{- $dir := .Page.File.Dir | replaceRE `\\` "/" }}
+  {{- if strings.HasPrefix $dir "docs/" }}
+    {{- $dest = path.Join "/" $dir $dest | relURL }}
+  {{- end }}
+{{- end }}
+{{- if $dest -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix $dest "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- else -}}
+{{ .Text | safeHTML }}
+{{- end -}}

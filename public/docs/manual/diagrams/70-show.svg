@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="719" height="180" viewBox="0 0 719 180">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 249 46 C 249 97.34, 96.75 26.66, 96.75 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 369 46 C 369 115.45, 161 8.55, 161 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 323 46 C 323 79.94, 225.25 44.06, 225.25 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 323 46 C 323 83.19, 273 109.81, 273 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 369 46 C 369 83.05, 418 109.95, 418 147" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="313.50" y="78.50" width="397" height="37" fill="#FFFFFF" stroke="none"/>
+  <text x="317.50" y="95.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">Draw&#160;a&#160;path&#160;with&#160;a&#160;brush,&#160;then&#160;free&#160;both:&#160;a&#160;view&#160;runs&#160;on&#160;every</text>
+  <text x="317.50" y="108.50" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">repaint,&#160;and&#160;the&#160;runtime&#160;keeps&#160;at&#160;most&#160;64&#160;paths&#160;and&#160;64&#160;brushes.</text>
+    </g>
+    <g>
+  <polygon points="249,32 242,46 256,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="249" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="323,32 316,46 330,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="323" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="369,32 362,46 376,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="369" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="78" width="257" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="161" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">windowDrawPathP(window, brush, path)</text>
+  <circle cx="96.75" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="161" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="225.25" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="231" y="147" width="84" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="273" y="163" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">drop(path)</text>
+  <circle cx="273" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="347" y="147" width="142" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="418" y="163" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">paintRelease(brush)</text>
+  <circle cx="418" cy="147" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

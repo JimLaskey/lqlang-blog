@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Thinking in Nodes | LQ Programming Language</title>
 <meta name="keywords" content="programming, coding, ai, claude, dataflow, languages, visual-programming, parallelism, future-of-code, programming-languages, howto, LLM">
 <meta name="description" content="Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program is the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.
 The Example
 What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person&rsquo;s name and age.">
 <meta name="author" content="Jim Laskey">
-<link rel="canonical" href="http://localhost:1313/blog/thinking-in-nodes/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.67f688410aaec10fa7185cf97a2cdbf26b1cd35cffc042a39b8c88cc67bc6817.css" integrity="sha256-Z/aIQQquwQ&#43;nGFz5eizb8msc01z/wEKjm4yIzGe8aBc=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://lqlang.org/blog/thinking-in-nodes/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/blog/thinking-in-nodes/">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/thinking-in-nodes/">
 <noscript>
     <style>
         #theme-toggle,
@@ -72,13 +72,88 @@ What the example does: take a JSON string containing a list of people, parse it,
         document.querySelector("html").dataset.theme = 'light';
     }
 
+</script><meta property="og:url" content="https://lqlang.org/blog/thinking-in-nodes/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Thinking in Nodes">
+  <meta property="og:description" content="Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program is the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.
+The Example What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person’s name and age.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-03-24T11:56:25-03:00">
+    <meta property="article:modified_time" content="2026-03-24T11:56:25-03:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Coding">
+    <meta property="article:tag" content="Ai">
+    <meta property="article:tag" content="Claude">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Thinking in Nodes">
+<meta name="twitter:description" content="Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program is the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.
+The Example
+What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person&rsquo;s name and age.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Thinking in Nodes",
+      "item": "https://lqlang.org/blog/thinking-in-nodes/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Thinking in Nodes",
+  "name": "Thinking in Nodes",
+  "description": "Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program is the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.\nThe Example What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person\u0026rsquo;s name and age.\n",
+  "keywords": [
+    "programming", "coding", "ai", "claude", "dataflow", "languages", "visual-programming", "parallelism", "future-of-code", "programming-languages", "howto", "LLM"
+  ],
+  "articleBody": "Previous posts introduced the idea behind LQ — a diagrammatic dataflow language where the program is the graph. This post gets hands-on. Starting with a small, complete example and then breaking it apart to explain the building blocks: nodes, terminals, connections, and data flow.\nThe Example What the example does: take a JSON string containing a list of people, parse it, iterate through the list, and extract each person’s name and age.\nIn a text language, this might be a few lines of parsing and a for loop. In LQ, the entire program is a graph — and here it is:\nmain method printPerson method That’s the whole program. Now let’s look at each piece.\nText Literals Data often enters an LQ graph through literal nodes. A text literal is the simplest kind — a node that holds a raw string value and provides it as output through a terminal at the bottom.\ntext node with output terminal highlighted The JSON string sits directly in the node. No variable declaration, no assignment statement, no const json = '...'. The data simply exists in the graph and flows outward through the terminal.\nNodes and Terminals Every operation in LQ is a node — typically a rounded rectangle with a label describing what it does. Nodes receive data through input terminals on the top (or left) edge and emit results through output terminals on the bottom (or right) edge.\nreadJSON invocation with one input and one output readJSON (a library method) has one input terminal (a String) and one output terminal (an Any — because JSON can contain arrays, maps, numbers, strings, or booleans). The node transforms the raw JSON text into LQ’s native data structures: Arrays and Maps.\nConnections A connection is a wire between an output terminal and an input terminal. Data flows along the connection — from the text literal’s output, into readJSON’s input.\noutput of text node connected to input of readJSON node Connections are typed. The text literal emits a String. readJSON accepts a String. The types match, so the connection is valid. If someone tried to connect a number output to readJSON’s String input, the compiler via the IDE would highlight the connection immediately while editing — not as a runtime error, but as a structural error visible in the graph.\nThis is one of the advantages of a visual dataflow language. Type errors aren’t buried in an error message referencing a line number. Type errors are flagged wire between two incompatible terminals — visible, obvious, and fixable by inspection.\nIterating the Array The JSON parses the text into an Array of Maps. To process each person, the graph uses a forEach node.\nthe input to printPerson is annotated as forEach forEach receives the array and executes the node body once for each element. Inside the body, the current element — a single person Map — is available through a terminal. No index variable. No loop counter. No off-by-one errors. The iteration is structural: the node processes every element, and the body describes what happens to each one.\nIn a text language, this is a for loop or a .forEach() call. In LQ, the iteration is part of the graph’s topology. The body is a subgraph — a graph within a graph — that receives one element at a time.\nExtracting Data from a Map Each person is a Map — a set of key-value pairs. To pull out the name and age, the graph uses get nodes.\nprintPerson method The input value for the printPerson method arrives via the triangular input parameter node at the top. get nodes take the Map as an input and uses the name of the node as the key. The output is the value associated with that key.\nNotice that the two get nodes — one for “name” and one for “age” — sit side by side with no connection between them. Neither depends on the other. This means they execute in parallel. Not because of any special annotation or concurrency keyword, but because the graph shows that they’re independent. Parallelism is the default. Sequential execution only happens when one node’s output feeds into another node’s input.\nThis is the core insight of dataflow: data dependencies define execution order. If there’s no dependency, there’s no ordering. The graph says exactly what depends on what, and nothing more.\nOnce the values are extracted they are fed to a special interpolation form of string literal to produce the result we want.\nPutting It Together Zooming back out, the complete program reads top to bottom:\nText literal — the raw JSON string readJSON — parses the string into an Array of Maps forEach — iterates the array, processing each Map get “name” and get “age” — extract values from each Map (in parallel) Interpolation string literal - format the result println — outputs the result main method printPerson method Result:\nThe person Alice is 30 years old The person Bob is 25 years old The person Carol is 35 years old Just nodes. No variables. No assignment. No semicolons. The data flows from top to bottom, transforming at each node. The shape of the program is the logic.\nCompare this to the equivalent text code:\nconst string = '[{\"name\":\"Alice\",\"age\":30},{\"name\":\"Bob\",\"age\":25},{\"name\":\"Carol\",\"age\":35}]' const people = JSON.parse(string); for (const person of people) { console.log(\"The person\", person.name, \"is\", person.age, \"years old\"); } The text version is five lines — compact enough. But the data flow is implicit. The reader has to know that JSON.parse returns an array, that person is a map-like object, that .name and .age are independent accesses. All of that knowledge lives in the reader’s head, not in the code.\nIn the LQ version, the data flow is explicit. The types are visible on the connections. The parallelism is visible in the topology. The iteration is visible in the structure. Nothing is implied — everything is shown.\nNext This tutorial covered the fundamentals: literal nodes, operation nodes, terminals, connections, type flow, iteration, map access and interpolation. Upcoming posts will explore abutting, closures, control flow, composition, and how all of this looks when an AI agent builds the graph instead of a human.\nThe graph is the program. The shape is the logic. Start thinking in nodes.\nAfterword For those who think the graphs use too much space, there are lots of shortcuts. For example, the printPerson method could be simplified to the following.\nliteral abutting the println Stay tuned.\n",
+  "wordCount" : "1074",
+  "inLanguage": "en",
+  "datePublished": "2026-03-24T11:56:25-03:00",
+  "dateModified": "2026-03-24T11:56:25-03:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/thinking-in-nodes/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
 </script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -104,19 +179,56 @@ What the example does: take a JSON string containing a list of people, parse it,
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/blog/" title="Blog">
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
                     <span>Blog</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/examples/" title="Examples">
-                    <span>Examples</span>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
                 </a>
             </li>
         </ul>
     </nav>
 </header>
-<main class="main">
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
 
 <div class="post-with-sidebar">
 <article class="post-single">
@@ -125,7 +237,7 @@ What the example does: take a JSON string containing a list of people, parse it,
     <h1 class="post-title entry-hint-parent">
       Thinking in Nodes
     </h1>
-    <div class="post-meta"><span title='2026-03-24 11:56:25 -0300 ADT'>March 24, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+    <div class="post-meta"><span title='2026-03-24 11:56:25 -0300 -0300'>March 24, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
 
 </div>
   </header> 
@@ -229,25 +341,25 @@ What the example does: take a JSON string containing a list of people, parse it,
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/programming/">Programming</a></li>
-      <li><a href="http://localhost:1313/tags/coding/">Coding</a></li>
-      <li><a href="http://localhost:1313/tags/ai/">Ai</a></li>
-      <li><a href="http://localhost:1313/tags/claude/">Claude</a></li>
-      <li><a href="http://localhost:1313/tags/dataflow/">Dataflow</a></li>
-      <li><a href="http://localhost:1313/tags/languages/">Languages</a></li>
-      <li><a href="http://localhost:1313/tags/visual-programming/">Visual-Programming</a></li>
-      <li><a href="http://localhost:1313/tags/parallelism/">Parallelism</a></li>
-      <li><a href="http://localhost:1313/tags/future-of-code/">Future-of-Code</a></li>
-      <li><a href="http://localhost:1313/tags/programming-languages/">Programming-Languages</a></li>
-      <li><a href="http://localhost:1313/tags/howto/">Howto</a></li>
-      <li><a href="http://localhost:1313/tags/llm/">LLM</a></li>
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/coding/">Coding</a></li>
+      <li><a href="https://lqlang.org/tags/ai/">Ai</a></li>
+      <li><a href="https://lqlang.org/tags/claude/">Claude</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/parallelism/">Parallelism</a></li>
+      <li><a href="https://lqlang.org/tags/future-of-code/">Future-of-Code</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+      <li><a href="https://lqlang.org/tags/llm/">LLM</a></li>
     </ul>
   </footer>
 </article>
 <aside class="author-aside">
   <h3>About the Author</h3>
   <div class="author-name">
-    <a href="http://localhost:1313/authors/jimlaskey/">Jim Laskey</a>
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
   </div>
   <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
 </div>
@@ -260,7 +372,7 @@ What the example does: take a JSON string containing a list of people, parse it,
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">LQ Programming Language</a></span> · 
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
 
     <span>
         Powered by

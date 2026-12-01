@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="485" viewBox="0 0 244 485">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 131 98 C 131 132.25, 76 151.75, 76 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 205 154 C 205 174, 174 166, 174 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 131 98 C 131 134.10, 196 149.90, 196 186" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 61.33 210 C 61.33 233.29, 124.25 218.71, 124.25 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 90.67 210 C 90.67 231.38, 147 220.62, 147 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 185 210 C 185 230, 169.75 222, 169.75 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 95 364 C 95 384, 114.33 376, 114.33 396" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 147 266 C 147 308.90, 147.67 353.10, 147.67 396" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 131 420 C 131 440, 131 432, 131 452" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="91" y="32" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="91" y="32" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="93" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">4</text>
+  <rect x="91" y="54" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="93" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">9</text>
+  <rect x="91" y="76" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="93" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">2</text>
+  <circle cx="131" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="186" width="88" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="76" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">spanOf(xs)</text>
+  <circle cx="76" cy="186" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="61.33" cy="210" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="90.67" cy="210" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="175" y="130" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 175 154 L 235 154" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="205" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0</text>
+  <circle cx="205" cy="154" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="152" y="186" width="66" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="185" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">acc + v</text>
+  <ellipse cx="174" cy="186" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 174 182 L 178 186" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 174 190 L 170 186" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="190,186 202,183 202,189 190,189" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <ellipse cx="185" cy="210" rx="8" ry="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 185 206 L 189 210" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 185 214 L 181 210" fill="none" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="101.50" y="242" width="91" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="147" y="258" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">[lo, hi, total]</text>
+  <circle cx="124.25" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="147" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="169.75" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="147" cy="266" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="55" y="298" width="80" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="55" y="298" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="57" y="313.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;low&quot;</text>
+  <rect x="55" y="320" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="57" y="335.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;high&quot;</text>
+  <rect x="55" y="342" width="80" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="57" y="357.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;total&quot;</text>
+  <circle cx="95" cy="364" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="81" y="396" width="100" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 81 396 L 181 396" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 81 420 L 181 420" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="131" y="412" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;\{label}: \{v}&quot;</text>
+  <polygon points="108.33,396 120.33,393 120.33,399 108.33,399" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="141.67,396 153.67,393 153.67,399 141.67,399" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="125,417 137,417 137,423 125,420" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="101" y="452" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="131" y="468" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <polygon points="125,452 137,449 137,455 125,455" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

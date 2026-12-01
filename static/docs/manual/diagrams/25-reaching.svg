@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="323" height="289" viewBox="0 0 323 289">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 173 56 C 173 76, 151 68, 151 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 151 112 C 151 141.04, 151.17 170.96, 151.17 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 229 168 C 229 188, 194.83 180, 194.83 200" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 173 224 C 173 244, 173 236, 173 256" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="282" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 56 L 314 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="173" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;{\&quot;user\&quot;: {\&quot;address\&quot;: {\&quot;city\&quot;: \&quot;London\&quot;}}}&quot;</text>
+  <circle cx="173" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="93.50" y="88" width="115" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="151" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">readJSON(text)</text>
+  <circle cx="151" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="151" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="163.50" y="144" width="131" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 163.50 168 L 294.50 168" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="229" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;user.address.city&quot;</text>
+  <circle cx="229" cy="168" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="107.50" y="200" width="131" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="173" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">jsonGet(doc, path)</text>
+  <circle cx="151.17" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="194.83" cy="200" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="173" cy="224" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="129" y="256" width="88" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="173" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println(city)</text>
+  <circle cx="173" cy="256" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

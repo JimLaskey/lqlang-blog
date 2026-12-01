@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="266" height="331" viewBox="0 0 266 331">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 195 98 C 195 118, 195 110, 195 130" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 178.83 154 C 178.83 198.46, 76.83 197.54, 76.83 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 86 210 C 86 230, 121.17 222, 121.17 242" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 99 266 C 99 286, 99 278, 99 298" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 211.17 154 C 211.17 201.81, 227 250.19, 227 298" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="56" y="186" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 56 210 L 116 210" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="86" y="202" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0</text>
+  <circle cx="86" cy="210" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="138.50" y="32" width="113" height="66" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="138.50" y="32" width="113" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="140.50" y="47.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;[1, 2&quot;</text>
+  <rect x="138.50" y="54" width="113" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="140.50" y="69.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;{\&quot;x\&quot;: 1, \&quot;y\&quot;: }&quot;</text>
+  <rect x="138.50" y="76" width="113" height="22" fill="#FFFFFF" stroke="#3D6699" stroke-width="0.5"/>
+          <text x="140.50" y="91.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="black" text-anchor="start">&quot;hello&quot;</text>
+  <circle cx="195" cy="98" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="146.50" y="130" width="97" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="195" y="146" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">readJSON(t)</text>
+  <polygon points="189,130 201,127 201,133 189,133" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="172.83,151 184.83,151 184.83,157 172.83,154" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="205.17,151 217.17,151 217.17,157 205.17,154" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="242" width="133" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="99" y="258" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">writeJSON(v, zero)</text>
+  <polygon points="70.83,242 82.83,239 82.83,245 70.83,245" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="121.17" cy="242" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="93,263 105,263 105,269 93,266" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="69" y="298" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="99" y="314" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <polygon points="93,298 105,295 105,301 93,301" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="197" y="298" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="227" y="314" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <circle cx="227" cy="298" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

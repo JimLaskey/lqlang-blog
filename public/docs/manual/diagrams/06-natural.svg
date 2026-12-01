@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="731" height="203" viewBox="0 0 731 203">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 113 56 C 113 76, 113.33 94, 113.33 114" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 195 56 C 195 76, 194.67 94, 194.67 114" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 154 138 C 154 158, 154 150, 154 170" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="248.50" y="32" width="473" height="50" fill="#FFFFFF" stroke="none"/>
+  <text x="252.50" y="49" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">Natural&#160;nodes&#160;say&#160;what&#160;they&#160;do&#160;in&#160;words.&#160;&#160;Each&#160;carries&#160;its&#160;resolution&#160;as</text>
+  <text x="252.50" y="62" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">a&#160;closure&#160;body&#160;—&#160;filled&#160;in&#160;by&#160;the&#160;IDE&#160;as&#160;you&#160;edit,&#160;hidden&#160;on&#160;the&#160;canvas&#160;—&#160;and</text>
+  <text x="252.50" y="75" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="start">runs&#160;it&#160;as&#160;`do`&#160;runs&#160;a&#160;closure.&#160;&#160;The&#160;phrase&#160;stays&#160;the&#160;source.</text>
+    </g>
+    <g>
+  <rect x="83" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 83 56 L 143 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="113" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">10</text>
+  <circle cx="113" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="165" y="32" width="60" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 165 56 L 225 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="195" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">20</text>
+  <circle cx="195" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32" y="114" width="244" height="24" rx="12" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="154" y="130" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">Take two numbers and add together</text>
+  <circle cx="113.33" cy="114" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="194.67" cy="114" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="154" cy="138" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="94.50" y="170" width="119" height="24" rx="12" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="154" y="186" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">print the result</text>
+  <circle cx="154" cy="170" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

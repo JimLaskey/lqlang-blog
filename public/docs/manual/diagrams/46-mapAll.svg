@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="157" viewBox="0 0 136 157">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 64 46 C 64 66, 64.17 58, 64.17 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 95 46 C 95 66, 95.83 58, 95.83 78" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 80 102 C 80 122, 80 114, 80 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <polygon points="64,32 57,46 71,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="64" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="95,32 88,46 102,46" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="95" cy="46" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="78" width="95" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="80" y="94" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">invokeL(f, x)</text>
+  <polygon points="58.17,78 70.17,75 70.17,81 58.17,81" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="95.83" cy="78" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="74,99 86,99 86,105 74,102" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <polygon points="80,148 73,134 87,134" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="80" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="231" height="177" viewBox="0 0 231 177">
+  <g transform="translate(-12 -12)">
+  <g id="connections">
+    <path d="M 127 56 C 127 76, 127 68, 127 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 127 112 C 127 132, 127 124, 127 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="32" y="32" width="190" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32 56 L 222 56" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="127" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;printf 'pear\\napple\\n' | sort&quot;</text>
+  <circle cx="127" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="85" y="88" width="84" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="127" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">shell(cmd)</text>
+  <circle cx="127" cy="88" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="127" cy="112" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="97" y="144" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="127" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">print</text>
+  <circle cx="127" cy="144" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>

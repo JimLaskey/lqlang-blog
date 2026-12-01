@@ -1,0 +1,6 @@
+{{- with site.Params.experimentalNotice }}
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">{{ . | markdownify }}</span>
+</aside>
+{{- end }}

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>74. Menus | LQ Programming Language</title>
+<meta name="keywords" content="">
+<meta name="description" content="A program&rsquo;s menus are built in a registry the runtime keeps: a list
+of top-level menu titles and a list of entries, each entry an item or a
+separator belonging to one of those titles.  windowMenuApply hands the
+registry to macOS, which shows it as the menu bar and acts on the items&#39;
+key equivalents.  Linux and Windows show no menu bar, and the window acts
+on the items&rsquo; keys itself, so a program&rsquo;s shortcuts work the same on all
+three (see &ldquo;On Linux and Windows&rdquo;, below).  An item says what to do when it is chosen in one of two
+ways: it carries a closure (MenuItem, applyMenu, addItem), or it
+carries a number, a tag, that the program reads back from the
+shortcut queue (windowMenuAddItem, isAction).  Chapter 33 introduces
+menus; this chapter is the reference.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/docs/manual/09-74-menus/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cbc5f3f5fd0109d073efc16d18f827088f7130e51fd399ad9eb3e9d52246ae80.css" integrity="sha256-y8Xz9f0BCdBz78FtGPgnCI9xMOUf05mtnrPp1SJGroA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/docs/manual/09-74-menus/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/docs/manual/09-74-menus/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="74. Menus">
+  <meta property="og:description" content="A program’s menus are built in a registry the runtime keeps: a list of top-level menu titles and a list of entries, each entry an item or a separator belonging to one of those titles. windowMenuApply hands the registry to macOS, which shows it as the menu bar and acts on the items&#39; key equivalents. Linux and Windows show no menu bar, and the window acts on the items’ keys itself, so a program’s shortcuts work the same on all three (see “On Linux and Windows”, below). An item says what to do when it is chosen in one of two ways: it carries a closure (MenuItem, applyMenu, addItem), or it carries a number, a tag, that the program reads back from the shortcut queue (windowMenuAddItem, isAction). Chapter 33 introduces menus; this chapter is the reference.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="74. Menus">
+<meta name="twitter:description" content="A program&rsquo;s menus are built in a registry the runtime keeps: a list
+of top-level menu titles and a list of entries, each entry an item or a
+separator belonging to one of those titles.  windowMenuApply hands the
+registry to macOS, which shows it as the menu bar and acts on the items&#39;
+key equivalents.  Linux and Windows show no menu bar, and the window acts
+on the items&rsquo; keys itself, so a program&rsquo;s shortcuts work the same on all
+three (see &ldquo;On Linux and Windows&rdquo;, below).  An item says what to do when it is chosen in one of two
+ways: it carries a closure (MenuItem, applyMenu, addItem), or it
+carries a number, a tag, that the program reads back from the
+shortcut queue (windowMenuAddItem, isAction).  Chapter 33 introduces
+menus; this chapter is the reference.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Docs",
+      "item": "https://lqlang.org/docs/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "The LQ User Manual",
+      "item": "https://lqlang.org/docs/manual/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "74. Menus",
+      "item": "https://lqlang.org/docs/manual/09-74-menus/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "74. Menus",
+  "name": "74. Menus",
+  "description": "A program\u0026rsquo;s menus are built in a registry the runtime keeps: a list of top-level menu titles and a list of entries, each entry an item or a separator belonging to one of those titles. windowMenuApply hands the registry to macOS, which shows it as the menu bar and acts on the items' key equivalents. Linux and Windows show no menu bar, and the window acts on the items\u0026rsquo; keys itself, so a program\u0026rsquo;s shortcuts work the same on all three (see \u0026ldquo;On Linux and Windows\u0026rdquo;, below). An item says what to do when it is chosen in one of two ways: it carries a closure (MenuItem, applyMenu, addItem), or it carries a number, a tag, that the program reads back from the shortcut queue (windowMenuAddItem, isAction). Chapter 33 introduces menus; this chapter is the reference.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "A program’s menus are built in a registry the runtime keeps: a list of top-level menu titles and a list of entries, each entry an item or a separator belonging to one of those titles. windowMenuApply hands the registry to macOS, which shows it as the menu bar and acts on the items' key equivalents. Linux and Windows show no menu bar, and the window acts on the items’ keys itself, so a program’s shortcuts work the same on all three (see “On Linux and Windows”, below). An item says what to do when it is chosen in one of two ways: it carries a closure (MenuItem, applyMenu, addItem), or it carries a number, a tag, that the program reads back from the shortcut queue (windowMenuAddItem, isAction). Chapter 33 introduces menus; this chapter is the reference.\nThe registry is ordinary data, so everything here except the menu bar itself works without a window: every example below runs headless and reads back what it registered.\nPart VIII · Contents of the manual\nModifiers SHIFT, CTRL, OPT and CMD SHIFT() -\u003e i64\nCTRL() -\u003e i64\nOPT() -\u003e i64\nCMD() -\u003e i64\nThe modifier keys of a key equivalent, as bits of one i64: Shift 1, Control 2, Option 4, Command 8. For more than one modifier, add them — CMD + SHIFT is 9, which is Shift-Command. These are the same bits windowKeyMods reports for the keys held down (Chapter 73).\nCMD() is the primary modifier: ⌘ on the Mac, Ctrl on Linux and Windows. So a shortcut made with CMD is ⌘Z on a Mac and Ctrl+Z on the others, with nothing to change in the program, and CTRL there names the key that takes its place — Super on Linux, the Windows key on Windows. A page in a browser follows the system it is viewed on. Off the Mac, Ctrl+Q quits, as ⌘Q does on the Mac, unless the program binds KEY_Q with CMD itself or has a menu item on it; then the program’s own Quit is chosen instead — and when that item is disabled, Ctrl+Q does nothing, as ⌘Q does on the Mac. The masks are LQ’s and the same everywhere; only the key that makes 8 differs, so windowKeyMods reports 8 for Ctrl on Linux and Windows (Chapter 73).\n1 2 4 8 The registry stores whatever number it is given; macOS reads only these four bits of it.\nItems and menus MenuItem MenuItem(label: String, key: i64, mods: i64, action: Callback, enabled: Callback = noClosure()) -\u003e MenuItem\nOne menu item as a value: the text shown in the menu, its key equivalent — a key code such as KEY_S (Chapter 69) and a modifier mask — the closure to run when the item is chosen, and, optionally, a closure that answers whether the item can be chosen now. Making a MenuItem changes no menu; applyMenu and addItem put it in one.\nThe five fields read back by name — item.label(), item.key(), item.mods(), item.action(), item.enabled() — and the action is an ordinary closure value that can be invoked directly (Chapter 61), which is how this example runs what choosing the item would run:\nSave key=22 mods=8 saved The enabled closure takes nothing and answers a boolean. macOS asks it each time the menu is opened and each time the key equivalent is pressed, so it can follow the program’s state: here Paste is enabled once cell 7 holds a positive number. Invoking it before and after the cell is set shows what the menu would see:\nfalse true Left out, enabled is noClosure(), and the item is always enabled. (Invoking that default yourself answers false, as invoking the absent closure always does — Chapter 61; the menu tests for the absent closure rather than invoking it.)\napplyMenu applyMenu(title: String, items: [MenuItem])\nAdds a top-level menu called title and, in it, every item of items in order. It is windowMenuAddTopLevel followed by addItem for each item. A menu with no items is still a title in the menu bar.\napplyMenu does not merge: called twice with the same title, it adds a second top-level menu of that name (windowMenuTopLevelCount counts both). To add to a menu that is already there, use addItem. To build the menus again from the start, call windowMenuClear first, as this example does:\n1 menu, File, with 2 entries addItem, windowMenuAddItemC and windowMenuAddSeparator addItem(title: String, item: MenuItem)\nwindowMenuAddItemC(menuTitle: String, label: String, scancode: i64, mods: i64, action: Callback, enabled: Callback)\nwindowMenuAddSeparator(menuTitle: String)\naddItem appends one item to the end of the menu called title. windowMenuAddItemC is the same with the five fields passed separately — addItem reads them out of the MenuItem and calls it — so a program can register an item without making a MenuItem first; pass noClosure() as enabled for an item that is always enabled. windowMenuAddSeparator appends a dividing line.\nAn entry is matched to its menu by title when the menu bar is built. Neither method creates the top-level menu: an entry whose title names no top-level menu is registered, counted by windowMenuEntryCount, and never shown.\nThe listing is made by listEntries, under The registry below. The first two entries are the ones applyMenu added; the separator has an empty label and 0 for its key and modifiers:\n[New] key=17 mods=8 [Open…] key=18 mods=8 [] key=0 mods=0 [Close] key=26 mods=8 Tagged items The second way to make an item. Instead of a closure, the item carries a tag, a nonzero number of the program’s choosing. Choosing the item — from the menu bar or with its key equivalent — puts the tag on the shortcut queue, the same queue a key combination bound with windowBindShortcut fills. The program drains the queue once a frame with windowPollShortcut (both in Chapter 73) and compares what it gets with isAction. The two text editors, tests/projects/Editor and tests/projects/TextEditor, build their File and Edit menus this way.\nwindowMenuAddTopLevel and windowMenuAddItem windowMenuAddTopLevel(title: String)\nwindowMenuAddItem(menuTitle: String, label: String, scancode: i64, mods: i64, tag: i64)\nwindowMenuAddTopLevel adds a top-level menu, after those already there. windowMenuAddItem appends a tagged item to the menu called menuTitle. Tag 0 means “nothing” on the shortcut queue, so an item with tag 0 does nothing when chosen; number the items from 1. A tagged item is always enabled.\n[Undo] key=29 mods=8 [Redo] key=29 mods=9 The tag is not one of the fields the registry reads back. Tagged items and MenuItems can share a menu; each entry keeps the kind it was made with.\nisAction isAction(action: i64, id: i64) -\u003e boolean\ntrue when action — the tag windowPollShortcut returned this frame — is id, the tag the branch handles. It is the comparison action == id, named for what it asks, and its boolean answer is ready to use as a when condition.\nHere windowFireShortcut(5) stands in for choosing Redo: it puts tag 5 on the queue as the menu would. The first poll takes it; the second finds the queue empty and answers 0, which matches neither item:\naction=5 undo=false redo=true action=0 undo=false redo=false isAction(0, 0) is true, which is one more reason never to use 0 as a tag: every frame with nothing chosen would match it.\nThe registry windowMenuEntryCount, windowMenuEntryLabel, windowMenuEntryScancode and windowMenuEntryMods windowMenuEntryCount() -\u003e i64\nwindowMenuEntryLabel(index: i64) -\u003e String\nwindowMenuEntryScancode(index: i64) -\u003e i64\nwindowMenuEntryMods(index: i64) -\u003e i64\nThe entries of every menu, in one list in the order they were added, indexed from 0. The count includes separators. For each entry, its label, its key code and its modifier mask, exactly as registered; a separator’s label is empty and its key and modifiers are 0. These are how a test sees what a program asked the menu bar for — the menu bar itself cannot be read back.\nThe output is shown with the two examples above that call it.\nwindowMenuTopLevelCount and windowMenuTopLevelTitle windowMenuTopLevelCount() -\u003e i64\nwindowMenuTopLevelTitle(index: i64) -\u003e String\nThe top-level menus, indexed from 0 in the order they were added; the menuSummary example under applyMenu reads both.\nOut of range An index outside the list — negative, or at or past the count — is not an error: the label and title are empty and the key and modifiers are 0, which is also what a separator answers. Compare the index with the count to tell the two apart.\n[] key=0 mods=0 title=[] Limits The registry holds at most 16 top-level menus and 256 entries; past either limit, adding does nothing and the count stops. A title is kept to its first 63 bytes and a label to its first 127, cut back to the end of the last whole character so the text stays valid.\nThe menu bar windowMenuApply windowMenuApply()\nBuilds the menu bar from the registry and installs it as the application’s menu bar — one for the program, not one per window. Call it after the window is open. This section is from the runtime’s source (runtime/platform/apple/lq_menu_cocoa.m): on the Mac the menu bar and its key equivalents belong to macOS, and neither a headless test nor an input script can open a menu or press a key equivalent. (On Linux and Windows an input script’s press reaches an item’s key, as the next section’s gate does.)\nThe application menu comes first. macOS shows a menu named after the program, holding Quit (⌘Q); the registry’s menus follow it in the order they were added, each with its entries in order. A top-level menu with an empty title is left out. The program’s own ⌘Q wins. When one of the program’s items is on exactly ⌘Q — Editor’s File ▸ Quit is — the application menu’s Quit keeps its place but takes no key, so ⌘Q reaches the program’s item and whatever the program does before quitting. Without such an item ⌘Q is the application menu’s Quit, which closes the program. (The decision is lq_menu_claims_cmd_q, tested headlessly by runtime/test_menu_spec.c.) Key equivalents. The key code and modifiers become the item’s key equivalent, shown beside its label and acted on by macOS. A key code has an equivalent if it is a letter, a digit, Return, Escape, Backspace, Tab, Space, one of - = [ ] \\ ; ' ` , . /, forward Delete or an arrow. Any other key — a function key, Home, Page Up — gives the item no equivalent: it can still be chosen from the menu, but no key chooses it. Choosing an item runs its action closure, or, for a tagged item, puts its tag on the shortcut queue. An item’s enabled closure is asked before the menu opens and before its key equivalent acts; when it answers false the item is dimmed and its key does nothing. Applying an unchanged registry does nothing. The runtime remembers what it installed last and rebuilds the menu bar only when the registry differs — rebuilding disturbs keyboard focus, so a program that registers its menus on every frame and applies them does not lose typed text. On Linux and Windows there is no menu bar; the next section says what happens to the items’ keys there. For a test, an input script line menu puts a tag on the shortcut queue as choosing a tagged item would (LQ_INPUT_SCRIPT, Appendix D). An item made with MenuItem has no tag, so a script cannot choose it; test what its action does by invoking the action, as the MenuItem example above does.\nOn Linux and Windows There is no menu bar: windowMenuApply shows nothing. The items’ keys work all the same, because the window does what the menu bar does on the Mac. A key pressed with modifiers that no windowBindShortcut binding claims (Chapter 73) is looked up among the registered items, exactly by key and modifiers, the first such item winning:\nan item with an action closure runs it, when its enabled closure allows it (or it has none); a disabled item’s key does nothing; a tagged item puts its tag on the shortcut queue, as choosing it would. So Editor’s Edit menu — Cut, Copy, Paste, Undo, all tagged items made with CMD — answers Ctrl+X, Ctrl+C, Ctrl+V and Ctrl+Z there with nothing in the program written for it. The items are looked up whether or not windowMenuApply has been called, and any key works, not only those the Mac can show as an equivalent. A binding made with windowBindShortcut on the same combination comes first, so a program that binds its keys as well as listing them in a menu gets one tag, not two. Ctrl+Q with no item on it at all quits (see CMD, above). tests/check_primary_modifier.sh presses these keys as a keyboard does — a binding, a tagged item, a closure item with one disabled, and Ctrl+Q with and without a Quit of the program’s own.\nwindowMenuClear windowMenuClear()\nEmpties the registry: no top-level menus, no entries. It does not touch the menu bar already installed — that changes at the next windowMenuApply — and does not touch the shortcut queue or the bindings made with windowBindShortcut. Build menus from a clear registry so that building them again does not add a second copy:\n0 menus, 0 entries The examples are the methods of tests/projects/LibMenus, run in order; tests/projects/MenuRegistry pins the four modifier bits and what applyMenu registers, and tests/projects/Menu the tagged-item registry.\n",
+  "wordCount" : "2213",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/docs/manual/09-74-menus/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      74. Menus
+    </h1>
+  </header> 
+  <div class="post-content"><p>A program&rsquo;s menus are built in a <strong>registry</strong> the runtime keeps: a list
+of top-level menu titles and a list of entries, each entry an item or a
+separator belonging to one of those titles.  <code>windowMenuApply</code> hands the
+registry to macOS, which shows it as the menu bar and acts on the items'
+key equivalents.  Linux and Windows show no menu bar, and the window acts
+on the items&rsquo; keys itself, so a program&rsquo;s shortcuts work the same on all
+three (see &ldquo;On Linux and Windows&rdquo;, below).  An item says what to do when it is chosen in one of two
+ways: it carries a closure (<code>MenuItem</code>, <code>applyMenu</code>, <code>addItem</code>), or it
+carries a number, a <strong>tag</strong>, that the program reads back from the
+shortcut queue (<code>windowMenuAddItem</code>, <code>isAction</code>).  Chapter 33 introduces
+menus; this chapter is the reference.</p>
+<p>The registry is ordinary data, so everything here except the menu bar
+itself works without a window: every example below runs headless and
+reads back what it registered.</p>
+<p><a href="/docs/manual/09-library/">Part VIII</a> · <a href="/docs/manual/">Contents of the manual</a></p>
+<hr>
+<h2 id="modifiers">Modifiers<a hidden class="anchor" aria-hidden="true" href="#modifiers">#</a></h2>
+<h3 id="shift-ctrl-opt-and-cmd"><code>SHIFT</code>, <code>CTRL</code>, <code>OPT</code> and <code>CMD</code><a hidden class="anchor" aria-hidden="true" href="#shift-ctrl-opt-and-cmd">#</a></h3>
+<p><code>SHIFT() -&gt; i64</code></p>
+<p><code>CTRL() -&gt; i64</code></p>
+<p><code>OPT() -&gt; i64</code></p>
+<p><code>CMD() -&gt; i64</code></p>
+<p>The modifier keys of a key equivalent, as bits of one <code>i64</code>: Shift 1,
+Control 2, Option 4, Command 8.  For more than one modifier, add them —
+<code>CMD + SHIFT</code> is 9, which is Shift-Command.  These are the same bits
+<code>windowKeyMods</code> reports for the keys held down (Chapter 73).</p>
+<p><code>CMD()</code> is the primary modifier: ⌘ on the Mac, Ctrl on Linux and Windows.
+So a shortcut made with <code>CMD</code> is ⌘Z on a Mac and Ctrl+Z on the others,
+with nothing to change in the program, and <code>CTRL</code> there names the key
+that takes its place — Super on Linux, the Windows key on Windows.  A page
+in a browser follows the system it is viewed on.  Off the Mac, Ctrl+Q
+quits, as ⌘Q does on the Mac, unless the program binds <code>KEY_Q</code> with <code>CMD</code>
+itself or has a menu item on it; then the program&rsquo;s own Quit is chosen
+instead — and when that item is disabled, Ctrl+Q does nothing, as ⌘Q
+does on the Mac.  The masks are LQ&rsquo;s and the same everywhere; only the
+key that makes 8 differs, so <code>windowKeyMods</code> reports 8 for Ctrl on Linux
+and Windows (Chapter 73).</p>
+<p><img src="/docs/manual/diagrams/74-modifiers.svg" alt="SHIFT, CTRL, OPT and CMD printed on one line" loading="lazy">
+</p>
+<pre tabindex="0"><code>1 2 4 8
+</code></pre><p>The registry stores whatever number it is given; macOS reads only these
+four bits of it.</p>
+<hr>
+<h2 id="items-and-menus">Items and menus<a hidden class="anchor" aria-hidden="true" href="#items-and-menus">#</a></h2>
+<h3 id="menuitem"><code>MenuItem</code><a hidden class="anchor" aria-hidden="true" href="#menuitem">#</a></h3>
+<p><code>MenuItem(label: String, key: i64, mods: i64, action: Callback, enabled: Callback = noClosure()) -&gt; MenuItem</code></p>
+<p>One menu item as a value: the text shown in the menu, its key equivalent
+— a key code such as <code>KEY_S</code> (Chapter 69) and a modifier mask — the
+closure to run when the item is chosen, and, optionally, a closure that
+answers whether the item can be chosen now.  Making a <code>MenuItem</code> changes
+no menu; <code>applyMenu</code> and <code>addItem</code> put it in one.</p>
+<p>The five fields read back by name — <code>item.label()</code>, <code>item.key()</code>,
+<code>item.mods()</code>, <code>item.action()</code>, <code>item.enabled()</code> — and the action is an
+ordinary closure value that can be invoked directly (Chapter 61), which
+is how this example runs what choosing the item would run:</p>
+<p><img src="/docs/manual/diagrams/74-an-item.svg" alt="anItem: MenuItem &ldquo;Save&rdquo; with KEY_S, CMD and {saved()}; its label, key and mods printed; its action invoked" loading="lazy">
+</p>
+<pre tabindex="0"><code>Save key=22 mods=8
+saved
+</code></pre><p>The <code>enabled</code> closure takes nothing and answers a <code>boolean</code>.  macOS asks
+it each time the menu is opened and each time the key equivalent is
+pressed, so it can follow the program&rsquo;s state: here <code>Paste</code> is enabled
+once cell 7 holds a positive number.  Invoking it before and after the
+cell is set shows what the menu would see:</p>
+<p><img src="/docs/manual/diagrams/74-paste-item.svg" alt="pasteItem: MenuItem with the label given, KEY_V, CMD, {pasted()} and {canPaste()}" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-can-paste.svg" alt="canPaste: cellGet(7) &gt; 0" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-enabling.svg" alt="enabling: the item&rsquo;s enabled closure invoked, cell 7 set to 1, invoked again" loading="lazy">
+</p>
+<pre tabindex="0"><code>false
+true
+</code></pre><p>Left out, <code>enabled</code> is <code>noClosure()</code>, and the item is always enabled.
+(Invoking that default yourself answers <code>false</code>, as invoking the absent
+closure always does — Chapter 61; the menu tests for the absent closure
+rather than invoking it.)</p>
+<h3 id="applymenu"><code>applyMenu</code><a hidden class="anchor" aria-hidden="true" href="#applymenu">#</a></h3>
+<p><code>applyMenu(title: String, items: [MenuItem])</code></p>
+<p>Adds a top-level menu called <code>title</code> and, in it, every item of <code>items</code>
+in order.  It is <code>windowMenuAddTopLevel</code> followed by <code>addItem</code> for each
+item.  A menu with no items is still a title in the menu bar.</p>
+<p><code>applyMenu</code> does not merge: called twice with the same title, it adds a
+second top-level menu of that name (<code>windowMenuTopLevelCount</code> counts
+both).  To add to a menu that is already there, use <code>addItem</code>.  To build
+the menus again from the start, call <code>windowMenuClear</code> first, as this
+example does:</p>
+<p><img src="/docs/manual/diagrams/74-file-menu.svg" alt="fileMenu: windowMenuClear; applyMenu &ldquo;File&rdquo; with fileItems; menuSummary" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-file-items.svg" alt="fileItems: cmdItem &ldquo;New&rdquo; with KEY_N and cmdItem &ldquo;Open…&rdquo; with KEY_O, in an array" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-cmd-item.svg" alt="cmdItem: MenuItem with the label and key given, CMD and {chosen()}" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-menu-summary.svg" alt="menuSummary: the top-level count, the first title and the entry count, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>1 menu, File, with 2 entries
+</code></pre><h3 id="additem-windowmenuadditemc-and-windowmenuaddseparator"><code>addItem</code>, <code>windowMenuAddItemC</code> and <code>windowMenuAddSeparator</code><a hidden class="anchor" aria-hidden="true" href="#additem-windowmenuadditemc-and-windowmenuaddseparator">#</a></h3>
+<p><code>addItem(title: String, item: MenuItem)</code></p>
+<p><code>windowMenuAddItemC(menuTitle: String, label: String, scancode: i64, mods: i64, action: Callback, enabled: Callback)</code></p>
+<p><code>windowMenuAddSeparator(menuTitle: String)</code></p>
+<p><code>addItem</code> appends one item to the end of the menu called <code>title</code>.
+<code>windowMenuAddItemC</code> is the same with the five fields passed separately
+— <code>addItem</code> reads them out of the <code>MenuItem</code> and calls it — so a program
+can register an item without making a <code>MenuItem</code> first; pass
+<code>noClosure()</code> as <code>enabled</code> for an item that is always enabled.
+<code>windowMenuAddSeparator</code> appends a dividing line.</p>
+<p>An entry is matched to its menu by title when the menu bar is built.
+Neither method creates the top-level menu: an entry whose title names no
+top-level menu is registered, counted by <code>windowMenuEntryCount</code>, and
+never shown.</p>
+<p><img src="/docs/manual/diagrams/74-adding-more.svg" alt="addingMore: a separator, then closeItem added, to &ldquo;File&rdquo;; listEntries" loading="lazy">
+</p>
+<p>The listing is made by <code>listEntries</code>, under <em>The registry</em> below.  The
+first two entries are the ones <code>applyMenu</code> added; the separator has an
+empty label and 0 for its key and modifiers:</p>
+<pre tabindex="0"><code>[New] key=17 mods=8
+[Open…] key=18 mods=8
+[] key=0 mods=0
+[Close] key=26 mods=8
+</code></pre><hr>
+<h2 id="tagged-items">Tagged items<a hidden class="anchor" aria-hidden="true" href="#tagged-items">#</a></h2>
+<p>The second way to make an item.  Instead of a closure, the item carries a
+tag, a nonzero number of the program&rsquo;s choosing.  Choosing the item — from
+the menu bar or with its key equivalent — puts the tag on the <strong>shortcut
+queue</strong>, the same queue a key combination bound with <code>windowBindShortcut</code>
+fills.  The program drains the queue once a frame with
+<code>windowPollShortcut</code> (both in Chapter 73) and compares what it gets with
+<code>isAction</code>.  The two text editors, <code>tests/projects/Editor</code> and
+<code>tests/projects/TextEditor</code>, build their File and Edit menus this way.</p>
+<h3 id="windowmenuaddtoplevel-and-windowmenuadditem"><code>windowMenuAddTopLevel</code> and <code>windowMenuAddItem</code><a hidden class="anchor" aria-hidden="true" href="#windowmenuaddtoplevel-and-windowmenuadditem">#</a></h3>
+<p><code>windowMenuAddTopLevel(title: String)</code></p>
+<p><code>windowMenuAddItem(menuTitle: String, label: String, scancode: i64, mods: i64, tag: i64)</code></p>
+<p><code>windowMenuAddTopLevel</code> adds a top-level menu, after those already
+there.  <code>windowMenuAddItem</code> appends a tagged item to the menu called
+<code>menuTitle</code>.  Tag 0 means &ldquo;nothing&rdquo; on the shortcut queue, so an item
+with tag 0 does nothing when chosen; number the items from 1.  A tagged
+item is always enabled.</p>
+<p><img src="/docs/manual/diagrams/74-tagged.svg" alt="tagged: windowMenuClear; windowMenuAddTopLevel &ldquo;Edit&rdquo;; undoItem and redoItem into it; listEntries" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-undo-item.svg" alt="undoItem: windowMenuAddItem &ldquo;Undo&rdquo;, KEY_Z, CMD, tag 4" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-redo-item.svg" alt="redoItem: windowMenuAddItem &ldquo;Redo&rdquo;, KEY_Z, CMD &#43; SHIFT, tag 5" loading="lazy">
+</p>
+<pre tabindex="0"><code>[Undo] key=29 mods=8
+[Redo] key=29 mods=9
+</code></pre><p>The tag is not one of the fields the registry reads back.  Tagged items
+and <code>MenuItem</code>s can share a menu; each entry keeps the kind it was made
+with.</p>
+<h3 id="isaction"><code>isAction</code><a hidden class="anchor" aria-hidden="true" href="#isaction">#</a></h3>
+<p><code>isAction(action: i64, id: i64) -&gt; boolean</code></p>
+<p><code>true</code> when <code>action</code> — the tag <code>windowPollShortcut</code> returned this frame
+— is <code>id</code>, the tag the branch handles.  It is the comparison
+<code>action == id</code>, named for what it asks, and its <code>boolean</code> answer is ready
+to use as a <code>when</code> condition.</p>
+<p>Here <code>windowFireShortcut(5)</code> stands in for choosing Redo: it puts tag 5
+on the queue as the menu would.  The first poll takes it; the second
+finds the queue empty and answers 0, which matches neither item:</p>
+<p><img src="/docs/manual/diagrams/74-dispatching.svg" alt="dispatching: windowFireShortcut 5; windowPollShortcut into handle, twice" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-handle.svg" alt="handle: isAction of the action against 4 and against 5, printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>action=5 undo=false redo=true
+action=0 undo=false redo=false
+</code></pre><p><code>isAction(0, 0)</code> is <code>true</code>, which is one more reason never to use 0 as a
+tag: every frame with nothing chosen would match it.</p>
+<hr>
+<h2 id="the-registry">The registry<a hidden class="anchor" aria-hidden="true" href="#the-registry">#</a></h2>
+<h3 id="windowmenuentrycount-windowmenuentrylabel-windowmenuentryscancode-and-windowmenuentrymods"><code>windowMenuEntryCount</code>, <code>windowMenuEntryLabel</code>, <code>windowMenuEntryScancode</code> and <code>windowMenuEntryMods</code><a hidden class="anchor" aria-hidden="true" href="#windowmenuentrycount-windowmenuentrylabel-windowmenuentryscancode-and-windowmenuentrymods">#</a></h3>
+<p><code>windowMenuEntryCount() -&gt; i64</code></p>
+<p><code>windowMenuEntryLabel(index: i64) -&gt; String</code></p>
+<p><code>windowMenuEntryScancode(index: i64) -&gt; i64</code></p>
+<p><code>windowMenuEntryMods(index: i64) -&gt; i64</code></p>
+<p>The entries of every menu, in one list in the order they were added,
+indexed from 0.  The count includes separators.  For each entry, its
+label, its key code and its modifier mask, exactly as registered; a
+separator&rsquo;s label is empty and its key and modifiers are 0.  These are
+how a test sees what a program asked the menu bar for — the menu bar
+itself cannot be read back.</p>
+<p><img src="/docs/manual/diagrams/74-list-entries.svg" alt="listEntries: windowMenuEntryCount, the range 0..n, entry for each" loading="lazy">
+</p>
+<p><img src="/docs/manual/diagrams/74-entry.svg" alt="entry: the label, key and mods of entry i, printed" loading="lazy">
+</p>
+<p>The output is shown with the two examples above that call it.</p>
+<h3 id="windowmenutoplevelcount-and-windowmenutopleveltitle"><code>windowMenuTopLevelCount</code> and <code>windowMenuTopLevelTitle</code><a hidden class="anchor" aria-hidden="true" href="#windowmenutoplevelcount-and-windowmenutopleveltitle">#</a></h3>
+<p><code>windowMenuTopLevelCount() -&gt; i64</code></p>
+<p><code>windowMenuTopLevelTitle(index: i64) -&gt; String</code></p>
+<p>The top-level menus, indexed from 0 in the order they were added; the
+<code>menuSummary</code> example under <code>applyMenu</code> reads both.</p>
+<h3 id="out-of-range">Out of range<a hidden class="anchor" aria-hidden="true" href="#out-of-range">#</a></h3>
+<p>An index outside the list — negative, or at or past the count — is not an
+error: the label and title are empty and the key and modifiers are 0,
+which is also what a separator answers.  Compare the index with the count
+to tell the two apart.</p>
+<p><img src="/docs/manual/diagrams/74-out-of-range.svg" alt="outOfRange: entry 99, and windowMenuTopLevelTitle 99 printed in brackets" loading="lazy">
+</p>
+<pre tabindex="0"><code>[] key=0 mods=0
+title=[]
+</code></pre><h3 id="limits">Limits<a hidden class="anchor" aria-hidden="true" href="#limits">#</a></h3>
+<p>The registry holds at most 16 top-level menus and 256 entries; past
+either limit, adding does nothing and the count stops.  A title is kept
+to its first 63 bytes and a label to its first 127, cut back to the end
+of the last whole character so the text stays valid.</p>
+<hr>
+<h2 id="the-menu-bar">The menu bar<a hidden class="anchor" aria-hidden="true" href="#the-menu-bar">#</a></h2>
+<h3 id="windowmenuapply"><code>windowMenuApply</code><a hidden class="anchor" aria-hidden="true" href="#windowmenuapply">#</a></h3>
+<p><code>windowMenuApply()</code></p>
+<p>Builds the menu bar from the registry and installs it as the
+application&rsquo;s menu bar — one for the program, not one per window.  Call
+it after the window is open.  This section is from the runtime&rsquo;s source
+(<code>runtime/platform/apple/lq_menu_cocoa.m</code>): on the Mac the menu bar and
+its key equivalents belong to macOS, and neither a headless test nor an
+input script can open a menu or press a key equivalent.  (On Linux and
+Windows an input script&rsquo;s <code>press</code> reaches an item&rsquo;s key, as the next
+section&rsquo;s gate does.)</p>
+<ul>
+<li><strong>The application menu comes first.</strong>  macOS shows a menu named after
+the program, holding Quit (⌘Q); the registry&rsquo;s menus follow it in the
+order they were added, each with its entries in order.  A top-level
+menu with an empty title is left out.</li>
+<li><strong>The program&rsquo;s own ⌘Q wins.</strong>  When one of the program&rsquo;s items is on
+exactly ⌘Q — Editor&rsquo;s File ▸ Quit is — the application menu&rsquo;s Quit keeps
+its place but takes no key, so ⌘Q reaches the program&rsquo;s item and
+whatever the program does before quitting.  Without such an item ⌘Q is
+the application menu&rsquo;s Quit, which closes the program.  (The decision is
+<code>lq_menu_claims_cmd_q</code>, tested headlessly by <code>runtime/test_menu_spec.c</code>.)</li>
+<li><strong>Key equivalents.</strong>  The key code and modifiers become the item&rsquo;s key
+equivalent, shown beside its label and acted on by macOS.  A key code
+has an equivalent if it is a letter, a digit, Return, Escape,
+Backspace, Tab, Space, one of <code>-</code> <code>=</code> <code>[</code> <code>]</code> <code>\</code> <code>;</code> <code>'</code> <code>`</code> <code>,</code>
+<code>.</code> <code>/</code>, forward Delete or an arrow.  Any other key — a function key,
+Home, Page Up — gives the item no equivalent: it can still be chosen
+from the menu, but no key chooses it.</li>
+<li><strong>Choosing an item</strong> runs its <code>action</code> closure, or, for a tagged item,
+puts its tag on the shortcut queue.  An item&rsquo;s <code>enabled</code> closure is
+asked before the menu opens and before its key equivalent acts; when it
+answers <code>false</code> the item is dimmed and its key does nothing.</li>
+<li><strong>Applying an unchanged registry does nothing.</strong>  The runtime remembers
+what it installed last and rebuilds the menu bar only when the
+registry differs — rebuilding disturbs keyboard focus, so a program
+that registers its menus on every frame and applies them does not lose
+typed text.</li>
+<li><strong>On Linux and Windows</strong> there is no menu bar; the next section says
+what happens to the items&rsquo; keys there.</li>
+</ul>
+<p>For a test, an input script line <code>&lt;frame&gt; menu &lt;tag&gt;</code> puts a tag on the
+shortcut queue as choosing a tagged item would (<code>LQ_INPUT_SCRIPT</code>,
+Appendix D).  An item made with <code>MenuItem</code> has no tag, so a script cannot
+choose it; test what its action does by invoking the action, as the
+<code>MenuItem</code> example above does.</p>
+<h3 id="on-linux-and-windows">On Linux and Windows<a hidden class="anchor" aria-hidden="true" href="#on-linux-and-windows">#</a></h3>
+<p>There is no menu bar: <code>windowMenuApply</code> shows nothing.  The items&rsquo; keys
+work all the same, because the window does what the menu bar does on the
+Mac.  A key pressed with modifiers that no <code>windowBindShortcut</code> binding
+claims (Chapter 73) is looked up among the registered items, exactly by
+key and modifiers, the first such item winning:</p>
+<ul>
+<li>an item with an <code>action</code> closure runs it, when its <code>enabled</code> closure
+allows it (or it has none); a disabled item&rsquo;s key does nothing;</li>
+<li>a tagged item puts its tag on the shortcut queue, as choosing it would.</li>
+</ul>
+<p>So Editor&rsquo;s Edit menu — Cut, Copy, Paste, Undo, all tagged items made
+with <code>CMD</code> — answers Ctrl+X, Ctrl+C, Ctrl+V and Ctrl+Z there with
+nothing in the program written for it.  The items are looked up whether
+or not <code>windowMenuApply</code> has been called, and any key works, not only
+those the Mac can show as an equivalent.  A binding made with
+<code>windowBindShortcut</code> on the same combination comes first, so a program
+that binds its keys as well as listing them in a menu gets one tag, not
+two.  Ctrl+Q with no item on it at all quits (see <code>CMD</code>, above).
+<code>tests/check_primary_modifier.sh</code> presses these keys as a keyboard does —
+a binding, a tagged item, a closure item with one disabled, and Ctrl+Q
+with and without a Quit of the program&rsquo;s own.</p>
+<h3 id="windowmenuclear"><code>windowMenuClear</code><a hidden class="anchor" aria-hidden="true" href="#windowmenuclear">#</a></h3>
+<p><code>windowMenuClear()</code></p>
+<p>Empties the registry: no top-level menus, no entries.  It does not touch
+the menu bar already installed — that changes at the next
+<code>windowMenuApply</code> — and does not touch the shortcut queue or the
+bindings made with <code>windowBindShortcut</code>.  Build menus from a clear
+registry so that building them again does not add a second copy:</p>
+<p><img src="/docs/manual/diagrams/74-clearing.svg" alt="clearing: windowMenuApply, windowMenuClear, then the two counts printed" loading="lazy">
+</p>
+<pre tabindex="0"><code>0 menus, 0 entries
+</code></pre><hr>
+<p>The examples are the methods of <code>tests/projects/LibMenus</code>, run in order;
+<code>tests/projects/MenuRegistry</code> pins the four modifier bits and what
+<code>applyMenu</code> registers, and <code>tests/projects/Menu</code> the tagged-item
+registry.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

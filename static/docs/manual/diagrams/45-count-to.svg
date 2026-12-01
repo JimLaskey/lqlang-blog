@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="177" viewBox="0 0 118 177">
+  <g transform="translate(-12.50 -12)">
+  <g id="connections">
+    <path d="M 71 56 C 71 76, 71 68, 71 88" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 71 112 C 71 132, 71 124, 71 144" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <g id="nodes">
+    <g>
+  <rect x="41" y="32" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="71" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">0..3</text>
+  <circle cx="71" cy="56" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="32.50" y="88" width="77" height="24" fill="#FFFFFF" stroke="none"/>
+  <path d="M 32.50 88 L 109.50 88" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <path d="M 32.50 112 L 109.50 112" fill="none" stroke="#3D6699" stroke-width="1"/>
+  <text x="71" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">&quot;step \{i}&quot;</text>
+  <polygon points="65,88 77,85 77,91 65,91" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <polygon points="65,109 77,109 77,115 65,112" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+    <g>
+  <rect x="41" y="144" width="60" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="71" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">println</text>
+  <polygon points="65,144 77,141 77,147 65,147" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+    </g>
+  </g>
+  </g>
+</svg>
