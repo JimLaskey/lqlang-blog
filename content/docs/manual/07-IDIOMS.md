@@ -360,7 +360,7 @@ min 2, max 9
 ```
 
 `min` and `max` take two values, so the smallest of an array is a fold
-seeded with its first element.  `at(xs, 0)` is the right use of `at`: one
+seeded with its first element.  `xs[0]` is the right use of indexing: one
 element, by position.  One seed can feed both folds; each fold keeps its
 own running value.
 
