@@ -24,6 +24,10 @@ theme = 'PaperMod'
     url = "/examples/"
     weight = 40
   [[menu.main]]
+    name = "Try It"
+    url = "https://lqlang-try.wickund.workers.dev"
+    weight = 45
+  [[menu.main]]
     name = "Roadmap"
     url = "/roadmap/"
     weight = 50

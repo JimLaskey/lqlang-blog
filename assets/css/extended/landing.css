@@ -233,3 +233,10 @@ body::before {
         gap: 2px;
     }
 }
+
+/* Nine menu items: a little less space between them keeps the menu on the
+   same line as the site title on a desktop-width window. */
+
+#menu li + li {
+    margin-inline-start: 20px;
+}
