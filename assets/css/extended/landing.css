@@ -240,3 +240,12 @@ body::before {
 #menu li + li {
     margin-inline-start: 20px;
 }
+
+/* Try It is not offered on a phone: hidden on a narrow screen, and on a
+   touch screen too short to be anything but a phone held sideways. */
+
+@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
+    #menu li:has(> a[href^="https://lqlang-try."]) {
+        display: none;
+    }
+}
