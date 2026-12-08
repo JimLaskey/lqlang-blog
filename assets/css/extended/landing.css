@@ -167,7 +167,8 @@
    would otherwise reset (and, in dark mode, tile) a body background image.
    It is sized to the empty margin left of the content column, so the notice
    and page text never cover it and cut its fade off.  Too narrow a margin,
-   and it is not drawn at all. */
+   or a window narrow enough for the menu to wrap onto it, and it is not
+   drawn at all. */
 
 body::before {
     content: "";
@@ -185,7 +186,7 @@ body::before {
     background-image: url("/images/corner-graph-dark.svg");
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
     body::before {
         display: none;
     }
@@ -234,8 +235,13 @@ body::before {
     }
 }
 
-/* Nine menu items: a little less space between them keeps the menu on the
-   same line as the site title on a desktop-width window. */
+/* Ten menu items: a slightly wider header, and a little less space between
+   the items, keep the menu on the same line as the site title on a
+   desktop-width window. */
+
+:root {
+    --nav-width: 1080px;
+}
 
 #menu li + li {
     margin-inline-start: 20px;

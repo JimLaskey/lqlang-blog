@@ -43,6 +43,10 @@ theme = 'PaperMod'
     name = "About"
     url = "/about/"
     weight = 80
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 90
 [params]
 author = 'Jim Laskey'
 experimentalNotice = 'LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.'
