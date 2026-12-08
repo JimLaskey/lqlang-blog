@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>One Diagram, Runs Everywhere | LQ Programming Language</title>
+<meta name="keywords" content="programming, dataflow, languages, visual-programming, programming-languages, webassembly, ipad, cross-platform">
+<meta name="description" content="A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.
+
+    
+    macOS
+
+
+    
+    Windows
+
+
+    
+    Linux
+
+The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/blog/cross-platform/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ed9f37c37c8197d6faf860eea73861cf881465b2a0b462d96f644997d8987420.css" integrity="sha256-7Z83w3yBl9b6&#43;GDupzhhz4gUZbKgtGLZb2RJl9iYdCA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/cross-platform/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/blog/cross-platform/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="One Diagram, Runs Everywhere">
+  <meta property="og:description" content="A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.
+macOS Windows Linux The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-08T10:00:00-03:00">
+    <meta property="article:modified_time" content="2026-12-08T10:00:00-03:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+    <meta property="article:tag" content="Visual-Programming">
+    <meta property="article:tag" content="Programming-Languages">
+    <meta property="article:tag" content="Webassembly">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One Diagram, Runs Everywhere">
+<meta name="twitter:description" content="A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.
+
+    
+    macOS
+
+
+    
+    Windows
+
+
+    
+    Linux
+
+The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "One Diagram, Runs Everywhere",
+      "item": "https://lqlang.org/blog/cross-platform/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "One Diagram, Runs Everywhere",
+  "name": "One Diagram, Runs Everywhere",
+  "description": "A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.\nmacOS Windows Linux The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.\n",
+  "keywords": [
+    "programming", "dataflow", "languages", "visual-programming", "programming-languages", "webassembly", "ipad", "cross-platform"
+  ],
+  "articleBody": "A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.\nmacOS Windows Linux The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.\nAnd the desktop is only part of the story. The same program also runs in a browser, and the IDE runs on an iPad, where you can write on the canvas with an Apple Pencil.\nThree Desktops On the Mac the IDE is LiquidIDE, a native app. On Windows and Linux it is LiquidWeb, the same IDE served as a page by the compiler, lqc serve, on that machine. It is the Mac’s window letter for letter, with one addition: a menu bar across the top, holding the standardize menus with the same quick keys.\nPrograms adapt the same way. A window draws the same picture with the same graphics library on all three systems. A program’s shortcuts are written with CMD, which is ⌘ on the Mac and Ctrl on Windows and Linux, so ⌘Z there is Ctrl+Z with nothing in the program changed.\nIn the Browser LQ also compiles to WebAssembly. In the IDE, Open in Browser (⇧⌘R) builds the program for the browser and opens it. From the command line, lqc build --target wasm does the same.\nThe result is a single HTML page that carries the whole program. There is no server to run and nothing to install: send the page to someone, and it runs in their browser. The program behaves as it does on the desktop, even the parts that have to wait. An httpGet or a yield parks the program while the browser does its work, then picks up where it left off.\nA program running in a page follows the system the page is viewed on, so its shortcuts are ⌘ on a Mac and Ctrl elsewhere.\nOn the iPad LiquidPad is the IDE on an iPad. It has no compiler of its own. Instead it connects to a Mac running lqc serve, and the project lives on that Mac. The canvas, palette, details pane, console and debugger are all there, adapted for touch. The keys a hand on a Mac would hold (Option to detach a node from its group, Shift to extend a selection, Command to toggle one) become latches in the command bar, tapped on and off.\nRun runs the program on the iPad itself. A program that opens a window fills the screen, with a Stop button over it. A toggle beside Run sends it to the Mac instead.\nWriting with Apple Pencil The iPad brings something no desktop has: you can write your program by hand. LiquidPad supports Scribble, the iPad’s handwriting input for Apple Pencil, directly on the canvas.\nWrite over a node and the handwriting becomes the node’s text. The node opens for editing, and what you write lands in it. Keep writing to the right of the node, and the next word continues the same expression. Write on empty canvas and a node is made there, of the palette’s current kind, with your writing as its text. Inside a closure, the new node joins that closure. Once a node is open, everything Scribble does in any text field works: scratch out a word to delete it, draw a line to join or split, and insert text where you write. Each new node is a single undo, just like one made with a tap.\nThis fits LQ well. A node holds one short expression, such as x * x or sort(xs), which is the right size for handwriting. You sketch the graph and write the code in the same place, with the same pencil.\nOne Graph Where The IDE Where the program runs macOS LiquidIDE the Mac Windows LiquidWeb the Windows machine Linux LiquidWeb the Linux machine Browser any of the above the browser, as WebAssembly iPad LiquidPad, with Apple Pencil the iPad, or the Mac it connects to One graph. Five places. Zero porting.\n",
+  "wordCount" : "688",
+  "inLanguage": "en",
+  "datePublished": "2026-12-08T10:00:00-03:00",
+  "dateModified": "2026-12-08T10:00:00-03:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/cross-platform/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang-try.wickund.workers.dev" title="Try It">
+                    <span>Try It</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      One Diagram, Runs Everywhere
+    </h1>
+    <div class="post-meta"><span title='2026-12-08 10:00:00 -0300 -0300'>December 8, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.</p>
+<figure style="text-align: center;">
+    <img alt="LQ IDE and the Checkers app running on macOS" width="100%" src="/blog/images/cross-platform-mac.jpg">
+    <figcaption>macOS</figcaption>
+</figure>
+<figure style="text-align: center;">
+    <img alt="LQ IDE and the Checkers app running on Windows" width="100%" src="/blog/images/cross-platform-windows.jpg">
+    <figcaption>Windows</figcaption>
+</figure>
+<figure style="text-align: center;">
+    <img alt="LQ IDE and the Checkers app running on Linux" width="100%" src="/blog/images/cross-platform-linux.jpg">
+    <figcaption>Linux</figcaption>
+</figure>
+<p>The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.</p>
+<p>And the desktop is only part of the story. The same program also runs in a browser, and the IDE runs on an iPad, where you can write on the canvas with an Apple Pencil.</p>
+<h2 id="three-desktops">Three Desktops<a hidden class="anchor" aria-hidden="true" href="#three-desktops">#</a></h2>
+<p>On the Mac the IDE is <strong>LiquidIDE</strong>, a native app. On Windows and Linux it is <strong>LiquidWeb</strong>, the same IDE served as a page by the compiler, <code>lqc serve</code>, on that machine. It is the Mac&rsquo;s window letter for letter, with one addition: a menu bar across the top, holding the standardize menus with the same quick keys.</p>
+<p>Programs adapt the same way. A window draws the same picture with the same graphics library on all three systems. A program&rsquo;s shortcuts are written with <code>CMD</code>, which is ⌘ on the Mac and Ctrl on Windows and Linux, so ⌘Z there is Ctrl+Z with nothing in the program changed.</p>
+<h2 id="in-the-browser">In the Browser<a hidden class="anchor" aria-hidden="true" href="#in-the-browser">#</a></h2>
+<p>LQ also compiles to <strong>WebAssembly</strong>. In the IDE, <em>Open in Browser</em> (⇧⌘R) builds the program for the browser and opens it. From the command line, <code>lqc build --target wasm</code> does the same.</p>
+<p>The result is a single HTML page that carries the whole program. There is no server to run and nothing to install: send the page to someone, and it runs in their browser. The program behaves as it does on the desktop, even the parts that have to wait. An <code>httpGet</code> or a <code>yield</code> parks the program while the browser does its work, then picks up where it left off.</p>
+<p>A program running in a page follows the system the page is viewed on, so its shortcuts are ⌘ on a Mac and Ctrl elsewhere.</p>
+<h2 id="on-the-ipad">On the iPad<a hidden class="anchor" aria-hidden="true" href="#on-the-ipad">#</a></h2>
+<p><strong>LiquidPad</strong> is the IDE on an iPad. It has no compiler of its own. Instead it connects to a Mac running <code>lqc serve</code>, and the project lives on that Mac. The canvas, palette, details pane, console and debugger are all there, adapted for touch. The keys a hand on a Mac would hold (Option to detach a node from its group, Shift to extend a selection, Command to toggle one) become latches in the command bar, tapped on and off.</p>
+<p><strong>Run</strong> runs the program on the iPad itself. A program that opens a window fills the screen, with a Stop button over it. A toggle beside Run sends it to the Mac instead.</p>
+<h3 id="writing-with-apple-pencil">Writing with Apple Pencil<a hidden class="anchor" aria-hidden="true" href="#writing-with-apple-pencil">#</a></h3>
+<p>The iPad brings something no desktop has: you can write your program by hand. LiquidPad supports <strong>Scribble</strong>, the iPad&rsquo;s handwriting input for Apple Pencil, directly on the canvas.</p>
+<ul>
+<li><strong>Write over a node</strong> and the handwriting becomes the node&rsquo;s text. The node opens for editing, and what you write lands in it.</li>
+<li><strong>Keep writing</strong> to the right of the node, and the next word continues the same expression.</li>
+<li><strong>Write on empty canvas</strong> and a node is made there, of the palette&rsquo;s current kind, with your writing as its text. Inside a closure, the new node joins that closure.</li>
+</ul>
+<p>Once a node is open, everything Scribble does in any text field works: scratch out a word to delete it, draw a line to join or split, and insert text where you write. Each new node is a single undo, just like one made with a tap.</p>
+<p>This fits LQ well. A node holds one short expression, such as <code>x * x</code> or <code>sort(xs)</code>, which is the right size for handwriting. You sketch the graph and write the code in the same place, with the same pencil.</p>
+<h2 id="one-graph">One Graph<a hidden class="anchor" aria-hidden="true" href="#one-graph">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>Where</th>
+          <th>The IDE</th>
+          <th>Where the program runs</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>macOS</strong></td>
+          <td>LiquidIDE</td>
+          <td>the Mac</td>
+      </tr>
+      <tr>
+          <td><strong>Windows</strong></td>
+          <td>LiquidWeb</td>
+          <td>the Windows machine</td>
+      </tr>
+      <tr>
+          <td><strong>Linux</strong></td>
+          <td>LiquidWeb</td>
+          <td>the Linux machine</td>
+      </tr>
+      <tr>
+          <td><strong>Browser</strong></td>
+          <td>any of the above</td>
+          <td>the browser, as WebAssembly</td>
+      </tr>
+      <tr>
+          <td><strong>iPad</strong></td>
+          <td>LiquidPad, with Apple Pencil</td>
+          <td>the iPad, or the Mac it connects to</td>
+      </tr>
+  </tbody>
+</table>
+<p>One graph. Five places. Zero porting.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/webassembly/">Webassembly</a></li>
+      <li><a href="https://lqlang.org/tags/ipad/">Ipad</a></li>
+      <li><a href="https://lqlang.org/tags/cross-platform/">Cross-Platform</a></li>
+    </ul>
+  </footer>
+</article>
+<aside class="author-aside">
+  <h3>About the Author</h3>
+  <div class="author-name">
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
+  </div>
+  <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
+</div>
+  <div class="author-links">
+    <a href="mailto:diagrammatic.programming@gmail.com">diagrammatic.programming@gmail.com</a>
+  </div>
+</aside>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

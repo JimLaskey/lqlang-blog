@@ -6,8 +6,28 @@
     <description>Recent content in Blogs on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0400</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 10:00:00 -0300</lastBuildDate>
     <atom:link href="https://lqlang.org/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>One Diagram, Runs Everywhere</title>
+      <link>https://lqlang.org/blog/cross-platform/</link>
+      <pubDate>Tue, 08 Dec 2026 10:00:00 -0300</pubDate>
+      <guid>https://lqlang.org/blog/cross-platform/</guid>
+      <description>&lt;p&gt;A quick milestone: LQ now runs on all three major desktop platforms, macOS, Windows and Linux. Same IDE. Same compiler. Same runtime. Same Checkers app.&lt;/p&gt;
+&lt;figure style=&#34;text-align: center;&#34;&gt;
+    &lt;img alt=&#34;LQ IDE and the Checkers app running on macOS&#34; width=&#34;100%&#34; src=&#34;https://lqlang.org/blog/images/cross-platform-mac.jpg&#34;&gt;
+    &lt;figcaption&gt;macOS&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure style=&#34;text-align: center;&#34;&gt;
+    &lt;img alt=&#34;LQ IDE and the Checkers app running on Windows&#34; width=&#34;100%&#34; src=&#34;https://lqlang.org/blog/images/cross-platform-windows.jpg&#34;&gt;
+    &lt;figcaption&gt;Windows&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure style=&#34;text-align: center;&#34;&gt;
+    &lt;img alt=&#34;LQ IDE and the Checkers app running on Linux&#34; width=&#34;100%&#34; src=&#34;https://lqlang.org/blog/images/cross-platform-linux.jpg&#34;&gt;
+    &lt;figcaption&gt;Linux&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The LQ graph is the same on every platform. The compiler targets LLVM, which handles native code generation for each architecture. The Checkers app, the same dataflow program, runs unchanged.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Dialects: LQ and AI Interleaved</title>
       <link>https://lqlang.org/blog/dialects/</link>
