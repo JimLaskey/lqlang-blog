@@ -29,7 +29,7 @@ And the desktop is only part of the story. The same program also runs in a brows
 
 ## Three Desktops
 
-On the Mac the IDE is **LiquidIDE**, a native app. On Windows and Linux it is **LiquidWeb**, the same IDE served as a page by the compiler, `lqc serve`, on that machine. It is the Mac's window letter for letter, with one addition: a menu bar across the top, holding the standardize menus with the same quick keys.
+On the Mac the IDE is **LiquidIDE**, a native app. On Windows and Linux it is **LiquidWeb**, the same IDE served as a page by the compiler, `lqc serve`, on that machine. It is the Mac's window letter for letter, with one addition: a menu bar across the top, holding the standardized menus with the same quick keys.
 
 Programs adapt the same way. A window draws the same picture with the same graphics library on all three systems. A program's shortcuts are written with `CMD`, which is ⌘ on the Mac and Ctrl on Windows and Linux, so ⌘Z there is Ctrl+Z with nothing in the program changed.
 
