@@ -25,6 +25,9 @@ theme = 'PaperMod'
     weight = 40
   [[menu.main]]
     name = "Try It"
+    # The theme looks a menu item up as a page by this key.  Without it the
+    # key is "try it", which names both the Try It post and its tag.
+    identifier = "try-lq-site"
     url = "https://lqlang-try.wickund.workers.dev"
     weight = 45
   [[menu.main]]

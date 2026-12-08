@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Try It: LQ in Your Browser | LQ Programming Language</title>
+<meta name="keywords" content="programming, dataflow, languages, visual-programming, programming-languages, webassembly, try-it">
+<meta name="description" content="There is a new item in the menu at the top of this site: Try It. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.
+What You Get
+Try It is LiquidWeb, the same IDE that runs on Windows and Linux (see One Diagram, Runs Everywhere). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/blog/try-it/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ed9f37c37c8197d6faf860eea73861cf881465b2a0b462d96f644997d8987420.css" integrity="sha256-7Z83w3yBl9b6&#43;GDupzhhz4gUZbKgtGLZb2RJl9iYdCA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/try-it/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/blog/try-it/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Try It: LQ in Your Browser">
+  <meta property="og:description" content="There is a new item in the menu at the top of this site: Try It. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.
+What You Get Try It is LiquidWeb, the same IDE that runs on Windows and Linux (see One Diagram, Runs Everywhere). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-08T11:00:00-03:00">
+    <meta property="article:modified_time" content="2026-12-08T11:00:00-03:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+    <meta property="article:tag" content="Visual-Programming">
+    <meta property="article:tag" content="Programming-Languages">
+    <meta property="article:tag" content="Webassembly">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Try It: LQ in Your Browser">
+<meta name="twitter:description" content="There is a new item in the menu at the top of this site: Try It. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.
+What You Get
+Try It is LiquidWeb, the same IDE that runs on Windows and Linux (see One Diagram, Runs Everywhere). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Try It: LQ in Your Browser",
+      "item": "https://lqlang.org/blog/try-it/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Try It: LQ in Your Browser",
+  "name": "Try It: LQ in Your Browser",
+  "description": "There is a new item in the menu at the top of this site: Try It. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.\nWhat You Get Try It is LiquidWeb, the same IDE that runs on Windows and Linux (see One Diagram, Runs Everywhere). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.\n",
+  "keywords": [
+    "programming", "dataflow", "languages", "visual-programming", "programming-languages", "webassembly", "try-it"
+  ],
+  "articleBody": "There is a new item in the menu at the top of this site: Try It. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.\nWhat You Get Try It is LiquidWeb, the same IDE that runs on Windows and Linux (see One Diagram, Runs Everywhere). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.\nthe opening screen The opening screen says it in one line: LQ in your browser, with nothing to install. Open an example, or start your own.\nExamples are complete programs from the LQ test suite:\nFirst steps: HelloWorld and MonteCarloPi. Arrays and matrices: MergeSort, PrimesAPL, LifeAPL, MatrixBasics and TypedMapBasics. Web pages: WebCounter, WebConverter, WebTodo and WebBarGraph. Apps that draw: CheckersApp, KanbanApp, SketchApp and LifeApp. Lessons teach one idea each, a step at a time, in a balloon beside what it is about. The first, APlusB, starts from nothing: you add two numbers, a and b, wire them to println(a + b), and run it to see 3. The rest cover values and wires (FirstSum), Calls, Loops, Choices, Closures and Methods. Each step turns green when you have done it. If you’re stuck, Why Not Done? tells you what is still missing.\nOr start your own. New Project gives you an empty project, and Upload Project… brings back a .zip you downloaded earlier, or a single .lqs file.\nHow It Works Editing a diagram is the compiler’s work, not the page’s. lqc reads and writes the program, places nodes, parses expressions and builds. So behind the page is a real lqc, running in a Cloudflare Container of your own:\nyour browser ──► Cloudflare Worker ──► your container the IDE page bot check, rate limit lqc serve --playground runs your program edits and compiles One container per visitor. Each visitor gets a separate container, and a reload brings you back to the same one, with your work as you left it. The server compiles but never runs. When you press Run, lqc builds your program as WebAssembly, and it runs in your browser, not on the server. Console output appears in the console. A program that draws, or a web page, appears in the preview. No internet from the container. Nothing in it needs the network, so it has none. Work is temporary. Your projects stay on the server while the page is open, and for a while after it closes. Then the container goes to sleep, and the work in it is erased. To keep a project, Download it, and upload it again next time. A short check that you are a person comes first, and then LQ opens.\nWhat It Is For Try It is for deciding whether LQ is worth installing. It shows what a dataflow program looks like, how a diagram reads from top to bottom, and how an edit changes what runs. All of it in a few minutes, without setting anything up.\nSome things need the installed IDE: Git, the debugger, tests, and building native programs. Those are on the Download page as installers become available.\nLQ is experimental, and so is Try It. If something doesn’t work, or you have an idea for an example or a lesson, please get in touch.\n",
+  "wordCount" : "573",
+  "inLanguage": "en",
+  "datePublished": "2026-12-08T11:00:00-03:00",
+  "dateModified": "2026-12-08T11:00:00-03:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/try-it/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang-try.wickund.workers.dev" title="Try It">
+                    <span>Try It</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Try It: LQ in Your Browser
+    </h1>
+    <div class="post-meta"><span title='2026-12-08 11:00:00 -0300 -0300'>December 8, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>There is a new item in the menu at the top of this site: <strong>Try It</strong>. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.</p>
+<h2 id="what-you-get">What You Get<a hidden class="anchor" aria-hidden="true" href="#what-you-get">#</a></h2>
+<p>Try It is <strong>LiquidWeb</strong>, the same IDE that runs on Windows and Linux (see <a href="/blog/cross-platform/">One Diagram, Runs Everywhere</a>). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.</p>
+<figure style="text-align: center;">
+    <img alt="The Try It opening screen: Liquid IDE, with cards for the examples, the lessons, New Project and Upload Project" width="80%" src="/blog/images/try-it-landing.jpg">
+    <figcaption>the opening screen</figcaption>
+</figure>
+<p>The opening screen says it in one line: <em>LQ in your browser, with nothing to install. Open an example, or start your own.</em></p>
+<p><strong>Examples</strong> are complete programs from the LQ test suite:</p>
+<ul>
+<li><strong>First steps:</strong> HelloWorld and MonteCarloPi.</li>
+<li><strong>Arrays and matrices:</strong> MergeSort, PrimesAPL, LifeAPL, MatrixBasics and TypedMapBasics.</li>
+<li><strong>Web pages:</strong> WebCounter, WebConverter, WebTodo and WebBarGraph.</li>
+<li><strong>Apps that draw:</strong> CheckersApp, KanbanApp, SketchApp and LifeApp.</li>
+</ul>
+<p><strong>Lessons</strong> teach one idea each, a step at a time, in a balloon beside what it is about. The first, <strong>APlusB</strong>, starts from nothing: you add two numbers, <code>a</code> and <code>b</code>, wire them to <code>println(a + b)</code>, and run it to see <code>3</code>. The rest cover values and wires (<strong>FirstSum</strong>), <strong>Calls</strong>, <strong>Loops</strong>, <strong>Choices</strong>, <strong>Closures</strong> and <strong>Methods</strong>. Each step turns green when you have done it. If you&rsquo;re stuck, <strong>Why Not Done?</strong> tells you what is still missing.</p>
+<p>Or start your own. <strong>New Project</strong> gives you an empty project, and <strong>Upload Project…</strong> brings back a <code>.zip</code> you downloaded earlier, or a single <code>.lqs</code> file.</p>
+<h2 id="how-it-works">How It Works<a hidden class="anchor" aria-hidden="true" href="#how-it-works">#</a></h2>
+<p>Editing a diagram is the compiler&rsquo;s work, not the page&rsquo;s. <code>lqc</code> reads and writes the program, places nodes, parses expressions and builds. So behind the page is a real <code>lqc</code>, running in a <strong>Cloudflare Container</strong> of your own:</p>
+<pre tabindex="0"><code>your browser  ──►  Cloudflare Worker  ──►  your container
+ the IDE page       bot check, rate limit     lqc serve --playground
+ runs your program                            edits and compiles
+</code></pre><ul>
+<li><strong>One container per visitor.</strong> Each visitor gets a separate container, and a reload brings you back to the same one, with your work as you left it.</li>
+<li><strong>The server compiles but never runs.</strong> When you press Run, <code>lqc</code> builds your program as <strong>WebAssembly</strong>, and it runs in your browser, not on the server. Console output appears in the console. A program that draws, or a web page, appears in the preview.</li>
+<li><strong>No internet from the container.</strong> Nothing in it needs the network, so it has none.</li>
+<li><strong>Work is temporary.</strong> Your projects stay on the server while the page is open, and for a while after it closes. Then the container goes to sleep, and the work in it is erased. To keep a project, <strong>Download</strong> it, and upload it again next time.</li>
+</ul>
+<p>A short check that you are a person comes first, and then LQ opens.</p>
+<h2 id="what-it-is-for">What It Is For<a hidden class="anchor" aria-hidden="true" href="#what-it-is-for">#</a></h2>
+<p>Try It is for deciding whether LQ is worth installing. It shows what a dataflow program looks like, how a diagram reads from top to bottom, and how an edit changes what runs. All of it in a few minutes, without setting anything up.</p>
+<p>Some things need the installed IDE: Git, the debugger, tests, and building native programs. Those are on the <a href="/download/">Download</a> page as installers become available.</p>
+<p>LQ is experimental, and so is Try It. If something doesn&rsquo;t work, or you have an idea for an example or a lesson, please <a href="/contact/">get in touch</a>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/webassembly/">Webassembly</a></li>
+      <li><a href="https://lqlang.org/tags/try-it/">Try-It</a></li>
+    </ul>
+  </footer>
+</article>
+<aside class="author-aside">
+  <h3>About the Author</h3>
+  <div class="author-name">
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
+  </div>
+  <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
+</div>
+  <div class="author-links">
+    <a href="mailto:diagrammatic.programming@gmail.com">diagrammatic.programming@gmail.com</a>
+  </div>
+</aside>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
