@@ -277,8 +277,9 @@ run in step (see [Two lists together](#two-lists-together-zip)).
 
 The text-language habit of writing `for i in 0 ..< length(xs)` and reading
 `xs[i]` inside the loop has an LQ spelling — an each over the range and an
-`at` node — but it hides the iteration inside a call, where the diagram
-no longer shows it.  Use `at` for one element picked by position, never to
+`xs[i]` node — but it hides the iteration inside the brackets, where the
+diagram no longer shows it.  Use brackets for one element picked by
+position, never to
 walk an array (Chapter 54).
 
 Fixture: `IdiomEnumerate`.
@@ -814,7 +815,7 @@ first([3, 1, 2]) + 10
 first(["pear", "fig"])
 ```
 
-![firstOf: an [Any] input, at(xs, zero), an Any output](diagrams/46-first-of.svg)
+![firstOf: an [Any] input, its element at position zero, an Any output](diagrams/46-first-of.svg)
 
 ![generic: firstOf of [3, 1, 2] declared i64, plus 10; firstOf of ["pear", "fig"] declared String; both printed](diagrams/46-generic.svg)
 
@@ -827,8 +828,8 @@ here an `[Any]` — and an array of any element type can be passed to it;
 each value keeps its own type inside the `Any`.  The result is an `Any`
 too, so each call says what it holds by declaring the type of its output:
 `first: i64` at one call, `first: String` at the other.  The runtime's own
-collection methods — `length`, `at`, `each` — are overload families, one
-per element type, and need no declaration at all.
+collection methods — `length`, `next`, `join` — and the brackets are
+overload families, one per element type, and need no declaration at all.
 
 Where it stops: nothing ties the input's type to the output's, so the
 compiler cannot work the result's type out for you.  Left as `Any`, the
@@ -1793,7 +1794,7 @@ Fixture: `IdiomAnti`, methods `masked` and `chosen`.
 for i in range(len(xs)): out.append(xs[i] * 2)
 ```
 
-![indexed: a range 0..length(xs), each i into at(xs, i) * 2](diagrams/54-indexed.svg)
+![indexed: a range 0..length(xs), each i reading the element at i, times 2](diagrams/54-indexed.svg)
 
 ![direct: v * 2 with each v over xs](diagrams/54-direct.svg)
 
@@ -1804,7 +1805,8 @@ for i in range(len(xs)): out.append(xs[i] * 2)
 
 Mark the array's input **each** and write the step for one element
 (Chapter 14).  The index, the range and the bounds are gone, and so are
-the mistakes that come with them.  Keep `at` for looking up one element.
+the mistakes that come with them.  Keep brackets, `xs[i]`, for looking up
+one element.
 
 Fixture: `IdiomAnti`, methods `indexed` and `direct`.
 

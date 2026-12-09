@@ -3,8 +3,8 @@
   <g id="connections">
     <path d="M 142 120 C 142 140, 142 132, 142 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 142 176 C 142 196, 142 188, 142 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
-    <path d="M 142 232 C 142 261.57, 125.17 290.43, 125.17 320" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
-    <path d="M 142 288 C 142 308, 158.83 300, 158.83 320" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 142 232 C 142 261.39, 128.33 290.61, 128.33 320" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 142 288 C 142 308, 155.67 300, 155.67 320" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 142 344 C 142 364, 142 356, 142 376" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 142 400 C 142 420, 142 412, 142 432" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 142 510 C 142 530, 142 522, 142 542" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
@@ -48,10 +48,10 @@
   <circle cx="142" cy="288" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>
-  <rect x="91.50" y="320" width="101" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
-  <text x="142" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">at(held, zero)</text>
-  <circle cx="125.17" cy="320" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
-  <circle cx="158.83" cy="320" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="101" y="320" width="82" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="142" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">held[zero]</text>
+  <circle cx="128.33" cy="320" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="155.67" cy="320" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
   <circle cx="142" cy="344" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>

@@ -131,7 +131,7 @@ the methods behind them.">
     
   ],
   "articleBody": "Converting values with cast, asking a value its type, and reading inside an Any; running closures, and the constructs — do, invoke, if, case, guard, break, continue, next — that the compiler builds from them; generators; and making, throwing and catching exceptions. Chapter 23 teaches casting and Any as concepts, Chapter 12 closures, Chapter 13 the conditionals and Chapter 18 exceptions; this chapter is the reference for the methods behind them.\nPart VIII · Contents of the manual\nConverting with cast cast cast(value: T) -\u003e U\nOne name for every conversion: the runtime has a cast for each pair of types it converts between — the numeric types, boolean, String and Any in any combination, plus Map, Range, StepRange, Type and every array of a basic type to String. The argument’s type is known; the result type comes from what the node’s output is declared as, or, inside an expression, from the other operand (Chapter 23). The sections below give the rules for each family.\nNumber to number. An integer converted to a narrower integer type keeps only the low bits that fit, so it wraps; a negative number converted to an unsigned type does the same. A floating-point number converted to an integer drops the fraction, toward zero:\n255 4464 2 -1 is all ones, and its low eight bits are 255; 70000 is 4464 more than 65536. Widening — to a larger integer, or from an integer to floating point — happens by itself where it is needed (Chapter 8), and to a larger integer it never loses a value. A floating-point value outside the range of the integer type — 1e30 into an i64, a negative number into an unsigned type — gives no meaningful result; check the range first.\nText to number. The number at the start of the text is read; spaces before it and a sign are allowed, and anything after it is ignored. Text that does not start with a number gives 0, with no error (Chapter 23). What counts as “a number” depends on the target: an integer reads digits only, so \"1e3\" as an i64 is 1, while an f64 reads the exponent too:\n",
-  "wordCount" : "3719",
+  "wordCount" : "3720",
   "inLanguage": "en",
   "datePublished": "0001-01-01T00:00:00Z",
   "dateModified": "0001-01-01T00:00:00Z",
@@ -521,7 +521,7 @@ closure&rsquo;s outputs are gathered into the <code>[Any]</code> result:</p>
 </code></pre><p>The result is an <code>[Any]</code> whatever form the closure is written in: a
 <code>{…}</code> closure gives a one-element array, and a closure with no outputs
 gives <code>[]</code>.  Declaring the result as anything but an array (or <code>Any</code>) is
-an error — take an element with <code>at</code>.  With a closure frame, as here, the
+an error — take an element with brackets, <code>r[0]</code>.  With a closure frame, as here, the
 compiler calls the frame&rsquo;s code directly.  A closure <em>value</em> — a
 parameter, an array element, a call&rsquo;s result — runs the same way: every
 closure carries a generic entry that unboxes each argument to the type the

@@ -262,20 +262,23 @@ With a single array of arrays, `join` flattens it one level:
 
 ### Length and indexing
 
-`length` counts the elements.  `at` reads the element at a position,
-counting from 0; a position outside the array throws an `outOfRange`
-exception (Chapter 18):
+`length` counts the elements.  Brackets read the element at a position,
+counting from 0 — `xs[1]` is the second; a position outside the array
+throws an `outOfRange` exception (Chapter 18):
 
-![length of [10, 20, 30], and at position 1](diagrams/21-indexing.svg)
+![length of [10, 20, 30], and position 1](diagrams/21-indexing.svg)
 
 ```
 3
 20
 ```
 
-`at` is for reading one element whose position you know.  To visit every
-element, use an each input (Chapter 14) — not `at` over a range of
-positions, which does the same work less directly and can go out of range.
+Brackets are for reading one element whose position you know.  To visit
+every element, use an each input (Chapter 14) — not brackets over a range
+of positions, which does the same work less directly and can go out of
+range.  There is no `at` method for an array: `at` is a Builder's (Chapter
+59), and written over an array it is an error whose Repair writes the
+brackets.
 
 `next` takes an array apart from the front: its outputs are the first
 element and the rest of the array, which can be taken apart again:

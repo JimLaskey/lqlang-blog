@@ -26,7 +26,7 @@ be.  **Every element type** means these thirteen: `i8`, `i16`, `i32`,
 
 An array of structs or of arrays works with the same methods:
 the compiler uses the overload whose elements are stored the same way, so
-`at` on a `[Point]` answers a `Point` and `length` of a `[[i64]]` counts
+`ps[i]` on a `[Point]` answers a `Point` and `length` of a `[[i64]]` counts
 its inner arrays.
 
 The String overloads of `length`, `empty`, `next`, `prev`, `skipNext`,
@@ -258,15 +258,20 @@ true
 
 ## Reading elements
 
-### `at`
+### Brackets: `xs[i]`
 
-`at(arr: [T], i: i64) -> T` — `T` every element type
+`xs[i]` — `T` every element type; `xs[2..5]`, `xs[0...4:2]`, `xs[ids]`;
+`m[r, c]`, `m[r]` for a matrix
 
-The element at position `i`, counting from 0.  A position below 0 or not
+An element is written with brackets: `xs[i]` is the element at position
+`i`, counting from 0.  The brackets are not a method a program can call
+by name.  There is no `at` for an array: `at` written as a call reads only
+a Builder (above), and on an array or a matrix it is an error whose Repair
+writes the brackets.  A position below 0 or not
 below the length throws an exception with category `outOfRange`
 (Chapter 18):
 
-![at positions 0 and 2 of [10, 20, 30]](diagrams/59-indexing.svg)
+![positions 0 and 2 of [10, 20, 30]](diagrams/59-indexing.svg)
 
 ```
 10
@@ -275,13 +280,21 @@ below the length throws an exception with category `outOfRange`
 
 The message names the element type, the position and the length:
 
-![at position 3 inside a try, with the exception printed by the catch closure](diagrams/59-out-of-range.svg)
+![position 3 inside a try, with the exception printed by the catch closure](diagrams/59-out-of-range.svg)
 
 ```
 outOfRange: index 3 out of range of [i64] (length 3)
 ```
 
-To visit every element, use an each input (Chapter 14), not `at` over a
+Several positions give an array: a Range is a run of the array, nothing
+copied (`xs[2..5]` is elements 2, 3 and 4); a StepRange steps
+(`xs[0...4:2]`, or `xs[4...0:-1]` backwards); an `[i64]` takes those
+positions in its order (`xs[gradeDown(xs)]`).  A matrix takes a row and a
+column: `m[r, c]` is an element, `m[r]` a row, and either position may be
+several — `m[r, 1..3]`, `m[0...2, c]`, `m[rows, cols]` (a matrix).  A
+position that is not an integer is an error, not truncated.
+
+To visit every element, use an each input (Chapter 14), not `xs[i]` over a
 range of positions.
 
 ### `next` and `prev`
@@ -488,7 +501,7 @@ Reducing an empty array gives the operator's identity — 0 for `+`, 1 for
 
 `iota(count: i64) -> [i64]`
 
-`[0, 1, …, count-1]` — APL's `⍳`, counting from 0 as `at` does.  So
+`[0, 1, …, count-1]` — APL's `⍳`, counting from 0 as the brackets do.  So
 `+/iota(101)` above is 0 + 1 + … + 100.
 
 ### `equal` and `notEqual`
@@ -623,7 +636,7 @@ type; a pairing with no method is a compile error naming the operator.
 
 ## Rearranging and choosing
 
-APL's structural functions, by name, with index origin 0 as `at` has.
+APL's structural functions, by name, with index origin 0 as the brackets have.
 Each takes `[i64]`, `[f64]`, `[boolean]` and `[String]`; each returns a new
 array or a view of its argument, never changing it.  Where a function has
 to make up an element — `take` past the end, `shift` — it uses the type's

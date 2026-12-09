@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="253" height="375" viewBox="0 0 253 375">
   <g transform="translate(-32 -32)">
   <g id="connections">
-    <path d="M 112 162 C 112 182, 149 174, 149 194" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
-    <path d="M 214 120 C 214 147.30, 177 166.70, 177 194" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 112 162 C 112 182, 152.17 174, 152.17 194" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 214 120 C 214 147.79, 173.83 166.21, 173.83 194" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 163 218 C 163 238, 163 230, 163 250" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 158 284 C 158 304, 158 296, 158 316" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 158 340 C 158 360, 158 352, 158 372" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
@@ -46,10 +46,10 @@
   <circle cx="214" cy="120" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>
-  <rect x="121" y="194" width="84" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
-  <text x="163" y="210" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">at(xs, five)</text>
-  <circle cx="149" cy="194" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
-  <circle cx="177" cy="194" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="130.50" y="194" width="65" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="163" y="210" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">xs[five]</text>
+  <circle cx="152.17" cy="194" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="173.83" cy="194" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
   <circle cx="163" cy="218" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>

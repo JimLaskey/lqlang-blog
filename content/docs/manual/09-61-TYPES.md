@@ -380,7 +380,7 @@ closure's outputs are gathered into the `[Any]` result:
 The result is an `[Any]` whatever form the closure is written in: a
 `{…}` closure gives a one-element array, and a closure with no outputs
 gives `[]`.  Declaring the result as anything but an array (or `Any`) is
-an error — take an element with `at`.  With a closure frame, as here, the
+an error — take an element with brackets, `r[0]`.  With a closure frame, as here, the
 compiler calls the frame's code directly.  A closure *value* — a
 parameter, an array element, a call's result — runs the same way: every
 closure carries a generic entry that unboxes each argument to the type the

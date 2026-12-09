@@ -54,7 +54,8 @@ Unknown
 
 An empty path returns `root` itself, and empty steps are skipped, so
 `"users..1"` is `"users.1"`.  The array steps work on the `[Any]` arrays
-that `readJSON` makes; to index an array you built yourself, use `at`
+that `readJSON` makes; to index an array you built yourself, use brackets,
+`xs[i]`
 (Chapter 59).
 
 ### `jsonSet`

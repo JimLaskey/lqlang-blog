@@ -75,6 +75,14 @@ described with its view below; in summary:
 | `VStack`, `VList`, `VFit` | widest child × (heights added, plus the spacing between) |
 | `HStack`, `HList`, `HFit` | (widths added, plus the spacing between) × tallest child |
 | `ZStack` | the larger width × the larger height |
+| `DiscV`, `ShadowV`, `ArcV`, `RegularV`, `StarV` | (radius × 2) × (radius × 2) |
+| `BoxV`, `OvalV`, `ImageV`, `PathV`, `SvgV` | width × height |
+| `PolygonV` | the box its points span |
+| `LineV` | the run × the rise, each without its sign |
+| `WordsV` | the text's width × size |
+| `Pile`, and `BlurV`, `DropShadowV`, `FadeV`, `SaturateV`, `TurnV`, `BlendV` of their layers | widest layer × tallest layer |
+| `ScaleV` | its layers' size × `x`, × `y` (without their signs) |
+| `ClipV` | width × height |
 | `TextField`, `CommandLine` | 240 × (size + 20), 320 × (size + 20) |
 | `SelectList` | 200 × (rows × rowH) |
 | `Table` | (columns × 120) × 200 |
@@ -232,6 +240,279 @@ Size(w: 0, h: 0)
 ```
 
 ---
+
+## Graphic views
+
+Views that are pictures: a disc, a box, an oval, a line, words, an image, a
+shape, a shadow, and a pile of them.  Each is
+drawn centred in the bounds `paintView` is given, and `dx` and `dy` move it
+from that centre — so the layers of a `Pile` sit where their own offsets
+put them, and a picture is one value.  Every parameter has a default, so a
+property sheet (Chapter 16) fills in only the rows that differ:
+
+```
+face = sheet DiscV
+  radius: 30.0
+  fill: Radial(Color(236.0, 86.0, 76.0), Color(172.0, 28.0, 32.0))
+rim = sheet DiscV
+  radius: 30.0
+  fill: strokeColor(104.0, 14.0, 18.0, 255.0, 2.0)
+piece = sheet Pile
+  layers: [face, rim]
+```
+
+A method written `graphic` in place of `method` makes the pile itself.  It
+declares no output, and answers a `Pile` of every value in its body that
+nothing reads, in the order written — which is the order painted, the first
+at the bottom:
+
+```
+graphic piece {
+  face = sheet DiscV
+    radius: 30.0
+    fill: Radial(Color(236.0, 86.0, 76.0), Color(172.0, 28.0, 32.0))
+  rim = sheet DiscV
+    radius: 30.0
+    fill: strokeColor(104.0, 14.0, 18.0, 255.0, 2.0)
+}
+```
+
+A value a sheet's cell reads — a colour computed first — is an ingredient
+and not a layer.  An array of views nothing reads — a sheet lifted over
+`each` — is one layer for each of them.  A graphic is called like any
+method, and one may be a layer of another.
+
+`tests/projects/GraphicKing` builds a checkers king this way, of three
+graphics holding fourteen discs and two shadows, and compares every pixel
+with the same king drawn by calls on a window.
+
+### `DiscV`
+
+`DiscV(radius: f64 = 10.0, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> DiscV`
+
+A circle of `radius`.  What `fill` is decides how it is drawn: a `Color`
+fills it, with the colour's own alpha; a `Paint` fills or strokes it as the
+paint says, so a stroke paint makes a ring; a gradient — `Linear`,
+`Radial` or `Sweep` — shades it, a `Radial` from one colour at the middle
+to another at the edge.  It measures `radius` × 2 each way.
+
+### `Radial`
+
+`Radial(inner: Color, outer: Color) -> Radial`
+
+A fill for any closed view — `DiscV`, `BoxV`, `OvalV`, `PathV`, `ArcV`,
+`PolygonV`, `RegularV`, `StarV`: `inner` at the middle, `outer` at the
+edge, and the colours between.  A disc's edge is its rim; anything else's
+is half its longer side from the middle.  The colours' alpha is not used.
+
+### `Linear` and `Sweep`
+
+`Linear(from: Color, to: Color, angle: f64 = 90.0) -> Linear`
+
+`Sweep(from: Color, to: Color, start: f64 = 0.0) -> Sweep`
+
+The other two gradient fills, for the same views.  A `Linear` runs from
+`from` to `to` across the view in the direction `angle` degrees clockwise
+from three o'clock — 0 is left to right, 90 (its default) top to bottom —
+and its line is as long as the view is in that direction.  A `Sweep` turns
+from `from` to `to` once round the middle, beginning `start` degrees from
+three o'clock.  A gradient fills; it does not stroke.  Each is drawn by
+clipping to the view's outline and filling its box, so the edge is smooth.
+
+### `ShadowV`
+
+`ShadowV(radius: f64 = 10.0, blur: f64 = 4.0, color: Color = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> ShadowV`
+
+The soft shadow a disc of `radius` casts: a circle in `color`, blurred by
+`blur`.  The colour's alpha is how dark the shadow is, and `dx` and `dy`
+are how far it falls from the disc — a piece lifted off a board has a
+larger offset and blur and a fainter colour.  It measures as its disc
+does; the blur is not counted.
+
+### `Pile`
+
+`Pile(layers: [Any] = [], dx: f64 = 0.0, dy: f64 = 0.0) -> Pile`
+
+Views one on another in the same bounds, the first at the bottom — any
+number of them, where `ZStack` holds two.  A layer may be any view, another
+`Pile` among them; the pile's own `dx` and `dy` move all of its layers.  It
+measures the widest layer by the tallest, offsets not counted.
+
+### `BoxV`
+
+`BoxV(width: f64 = 20.0, height: f64 = 20.0, corner: f64 = 0.0, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> BoxV`
+
+A rectangle `width` by `height`, its corners rounded by `corner`.  A
+`Color` fills it; a `Paint` fills or strokes it as the paint says, so a
+stroke paint makes an outline.  It measures its width by its height.
+
+### `OvalV`
+
+`OvalV(width: f64 = 20.0, height: f64 = 20.0, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> OvalV`
+
+An ellipse `width` by `height`, filled or stroked as `BoxV` is.
+
+### `LineV`
+
+`LineV(run: f64 = 20.0, rise: f64 = 0.0, fill: Color | Paint = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> LineV`
+
+A straight line whose middle is the middle of its bounds: it goes `run`
+across and `rise` down, so a negative `rise` climbs.  A `Color` draws it
+one point wide; a stroke `Paint` says how wide.  It measures the box it
+crosses corner to corner.
+
+### `WordsV`
+
+`WordsV(content: String = "", size: i64 = 16, fill: Color | Paint = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> WordsV`
+
+A line of text `size` points high, the middle of the line at the middle of
+its bounds — where `TextV` starts its text at the top left.  It measures
+the text's own width (`windowTextWidth`) by `size`.
+
+### `ImageV`
+
+`ImageV(path: String = "", width: f64 = 20.0, height: f64 = 20.0, dx: f64 = 0.0, dy: f64 = 0.0) -> ImageV`
+
+The image in the file at `path`, scaled to `width` by `height`.  A file
+that is not there, or not an image, draws nothing.
+
+### `PathV`
+
+`PathV(path: String = "", width: f64 = 20.0, height: f64 = 20.0, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> PathV`
+
+An outline written as SVG path data (`"M 0 0 L 24 0 L 12 20 Z"`, the
+commands `windowFillPath` reads).  The path's (0, 0) is the top left corner
+of a box `width` by `height` about the centre, so a path drawn within that
+box is centred.  A `Color` or a fill `Paint` fills it; a stroke `Paint`
+draws its line; a stroke-and-fill paint does both.
+
+A cell is an expression, so the path may be built from values with
+interpolation — a hole reads a value or computes one, and a number prints in
+its shortest form (`40`, not `40.0`):
+
+```
+graphic tri(side: f64) {
+  t = sheet PathV(side <- side)
+    path: "M 0 0 L \{side} 0 L \{side / 2.0} \{side} Z"
+    width: side
+    height: side
+}
+```
+
+### `ArcV`
+
+`ArcV(radius: f64 = 20.0, start: f64 = 0.0, sweep: f64 = 90.0, wedge: boolean = true, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> ArcV`
+
+Part of a circle: `sweep` degrees from `start`, both measured clockwise from
+three o'clock, as the screen turns.  A wedge runs from the centre out and
+back, a slice of pie; with `wedge: false` it is the curve alone, which a
+stroke `Paint` draws.  A sweep of 360 is the whole circle, and a negative
+sweep turns the other way.
+
+### `PolygonV`
+
+`PolygonV(points: [Point] = [], closed: boolean = true, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> PolygonV`
+
+Straight lines through `points`, in order.  The points may be anywhere: the
+box they span is what is centred.  Closed, the last point joins the first
+and a fill fills it; with `closed: false` it is a polyline, for a stroke.
+
+### `RegularV` and `StarV`
+
+`RegularV(sides: i64 = 6, radius: f64 = 20.0, turn: f64 = 0.0, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> RegularV`
+
+`StarV(tips: i64 = 5, radius: f64 = 20.0, inner: f64 = 8.0, turn: f64 = 0.0, fill: Color | Paint | Linear | Radial | Sweep = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> StarV`
+
+A regular polygon has `sides` corners `radius` from the centre; a star has
+`tips` points `radius` from it and a notch `inner` from it between each two.
+The first corner or tip is straight up, and `turn` turns the whole clockwise
+by that many degrees — a square is four sides turned 45.  Each sits in the
+square `radius` × 2 about the centre.
+
+### `SvgV`
+
+`SvgV(path: String = "", width: f64 = 20.0, height: f64 = 20.0, dx: f64 = 0.0, dy: f64 = 0.0) -> SvgV`
+
+The SVG document in the file at `path`, read and drawn `width` by `height`
+each time it is painted — the drawing a program or a designer made
+elsewhere, as one layer.
+
+### Wrappers: `BlurV`, `DropShadowV`, `FadeV`, `SaturateV`, `TurnV`, `ScaleV`, `ClipV`, `BlendV`
+
+`BlurV(layers: [Any] = [], blur: f64 = 4.0, dx: f64 = 0.0, dy: f64 = 0.0) -> BlurV`
+
+`DropShadowV(layers: [Any] = [], fallX: f64 = 3.0, fallY: f64 = 3.0, blur: f64 = 4.0, color: Color = BLACK(), dx: f64 = 0.0, dy: f64 = 0.0) -> DropShadowV`
+
+`FadeV(layers: [Any] = [], opacity: f64 = 0.5, dx: f64 = 0.0, dy: f64 = 0.0) -> FadeV`
+
+`SaturateV(layers: [Any] = [], amount: f64 = 0.0, dx: f64 = 0.0, dy: f64 = 0.0) -> SaturateV`
+
+`TurnV(layers: [Any] = [], angle: f64 = 0.0, dx: f64 = 0.0, dy: f64 = 0.0) -> TurnV`
+
+`ScaleV(layers: [Any] = [], x: f64 = 1.0, y: f64 = 1.0, dx: f64 = 0.0, dy: f64 = 0.0) -> ScaleV`
+
+`ClipV(layers: [Any] = [], width: f64 = 20.0, height: f64 = 20.0, corner: f64 = 0.0, dx: f64 = 0.0, dy: f64 = 0.0) -> ClipV`
+
+`BlendV(layers: [Any] = [], mode: String = "multiply", dx: f64 = 0.0, dy: f64 = 0.0) -> BlendV`
+
+The filters, each a view that holds other views.  Its `layers` are painted
+as a `Pile` of them would be, and what the wrapper does is done to them
+together:
+
+- `BlurV` blurs them by `blur` points.
+- `DropShadowV` paints them over the shadow they cast, fallen `fallX`
+  across and `fallY` down, blurred by `blur`, in `color` (its alpha unused).
+- `FadeV` fades them as one to `opacity`, 1 solid and 0 gone, so where two
+  overlap the one beneath does not show through.
+- `SaturateV` turns their colour down or up: an `amount` of 0 is grey, 1 is
+  as they are, more is brighter.
+- `TurnV` turns them `angle` degrees clockwise about the middle.
+- `ScaleV` makes them `x` times as wide and `y` times as high about the
+  middle; a negative one turns them over.
+- `ClipV` shows them only through a window `width` by `height` in the
+  middle, its corners rounded by `corner`.
+- `BlendV` lays them on what is under them as `mode` says, a CSS name:
+  `multiply`, `screen`, `overlay`, `darken`, `lighten`, `color-dodge`,
+  `color-burn`, `hard-light`, `soft-light`, `difference`, `exclusion`,
+  `hue`, `saturation`, `color`, `luminosity`; any other name is normal.
+
+In a graphic a wrapper's layers are sheets it names, and a value a wrapper
+reads is an ingredient, not a layer of its own:
+
+```
+graphic soft {
+  dot = sheet DiscV
+    radius: 10.0
+    fill: Color(60.0, 120.0, 200.0)
+  blur = sheet BlurV
+    layers: [dot]
+    blur: 4.0
+}
+```
+
+Wrappers nest, in the order written: a `FadeV` holding a `TurnV` fades what
+was turned.  Each measures as its layers do, except that `ScaleV` scales
+the size and `ClipV` is its window; a blur, a shadow and a turn are not
+counted.
+
+`tests/projects/GraphicEntities` paints each of these from a sheet and
+compares every pixel with the one drawing call it stands for.
+
+### `viewSavePng`
+
+`viewSavePng(view: Any, path: String, scale: i64 = 2) -> (size: Size, origin: Point)`
+
+Paints `view` with nothing behind it and saves what it painted as a PNG,
+`scale` pixels a point, cropped to the points it marked — so a disc drawn
+thirty points off its centre is a file the size of the disc, and a shadow
+is as wide as its blur reaches.  It answers the picture's size in points, and
+its `origin`: where its top left corner is, in points from the centre of
+the view's bounds.  A pile and each of its layers share that centre, so a
+layer's file laid at its origin over the others is the pile's picture.
+A view that paints nothing answers 0 by 0 and writes no file.  The view is
+given its own measure to be centred in, and what it paints more than 256
+points outside that is left out.  `lqc picture` makes a project's graphics
+into files with it; `tests/projects/GraphicSave` holds it.
 
 ## Views that take input
 
@@ -873,6 +1154,50 @@ What the widgets and the frame loop use inside.  These have no examples.
   `paintListH(items_arr: [Any], w: i64, rect: Rect, spacing: i64)` — the
   equal division of `VList` and `HList`, and the per-child painting by
   type; `Tabs` paints its open child through `paintListV`.
+- `paintDisc(f: Color, w: i64, cx: f64, cy: f64, r: f64)`, and the same
+  taking a `Paint`, a `Radial` or a `Linear | Sweep` — `DiscV`'s painting, one overload for
+  each thing its `fill` may be.
+- `paintBox(f, w: i64, frame: Rect, corner: f64)` and `paintOval(f, w,
+  frame)` — `BoxV`'s and `OvalV`'s painting, one overload taking a
+  `Color | Paint` and one a `Linear | Radial | Sweep`.
+  `paintShaded(w: i64, frame: Rect, outline: String, f: Linear | Radial |
+  Sweep)` — every gradient's painting: the outline, path data from the
+  frame's top left corner, clips, and the frame is filled with the shader
+  `shaderOf(f, wide: f64, high: f64) -> Shader` makes for it.
+  `boxPath(wide, high, corner)` and `ovalPath(wide, high)` are the outlines
+  of a box and an ellipse as path data.
+- `paintWrapped(layers: [Any], w: i64, b: Rect, dx: f64, dy: f64)` — a
+  wrapper view's layers painted as a `Pile` of them, between its push and
+  its pop; `middleOf(b: Rect, dx: f64, dy: f64) -> Point` is where a
+  wrapper turns or scales about, and `measureLayers(layers: [Any]) -> Size`
+  its layers' size.  `blendModeOf(name: String) -> i64` is a CSS blend
+  name as Skia numbers its modes, normal for a name it does not know.
+- `framed(b: Rect, width: f64, height: f64, dx: f64, dy: f64) -> Rect` —
+  the rectangle of that size in the middle of `b`, moved by `dx` and `dy`:
+  where a graphic view draws.  `paintOf(f: Color) -> Paint` and
+  `paintOf(f: Paint) -> Paint` — the paint a graphic view's `fill` asks
+  for.  `paintPath(w: i64, path: String, paint: Paint)` — `PathV`'s
+  painting: filled, stroked or both by the paint's style.
+- `paintPathIn(w: i64, frame: Rect, path: String, f: Color | Paint)` —
+  path data filled or stroked as `f` asks, its (0, 0) at the frame's top
+  left corner: the painting of `PathV` and of every view below made of a
+  path.  `pathNumber(v: f64) -> String` writes a number as the path data
+  does, three places and never an exponent; `circlePoint(c, r, degrees)`
+  is "x y" of a point on a circle about (c, c).  `arcPath(r, start, sweep,
+  wedge) -> String` is `ArcV`'s path, in two halves so a whole circle
+  draws.  `spanOfPoints(points: [Point]) -> (left, top, right, bottom)` is
+  the box a list of points spans (none spans nothing, at 0), and
+  `pointsPath(points, closed, left, top)` the path through them moved so
+  (left, top) is (0, 0), one point at a time by `pointText`.
+  `ringPath(corners: i64, outer: f64, inner: f64, turn: f64)` is the closed
+  path of a regular polygon or a star, one corner at a time by `ringPoint`:
+  the odd corners `inner` from the middle.
+- `viewPixels(view: Any, wide: i64, high: i64) -> [i64]` — `view` painted
+  on a clear surface that size, one pixel a point: its pixels, row by row.
+  `inked(pixels: [i64], wide: i64) -> (left: i64, top: i64, right: i64,
+  bottom: i64)` — the box of the pixels that are not clear; with none,
+  left is past right; `inkedWith(p, wide, i, l, t, r, b)` is its one step,
+  the box grown to hold the `i`th pixel.  The two steps of `viewSavePng`.
 - `paintFitV(children: [Any], heights: [f64], w: i64, rect: Rect,
   spacing: i64)` and `paintFitH(children, widths, …)` — `VFit` and
   `HFit`'s placement at the measured sizes.

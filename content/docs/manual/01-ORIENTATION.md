@@ -196,6 +196,8 @@ These diagrams are entered in the IDE, and Run (⌘R) builds and runs the
 program, with its output in the console.  Part V covers entering, arranging
 and running diagrams.
 
+*Try it as a lesson: open [lessons/APlusB](../../lessons/APlusB/APlusB.lesson) in the IDE.*
+
 ## 4. The Mental Model
 
 ### Values flow along connections
@@ -203,6 +205,8 @@ and running diagrams.
 A connection carries a value from the node that produced it to each node
 that uses it.  There is no variable holding the value that could later
 change: once a node has produced an output, that output is fixed.
+
+*Try it as a lesson: open [lessons/FirstSum](../../lessons/FirstSum/FirstSum.lesson) in the IDE.*
 
 ### Nothing is reassigned
 

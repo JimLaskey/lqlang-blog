@@ -85,7 +85,7 @@ for each output: `join$SSRS` takes two Strings and answers one.
 
 A named type is its length and its name: `Map` is `3Map`, `Point` is
 `5Point`, `Range` is `5Range`.  So `[i64]` is `VL`, `[[String]]` is `VVS`,
-and `at$VLLRL` is `at` over an `[i64]` and an `i64`, answering an `i64`.
+and `join$VLVLRVL` is `join` of two `[i64]`s, answering an `[i64]`.
 A tuple is `U`, its field count, `_` and its fields' codes — `(x: i64, name:
 String)` is `U2_LS` (field names are not part of it) — and a typed map is
 `K`, the key's code and the value's: `{String, i64}` is `KSL`.  `lqc
@@ -160,12 +160,13 @@ project's identity and the IDE's sidebar state, not the program.
 |---|---|
 | `lqc run <project>` | build and run; the program runs in its project directory (`--no-auto-parallel`, on `run`, `build` and `compile`: no forks the compiler makes itself — Chapter 28) |
 | `lqc script <file.lqs \| project> [args]` | run a program as a tool: only its own output, its exit status, your directory, and its build kept out of the way.  Installed as `lq`, so `lq tool.lqs a b` (`tools/install_dev.sh` puts it on `PATH`) |
-| `lq -e '<lines>' [args]` | the same with no file: the text is the body of a `main`, a line each, an expression or a line of LQS, as `lq -e 'println(at(ARGS(), 1))' hello` |
+| `lq -e '<lines>' [args]` | the same with no file: the text is the body of a `main`, a line each, an expression or a line of LQS, as `lq -e 'println(ARGS()[1])' hello` |
 | `lqc build [--target=cli\|web\|wasm\|ios-sim\|ios] <project>` | compile and link: `.build/app` (cli), `.build/app.dylib` (web), `.build/wasm/index.html` (wasm), `.build/app.<target>.dylib` (iPad — Appendix I) |
 | `lqc compile <project>` | compile to bitcode, reporting diagnostics |
 | `lqc clean <project>` | remove `.build` |
 | `lqc dump <file.lqs \| project>` | parse, and print the tree on standard error |
 | `lqc natural <file.lqs> [--resolve [--write]]` | show a file's natural nodes, or resolve their bodies |
+| `lqc generate <file.lqs> --method <m> [--previous <answer.lqs>] < prompt` | ask for LQ for a prompt, a fragment for the end of the method, checked by compiling it in a copy of the project first; `--check <answer.lqs>` checks one (docs/proposals/PROMPT-GENERATION.md) |
 | `lqc learn <project> [--apply]` | join a `--debug --learn` run with the static types |
 | `lqc reload <project> --method <m> [-o <out.dylib>]` | compile one method to a loadable image |
 | `lqc bundle [--output <dir>]` | assemble a distribution bundle |
@@ -255,6 +256,7 @@ Delete, Return, Escape and Tab act on the canvas selection.
 | Duplicate | ⌘D |
 | New Node from Expression… | ⌘T |
 | Rename Node… | ⌃⌘R |
+| Accept Answer | ⌘↩ |
 | Edit Selection | ↩ |
 | Cancel | ⎋ |
 
@@ -267,6 +269,11 @@ Delete, Return, Escape and Tab act on the canvas selection.
 | Zoom Out | ⇧⌘- |
 | Actual Size | ⌘0 |
 | Zoom to Fit | ⌥⌘0 |
+| Show Palette | ⌥⌘1 |
+| Show Details | ⌥⌘2 |
+| Show Git | ⌥⌘3 |
+| Show Debugger | ⌥⌘4 |
+| Show Picture | ⌥⌘5 |
 
 **Arrange**
 
@@ -438,9 +445,9 @@ first launch it asks for the address and token of a Mac running `lqc
 serve` (below), and the project it opens lives on that Mac.  Everything
 else is this manual — the canvas, the palette, the details pane, the
 console, the debugger — with the iPad's own ways of pointing.  The keys
-a hand on a Mac holds (Option to wire and create, Shift to extend a
+a hand on a Mac holds (Option to detach a node from its group, Shift to extend a
 selection, Command to toggle one) are **latches** in the command bar —
-connect, extend, toggle — tapped on and off, so a run of wires is a run
+detach, extend, toggle — tapped on and off, so a run of additions is a run
 of taps.  Handwriting with an Apple Pencil over a node becomes the
 node's text; on empty canvas it makes a node there.
 **Run** runs the program *on the iPad itself*; a program that opens a
@@ -464,8 +471,19 @@ reconnects when it returns; an edit made meanwhile is saved then, unless
 the file changed on the server too, when it asks which to keep.
 It is the Mac's window letter for letter, with one addition: a menu bar
 across the top, because a browser has none — the Mac's menus, with the
-Mac's keys.  Three keys the browser keeps for itself (⌘N, ⌘T and ⌘W):
-New Method… and New Node from Expression… are reached from the menu.
+Mac's keys.  Off the Mac, Ctrl does what ⌘ does and the page writes it ⌃,
+and Option is Alt and written so: ⌃R runs, ⌃S saves, ⌃⇧Alt+C copies as
+an image.  The Mac's seven ⌃⌘ keys are ⌃Alt+ there (Ctrl-Alt), except
+Rename Node, which is F2, and Back and Forward, which are Alt+← and Alt+→
+as in a browser; Apply Repairs is Alt+↩ (Alt-Enter, where GNOME keeps
+Ctrl-Alt-Shift-R); Option-drag is Alt-drag (where a Linux desktop keeps
+Alt-drag for moving windows, it never reaches the page).  Five move off keys a
+browser or a desktop keeps for itself: New Method… is ⌃Alt+N and New
+Project… ⌃⇧Alt+N (a browser's new window), New Node from Expression… is
+⌃I (its new tab), Page Setup… is ⌃Alt+P (Firefox's private window), and
+Reset Layout is ⌃⇧L (Ctrl-Alt-L locks the screen on several Linux
+desktops).  On a keyboard where Ctrl-Alt is AltGr and types a character,
+a shortcut with ⌃Alt+ is read by the key's place, as on a US keyboard.
 The Help menu opens this manual when the server was given `--manual`.
 A program the page builds runs on the machine running `lqc`; its output
 streams to the console, and a Web-target program is opened as a page by

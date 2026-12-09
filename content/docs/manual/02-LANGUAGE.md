@@ -70,6 +70,8 @@ returns one `i64`:
 Two methods may share a name when their signatures differ; the compiler
 picks the one whose inputs match the call (Chapter 19).
 
+*Try it as a lesson: open [lessons/Methods](../../lessons/Methods/Methods.lesson) in the IDE.*
+
 ### Parameter nodes
 
 A method's inputs and outputs are **parameter nodes**, drawn as triangles:
@@ -794,6 +796,8 @@ field of a struct:
 `÷` for `/`, `≤` `≥` `≠` `≡` for `<=` `>=` `!=` `==`, `∧` `∨` `⊕` for `&&`
 `||` `^^`, `¬` for `~` and `←` for `=`.
 
+*Try it as a lesson: open [lessons/Calls](../../lessons/Calls/Calls.lesson) in the IDE.*
+
 ### A lone name is a call
 
 An expression node whose whole text is one name — `println`, `area`, `x` —
@@ -1050,6 +1054,8 @@ The same arrangement gives `if`, `case`, `guard` and `try` their arms
 (Chapters 13 and 18), and gives a method with a closure parameter — a
 window's frame callback, a button's action — its handler.
 
+*Try it as a lesson: open [lessons/Closures](../../lessons/Closures/Closures.lesson) in the IDE.*
+
 ### A closure as a value
 
 An expression in braces is a closure too.  Its output is the closure
@@ -1249,6 +1255,8 @@ B
 runs the arm of the first condition that is true, or the last arm if none
 is.  It is the `else if` chain.
 
+*Try it as a lesson: open [lessons/Choices](../../lessons/Choices/Choices.lesson) in the IDE.*
+
 ### Arm types
 
 The arms may produce any type — numbers, text, arrays, structs — and the
@@ -1370,6 +1378,8 @@ output at all, like `println`, simply runs once per element.
 An input **without** the each mark is the same on every run.  That is how a
 loop uses a value from outside it — the second input of `tableRow` in
 Chapter 45's nested loops is an example.
+
+*Try it as a lesson: open [lessons/Loops](../../lessons/Loops/Loops.lesson) in the IDE.*
 
 ### Zip: several each inputs
 
@@ -1747,6 +1757,14 @@ sheet suits a struct with many fields of which a call sets a few — a view's
 style, a window's options.
 
 Fixture: `ManualEnums`.
+
+A row's value is an expression, and it may read a value of the method: a
+row `width: n * k` gives the sheet two inputs, `n` and `k`, each wired from
+the value of that name, and a row `height: tall` gives it `tall`.  Type the
+row and the wires are drawn; take the name out of every row and its wire
+goes.  An enum's name is a type, so `facing: Direction.West` draws no wire.
+
+Fixture: `SheetCellValues`.
 
 ## 17. Globals and Program State
 

@@ -115,7 +115,10 @@ browser, and the places a program runs, are
 &lt;p&gt;&lt;em&gt;Part V: Chapters 36–41.&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;36-a-tour-of-the-ide&#34;&gt;36. A Tour of the IDE&lt;/h2&gt;
-&lt;p&gt;When no project is open, the IDE offers to create one or open one:&lt;/p&gt;</description>
+&lt;p&gt;When no project is open, the IDE offers to create one or open one, and
+below those, its lessons: each opens a copy of its own, a step at a time,
+the first, APlusB, a program typed from nothing.  Settings ▸ Hide Lessons
+takes them off this window.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Part VI: Interoperating with C</title>

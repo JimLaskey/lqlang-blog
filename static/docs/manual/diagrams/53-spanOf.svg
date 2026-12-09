@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="227" height="269" viewBox="0 0 227 269">
   <g transform="translate(-12.50 -12)">
   <g id="connections">
-    <path d="M 124 46 C 124 75.46, 109 104.54, 109 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
-    <path d="M 187 102 C 187 122, 139 114, 139 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 124 46 C 124 75.29, 112.33 104.71, 112.33 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 187 102 C 187 122, 135.67 114, 135.67 134" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 124 158 C 124 182.35, 57.50 165.65, 57.50 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 124 46 C 124 95.45, 82.50 140.55, 82.50 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 124 158 C 124 178, 165.83 170, 165.83 190" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
@@ -22,10 +22,10 @@
   <circle cx="187" cy="102" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>
-  <rect x="79" y="134" width="90" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
-  <text x="124" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">at(xs, zero)</text>
-  <circle cx="109" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
-  <circle cx="139" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="89" y="134" width="70" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="124" y="150" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">xs[zero]</text>
+  <circle cx="112.33" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="135.67" cy="134" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
   <circle cx="124" cy="158" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>

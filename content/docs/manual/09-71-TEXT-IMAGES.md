@@ -1007,6 +1007,28 @@ the faces it was drawn with.
 
 ![A violet star, a black arrow and a teal wave; one SVG document at two sizes; the "Exported" badge drawn back from its SVG file](shots/71-svg.png)
 
+## Drawing with no window
+
+### `surfaceOpen` and `surfaceClose`
+
+`surfaceOpen(width: i64, height: i64, scale: i64 = 1) -> i64`
+
+`surfaceClose(handle: i64)`
+
+`surfaceOpen` answers a handle to draw on that is not a window: nothing
+opens, and there are no events and no frames.  Every drawing method that
+takes a window's handle takes this one — the fills and strokes, text,
+`windowReadPixels`, `windowSavePng`, and the SVG and PDF recorders above —
+so a program with no window can make a picture and save it, and a test
+can draw and read back what it drew.  The surface is `width` by `height`
+and starts clear; `scale` is the pixels to each unit, 2 for a picture as
+sharp as a dense display shows.  It answers 0 when the surface cannot be
+made: a width, height or scale of 0 or less, or 64 open already.  `surfaceClose` frees it,
+and does nothing for a handle that is not an open surface.
+
+`tests/projects/SurfaceDraw` draws a red bar and a blue disc on one, reads
+two pixels back, and records the same scene as SVG.
+
 ---
 
 The examples that print are the methods of

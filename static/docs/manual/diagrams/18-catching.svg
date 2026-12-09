@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="313" height="427" viewBox="0 0 313 427">
   <g transform="translate(-32 -12)">
   <g id="connections">
-    <path d="M 137 76 C 137 103.89, 174 124.11, 174 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
-    <path d="M 239 56 C 239 89.95, 202 118.05, 202 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 137 76 C 137 104.37, 177.17 123.63, 177.17 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 239 56 C 239 90.34, 198.83 117.66, 198.83 152" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 188 176 C 188 196, 188 188, 188 208" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 188 286 C 188 306, 188 298, 188 318" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
     <path d="M 188 342 C 188 362, 188 354, 188 374" fill="none" stroke="#3D6699" stroke-width="1" stroke-linecap="round"/>
@@ -35,10 +35,10 @@
   <rect x="52" y="252" width="272" height="166" rx="4" fill="none" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>
-  <rect x="146" y="152" width="84" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
-  <text x="188" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">at(xs, five)</text>
-  <circle cx="174" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
-  <circle cx="202" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <rect x="155.50" y="152" width="65" height="24" rx="8" fill="#DAE4F2" stroke="#3D6699" stroke-width="1"/>
+  <text x="188" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3D6699" text-anchor="middle">xs[five]</text>
+  <circle cx="177.17" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
+  <circle cx="198.83" cy="152" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
   <circle cx="188" cy="176" r="4" fill="#FFFFFF" stroke="#3D6699" stroke-width="1"/>
     </g>
     <g>

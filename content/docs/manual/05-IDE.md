@@ -18,13 +18,17 @@ browser, and the places a program runs, are
 
 ## 36. A Tour of the IDE
 
-When no project is open, the IDE offers to create one or open one:
+When no project is open, the IDE offers to create one or open one, and
+below those, its lessons: each opens a copy of its own, a step at a time,
+the first, APlusB, a program typed from nothing.  Settings ▸ Hide Lessons
+takes them off this window.
 
 ![The startup window: Create New Project and Open Existing Project](screenshots/36-startup.png)
 
 A **project** is a folder holding a `.lqp` file and its **spaces**, one
 `.lqs` file each.  Each open project is a window; several open projects
-are tabs of one window.
+are tabs of one window.  A new project starts with one space, named for
+the project, holding an empty `main` method — the method a program runs.
 
 ### The window
 
@@ -34,8 +38,8 @@ are tabs of one window.
 |---|---|
 | Navigator (left) | the project's spaces, the open space's methods, and the build **Target** (CLI or Web) |
 | Canvas (middle) | the diagram of one method |
-| Right sidebar | the mode palette (Chapter 37) above the details pane (Chapter 39); while debugging, the debugger (Chapter 40) |
-| Console (bottom) | a program's output, and one line for commands or a running program's input (Chapter 40) |
+| Right sidebar | tabs: **Palette**, the mode palette (Chapter 37); **Details**, the details pane (Chapter 39); **Git**, the project's repository (Chapter 36); and while debugging **Debug**, the debugger (Chapter 40) |
+| Console (bottom) | a program's output, and one line for a prompt or a running program's input (Chapter 40) |
 
 The two buttons at the ends of the title bar show and hide the sidebars.
 
@@ -148,7 +152,7 @@ single method to edit it again.
 ### Comparing with an earlier commit
 
 When the project is kept in a git repository, Git ▸ Compare with Commit
-(⇧⌘D), or the clock button in the title bar, puts the open method beside
+(⇧⌘D), or **Compare** in the Git tab (below), puts the open method beside
 an earlier version of itself.  The two
 diagrams are drawn one over the other, and the slider fades between them:
 at the left end the diagram as the commit had it, at the right end the
@@ -179,15 +183,13 @@ Arrange menus are off until **Done** (or Escape) brings the editor back.
 
 ### The Git menu
 
-The Git menu manages the project's repository from the IDE.  The title bar
-shows it too, as the branch: `main ↑1 ● 2` says the project is on `main`,
-one commit ahead of the branch it pushes to, with two files changed.  Click
-it for the same commands; on the iPad, which has no menu bar, it is the way
-to them.
+The Git menu manages the project's repository from the IDE.  The right
+sidebar's Git tab (below) offers the same commands; on the iPad, which has
+no menu bar, it is the way to them.
 
 | Item | What it does |
 |---|---|
-| Commit… (⌥⌘K) | Lists every file in the project that has changed, each ticked; untick one to leave it out, write a message, and commit. |
+| Commit… (⌥⌘K) | Turns to the Git tab (below) and puts the cursor in its message. |
 | Discard Changes… | Puts the chosen files back as their last commit has them.  It cannot be undone.  A file that was never committed is not offered: discarding it would delete it. |
 | Compare with Commit (⇧⌘D) | The open method beside an earlier version of itself (above). |
 | Pull | Brings in what was pushed to the branch elsewhere.  Only when the branch can simply move forward: if both sides have new commits, git says so and nothing changes. |
@@ -203,6 +205,23 @@ read again from disk.  The open method stays open if it still exists.
 Undo history is cleared, because it was for the files as they were.  What
 a command did is written in the console.  Why one failed is written there
 too, and Pull, Push and Create Repository also show it in an alert.
+
+### The Git tab
+
+The right sidebar's **Git** tab (⌥⌘3) shows the repository from top to
+bottom:
+
+| Part | What it shows |
+|---|---|
+| Branch | The branch and what has changed: `main ↑1 ● 2` says the project is on `main`, one commit ahead of the branch it pushes to, with two files changed.  Click it to switch to another branch or make a new one.  Beside it, **Pull** and **Push**. |
+| Commit | A message field and **Commit**, which commits the ticked files with that message. |
+| Changes | Every changed file, ticked to go in the commit; untick one to leave it out.  Under a changed space, each method that changed and what happened to it (`main — 1 changed`, `fresh — new`).  Click a method to compare it with the last commit.  ↺ beside a file puts it back as its last commit has it, after asking; **Discard…** beside the heading puts back several at once. |
+| History of … | **Compare** beside the heading compares the open method with an earlier commit, and **Done** ends it.  Below, the commits that changed the method, newest first, each with what it did to the method.  Click one to compare the method with that commit. |
+
+Commit commits only the files listed and ticked.  If saving the project
+before the commit changes another file, that file is listed afterwards
+and is not committed.  In a project that is in no repository, the tab
+offers Create Repository.
 
 A remote that needs a password the system cannot supply fails rather than
 asking.  Set up a credential helper or an ssh key, as for git at the
@@ -247,7 +266,16 @@ it has not been built, the window offers to build it, which needs
 
 ### The mode palette
 
-The top of the right sidebar is the **mode palette**:
+The right sidebar has tabs along its top: **Palette**, **Details**,
+**Picture** while the project has a graphic, **Git** and, while a debugging
+session runs, **Debug**.  Each has the whole sidebar.  Click one, or choose
+View > Show Palette (⌥⌘1), Show Details (⌥⌘2), Show Git (⌥⌘3), Show
+Debugger (⌥⌘4) or Show Picture (⌥⌘5), which also bring back a sidebar you
+put away.  The tab you chose is remembered, and nothing else turns it: selecting a node leaves you
+on the Palette.  A session brings Debug to the front when it starts.  Choose
+another tab during the session and Debug stays behind until the next one.
+
+The Palette tab is the **mode palette**:
 
 ![The mode palette: terminal shapes on top, node kinds below](screenshots/37-mode-palette.png)
 
@@ -258,6 +286,16 @@ fires-on-true forms above, the fires-on-false (hollow) forms below, the same
 glyph in the same column: the triangle, skip-next, the square and the pause
 bars.  Picking a shape sets the shape of terminals created from then on,
 and also changes every terminal that is selected now.
+
+A terminal tile can also be **dragged** onto the canvas.  Let go near a
+node, on it or just beside it, and a terminal of that shape is added on
+the node's nearest edge, where it was let go: an input on the top or left,
+an output on the bottom or right.  If that edge takes no terminal, nothing
+is added; a mark that applies only to outputs is not added to an input
+edge either.  Let go in empty space, and a node of the kind chosen below is
+made there with the terminal as its first output.  A comment, an enum and
+an output parameter take no output, so with one of those chosen nothing is
+made.  Each drop is one Undo.
 
 The triangle means what the side of the node says.  On an input it is a
 guard — `when` (run if true, ▼) and `whenNot` (run if false, ▽) — and
@@ -278,9 +316,103 @@ The lower rows are **node kinds**, in this order:
 | 5 | the four special nodes: `global`, `local`, `thread`, `window` |
 | 6 | pack, unpack, closure, comment |
 
-There are two ways to make a node from the palette.  Pick a kind, then
-**Option-click** an empty place on the canvas; or drag the kind's button
-onto the canvas and drop it where the node should go.
+There are two ways to make a node.  Drag a kind's button from the palette
+onto the canvas and drop it where the node should go; or **double-click**
+an empty place on the canvas and type the node there (see the typing
+palette, below).  Nothing is made with Option.
+
+Clicking a kind with nodes selected **changes them to that kind**.  A
+changed node keeps its place, its name and its wires where the new kind
+allows.  It keeps its text when the new kind reads text the same way:
+expression and natural, literal and text literal, the getter and the
+setters.  Otherwise it takes the new kind's text.  Going into an
+expression, natural, literal, text literal or closure, it also keeps its
+terminals.  Going into any other kind, it takes that kind's terminals, and
+each of its wires moves to the new terminal in the same place, input for
+input and output for output.  A wire with no such place goes.  A closure
+with a body, and a table, enum or sheet with anything in its cells, keeps
+its kind, since more would be lost.  A notice says so.  The change is one
+Undo.
+
+The palette has three sections, **Terminals**, **Nodes** and **Graphics**,
+each headed by its name and a disclosure triangle.  With its triangle
+closed, a section shows only the **beginner's tiles**: normal, reduce and
+forward `each` under Terminals; an input and an output parameter,
+expression, pack, unpack, literal, text literal, table, closure and comment
+under Nodes; a disc, a box, words and an image under Graphics.  Open the
+triangle to see every tile in that section, and close it to go back.  Each
+choice is remembered.  The palette's height depends only on the triangles,
+so it never scrolls.  A chosen tile the closed section does not show is
+still the one chosen.
+
+A Graphics tile makes a view — a piece of a picture — as a sheet with a
+name: drag the disc onto the canvas and there is `disc`, a `DiscV` with a
+radius and a fill to change.  In a `graphic` method each view that nothing
+reads is a layer of the picture, painted in the order written.
+
+A project with a folder named `images` has one more section, **Images**,
+with a tile for each PNG or JPEG file in it.  Drag one onto the canvas for
+an image view of that file at its own size; its path, `images/crown.png`,
+is from the project's folder, which is where a program runs.
+
+Paste an SVG — copied from a drawing program, or the text of a `.svg` file —
+and it arrives as the views it draws: a box for each rectangle, a disc for
+each circle, a path for each path, a turn around what is rotated, a drop
+shadow where it has one, each a sheet named for the element's `id` when it
+has one.  What a picture here cannot say — a skew, a mask — is named in a
+note above them, never left out silently.  To make a whole file a graphic
+of its own, run `lqc lqs drawing.svg`.
+
+A paste never brings a second of a name the method already has: paste the
+same drawing twice, or copy `total` and paste it beside itself, and the new
+one is `total2`, with everything it feeds reading `total2`.  Duplicate does
+the same.
+
+Select a sheet and the **Details** tab shows its fields as a form: a number
+field for a number, a colour well for a colour, a switch for a boolean, each
+field the sheet leaves out at its default.  The ƒ beside a field turns it to
+its text, for an expression such as `size * 2`.
+
+Each field set is a row of the sheet.  Fill in a field the sheet leaves
+out and its row is added, where the constructor's order of parameters
+puts it; empty a field and its row goes, and its default stands again.
+Each change is one Undo.  The form needs a constructor the IDE knows: the
+name in the sheet's title band.
+
+On the canvas a sheet's rows are cells.  The first click on a sheet
+selects it, and the next goes into a cell.  Right-click a row for **Insert
+Row Below**, a blank row under it, or **Delete Row**, which leaves the last
+row in place.  Type the field's name in the row's first cell and its value
+in the second.  The value is an expression: a name in it becomes an input
+of the sheet, wired from the value of that name, when Return is pressed or
+the sheet is deselected (Chapter 16).  LiquidWeb has the form, but not the
+menu.
+
+Open a `graphic` and the **Picture** tab draws it, layer by layer, as `lqc`
+makes it.  Click a layer to select it, as on the canvas; drag it to move it,
+and its handle — the square at its corner, or at its side for a disc — to
+resize it.  Each drag writes the sheet's `dx` and `dy`, or its size, in whole
+points, and is one Undo; the picture is made again a moment later.  The
+layers are listed below it, painted first to last, with the selected one's
+fields.
+
+### Help on the canvas
+
+Rest the pointer on a palette tile and it says what the tile makes.  On the
+canvas, a terminal says its name and type, whether it is wired and from
+what, and what to do with it; an expression node says what each method it
+calls does — the first line of that method's description — and any other
+node says what its kind is.
+
+A method with no nodes shows how to start: double-click and type a node,
+drag one from the palette, how wires are made, and ⌘R to run.  Its **Add
+println("Hello")** button makes a first node to try.  Resting the pointer
+on **empty canvas** says what can be done with what is selected — a node,
+a closure, several nodes, an output, an input or a wire — and, with
+nothing selected, how to begin.
+
+The words come from one table, `docs/tools/ide_help.tsv`, shared by both
+IDEs (`tools/lq/gen_ide_help.lqs` writes it into each).
 
 ### Typing a node
 
@@ -375,7 +507,7 @@ node back.
 
 ### Terminals
 
-Each edge of a node has a narrow **halo**.  Option-click the halo to add a
+Each edge of a node has a narrow **halo**.  Double-click the halo to add a
 terminal there — an input on the top or left edge, an output on the bottom
 or right:
 
@@ -387,24 +519,25 @@ Drag a terminal along its edge to reorder the terminals on that side.
 
 ### Connections
 
-The quickest way to connect two terminals is to **drag** from one to the
-other.  A drag that leaves a terminal across its edge — down from an
-output on the bottom, up from an input on the top — draws a wire, and
-letting go on a terminal of the other direction connects them.  Let go
-anywhere else and nothing changes.  (A drag along the edge still reorders;
-a terminal alone on its side has nothing to reorder, so any drag from it
-draws a wire.)  The web IDE does not reorder terminals yet; there a drag
-along the edge does nothing.
+A connection is made by **dragging** from one terminal to the other.  A
+drag that leaves a terminal across its edge — down from an output on the
+bottom, up from an input on the top — draws a wire, and where it is let go
+decides what is made:
 
-A connection can also be made with Option-clicks.  Option-click a terminal
-to start one; a preview follows the pointer while Option is held:
+- on a terminal of the other direction, the two are connected;
+- in the halo beside an edge that takes the other direction — the top or
+  left of a node for a wire from an output — a terminal is added there and
+  connected.  This is how a closure takes a value from outside it: drop
+  the wire on the closure's edge;
+- on empty canvas, the typing palette opens there, and the node typed is
+  wired to the terminal the drag began at;
+- on a node itself, nothing changes.
+
+(A drag along the edge still reorders; a terminal alone on its side has
+nothing to reorder, so any drag from it draws a wire.)  The web IDE does
+not reorder terminals yet; there a drag along the edge does nothing.
 
 ![A connection being made from a node's output toward the input of the node below](screenshots/37-connect-drag.png)
-
-Option-click a terminal of the other direction to finish it.  The preview
-stays live after a connection is made, so one output can be connected to
-several inputs in a row.  Option-clicking a node's halo while a preview is
-live adds a terminal there and connects it.
 
 Click a connection to select it, and press Delete to remove it.
 
@@ -639,7 +772,7 @@ Both record the result as the method's arrangement.
 
 ## 39. The Details Pane and Parameter Tables
 
-The lower part of the right sidebar shows details of the selection.
+The right sidebar's **Details** tab (⌥⌘2) shows details of the selection.
 
 ### A node's details
 
@@ -737,6 +870,8 @@ test last ended — a green check or a red cross — and every node whose
 The Test switch in the Details panel makes a method a test, or a test a
 method.  A program is built without its tests.
 
+*Try it as a lesson: open [lessons/Testing](../../lessons/Testing/Testing.lesson) in the IDE.*
+
 ### The console
 
 What a build reports and what a program prints appear in the console:
@@ -751,10 +886,48 @@ sends the line — and the line is marked `stdin`:
 
 ![A program waiting for input: the console's line reads "stdin  This is some input"](screenshots/40-console-input.png)
 
-When nothing is running it takes **commands**: `run`, `build`, `compile`,
-`clean`, `bundle`, `repair`, `debug`, `stop`, `clear` and `help`, with or
-without a leading `:`.  Anything else is reported as an unknown command,
-never sent anywhere.
+When nothing is running, what you type there is a **prompt**, and the line
+is marked `Ask`.  Ask for code — "add v, w and k, and print the total" — or
+ask a question.  The prompt is sent to Claude, under your own `claude`
+login as a natural node's phrase is ([Chapter 37](#natural-nodes)), with
+the space you are editing; the IDE saves the space first.  A strip above
+the line says it is asking; Cancel (or Esc) stops waiting.  The answer
+comes back one of four ways:
+
+- **Code**, already compiled by `lqc` in the method you asked about.  It is
+  drawn faded below the method's content, wired to the values it reads, and
+  the strip shows what it does (its first-line note), that it compiles, and
+  any warning.  **Accept** (⌘↩, Edit ▸ Accept Answer) puts it at the end of
+  the method, selected, as one edit that one Undo takes back.  **Discard**
+  (Esc, Edit ▸ Discard Answer) drops it, and nothing changed.  Edit the
+  method meanwhile and the answer still lands — unless a value it reads is
+  gone; then it is discarded and the console says which.
+- **A new method**, when you asked for one — "write a method that doubles
+  a number".  It is drawn the same way, captioned "New method twice", and
+  Accept adds it to the space after the method you have open and opens it.
+  One Undo takes it away.
+- **Words**, when you asked a question.  They are written in the console.
+- **A refusal**, one sentence saying why, in the console.
+
+"Compiles" is all the IDE claims: read the answer before you accept it.
+While code is waiting, what you type next *refines* it — "multiply them
+instead" — and is sent with the answer; the strip says "Refining", and the
+new code replaces the old.  A question about the answer ("why a product?")
+is answered in words, and the answer keeps waiting.  Esc while refining
+stops the asking and keeps the answer; Esc again discards it.  Build, Run
+and the rest are in the Execute menu; the line takes no commands.
+
+Select nodes before you ask, and the answer may read only what they give:
+an answer that reads anything else is refused, and the console says which
+name.  It still lands at the end of the method.
+
+**Fix with Claude.**  A node with an error the compiler has no Repair for
+offers to ask Claude for the statement instead: on the node's menu, as a
+button in the issue bubble where Apply would be, and Edit ▸ Fix with Claude
+for the one selected node.  The answer is drawn over the node, wired to the
+values it reads and to whatever read the node; Accept puts it in the node's
+place — inside its closure, if it was in one — as one edit.  A statement
+that spans several lines cannot be fixed this way, and the console says so.
 
 ### Breakpoints
 
@@ -783,7 +956,8 @@ that compiles to nothing, such as a constant the compiler folded.
 
 ### Stepping
 
-While stopped, the right sidebar is the debugger.  Its controls:
+While a session runs, the right sidebar's **Debug** tab (⌥⌘4) is the
+debugger, brought to the front when the session starts.  Its controls:
 
 | Control | Key | Does |
 |---|---|---|
