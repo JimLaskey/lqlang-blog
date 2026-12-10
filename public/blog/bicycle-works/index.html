@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>LQ Graphics Coda: A Picture Is Worth a Thousand Words | LQ Programming Language</title>
+<meta name="keywords" content="programming, dataflow, languages, visual-programming, programming-languages, graphics, howto">
+<meta name="description" content="In See the Graphics in Your Code, graphic nodes drew a light bulb as a light bulb. That works because a graphic is a picture. But what about the rest of a program, the methods that sort, count and add up? They can be pictures too.
+Here is the main method of a small company that makes bicycles:
+
+    
+    
+    main with icons, and the same main without them
+
+You can read the left one without knowing any LQ. Orders come in at the shop. Purchasing buys the parts and the workshop builds the bicycles. Inspection checks them, packing boxes them, and the truck takes them away. Billing sends the invoices, and the money ends up in the accounts, along with what the parts cost.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/blog/bicycle-works/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ed9f37c37c8197d6faf860eea73861cf881465b2a0b462d96f644997d8987420.css" integrity="sha256-7Z83w3yBl9b6&#43;GDupzhhz4gUZbKgtGLZb2RJl9iYdCA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/bicycle-works/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/blog/bicycle-works/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="LQ Graphics Coda: A Picture Is Worth a Thousand Words">
+  <meta property="og:description" content="In See the Graphics in Your Code, graphic nodes drew a light bulb as a light bulb. That works because a graphic is a picture. But what about the rest of a program, the methods that sort, count and add up? They can be pictures too.
+Here is the main method of a small company that makes bicycles:
+main with icons, and the same main without them You can read the left one without knowing any LQ. Orders come in at the shop. Purchasing buys the parts and the workshop builds the bicycles. Inspection checks them, packing boxes them, and the truck takes them away. Billing sends the invoices, and the money ends up in the accounts, along with what the parts cost.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-10T15:30:00-04:00">
+    <meta property="article:modified_time" content="2026-12-10T15:30:00-04:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+    <meta property="article:tag" content="Visual-Programming">
+    <meta property="article:tag" content="Programming-Languages">
+    <meta property="article:tag" content="Graphics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LQ Graphics Coda: A Picture Is Worth a Thousand Words">
+<meta name="twitter:description" content="In See the Graphics in Your Code, graphic nodes drew a light bulb as a light bulb. That works because a graphic is a picture. But what about the rest of a program, the methods that sort, count and add up? They can be pictures too.
+Here is the main method of a small company that makes bicycles:
+
+    
+    
+    main with icons, and the same main without them
+
+You can read the left one without knowing any LQ. Orders come in at the shop. Purchasing buys the parts and the workshop builds the bicycles. Inspection checks them, packing boxes them, and the truck takes them away. Billing sends the invoices, and the money ends up in the accounts, along with what the parts cost.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "LQ Graphics Coda: A Picture Is Worth a Thousand Words",
+      "item": "https://lqlang.org/blog/bicycle-works/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LQ Graphics Coda: A Picture Is Worth a Thousand Words",
+  "name": "LQ Graphics Coda: A Picture Is Worth a Thousand Words",
+  "description": "In See the Graphics in Your Code, graphic nodes drew a light bulb as a light bulb. That works because a graphic is a picture. But what about the rest of a program, the methods that sort, count and add up? They can be pictures too.\nHere is the main method of a small company that makes bicycles:\nmain with icons, and the same main without them You can read the left one without knowing any LQ. Orders come in at the shop. Purchasing buys the parts and the workshop builds the bicycles. Inspection checks them, packing boxes them, and the truck takes them away. Billing sends the invoices, and the money ends up in the accounts, along with what the parts cost.\n",
+  "keywords": [
+    "programming", "dataflow", "languages", "visual-programming", "programming-languages", "graphics", "howto"
+  ],
+  "articleBody": "In See the Graphics in Your Code, graphic nodes drew a light bulb as a light bulb. That works because a graphic is a picture. But what about the rest of a program, the methods that sort, count and add up? They can be pictures too.\nHere is the main method of a small company that makes bicycles:\nmain with icons, and the same main without them You can read the left one without knowing any LQ. Orders come in at the shop. Purchasing buys the parts and the workshop builds the bicycles. Inspection checks them, packing boxes them, and the truck takes them away. Billing sends the invoices, and the money ends up in the accounts, along with what the parts cost.\nThe right one is the same program. Nothing about it changed except how it is drawn.\nAn Icon for a Method None of these steps draw anything. inspection takes a list of serial numbers and returns the ones that pass. billing adds up what is owed. They are ordinary methods, and each has been given an icon.\nAn icon is one of the project’s graphics. Give a method an icon, and every call of that method is drawn as that picture on the canvas. The terminals and wires stay where they always are, and the program runs as it did before. Only the drawing changes.\nTo give a method an icon, choose Icon ▸ from the method’s menu in the methods list, or use the Icon pop-up in the Details tab. Pick any graphic in the project, or choose New Icon… to start a new graphic named for the method and open it in the Picture tab to draw.\nDrawing the Icons The icons in BicycleWorks are graphics like any other, and they live in a space of their own, Pictures. Here is the shop:\nthe graphic shop: a card, then a wall, a door, a window and an awning An icon replaces the method’s text, so the method’s name isn’t shown. If you want the name seen, draw it into the picture. Every step here does that the same way, with a shared graphic called card. It takes two inputs, the words and a tint, and draws a rounded card with the words along the bottom. The shop passes Sales and a pale red. The cart passes Purchasing and an orange. Each icon then draws its own few shapes on top.\nBecause card gives every icon the same size, main lays out evenly. Its nodes are pinned in place so that no wire crosses another or runs behind a card.\nBehind the Picture Open any step and you are back to ordinary code. Here is inspection:\nthe method inspection, behind the magnifying glass A bicycle whose serial number divides by seven fails and stays behind. This week the workshop built twelve bicycles, numbered 1001 to 1012, and two of them failed. The program is a console program, and this is what it prints:\nDelivered Harbour Cycles: [1002, 1003, 1004] Ana Reyes: [1005] City Couriers: [1006, 1007, 1009, 1010] Hill Street Hire: [1011, 1012] Income 6400 Parts 3600 Profit 2800 Nothing in the output is a picture. The pictures are for the people who read the code.\nVisual Cues A diagram already shows how a program fits together. What it doesn’t show at a glance is what each part is for. A name like purchasing(orders) tells you, if you stop to read it. A shopping cart tells you before you have read anything.\nThat matters most at the top of a program, where a reader is deciding where to look next. An icon is a signpost: this step handles money, this one ships things, this one checks the work. Open the step to see how it does it.\nUse icons where they help. Not every method needs one, and a diagram full of pictures can be as hard to read as one full of text. But for the handful of steps that say what a program does, a picture really can be worth a thousand words.\n",
+  "wordCount" : "679",
+  "inLanguage": "en",
+  "datePublished": "2026-12-10T15:30:00-04:00",
+  "dateModified": "2026-12-10T15:30:00-04:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/bicycle-works/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang-try.wickund.workers.dev" title="Try It">
+                    <span>Try It</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      LQ Graphics Coda: A Picture Is Worth a Thousand Words
+    </h1>
+    <div class="post-meta"><span title='2026-12-10 15:30:00 -0400 -0400'>December 10, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>In <a href="/blog/light-bulb/">See the Graphics in Your Code</a>, graphic nodes drew a light bulb as a light bulb. That works because a graphic <em>is</em> a picture. But what about the rest of a program, the methods that sort, count and add up? They can be pictures too.</p>
+<p>Here is the <code>main</code> method of a small company that makes bicycles:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of main drawn with icons: Sales, a shop front, wired to Purchasing, a shopping cart, and to Packing, a cardboard box; Purchasing wired to Workshop, a factory, then Inspection, a magnifying glass with a tick, then Packing; Packing wired to Delivery, a truck, and Billing, an invoice; Billing and Purchasing wired to Accounts, stacks of coins" width="45%" style="display: inline-block; vertical-align: top;" src="/blog/images/bicycle-works-main.png">
+    <img alt="The same diagram as text: sales, purchasing(orders), workshop(parts), inspection(built), packing(orders, good), delivery(parcels), billing(parcels) and accounts(income, parts), wired the same way" width="45%" style="display: inline-block; vertical-align: top;" src="/blog/images/bicycle-works-main-text.png">
+    <figcaption><code>main</code> with icons, and the same <code>main</code> without them</figcaption>
+</figure>
+<p>You can read the left one without knowing any LQ. Orders come in at the shop. Purchasing buys the parts and the workshop builds the bicycles. Inspection checks them, packing boxes them, and the truck takes them away. Billing sends the invoices, and the money ends up in the accounts, along with what the parts cost.</p>
+<p>The right one is the same program. Nothing about it changed except how it is drawn.</p>
+<h2 id="an-icon-for-a-method">An Icon for a Method<a hidden class="anchor" aria-hidden="true" href="#an-icon-for-a-method">#</a></h2>
+<p>None of these steps draw anything. <code>inspection</code> takes a list of serial numbers and returns the ones that pass. <code>billing</code> adds up what is owed. They are ordinary methods, and each has been given an <strong>icon</strong>.</p>
+<p>An icon is one of the project&rsquo;s graphics. Give a method an icon, and every call of that method is drawn as that picture on the canvas. The terminals and wires stay where they always are, and the program runs as it did before. Only the drawing changes.</p>
+<p>To give a method an icon, choose <strong>Icon ▸</strong> from the method&rsquo;s menu in the methods list, or use the <strong>Icon</strong> pop-up in the Details tab. Pick any graphic in the project, or choose <strong>New Icon…</strong> to start a new graphic named for the method and open it in the Picture tab to draw.</p>
+<h2 id="drawing-the-icons">Drawing the Icons<a hidden class="anchor" aria-hidden="true" href="#drawing-the-icons">#</a></h2>
+<p>The icons in BicycleWorks are graphics like any other, and they live in a space of their own, <code>Pictures</code>. Here is the shop:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the graphic shop: the text Sales and a pale red colour wired into a card, drawn as a rounded card labelled Sales, then its layers: a cream wall, a brown door, a blue window, a red awning and its pale stripes" width="100%" src="/blog/images/bicycle-works-shop.png">
+    <figcaption>the graphic <code>shop</code>: a card, then a wall, a door, a window and an awning</figcaption>
+</figure>
+<p>An icon replaces the method&rsquo;s text, so the method&rsquo;s name isn&rsquo;t shown. If you want the name seen, draw it into the picture. Every step here does that the same way, with a shared graphic called <code>card</code>. It takes two inputs, the words and a tint, and draws a rounded card with the words along the bottom. The shop passes <em>Sales</em> and a pale red. The cart passes <em>Purchasing</em> and an orange. Each icon then draws its own few shapes on top.</p>
+<p>Because <code>card</code> gives every icon the same size, <code>main</code> lays out evenly. Its nodes are pinned in place so that no wire crosses another or runs behind a card.</p>
+<h2 id="behind-the-picture">Behind the Picture<a hidden class="anchor" aria-hidden="true" href="#behind-the-picture">#</a></h2>
+<p>Open any step and you are back to ordinary code. Here is <code>inspection</code>:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of inspection: n % 7 != 0 applied to each serial number, and compress(passed, built) keeping those that pass, with the note: A bicycle whose number divides by seven fails, and stays behind" width="80%" style="margin: 0 auto;" src="/blog/images/bicycle-works-inspection.png">
+    <figcaption>the method <code>inspection</code>, behind the magnifying glass</figcaption>
+</figure>
+<p>A bicycle whose serial number divides by seven fails and stays behind. This week the workshop built twelve bicycles, numbered 1001 to 1012, and two of them failed. The program is a console program, and this is what it prints:</p>
+<pre tabindex="0"><code>Delivered
+  Harbour Cycles: [1002, 1003, 1004]
+  Ana Reyes: [1005]
+  City Couriers: [1006, 1007, 1009, 1010]
+  Hill Street Hire: [1011, 1012]
+Income 6400
+Parts  3600
+Profit 2800
+</code></pre><p>Nothing in the output is a picture. The pictures are for the people who read the code.</p>
+<h2 id="visual-cues">Visual Cues<a hidden class="anchor" aria-hidden="true" href="#visual-cues">#</a></h2>
+<p>A diagram already shows how a program fits together. What it doesn&rsquo;t show at a glance is what each part is <em>for</em>. A name like <code>purchasing(orders)</code> tells you, if you stop to read it. A shopping cart tells you before you have read anything.</p>
+<p>That matters most at the top of a program, where a reader is deciding where to look next. An icon is a signpost: this step handles money, this one ships things, this one checks the work. Open the step to see how it does it.</p>
+<p>Use icons where they help. Not every method needs one, and a diagram full of pictures can be as hard to read as one full of text. But for the handful of steps that say what a program does, a picture really can be worth a thousand words.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/graphics/">Graphics</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+    </ul>
+  </footer>
+</article>
+<aside class="author-aside">
+  <h3>About the Author</h3>
+  <div class="author-name">
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
+  </div>
+  <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
+</div>
+  <div class="author-links">
+    <a href="mailto:diagrammatic.programming@gmail.com">diagrammatic.programming@gmail.com</a>
+  </div>
+</aside>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
