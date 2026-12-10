@@ -113,33 +113,42 @@
     <loc>https://lqlang.org/docs/manual/08-appendices/</loc>
   </url><url>
     <loc>https://lqlang.org/blog/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/dataflow/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/graphics/</loc>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/howto/</loc>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/languages/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/programming/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/programming-languages/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/blog/light-bulb/</loc>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/visual-programming/</loc>
+    <lastmod>2026-12-10T06:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/blog/try-it/</loc>
     <lastmod>2026-12-08T11:00:00-03:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/try-it/</loc>
-    <lastmod>2026-12-08T11:00:00-03:00</lastmod>
-  </url><url>
-    <loc>https://lqlang.org/tags/visual-programming/</loc>
     <lastmod>2026-12-08T11:00:00-03:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/webassembly/</loc>
@@ -170,9 +179,6 @@
     <lastmod>2026-11-30T12:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/future-of-code/</loc>
-    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
-  </url><url>
-    <loc>https://lqlang.org/tags/howto/</loc>
     <lastmod>2026-11-30T12:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/llm/</loc>

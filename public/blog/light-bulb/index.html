@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>See the Graphics in Your Code | LQ Programming Language</title>
+<meta name="keywords" content="programming, dataflow, languages, visual-programming, programming-languages, graphics, howto">
+<meta name="description" content="Here is a small program: a light bulb and two buttons. Press On and the bulb lights. Press Off and it goes dark.
+
+    
+    
+    the program, off and on
+
+And here is the method that decides which bulb to show:">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/blog/light-bulb/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ed9f37c37c8197d6faf860eea73861cf881465b2a0b462d96f644997d8987420.css" integrity="sha256-7Z83w3yBl9b6&#43;GDupzhhz4gUZbKgtGLZb2RJl9iYdCA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/light-bulb/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/blog/light-bulb/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="See the Graphics in Your Code">
+  <meta property="og:description" content="Here is a small program: a light bulb and two buttons. Press On and the bulb lights. Press Off and it goes dark.
+the program, off and on And here is the method that decides which bulb to show:">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-10T06:00:00-04:00">
+    <meta property="article:modified_time" content="2026-12-10T06:00:00-04:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+    <meta property="article:tag" content="Visual-Programming">
+    <meta property="article:tag" content="Programming-Languages">
+    <meta property="article:tag" content="Graphics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="See the Graphics in Your Code">
+<meta name="twitter:description" content="Here is a small program: a light bulb and two buttons. Press On and the bulb lights. Press Off and it goes dark.
+
+    
+    
+    the program, off and on
+
+And here is the method that decides which bulb to show:">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "See the Graphics in Your Code",
+      "item": "https://lqlang.org/blog/light-bulb/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "See the Graphics in Your Code",
+  "name": "See the Graphics in Your Code",
+  "description": "Here is a small program: a light bulb and two buttons. Press On and the bulb lights. Press Off and it goes dark.\nthe program, off and on And here is the method that decides which bulb to show:\n",
+  "keywords": [
+    "programming", "dataflow", "languages", "visual-programming", "programming-languages", "graphics", "howto"
+  ],
+  "articleBody": "Here is a small program: a light bulb and two buttons. Press On and the bulb lights. Press Off and it goes dark.\nthe program, off and on And here is the method that decides which bulb to show:\nthe method bulb Those bulbs are not illustrations added to the diagram. They are graphic nodes, part of the program, and the IDE draws each one as the picture it makes. If lit is true, show this one. Otherwise, show that one.\nIn a text language, a drawing is a list of coordinates and colours, and you run the program to find out what it looks like. In LQ, you look at the code.\nAn Object Made of Sheets A graphic node calls a graphic: a method that is a picture. Open the lit bulb, bulbOn, and you find its parts:\nthe graphic bulbOn: glow, glass, wire and cap Each part is a layer. They are painted in order: the glow, then the glass, then the wire, then the cap. There is no output to wire up and no window to pass around. Every view that nothing else reads is a layer of the picture.\nSo where are the numbers? Choose View ▸ Nodes as Pictures to turn the pictures off, and the same graphic shows what it is made of:\nthe same graphic, as sheets These are property sheets. A sheet names the kind of object at the top, then gives one property per row. The glow is a ShadowV with a radius, a blur and a colour. The glass is a PathV filled with a Radial gradient, pale in the middle and golden at the edge. A sheet lists only the properties that matter, and everything else keeps its default.\nA row can hold an expression as well as a number. The glass’s path is outline, a value wired in from the method glassShape. The unlit bulb uses the same method, so both bulbs have the same glass.\nThe last layer, cap, isn’t a sheet. It is a call to another graphic, the metal screw, made of four boxes. Both bulbs use that too. Graphics are built from graphics, the way methods are built from methods.\nPictures That Know Their Inputs The buttons are a graphic as well. key draws a rounded box with a word on it, and takes the word as an input:\nthe method buttons Both buttons call the same graphic, yet one says Off and the other says On. The IDE draws each call with the values it can see wired to it. A value that is known only when the program runs can’t be shown this way, so the graphic is drawn with its defaults instead.\nThe rest reads straight down. Tappable pairs each button with what it does, turn(false) or turn(true), and HStack sets the two side by side. turn sets lit, the program’s one piece of state.\nDrawing Instead of Typing You don’t have to type the sheets.\nThe palette has a Graphics section. Drag out a disc, a box, some words or an image, and you have a sheet with its properties filled in. The Details tab shows the selected sheet as a form, with number fields, switches and colour wells. The Picture tab draws the whole graphic. Drag a layer to move it, or drag its handle to resize it, and the sheet’s rows are rewritten to match. Paste an SVG from a drawing program, and it arrives as sheets. Whichever you use, the result is the same: sheets in your program that you can read, change and wire.\nWhat You See Is What Runs The pictures on the canvas aren’t icons that someone chose. The compiler makes them by building each graphic and painting it with the same runtime your program uses. Change the glass from gold to green, and the node turns green, along with every node that uses it.\nA diagram already shows how a program fits together. With graphic nodes, it also shows what the program draws.\n",
+  "wordCount" : "671",
+  "inLanguage": "en",
+  "datePublished": "2026-12-10T06:00:00-04:00",
+  "dateModified": "2026-12-10T06:00:00-04:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/light-bulb/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang-try.wickund.workers.dev" title="Try It">
+                    <span>Try It</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      See the Graphics in Your Code
+    </h1>
+    <div class="post-meta"><span title='2026-12-10 06:00:00 -0400 -0400'>December 10, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>Here is a small program: a light bulb and two buttons. Press <strong>On</strong> and the bulb lights. Press <strong>Off</strong> and it goes dark.</p>
+<figure style="text-align: center;">
+    <img alt="The running program with the bulb off: a grey bulb above an Off and an On button" width="38%" style="display: inline-block;" src="/blog/images/light-bulb-run-off.png">
+    <img alt="The running program with the bulb on: a glowing yellow bulb above the same buttons" width="38%" style="display: inline-block;" src="/blog/images/light-bulb-run-on.png">
+    <figcaption>the program, off and on</figcaption>
+</figure>
+<p>And here is the method that decides which bulb to show:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the method bulb: a node drawn as a lit bulb and a node drawn as an unlit bulb, both wired to if(lit, {on}, {off}), which is wired to the output" width="100%" src="/blog/images/light-bulb-choice.png">
+    <figcaption>the method <code>bulb</code></figcaption>
+</figure>
+<p>Those bulbs are not illustrations added to the diagram. They are <strong>graphic nodes</strong>, part of the program, and the IDE draws each one as the picture it makes. If <code>lit</code> is true, show this one. Otherwise, show that one.</p>
+<p>In a text language, a drawing is a list of coordinates and colours, and you run the program to find out what it looks like. In LQ, you look at the code.</p>
+<h2 id="an-object-made-of-sheets">An Object Made of Sheets<a hidden class="anchor" aria-hidden="true" href="#an-object-made-of-sheets">#</a></h2>
+<p>A graphic node calls a <strong>graphic</strong>: a method that is a picture. Open the lit bulb, <code>bulbOn</code>, and you find its parts:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the graphic bulbOn: a yellow glow, the yellow glass with the glassShape method wired to it, an orange filament, and a metal cap, each drawn as its picture" width="80%" style="margin: 0 auto;" src="/blog/images/light-bulb-on-pictures.png">
+    <figcaption>the graphic <code>bulbOn</code>: glow, glass, wire and cap</figcaption>
+</figure>
+<p>Each part is a layer. They are painted in order: the glow, then the glass, then the wire, then the cap. There is no output to wire up and no window to pass around. Every view that nothing else reads is a layer of the picture.</p>
+<p>So where are the numbers? Choose <strong>View ▸ Nodes as Pictures</strong> to turn the pictures off, and the same graphic shows what it is made of:</p>
+<figure style="text-align: center;">
+    <img alt="The same graphic with pictures off: property sheets for a ShadowV and two PathVs, listing radius, blur, colour, path, width, height, fill and dy, and a call of cap" width="100%" src="/blog/images/light-bulb-on-sheets.png">
+    <figcaption>the same graphic, as sheets</figcaption>
+</figure>
+<p>These are <strong>property sheets</strong>. A sheet names the kind of object at the top, then gives one property per row. The glow is a <code>ShadowV</code> with a radius, a blur and a colour. The glass is a <code>PathV</code> filled with a <code>Radial</code> gradient, pale in the middle and golden at the edge. A sheet lists only the properties that matter, and everything else keeps its default.</p>
+<p>A row can hold an expression as well as a number. The glass&rsquo;s <code>path</code> is <code>outline</code>, a value wired in from the method <code>glassShape</code>. The unlit bulb uses the same method, so both bulbs have the same glass.</p>
+<p>The last layer, <code>cap</code>, isn&rsquo;t a sheet. It is a call to another graphic, the metal screw, made of four boxes. Both bulbs use that too. Graphics are built from graphics, the way methods are built from methods.</p>
+<h2 id="pictures-that-know-their-inputs">Pictures That Know Their Inputs<a hidden class="anchor" aria-hidden="true" href="#pictures-that-know-their-inputs">#</a></h2>
+<p>The buttons are a graphic as well. <code>key</code> draws a rounded box with a word on it, and takes the word as an input:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the method buttons: the text Off wired to a node drawn as an Off button, and On wired to a node drawn as an On button, each made Tappable with the action turn(false) or turn(true), and placed side by side by HStack" width="90%" style="margin: 0 auto;" src="/blog/images/light-bulb-buttons.png">
+    <figcaption>the method <code>buttons</code></figcaption>
+</figure>
+<p>Both buttons call the same graphic, yet one says <em>Off</em> and the other says <em>On</em>. The IDE draws each call with the values it can see wired to it. A value that is known only when the program runs can&rsquo;t be shown this way, so the graphic is drawn with its defaults instead.</p>
+<p>The rest reads straight down. <code>Tappable</code> pairs each button with what it does, <code>turn(false)</code> or <code>turn(true)</code>, and <code>HStack</code> sets the two side by side. <code>turn</code> sets <code>lit</code>, the program&rsquo;s one piece of state.</p>
+<h2 id="drawing-instead-of-typing">Drawing Instead of Typing<a hidden class="anchor" aria-hidden="true" href="#drawing-instead-of-typing">#</a></h2>
+<p>You don&rsquo;t have to type the sheets.</p>
+<ul>
+<li><strong>The palette</strong> has a Graphics section. Drag out a disc, a box, some words or an image, and you have a sheet with its properties filled in.</li>
+<li><strong>The Details tab</strong> shows the selected sheet as a form, with number fields, switches and colour wells.</li>
+<li><strong>The Picture tab</strong> draws the whole graphic. Drag a layer to move it, or drag its handle to resize it, and the sheet&rsquo;s rows are rewritten to match.</li>
+<li><strong>Paste an SVG</strong> from a drawing program, and it arrives as sheets.</li>
+</ul>
+<p>Whichever you use, the result is the same: sheets in your program that you can read, change and wire.</p>
+<h2 id="what-you-see-is-what-runs">What You See Is What Runs<a hidden class="anchor" aria-hidden="true" href="#what-you-see-is-what-runs">#</a></h2>
+<p>The pictures on the canvas aren&rsquo;t icons that someone chose. The compiler makes them by building each graphic and painting it with the same runtime your program uses. Change the glass from gold to green, and the node turns green, along with every node that uses it.</p>
+<p>A diagram already shows how a program fits together. With graphic nodes, it also shows what the program draws.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/graphics/">Graphics</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+    </ul>
+  </footer>
+</article>
+<aside class="author-aside">
+  <h3>About the Author</h3>
+  <div class="author-name">
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
+  </div>
+  <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
+</div>
+  <div class="author-links">
+    <a href="mailto:diagrammatic.programming@gmail.com">diagrammatic.programming@gmail.com</a>
+  </div>
+</aside>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
