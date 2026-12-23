@@ -6,8 +6,20 @@
     <description>Recent content in Dialects on LQ Programming Language</description>
     <generator>Hugo -- 0.157.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0400</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:00:00 -0400</lastBuildDate>
     <atom:link href="https://lqlang.org/tags/dialects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Say It, Draw It, Wire It: A Weather Station in LQ</title>
+      <link>https://lqlang.org/blog/weather-station/</link>
+      <pubDate>Wed, 23 Dec 2026 14:00:00 -0400</pubDate>
+      <guid>https://lqlang.org/blog/weather-station/</guid>
+      <description>&lt;p&gt;Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.&lt;/p&gt;
+&lt;figure style=&#34;text-align: center;&#34;&gt;
+    &lt;img alt=&#34;A dark instrument board showing Thursday: a thermometer at 13.5 degrees, a humidity dial at 88 per cent, a brass barometer at 998 hectopascals, a wind vane pointing south, a wind dial at 38 kilometres an hour, a rain gauge with 17 millimetres, a chart of the week&#39;s highs with Thursday lit in amber, and a plate reading Thursday, Rain, 9.5 to 13.5 degrees, pressure falling, dew point 11.5 degrees&#34; width=&#34;100%&#34; src=&#34;https://lqlang.org/blog/images/weather-station-board.png&#34;&gt;
+    &lt;figcaption&gt;Thursday was wet&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Two earlier posts looked at ways to write a node. In &lt;a href=&#34;https://lqlang.org/blog/dialects/&#34;&gt;Dialects&lt;/a&gt;, a node was a sentence. In &lt;a href=&#34;https://lqlang.org/blog/light-bulb/&#34;&gt;See the Graphics in Your Code&lt;/a&gt;, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Dialects: LQ and AI Interleaved</title>
       <link>https://lqlang.org/blog/dialects/</link>

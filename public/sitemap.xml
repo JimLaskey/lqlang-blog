@@ -113,36 +113,45 @@
     <loc>https://lqlang.org/docs/manual/08-appendices/</loc>
   </url><url>
     <loc>https://lqlang.org/blog/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/dataflow/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/tags/dialects/</loc>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/graphics/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/howto/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/languages/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
-    <loc>https://lqlang.org/blog/bicycle-works/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <loc>https://lqlang.org/tags/natural-language/</loc>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/programming/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/programming-languages/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/blog/weather-station/</loc>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/</loc>
-    <lastmod>2026-12-10T15:30:00-04:00</lastmod>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/visual-programming/</loc>
+    <lastmod>2026-12-23T14:00:00-04:00</lastmod>
+  </url><url>
+    <loc>https://lqlang.org/blog/bicycle-works/</loc>
     <lastmod>2026-12-10T15:30:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/blog/light-bulb/</loc>
@@ -175,9 +184,6 @@
     <loc>https://lqlang.org/tags/coding/</loc>
     <lastmod>2026-11-30T12:00:00-04:00</lastmod>
   </url><url>
-    <loc>https://lqlang.org/tags/dialects/</loc>
-    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
-  </url><url>
     <loc>https://lqlang.org/blog/dialects/</loc>
     <lastmod>2026-11-30T12:00:00-04:00</lastmod>
   </url><url>
@@ -185,9 +191,6 @@
     <lastmod>2026-11-30T12:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/llm/</loc>
-    <lastmod>2026-11-30T12:00:00-04:00</lastmod>
-  </url><url>
-    <loc>https://lqlang.org/tags/natural-language/</loc>
     <lastmod>2026-11-30T12:00:00-04:00</lastmod>
   </url><url>
     <loc>https://lqlang.org/tags/closures/</loc>

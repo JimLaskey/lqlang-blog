@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Say It, Draw It, Wire It: A Weather Station in LQ | LQ Programming Language</title>
+<meta name="keywords" content="programming, dataflow, languages, visual-programming, programming-languages, graphics, natural-language, dialects, howto">
+<meta name="description" content="Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.
+
+    
+    Thursday was wet
+
+Two earlier posts looked at ways to write a node. In Dialects, a node was a sentence. In See the Graphics in Your Code, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.">
+<meta name="author" content="Jim Laskey">
+<link rel="canonical" href="https://lqlang.org/blog/weather-station/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ed9f37c37c8197d6faf860eea73861cf881465b2a0b462d96f644997d8987420.css" integrity="sha256-7Z83w3yBl9b6&#43;GDupzhhz4gUZbKgtGLZb2RJl9iYdCA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lqlang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lqlang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lqlang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lqlang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lqlang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lqlang.org/blog/weather-station/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://lqlang.org/blog/weather-station/">
+  <meta property="og:site_name" content="LQ Programming Language">
+  <meta property="og:title" content="Say It, Draw It, Wire It: A Weather Station in LQ">
+  <meta property="og:description" content="Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.
+Thursday was wet Two earlier posts looked at ways to write a node. In Dialects, a node was a sentence. In See the Graphics in Your Code, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-23T14:00:00-04:00">
+    <meta property="article:modified_time" content="2026-12-23T14:00:00-04:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Dataflow">
+    <meta property="article:tag" content="Languages">
+    <meta property="article:tag" content="Visual-Programming">
+    <meta property="article:tag" content="Programming-Languages">
+    <meta property="article:tag" content="Graphics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Say It, Draw It, Wire It: A Weather Station in LQ">
+<meta name="twitter:description" content="Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.
+
+    
+    Thursday was wet
+
+Two earlier posts looked at ways to write a node. In Dialects, a node was a sentence. In See the Graphics in Your Code, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogs",
+      "item": "https://lqlang.org/blog/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Say It, Draw It, Wire It: A Weather Station in LQ",
+      "item": "https://lqlang.org/blog/weather-station/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Say It, Draw It, Wire It: A Weather Station in LQ",
+  "name": "Say It, Draw It, Wire It: A Weather Station in LQ",
+  "description": "Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.\nThursday was wet Two earlier posts looked at ways to write a node. In Dialects, a node was a sentence. In See the Graphics in Your Code, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.\n",
+  "keywords": [
+    "programming", "dataflow", "languages", "visual-programming", "programming-languages", "graphics", "natural-language", "dialects", "howto"
+  ],
+  "articleBody": "Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.\nThursday was wet Two earlier posts looked at ways to write a node. In Dialects, a node was a sentence. In See the Graphics in Your Code, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.\nThree Kinds of Node, One Diagram This is the method that draws the whole board:\nthe graphic station There are three kinds of node here:\nLQ. week() is a method call. It returns the week’s readings. Natural language. The two pills are natural nodes. Each says in English what it does: pick the chosen day’s reading, and the pressure the day before, or the same on the first day. Graphics. The dark panel is the wall. The other two pictures are the top and bottom rows of instruments, drawn as what they make. They are wired together like any other nodes. A sentence has typed inputs and outputs, so the reading it picks flows straight into the instruments that show it. Nothing special happens where one kind meets another.\nSaying It The method week reads the file. It is two sentences long:\nthe method week The slanted terminals on the second pill are the same ones any LQ node uses for iteration. The sentence describes what to do with one line, and the node does it for every line.\nThis is a good place for a sentence. Splitting a line at its commas and turning the pieces into numbers takes about a dozen nodes, and none of them says anything about weather.\nBehind the Sentence The compiler doesn’t read English. Every natural node carries a body, an ordinary LQ diagram that does what the sentence says, and the body is what gets compiled. The canvas shows the sentence, and the body stays out of sight until you ask for it with Show Resolution.\nHere is the sentence behind pressure falling on the board, and its body:\nthe method trend, and the body of its sentence Normally the IDE writes the body for you, by asking Claude when you save. In this example the bodies were written by hand. The program can’t tell the difference: either way the body is LQ, saved in the file, and building it never calls a model.\nThe body also answers a question the sentence leaves open. How much of a change counts as rising? Here, two hectopascals. If that matters to you, look at the body before you rely on the sentence, then put the number in the sentence or in a test. The weather station has a test for this one.\nDrawing It The chart of the week’s highs mixes all three kinds even more closely:\nthe graphic weekChart LQ does the arithmetic. It counts the days, numbers them, and finds the highest high. A sentence chooses the colours: amber for the chosen day’s pillar and steel grey for the others. Pictures show the result: the shelf, the pillars and the names of the days. Follow the wire from the sentence to the pillars, and there is the amber one. You can read the rule and see what it does in the same diagram.\nThe pictures can show Thursday because the project gives this graphic some sample values to be drawn with. Without them, the IDE would have no highs to draw until the program ran.\nWhich One, When? The weather station has eleven sentences among its nodes. It could have had none, or more. The choice is made node by node, and these are the rules of thumb I would take from it:\nWire it when the expression is already clear. max(v, m) doesn’t need a sentence. Say it when the reason matters more than the steps. How full a 25 millimetre rain gauge is today is easier to follow than the division and the clamp behind it. Draw it when the result is something to look at. A barometer is better seen than described. You aren’t locked in. Copy a sentence’s body, paste it into the method, and you have ordinary nodes to edit.\nMixing languages in one program usually means files, bindings and glue. Here it is one diagram, one set of types and one compiler. Each part of the program is written in whichever form says it best.\n",
+  "wordCount" : "747",
+  "inLanguage": "en",
+  "datePublished": "2026-12-23T14:00:00-04:00",
+  "dateModified": "2026-12-23T14:00:00-04:00",
+  "author":{
+    "@type": "Person",
+    "name": "Jim Laskey"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lqlang.org/blog/weather-station/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LQ Programming Language",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lqlang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://lqlang.org/" accesskey="h" title="LQ Programming Language (Alt + H)">LQ Programming Language</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://lqlang.org/why-lq/" title="Why LQ">
+                    <span>Why LQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/learn/" title="Learn">
+                    <span>Learn</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/docs/" title="Docs">
+                    <span>Docs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/examples/" title="Examples">
+                    <span>Examples</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang-try.wickund.workers.dev" title="Try It">
+                    <span>Try It</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/roadmap/" title="Roadmap">
+                    <span>Roadmap</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/talks/" title="Talks">
+                    <span>Talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/blog/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://lqlang.org/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    
+<aside class="lq-notice" role="note" aria-label="Experimental work">
+  <span class="lq-notice-label">Experimental</span>
+  <span class="lq-notice-text">LQ is experimental work in progress. The language, its tools and this documentation are changing, and may differ from what you see here.</span>
+</aside>
+
+    <main class="main">
+
+<div class="post-with-sidebar">
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Say It, Draw It, Wire It: A Weather Station in LQ
+    </h1>
+    <div class="post-meta"><span title='2026-12-23 14:00:00 -0400 AST'>December 23, 2026</span>&nbsp;·&nbsp;<span>Jim Laskey</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>Here is a weather station. It reads a week of weather from a file and shows it a day at a time, on eight instruments. The arrow keys or a click choose the day.</p>
+<figure style="text-align: center;">
+    <img alt="A dark instrument board showing Thursday: a thermometer at 13.5 degrees, a humidity dial at 88 per cent, a brass barometer at 998 hectopascals, a wind vane pointing south, a wind dial at 38 kilometres an hour, a rain gauge with 17 millimetres, a chart of the week's highs with Thursday lit in amber, and a plate reading Thursday, Rain, 9.5 to 13.5 degrees, pressure falling, dew point 11.5 degrees" width="100%" src="/blog/images/weather-station-board.png">
+    <figcaption>Thursday was wet</figcaption>
+</figure>
+<p>Two earlier posts looked at ways to write a node. In <a href="/blog/dialects/">Dialects</a>, a node was a sentence. In <a href="/blog/light-bulb/">See the Graphics in Your Code</a>, a node was a picture. This program uses both, along with ordinary LQ, often in the same diagram.</p>
+<h2 id="three-kinds-of-node-one-diagram">Three Kinds of Node, One Diagram<a hidden class="anchor" aria-hidden="true" href="#three-kinds-of-node-one-diagram">#</a></h2>
+<p>This is the method that draws the whole board:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the graphic station: the call week() and the input day are wired to two pills, pick the chosen day's reading, and the pressure the day before, or the same on the first day. The pills are wired to two nodes drawn as rows of instruments. A third picture, a dark panel, stands alone" width="100%" src="/blog/images/weather-station-diagram.png">
+    <figcaption>the graphic <code>station</code></figcaption>
+</figure>
+<p>There are three kinds of node here:</p>
+<ul>
+<li><strong>LQ.</strong> <code>week()</code> is a method call. It returns the week&rsquo;s readings.</li>
+<li><strong>Natural language.</strong> The two pills are <strong>natural nodes</strong>. Each says in English what it does: <em>pick the chosen day&rsquo;s reading</em>, and <em>the pressure the day before, or the same on the first day</em>.</li>
+<li><strong>Graphics.</strong> The dark panel is the wall. The other two pictures are the top and bottom rows of instruments, drawn as what they make.</li>
+</ul>
+<p>They are wired together like any other nodes. A sentence has typed inputs and outputs, so the reading it picks flows straight into the instruments that show it. Nothing special happens where one kind meets another.</p>
+<h2 id="saying-it">Saying It<a hidden class="anchor" aria-hidden="true" href="#saying-it">#</a></h2>
+<p>The method <code>week</code> reads the file. It is two sentences long:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the method week: a pill, read the lines of the weather file, without its heading, wired to a second pill, make a reading from each line, wired to the output" width="58%" style="margin: 0 auto;" src="/blog/images/weather-station-week.png">
+    <figcaption>the method <code>week</code></figcaption>
+</figure>
+<p>The slanted terminals on the second pill are the same ones any LQ node uses for iteration. The sentence describes what to do with one line, and the node does it for every line.</p>
+<p>This is a good place for a sentence. Splitting a line at its commas and turning the pieces into numbers takes about a dozen nodes, and none of them says anything about weather.</p>
+<h2 id="behind-the-sentence">Behind the Sentence<a hidden class="anchor" aria-hidden="true" href="#behind-the-sentence">#</a></h2>
+<p>The compiler doesn&rsquo;t read English. Every natural node carries a <strong>body</strong>, an ordinary LQ diagram that does what the sentence says, and the body is what gets compiled. The canvas shows the sentence, and the body stays out of sight until you ask for it with <strong>Show Resolution</strong>.</p>
+<p>Here is the sentence behind <em>pressure falling</em> on the board, and its body:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the method trend: two inputs wired to the pill, say whether the pressure is rising, falling or steady, wired to the output" width="75%" style="margin: 0 auto;" src="/blog/images/weather-station-trend.png">
+    <img alt="LQ diagram of the pill's body: now - was, wired to change >= 2.0 and change <= -2.0, both wired to a guard that answers rising, falling or steady" width="70%" style="margin: 0 auto;" src="/blog/images/weather-station-trend-body.png">
+    <figcaption>the method <code>trend</code>, and the body of its sentence</figcaption>
+</figure>
+<p>Normally the IDE writes the body for you, by asking Claude when you save. In this example the bodies were written by hand. The program can&rsquo;t tell the difference: either way the body is LQ, saved in the file, and building it never calls a model.</p>
+<p>The body also answers a question the sentence leaves open. How much of a change counts as <em>rising</em>? Here, two hectopascals. If that matters to you, look at the body before you rely on the sentence, then put the number in the sentence or in a test. The weather station has a test for this one.</p>
+<h2 id="drawing-it">Drawing It<a hidden class="anchor" aria-hidden="true" href="#drawing-it">#</a></h2>
+<p>The chart of the week&rsquo;s highs mixes all three kinds even more closely:</p>
+<figure style="text-align: center;">
+    <img alt="LQ diagram of the graphic weekChart: the inputs highs, names and day; the nodes length(highs), 0..count and max(v, m); the pill, amber for the chosen day's pillar and steel grey for the others; and three pictures, an empty shelf, seven pillars with the fourth in amber, and the names of the days" width="100%" src="/blog/images/weather-station-chart.png">
+    <figcaption>the graphic <code>weekChart</code></figcaption>
+</figure>
+<ul>
+<li><strong>LQ</strong> does the arithmetic. It counts the days, numbers them, and finds the highest high.</li>
+<li><strong>A sentence</strong> chooses the colours: <em>amber for the chosen day&rsquo;s pillar and steel grey for the others</em>.</li>
+<li><strong>Pictures</strong> show the result: the shelf, the pillars and the names of the days.</li>
+</ul>
+<p>Follow the wire from the sentence to the pillars, and there is the amber one. You can read the rule and see what it does in the same diagram.</p>
+<p>The pictures can show Thursday because the project gives this graphic some sample values to be drawn with. Without them, the IDE would have no highs to draw until the program ran.</p>
+<h2 id="which-one-when">Which One, When?<a hidden class="anchor" aria-hidden="true" href="#which-one-when">#</a></h2>
+<p>The weather station has eleven sentences among its nodes. It could have had none, or more. The choice is made node by node, and these are the rules of thumb I would take from it:</p>
+<ul>
+<li><strong>Wire it</strong> when the expression is already clear. <code>max(v, m)</code> doesn&rsquo;t need a sentence.</li>
+<li><strong>Say it</strong> when the reason matters more than the steps. <em>How full a 25 millimetre rain gauge is today</em> is easier to follow than the division and the clamp behind it.</li>
+<li><strong>Draw it</strong> when the result is something to look at. A barometer is better seen than described.</li>
+</ul>
+<p>You aren&rsquo;t locked in. Copy a sentence&rsquo;s body, paste it into the method, and you have ordinary nodes to edit.</p>
+<p>Mixing languages in one program usually means files, bindings and glue. Here it is one diagram, one set of types and one compiler. Each part of the program is written in whichever form says it best.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lqlang.org/tags/programming/">Programming</a></li>
+      <li><a href="https://lqlang.org/tags/dataflow/">Dataflow</a></li>
+      <li><a href="https://lqlang.org/tags/languages/">Languages</a></li>
+      <li><a href="https://lqlang.org/tags/visual-programming/">Visual-Programming</a></li>
+      <li><a href="https://lqlang.org/tags/programming-languages/">Programming-Languages</a></li>
+      <li><a href="https://lqlang.org/tags/graphics/">Graphics</a></li>
+      <li><a href="https://lqlang.org/tags/natural-language/">Natural-Language</a></li>
+      <li><a href="https://lqlang.org/tags/dialects/">Dialects</a></li>
+      <li><a href="https://lqlang.org/tags/howto/">Howto</a></li>
+    </ul>
+  </footer>
+</article>
+<aside class="author-aside">
+  <h3>About the Author</h3>
+  <div class="author-name">
+    <a href="https://lqlang.org/authors/jimlaskey/">Jim Laskey</a>
+  </div>
+  <div class="author-bio"><p>Jim Laskey has been developing compilers and runtimes for over 50 years. He was the Chief Architect of the Prograph visual programming language in the 1980s and is currently working on a new diagrammatic programming language. Prior to retiring, he worked at Symantec, Apple, Azul, Sun and Oracle.</p>
+</div>
+  <div class="author-links">
+    <a href="mailto:diagrammatic.programming@gmail.com">diagrammatic.programming@gmail.com</a>
+  </div>
+</aside>
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lqlang.org/">LQ Programming Language</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
