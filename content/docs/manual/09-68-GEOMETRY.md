@@ -653,6 +653,25 @@ Size(w: 88, h: 30)
 `VList`, `VFit` and `VStack` measure with `measureColumn`, and their
 horizontal twins with `measureRow`.
 
+### `sizesAsDrawn` and `sizedAsDrawn`
+
+`sizesAsDrawn(on: boolean)`
+
+`sizedAsDrawn() -> boolean`
+
+`measure` answers by rule: a `TextV` half its point size a letter, a list
+or a stack its children added.  A parent with room to spare never notices
+the difference, and the numbers are the same on every machine.  A program
+that draws a view **alone**, in bounds of exactly its own measure, needs
+the size the view is drawn well at.  After `sizesAsDrawn(true)`, `measure`
+answers that instead, for the whole program: a `TextV` is as wide as its
+text is drawn (`windowTextWidth`), and a container that divides its bounds
+equally — `VList`, `HList`, `VStack`, `HStack` — is its largest child for
+each of them, so that none is given less than it needs.  `sizedAsDrawn`
+says which is in force; it is false unless asked.  `lqc picture` asks for
+it when it draws a view of an ordinary method — a button, a row of them —
+as what it makes.
+
 ---
 
 ## Machinery

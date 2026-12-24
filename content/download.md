@@ -6,7 +6,7 @@ hideAuthor = true
 +++
 
 LQ runs on macOS.  Each installer includes the compiler, `lqc`; the
-runtime library; the LiquidIDE app; and a folder of starter projects.
+runtime library; the LQIDE app; and a folder of starter projects.
 
 **Installers are coming soon.**  They will be posted on this page.
 

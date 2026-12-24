@@ -4,7 +4,7 @@ hideMeta = true
 hideAuthor = true
 +++
 
-LQ (Liquid) is a visual dataflow programming language.  Programs are
+LQLANG (LQ for short) is a visual dataflow programming language.  Programs are
 diagrams of nodes and connections, saved as text, and compiled to native
 code through LLVM.
 

@@ -54,7 +54,7 @@
       <guid>https://lqlang.org/blog/try-it/</guid>
       <description>&lt;p&gt;There is a new item in the menu at the top of this site: &lt;strong&gt;Try It&lt;/strong&gt;. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.&lt;/p&gt;
 &lt;h2 id=&#34;what-you-get&#34;&gt;What You Get&lt;/h2&gt;
-&lt;p&gt;Try It is &lt;strong&gt;LiquidWeb&lt;/strong&gt;, the same IDE that runs on Windows and Linux (see &lt;a href=&#34;https://lqlang.org/blog/cross-platform/&#34;&gt;One Diagram, Runs Everywhere&lt;/a&gt;). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.&lt;/p&gt;</description>
+&lt;p&gt;Try It is &lt;strong&gt;LQIDE Web&lt;/strong&gt;, the same IDE that runs on Windows and Linux (see &lt;a href=&#34;https://lqlang.org/blog/cross-platform/&#34;&gt;One Diagram, Runs Everywhere&lt;/a&gt;). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.&lt;/p&gt;</description>
     </item>
     <item>
       <title>One Diagram, Runs Everywhere</title>

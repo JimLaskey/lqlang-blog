@@ -971,8 +971,24 @@ instead of drawing — so the method that paints a picture also exports it
 (Chapter 34).  `svgRecordBegin` answers 1, or 0 when nothing is recorded:
 the window is already recording SVG or PDF, `w` or `h` is 0 or less, or
 the file cannot be written.  `svgRecordEnd` finishes the file and answers
-1, or 0 when nothing was being recorded.  Text is written as `<text>`
-elements in the face it was measured with.
+1, or 0 when nothing was being recorded — or 2 when something drawn has no
+form every reader of SVG draws: a blend, which only some do, or a clip that
+cuts out, which is not in the file.  Text is written as `<text>` elements in
+the face it was measured with, a pushed layer as a `<g>` with its opacity, and
+no `<filter>` is, since many programs ignore one: a colour filter changes the
+shapes' own colours, a blurred disc is a gradient, and a drop shadow, any
+other blur, and a paint SVG has no words for (a sweep gradient, a shader of the
+program's own) are images of that one thing.
+
+### `svgRecordedText`
+
+`svgRecordedText(handle: i64) -> boolean`
+
+True when the recording `svgRecordEnd` last closed on this handle drew
+text, by whatever call it came: a label, a paragraph, the text of an SVG
+drawn into the recording, text under a blur.  A picture test asks it
+(`expectPicture`, Chapter 75), since text is the one thing a picture is not
+the same in on every machine.
 
 Here `exported` records once, the first time its page is shown, and
 draws the file back on every frame at its own size:
@@ -1025,6 +1041,11 @@ and starts clear; `scale` is the pixels to each unit, 2 for a picture as
 sharp as a dense display shows.  It answers 0 when the surface cannot be
 made: a width, height or scale of 0 or less, or 64 open already.  `surfaceClose` frees it,
 and does nothing for a handle that is not an open surface.
+A surface is drawn by one rasteriser on every machine, so that a picture
+with no text can be held to a file wherever the test runs
+(`expectPicture`, Chapter 75).  A window is drawn the fastest way its
+machine has, and the edge of a shape there may be a shade off another
+machine's.
 
 `tests/projects/SurfaceDraw` draws a red bar and a blue disc on one, reads
 two pixels back, and records the same scene as SVG.

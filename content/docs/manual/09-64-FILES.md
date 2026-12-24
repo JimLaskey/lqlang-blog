@@ -15,7 +15,7 @@ way.  A path is a plain `String` with `/` as the separator.
 
 ## How a file method reports failure
 
-No file method throws.  Each says what happened in its result:
+No file method but `resource` throws.  Each says what happened in its result:
 
 | Methods | Success | Failure |
 |---|---|---|
@@ -46,6 +46,19 @@ receives that directory as its `dir` input, from this method:
 ---
 
 ## Where files are
+
+### `resource`
+
+`resource(name: String, space: String = thisSpace) -> String`
+
+The path of a file that belongs to the project: `resource("images/dial.png")`
+is `images/dial.png` in the project's `resources` folder, wherever the program
+is started.  In a space of an imported project it is that project's file, and
+`resource("Instruments:images/dial.png")` asks for another project's by name.
+A name written out that is no file is an error when the program is built; one
+made while it runs throws `resource`.  Leave `space` alone except in a method
+that takes a resource's name from its caller, which declares the same input
+and passes it on.
 
 ### `tempDirectory` and `currentDirectory`
 

@@ -14,19 +14,19 @@ When it finishes you have:
 
 | What | Where |
 |---|---|
-| The compiler, `lqc` | `~/Library/LiquidIDE/bin/lqc` |
-| The IDE | `/Applications/LiquidIDE.app` |
+| The compiler, `lqc` | `~/Library/LQIDE/bin/lqc` |
+| The IDE | `/Applications/LQIDE.app` |
 | Starter programs | `~/Documents/LQ Projects/` |
 
 Installing a newer version leaves your own projects alone.
 
 ## Your first program
 
-Open **LiquidIDE** and open the **HelloWorld** starter project, or run it
+Open **LQIDE** and open the **HelloWorld** starter project, or run it
 from the terminal:
 
 ```bash
-~/Library/LiquidIDE/bin/lqc run ~/Documents/LQ\ Projects/HelloWorld
+~/Library/LQIDE/bin/lqc run ~/Documents/LQ\ Projects/HelloWorld
 ```
 
 Hello World is two nodes: a text node and a call to `println`.  See it in

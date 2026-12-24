@@ -66,7 +66,7 @@ in-place `set!` and atomic `set~`.
 | `View` | the view layer: every view type (`RectV`, `TextV`, `Padded`, `Background`, the stacks and lists, `Tappable` …), the widgets (`TextField`, `SelectList`, `Table`, `Tabs`, `Form`, `HSplit`, `Palette`, `TextEditor`, `CommandLine`), `paintView` for each, and `measure` | Chapter 75 |
 | `ViewNode` | the tree the builder form (`VStack { … }`) assembles: `ViewNode`, `newViewNode`, `addChild` | Chapter 75 |
 | `Editing` | the keyboard and mouse handling the text widgets share: typing, erasing, Home and End, arrows, selection, clipboard, undo, and where a caret or a selection is drawn | Chapter 57 |
-| `Menu` | `MenuItem`, `applyMenu`, `addItem`, the modifier bits `SHIFT` `CTRL` `OPT` `CMD`, and the key helpers `keyHit`, `modBit`, `isAction` | Chapters 73–74 |
+| `Menu` | `MenuItem`, `applyMenu`, `addItem`, the modifier bits `SHIFT` `CTRL` `OPT` `CMD`, the key helpers `keyHit`, `modBit`, `isAction`, and `menuView`, `shortcutText`, `keyName`, `modifierMarks` | Chapters 73–74 |
 
 ## Reading a library method as a diagram
 

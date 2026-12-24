@@ -514,6 +514,68 @@ given its own measure to be centred in, and what it paints more than 256
 points outside that is left out.  `lqc picture` makes a project's graphics
 into files with it; `tests/projects/GraphicSave` holds it.
 
+### `viewSaveSvg`
+
+`viewSaveSvg(view: Any, path: String, size: Size, origin: Point) -> (whole: boolean)`
+
+Saves the same picture as an SVG document, which stays sharp at any size:
+give it the `size` and `origin` that `viewSavePng` answered for the view.
+Shapes, text, gradients and clips are elements, a fade is a `<g>` with its
+opacity, a colour filter is in the shapes' own colours, and a blurred disc is
+a gradient.  Only a drop shadow's shadow, any other blur, and what SVG has no
+words for — a sweep gradient, a program's own shader — are images, each of
+that one thing.  So the file looks the same in a program that draws no SVG
+filter, as many do not.  `whole` is false when the file could not be written,
+or when the view painted something not every program would draw: a blend.
+`lqc picture` saves one beside each PNG, and the IDEs' Copy as SVG copies it;
+`tests/projects/GraphicSvg` draws each kind of view back from its file and
+compares it with the PNG.
+
+### `expectPicture`
+
+`expectPicture(view: Any, path: String, scale: i64 = 2)`
+
+A picture test.  In a `test`, it paints `view` as `viewSavePng` does and
+holds it to the PNG at `path` — from the project's folder — pixel for pixel:
+
+```
+test badgeHolds {
+  made: Pile = badge
+  file = "pictures/badge.png"
+  expectPicture(made, file)
+}
+```
+
+When the two differ the test fails, as an `expect` does, and says how:
+
+```
+expect failed picture pictures/badge.png: 218 of 3200 pixels differ from the file; what it painted is .build/picture-tests/pictures_badge.png
+```
+
+— or both sizes, when they are not the same size.  What the test painted is
+kept under the project's `.build/picture-tests`, so the two can be looked at
+side by side; the file it is held to is never written by a test that fails.
+To make the file, or to accept a picture that changed on purpose, run
+`lqc test --record`: each picture test writes its file as what it painted,
+and passes.  With no file and no `--record` the test fails and says so.
+
+A picture that draws **text** is refused, recorded or not — a label, a
+paragraph, text in an SVG it draws, text under a blur.  Text is drawn with
+the machine's fonts, and is not the same on every machine; a picture test
+that held it would pass on yours and fail on the next.  A picture that
+paints nothing is refused too.  `tests/picture/Tested` holds three pictures
+this way — a plate and a disc, a gradient, a blur — and
+`tests/check_picture_test.sh` holds the rest.
+
+Two pixels are the same when they are within rounding of each other.  A
+machine rounds a blend — the edge of a shape, a fade — a step up or down
+as its processor divides, so the same picture painted on two machines may
+be a step apart along every edge.  Each channel is compared as it is
+drawn, its colour times its alpha, and may be two steps of 255 apart; no
+more.  So a picture recorded on one machine holds on another, and the
+cost is that a colour changed by one or two steps of 255 is not seen: a
+plate three steps redder fails over the whole plate.
+
 ## Views that take input
 
 Each wraps a child, paints it, and registers the child's bounds with the
@@ -1154,6 +1216,11 @@ What the widgets and the frame loop use inside.  These have no examples.
   `paintListH(items_arr: [Any], w: i64, rect: Rect, spacing: i64)` — the
   equal division of `VList` and `HList`, and the per-child painting by
   type; `Tabs` paints its open child through `paintListV`.
+- `measureDivided(kids: [Any], spacing: i64, down: boolean) -> Size` — the
+  natural size of a container that divides its bounds equally, down or
+  across: `measureColumn` or `measureRow`, or, where sizes are as drawn
+  (`sizesAsDrawn`, Chapter 68), `measureCells(kids, spacing, down)`: the
+  largest child's size for each child, and the spacing between.
 - `paintDisc(f: Color, w: i64, cx: f64, cy: f64, r: f64)`, and the same
   taking a `Paint`, a `Radial` or a `Linear | Sweep` — `DiscV`'s painting, one overload for
   each thing its `fill` may be.
@@ -1198,6 +1265,26 @@ What the widgets and the frame loop use inside.  These have no examples.
   bottom: i64)` — the box of the pixels that are not clear; with none,
   left is past right; `inkedWith(p, wide, i, l, t, r, b)` is its one step,
   the box grown to hold the `i`th pixel.  The two steps of `viewSavePng`.
+- `pictureArea(view: Any) -> Size` — the surface `viewSavePng` and
+  `viewSaveSvg` paint `view` on: its measure made even, and 256 points more
+  on every side.
+- `pictureMoved(view: Any, origin: Point) -> Rect` — where `view`'s bounds
+  go on a surface that holds just its picture; `viewSaveSvg` and a picture
+  test's look for text paint it there.
+- The steps of `expectPicture`: `pictureKept(path: String) -> String`, where
+  what was painted is kept; `pictureHasText(view: Any, kept: String, size:
+  Size, origin: Point) -> boolean`, the picture painted once more into an
+  SVG recording and `svgRecordedText` asked; `pictureVerdict(path, kept,
+  size, text) -> String`, why the test fails, "" when it holds;
+  `pictureHeld(path, kept) -> String`, recorded under `LQ_PICTURE_RECORD=1`
+  and else compared; `pictureRecorded(kept, path) -> String`, the copy;
+  `pictureDifference(path, kept) -> String`, in size or in pixels, counted
+  one pair at a time by `pixelsApart(a: i64, b: i64, n: i64) -> i64`,
+  which asks `pixelFar(a: i64, b: i64) -> i64` — 1 when two pixels are
+  further apart than rounding, each channel by `channelApart(a, b,
+  alphaA, alphaB, shift, most) -> i64` against `pictureSlack() -> i64`; and
+  `picturePixels(path: String) -> (pixels: [i64], wide: i64, high: i64)`, a
+  PNG file's pixels.
 - `paintFitV(children: [Any], heights: [f64], w: i64, rect: Rect,
   spacing: i64)` and `paintFitH(children, widths, …)` — `VFit` and
   `HFit`'s placement at the measured sizes.

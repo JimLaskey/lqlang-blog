@@ -10,10 +10,10 @@ There is a new item in the menu at the top of this site: **Try It**. Click it, a
 
 ## What You Get
 
-Try It is **LiquidWeb**, the same IDE that runs on Windows and Linux (see [One Diagram, Runs Everywhere](/blog/cross-platform/)). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.
+Try It is **LQIDE Web**, the same IDE that runs on Windows and Linux (see [One Diagram, Runs Everywhere](/blog/cross-platform/)). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.
 
 <figure style="text-align: center;">
-    <img alt="The Try It opening screen: Liquid IDE, with cards for the examples, the lessons, New Project and Upload Project" width="80%" src="/blog/images/try-it-landing.jpg">
+    <img alt="The Try It opening screen: LQIDE, with cards for the examples, the lessons, New Project and Upload Project" width="80%" src="/blog/images/try-it-landing.jpg">
     <figcaption>the opening screen</figcaption>
 </figure>
 

@@ -6,7 +6,7 @@ weight = 50
 Entering, arranging, running and debugging diagrams in the LQ IDE.  The
 language itself is Parts I–IV; this part is about the tool.  Every menu
 command with a key is listed in [Appendix F](08-APPENDICES.md).  The
-part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+part describes LQIDE on the Mac; the same IDE on an iPad and in a
 browser, and the places a program runs, are
 [Appendix I](08-APPENDICES.md#i-other-ides-and-run-modes).
 
@@ -29,6 +29,16 @@ A **project** is a folder holding a `.lqp` file and its **spaces**, one
 `.lqs` file each.  Each open project is a window; several open projects
 are tabs of one window.  A new project starts with one space, named for
 the project, holding an empty `main` method — the method a program runs.
+
+The first time you open a project that you did not make here, the IDE asks
+**Do you trust this project?**  Opening a project runs parts of it: the code
+that draws its pictures, programs its Git settings can name, and its lesson's
+tests.  **Trust** allows that for this project, and **Trust Everything in …**
+for every project in the folder around it, now and later.  With **Don't
+Trust** you can still read, edit and save, but pictures, the Git tab and the
+lesson stay off, and the IDE asks again the next time.  File ▸ Trust Project…
+asks at any moment.  Run, Build, Test and Debug run the project's code
+whatever you answered.
 
 ### The window
 
@@ -66,12 +76,20 @@ The upper list is the project's spaces.  **+** adds a space file or a
 folder, the trash can removes the selection, and the filter box narrows
 the list.  Selecting a space shows its methods below.
 
+**+** also imports another project (so does File ▸ Import Project…): its
+spaces are then part of this program, listed under its name after your own,
+and edited where they are.  A space of it that holds `main` or a test is left
+behind.  Right-click its row for Remove Import, which leaves its files alone.
+
 The **Methods** list shows each method with the number of nodes in it.
 Clicking a method puts its diagram on the canvas.  The list starts in
 document order, the order the methods are written in the file; the sort
 button chooses another order for viewing without changing the file, and
-**+** adds a method (so does File ▸ New Method, ⌘N).  Right-click a method
-to rename, duplicate or delete it.  Delete asks first when the method has
+**+** adds a method (so does File ▸ New Method, ⌘N), and File ▸ New Graphic
+(⌥⌘N) adds a graphic — a method that is a picture — holding one disc to
+start from.  Right-click a method
+to rename, duplicate or delete it, or to make it a graphic (Make Graphic)
+or a plain method again (Make Method).  Delete asks first when the method has
 nodes.  Each of these — adding, renaming, duplicating and deleting — is
 undone by Edit ▸ Undo (⌘Z).
 
@@ -385,16 +403,92 @@ Row Below**, a blank row under it, or **Delete Row**, which leaves the last
 row in place.  Type the field's name in the row's first cell and its value
 in the second.  The value is an expression: a name in it becomes an input
 of the sheet, wired from the value of that name, when Return is pressed or
-the sheet is deselected (Chapter 16).  LiquidWeb has the form, but not the
+the sheet is deselected (Chapter 16).  LQIDE Web has the form, but not the
 menu.
 
 Open a `graphic` and the **Picture** tab draws it, layer by layer, as `lqc`
 makes it.  Click a layer to select it, as on the canvas; drag it to move it,
-and its handle — the square at its corner, or at its side for a disc — to
-resize it.  Each drag writes the sheet's `dx` and `dy`, or its size, in whole
+and its handle — the square at its corner, at its side for a disc, at the
+end of a line — to resize it.  Each drag writes the sheet's `dx` and `dy`, or its size, in whole
 points, and is one Undo; the picture is made again a moment later.  The
-layers are listed below it, painted first to last, with the selected one's
-fields.
+layers are listed below it, painted first to last; Send Backward and Bring
+Forward beneath the list move the selected one a step in that order, one
+Undo each, and Add Layer adds one of the palette's graphics, or one of the
+project's images, painted over the rest.  Then come the selected layer's
+fields.  To make several layers one, select them on the canvas and choose
+Edit ▸ Group as Picture: they move into a new graphic, named `picture` and
+ready to rename, and a call of it takes their place — a layer that draws
+them all.
+
+A graphic that takes inputs is drawn here as a caller that wires nothing
+would make it: each input its default, or zero.  For a bar whose length is
+an input that is no picture at all.  The **Preview** section, under the
+layers, has a field for each input: what you write there is what the
+graphic is made with *for its picture* — on this tab, on its row in the
+methods list, on the canvas's corner plate.  It changes nothing the program
+does: a preview is kept in the project's file, not in the graphic, and a
+caller that leaves the input out still gets its default.  Empty a field to
+go back to the default.  A value that is not valid LQ is said beneath the
+fields, and the graphic is drawn without its preview until it is mended.
+
+A layer of a graphic, and a call of one in any method, is drawn on the
+canvas as the picture it makes, in place of its text, and the diagram makes
+room for it.  A call is drawn with the values you can see wired to it:
+`king(yes, no)` with `yes = true` beside it is the king `true` makes, while
+a value the diagram cannot know until the program runs — a parameter, a
+sum — is drawn as the graphic is with nothing wired.  A view in an
+ordinary method — a disc's sheet, say — is drawn the same way, from its own
+rows and the values you can see wired to it; a row that names a value the
+program has only when it runs is drawn with the view's default.  View ▸ Nodes as
+Pictures turns that off: each such node is its
+text again, with its picture small on its top right corner.  To type into
+one node's rows on the canvas, double-click it: it shows its rows in place
+of its picture, and takes a cell edit as any table does, until you select
+something else — then it is its picture again, made from what you typed.
+Double-click a node that is not a table again to bring its picture back
+sooner.  Or turn the pictures off to type into every node's rows; with
+them on, a layer's rows are also its fields in the Details panel.
+
+### An icon for a method
+
+A method that has nothing to do with pictures can be drawn as one too.  Give
+it an **icon**, one of the project's graphics, and every call of it is that
+picture on the canvas: a ruler, say, for a method that measures an array.
+Its terminals and wires are where they always are, and the program runs as
+it did.  The method's name is not shown; draw it into the graphic if you
+want it seen.  Select the node and Details says what it calls.
+
+Set one from the method's menu in the methods list, **Icon ▸**, or with the
+**Icon** pop-up in Details when the method is open and no node is selected:
+**None**, **New Icon…**, or any graphic of the project.  New Icon… makes a
+graphic named for the method, `sizeIcon` for `size`, holding a single disc,
+and opens it in the Picture tab to be drawn.  In Details each input of the
+graphic has a field, as a sheet's fields have, so several methods can share
+a graphic and each have its own colour.  Each change is one Undo.
+
+In the file it is a call of the graphic after the method's signature:
+
+```
+method size(items: [i64]) -> (n: i64) icon ruler {
+method width(box: Rect) -> (w: f64) icon ruler(Color(150.0, 200.0, 250.0)) {
+```
+
+The icon is the same for every call of the method — unless one of its
+arguments names an input of the method, as `icon bar(floor)` does for a
+method with an input `floor`.  Then each call is drawn with its own value:
+the number written or wired there, or the input's default where the diagram
+cannot know it.  Rename the graphic with
+Rename Method and Calls… and the icons that use it follow.  With View ▸
+Nodes as Pictures off, a call is its text again with the icon small on its
+corner.  A graphic and a test take no icon.
+
+The icon also stands beside the method's name wherever a list names it:
+its row in the methods list, Open Quickly and Find Callers, Method
+Reference, and the Calls of a selected node in Details.  A graphic has its
+own picture there.
+
+`tests/projects/BicycleWorks` is a whole program drawn this way: each step of a
+company is a method with an icon, so its `main` is a picture of the company.
 
 ### Help on the canvas
 
@@ -647,7 +741,9 @@ edit to a diagram, a whole drag being one step.  Edits are saved as they are
 made.
 
 Edit ▸ Copy as SVG (⌥⌘C) and Copy as Image (⌥⇧⌘C) put the method's diagram
-on the clipboard as a picture, for documents like this one.
+on the clipboard as a picture, for documents like this one.  A node drawn as
+its picture (View ▸ Nodes as Pictures) is that picture in the copy: in an SVG,
+its shapes, gradients and text, which stay sharp at any size and can be edited.
 
 ---
 

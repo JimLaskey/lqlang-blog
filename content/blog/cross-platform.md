@@ -29,7 +29,7 @@ And the desktop is only part of the story. The same program also runs in a brows
 
 ## Three Desktops
 
-On the Mac the IDE is **LiquidIDE**, a native app. On Windows and Linux it is **LiquidWeb**, the same IDE served as a page by the compiler, `lqc serve`, on that machine. It is the Mac's window letter for letter, with one addition: a menu bar across the top, holding the standardized menus with the same quick keys.
+On the Mac the IDE is **LQIDE**, a native app. On Windows and Linux it is **LQIDE Web**, the same IDE served as a page by the compiler, `lqc serve`, on that machine. It is the Mac's window letter for letter, with one addition: a menu bar across the top, holding the standardized menus with the same quick keys.
 
 Programs adapt the same way. A window draws the same picture with the same graphics library on all three systems. A program's shortcuts are written with `CMD`, which is ⌘ on the Mac and Ctrl on Windows and Linux, so ⌘Z there is Ctrl+Z with nothing in the program changed.
 
@@ -43,13 +43,13 @@ A program running in a page follows the system the page is viewed on, so its sho
 
 ## On the iPad
 
-**LiquidPad** is the IDE on an iPad. It has no compiler of its own. Instead it connects to a Mac running `lqc serve`, and the project lives on that Mac. The canvas, palette, details pane, console and debugger are all there, adapted for touch. The keys a hand on a Mac would hold (Option to detach a node from its group, Shift to extend a selection, Command to toggle one) become latches in the command bar, tapped on and off.
+**LQPad** is the IDE on an iPad. It has no compiler of its own. Instead it connects to a Mac running `lqc serve`, and the project lives on that Mac. The canvas, palette, details pane, console and debugger are all there, adapted for touch. The keys a hand on a Mac would hold (Option to detach a node from its group, Shift to extend a selection, Command to toggle one) become latches in the command bar, tapped on and off.
 
 **Run** runs the program on the iPad itself. A program that opens a window fills the screen, with a Stop button over it. A toggle beside Run sends it to the Mac instead.
 
 ### Writing with Apple Pencil
 
-The iPad brings something no desktop has: you can write your program by hand. LiquidPad supports **Scribble**, the iPad's handwriting input for Apple Pencil, directly on the canvas.
+The iPad brings something no desktop has: you can write your program by hand. LQPad supports **Scribble**, the iPad's handwriting input for Apple Pencil, directly on the canvas.
 
 - **Write over a node** and the handwriting becomes the node's text. The node opens for editing, and what you write lands in it.
 - **Keep writing** to the right of the node, and the next word continues the same expression.
@@ -63,10 +63,10 @@ This fits LQ well. A node holds one short expression, such as `x * x` or `sort(x
 
 | Where | The IDE | Where the program runs |
 |---|---|---|
-| **macOS** | LiquidIDE | the Mac |
-| **Windows** | LiquidWeb | the Windows machine |
-| **Linux** | LiquidWeb | the Linux machine |
+| **macOS** | LQIDE | the Mac |
+| **Windows** | LQIDE Web | the Windows machine |
+| **Linux** | LQIDE Web | the Linux machine |
 | **Browser** | any of the above | the browser, as WebAssembly |
-| **iPad** | LiquidPad, with Apple Pencil | the iPad, or the Mac it connects to |
+| **iPad** | LQPad, with Apple Pencil | the iPad, or the Mac it connects to |
 
 One graph. Five places. Zero porting.

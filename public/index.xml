@@ -301,7 +301,7 @@ together into one program.&lt;/p&gt;</description>
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;encode([i64], i64) -&amp;gt; [i64]&lt;/code&gt;&lt;/strong&gt; — The digits of n in a mixed radix, most significant first (&lt;code&gt;⊤&lt;/code&gt;): encode([24, 60, 60], 3725) is [1, 2, 5].&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;equal&lt;/code&gt;&lt;/strong&gt; — Element-wise equality as a mask (or |[boolean]|); &lt;code&gt;==&lt;/code&gt; between arrays instead asks whether the whole values match. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+18 more overloads)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;expand&lt;/code&gt;&lt;/strong&gt; — Spreads x into the true positions of mask, the type&amp;rsquo;s zero elsewhere (APL&amp;rsquo;s &lt;code&gt;\&lt;/code&gt;); the trues must number length(x). &lt;code&gt;([boolean], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([boolean], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([boolean], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;first&lt;/code&gt;&lt;/strong&gt; — The first element of an array (&lt;code&gt;⊃&lt;/code&gt;); an empty array is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;first&lt;/code&gt;&lt;/strong&gt; — The first element of an array (&lt;code&gt;⊃&lt;/code&gt;); an empty array is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([Any]) -&amp;gt; Any&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;gradeDown&lt;/code&gt;&lt;/strong&gt; — The permutation that sorts x descending (&lt;code&gt;⍒&lt;/code&gt;): stable, so equal elements keep their order; select(x, it) sorts. &lt;code&gt;([f64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;gradeUp&lt;/code&gt;&lt;/strong&gt; — The permutation that sorts x ascending (&lt;code&gt;⍋&lt;/code&gt;): stable, NaN last, Strings by bytes; select(x, gradeUp(x)) sorts. &lt;code&gt;([f64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;greater&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;gt;&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
@@ -335,7 +335,7 @@ together into one program.&lt;/p&gt;</description>
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;intersect&lt;/code&gt;&lt;/strong&gt; — The elements of x that also occur in y, in x&amp;rsquo;s order with x&amp;rsquo;s repeats (APL&amp;rsquo;s &lt;code&gt;∩&lt;/code&gt;). &lt;code&gt;([f64], [f64]) -&amp;gt; [f64]&lt;/code&gt;; &lt;code&gt;([i64], [i64]) -&amp;gt; [i64]&lt;/code&gt;; &lt;code&gt;([String], [String]) -&amp;gt; [String]&lt;/code&gt;; &lt;code&gt;([boolean], [boolean]) -&amp;gt; [boolean]&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;inverse&lt;/code&gt;&lt;/strong&gt; — The permutation that undoes p (else a &lt;code&gt;domain&lt;/code&gt; exception); of a matrix, its inverse — least-squares if tall. &lt;code&gt;(RealMatrix) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; [i64]&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;iota(i64) -&amp;gt; [i64]&lt;/code&gt;&lt;/strong&gt; — The array [0, 1, …, count-1] (APL&amp;rsquo;s &lt;code&gt;⍳&lt;/code&gt;, counting from 0); empty when count is not positive.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;last&lt;/code&gt;&lt;/strong&gt; — The last element of an array (&lt;code&gt;⊃&lt;/code&gt; from the end); an empty array is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;([String]) -&amp;gt; String&lt;/code&gt;; &lt;code&gt;([boolean]) -&amp;gt; boolean&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;last&lt;/code&gt;&lt;/strong&gt; — The last element of an array (&lt;code&gt;⊃&lt;/code&gt; from the end); an empty array is an &lt;code&gt;outOfRange&lt;/code&gt; exception. &lt;code&gt;([Any]) -&amp;gt; Any&lt;/code&gt;; &lt;code&gt;([f64]) -&amp;gt; f64&lt;/code&gt;; &lt;code&gt;([i64]) -&amp;gt; i64&lt;/code&gt;; &lt;code&gt;(+2 more overloads)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;less&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;lt;&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;lessEqual&lt;/code&gt;&lt;/strong&gt; — Element-wise &lt;code&gt;&amp;lt;=&lt;/code&gt; as a mask: arrays of one length, matrices of one shape, or a scalar on either side. &lt;code&gt;(RealMatrix, RealMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(RealMatrix, f64) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(IntMatrix, IntMatrix) -&amp;gt; BoolMatrix&lt;/code&gt;; &lt;code&gt;(+15 more overloads)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;matrix&lt;/code&gt;&lt;/strong&gt; — A matrix from an array of rows built at run time; rows of different lengths are a &lt;code&gt;length&lt;/code&gt; exception. &lt;code&gt;([[f64]]) -&amp;gt; RealMatrix&lt;/code&gt;; &lt;code&gt;([[i64]]) -&amp;gt; IntMatrix&lt;/code&gt;; &lt;code&gt;([[boolean]]) -&amp;gt; BoolMatrix&lt;/code&gt;&lt;/li&gt;
@@ -491,7 +491,7 @@ the program draws today.&lt;/p&gt;</description>
       <description>&lt;p&gt;Entering, arranging, running and debugging diagrams in the LQ IDE.  The
 language itself is Parts I–IV; this part is about the tool.  Every menu
 command with a key is listed in &lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/&#34;&gt;Appendix F&lt;/a&gt;.  The
-part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+part describes LQIDE on the Mac; the same IDE on an iPad and in a
 browser, and the places a program runs, are
 &lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/#i-other-ides-and-run-modes&#34;&gt;Appendix I&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
@@ -863,7 +863,7 @@ way.  A path is a plain &lt;code&gt;String&lt;/code&gt; with &lt;code&gt;/&lt;/c
 &lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;how-a-file-method-reports-failure&#34;&gt;How a file method reports failure&lt;/h2&gt;
-&lt;p&gt;No file method throws.  Each says what happened in its result:&lt;/p&gt;</description>
+&lt;p&gt;No file method but &lt;code&gt;resource&lt;/code&gt; throws.  Each says what happened in its result:&lt;/p&gt;</description>
     </item>
     <item>
       <title>65. Processes and the Environment</title>
@@ -1099,7 +1099,7 @@ the places a program runs.&lt;/p&gt;
       <guid>https://lqlang.org/blog/try-it/</guid>
       <description>&lt;p&gt;There is a new item in the menu at the top of this site: &lt;strong&gt;Try It&lt;/strong&gt;. Click it, and the full LQ IDE opens in your browser. There is nothing to download and nothing to install. Pick an example, change its diagram, and run it.&lt;/p&gt;
 &lt;h2 id=&#34;what-you-get&#34;&gt;What You Get&lt;/h2&gt;
-&lt;p&gt;Try It is &lt;strong&gt;LiquidWeb&lt;/strong&gt;, the same IDE that runs on Windows and Linux (see &lt;a href=&#34;https://lqlang.org/blog/cross-platform/&#34;&gt;One Diagram, Runs Everywhere&lt;/a&gt;). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.&lt;/p&gt;</description>
+&lt;p&gt;Try It is &lt;strong&gt;LQIDE Web&lt;/strong&gt;, the same IDE that runs on Windows and Linux (see &lt;a href=&#34;https://lqlang.org/blog/cross-platform/&#34;&gt;One Diagram, Runs Everywhere&lt;/a&gt;). It has the canvas, the palette, the details pane and the console. You can edit nodes, rewire them and add new ones, exactly as you would on your own machine.&lt;/p&gt;</description>
     </item>
     <item>
       <title>One Diagram, Runs Everywhere</title>
@@ -1303,7 +1303,7 @@ the places a program runs.&lt;/p&gt;
       <link>https://lqlang.org/about/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://lqlang.org/about/</guid>
-      <description>&lt;p&gt;LQ (Liquid) is a visual dataflow programming language.  Programs are
+      <description>&lt;p&gt;LQLANG (LQ for short) is a visual dataflow programming language.  Programs are
 diagrams of nodes and connections, saved as text, and compiled to native
 code through LLVM.&lt;/p&gt;
 &lt;h2 id=&#34;who&#34;&gt;Who&lt;/h2&gt;

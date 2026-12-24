@@ -466,6 +466,12 @@ and runs the first item's action by hand to show what choosing it does:
 1
 ```
 
+A row's label says what kind of row it is.  One labelled `-` is a dividing
+line, and one whose label ends in `>` opens a submenu: its action is not
+run when the row is chosen but once, as the menu is built, and answers
+the submenu's items — `MenuItem("Recent >", 0, 0, {recentItems()})`.
+Chapter 74 has both in full.
+
 `windowMenuClear()` starts the menus over, `windowMenuAddSeparator(title)`
 adds a dividing line, and a fifth argument to `MenuItem` — a closure
 answering a `boolean` — says whether the item is enabled; the menu asks

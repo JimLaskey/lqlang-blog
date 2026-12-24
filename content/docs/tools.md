@@ -6,9 +6,9 @@ weight = 10
 
 ## The IDEs
 
-- **LiquidIDE** (macOS): the visual editor.  It reaches the compiler as a
+- **LQIDE** (macOS): the visual editor.  It reaches the compiler as a
   separate process.
-- **LiquidPad** (iPad): the same editor, working with `lqc` on another
+- **LQPad** (iPad): the same editor, working with `lqc` on another
   machine.
 - **The IDE in a browser**: the same IDE served as a web page by
   `lqc serve`.  Chrome can install it as an app.  Programs run on the

@@ -108,7 +108,7 @@ the program draws today.&lt;/p&gt;</description>
       <description>&lt;p&gt;Entering, arranging, running and debugging diagrams in the LQ IDE.  The
 language itself is Parts I–IV; this part is about the tool.  Every menu
 command with a key is listed in &lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/&#34;&gt;Appendix F&lt;/a&gt;.  The
-part describes LiquidIDE on the Mac; the same IDE on an iPad and in a
+part describes LQIDE on the Mac; the same IDE on an iPad and in a
 browser, and the places a program runs, are
 &lt;a href=&#34;https://lqlang.org/docs/manual/08-appendices/#i-other-ides-and-run-modes&#34;&gt;Appendix I&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
@@ -389,7 +389,7 @@ way.  A path is a plain &lt;code&gt;String&lt;/code&gt; with &lt;code&gt;/&lt;/c
 &lt;p&gt;&lt;a href=&#34;https://lqlang.org/docs/manual/09-library/&#34;&gt;Part VIII&lt;/a&gt; · &lt;a href=&#34;https://lqlang.org/docs/manual/&#34;&gt;Contents of the manual&lt;/a&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;how-a-file-method-reports-failure&#34;&gt;How a file method reports failure&lt;/h2&gt;
-&lt;p&gt;No file method throws.  Each says what happened in its result:&lt;/p&gt;</description>
+&lt;p&gt;No file method but &lt;code&gt;resource&lt;/code&gt; throws.  Each says what happened in its result:&lt;/p&gt;</description>
     </item>
     <item>
       <title>65. Processes and the Environment</title>

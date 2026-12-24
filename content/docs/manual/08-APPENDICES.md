@@ -170,6 +170,7 @@ project's identity and the IDE's sidebar state, not the program.
 | `lqc learn <project> [--apply]` | join a `--debug --learn` run with the static types |
 | `lqc reload <project> --method <m> [-o <out.dylib>]` | compile one method to a loadable image |
 | `lqc bundle [--output <dir>]` | assemble a distribution bundle |
+| `lqc package [--output <dir>] <project>` | the program in one folder with its resources, its imports' and the libraries it loads, for another Mac (`.build/package/<Project>` without `--output`) |
 | `lqc verify <project>` | validate and type-check, no code |
 | `lqc infer [--write] [--write-typed-maps] <project>` | infer the types of `Any` terminals and the signatures of bare `Closure` parameters, and propose typed maps (Chapter 21); `--write` puts the signatures in the files, `--write-typed-maps` the typed maps |
 | `lqc repair [--dry-run] <project>` | propose, or apply, repairs to type errors |
@@ -231,6 +232,7 @@ Delete, Return, Escape and Tab act on the canvas selection.
 | New Project... | ⇧⌘N |
 | Open Project... | ⌘O |
 | New Method... | ⌘N |
+| New Graphic... | ⌥⌘N |
 | Save Project | ⌘S |
 | Page Setup... | ⇧⌘P |
 | Print... | ⌘P |
@@ -426,7 +428,7 @@ pinned by the fixture its section names.
 
 ## I. Other IDEs and Run Modes
 
-This manual describes **LiquidIDE on the Mac**, and every chapter assumes
+This manual describes **LQIDE on the Mac**, and every chapter assumes
 it.  The same IDE exists in two other forms, and a program runs in more
 places than the console under the IDE.  All of them read and write the
 same `.lqs` files and use the same compiler, `lqc`; nothing about the
@@ -436,11 +438,11 @@ language or a diagram changes from one to another.
 
 | | Where it runs | Where `lqc` runs | Where a program runs |
 |---|---|---|---|
-| **LiquidIDE** | a Mac | the same Mac | the same Mac |
-| **LiquidPad** | an iPad | a Mac it connects to | the iPad (or that Mac) |
-| **LiquidWeb** | a browser, as a page | the machine serving the page | that machine |
+| **LQIDE** | a Mac | the same Mac | the same Mac |
+| **LQPad** | an iPad | a Mac it connects to | the iPad (or that Mac) |
+| **LQIDE Web** | a browser, as a page | the machine serving the page | that machine |
 
-**LiquidPad** is the IDE on an iPad.  It has no compiler of its own: on
+**LQPad** is the IDE on an iPad.  It has no compiler of its own: on
 first launch it asks for the address and token of a Mac running `lqc
 serve` (below), and the project it opens lives on that Mac.  Everything
 else is this manual — the canvas, the palette, the details pane, the
@@ -454,7 +456,7 @@ node's text; on empty canvas it makes a node there.
 window fills the screen, with a Stop button over it.  The command bar's
 Run-on toggle, beside Run, runs it on the Mac instead.
 
-**LiquidWeb** is the IDE as a web page.  On the machine that will
+**LQIDE Web** is the IDE as a web page.  On the machine that will
 compile and run programs:
 
 ```
@@ -482,18 +484,19 @@ browser or a desktop keeps for itself: New Method… is ⌃Alt+N and New
 Project… ⌃⇧Alt+N (a browser's new window), New Node from Expression… is
 ⌃I (its new tab), Page Setup… is ⌃Alt+P (Firefox's private window), and
 Reset Layout is ⌃⇧L (Ctrl-Alt-L locks the screen on several Linux
-desktops).  On a keyboard where Ctrl-Alt is AltGr and types a character,
+desktops).  New Graphic… is ⌃Alt+G, since what the rule makes of it is New
+Method's ⌃Alt+N.  On a keyboard where Ctrl-Alt is AltGr and types a character,
 a shortcut with ⌃Alt+ is read by the key's place, as on a US keyboard.
 The Help menu opens this manual when the server was given `--manual`.
 A program the page builds runs on the machine running `lqc`; its output
 streams to the console, and a Web-target program is opened as a page by
 *Open in Browser* rather than run.
 
-**LiquidIDE on a remote compiler.**  The Mac app can also use a compiler
-elsewhere — the arrangement LiquidPad was built on:
+**LQIDE on a remote compiler.**  The Mac app can also use a compiler
+elsewhere — the arrangement LQPad was built on:
 
 ```
-LQ_REMOTE=ws://studio.local:7777 LQ_REMOTE_TOKEN=… open LiquidIDE.app
+LQ_REMOTE=ws://studio.local:7777 LQ_REMOTE_TOKEN=… open LQIDE.app
 ```
 
 Open Project… then asks for a directory on the server.
@@ -515,9 +518,9 @@ on ARM64:
 
 | System | What runs | The IDE there |
 |---|---|---|
-| **macOS** | everything in this manual | LiquidIDE; LiquidWeb; the Mac LiquidPad connects to |
-| **Linux** (Ubuntu 26.04) | everything but `gpu` | LiquidWeb, from `lqc serve --web` on that machine |
-| **Windows 11** | everything but `gpu` | LiquidWeb, likewise |
+| **macOS** | everything in this manual | LQIDE; LQIDE Web; the Mac LQPad connects to |
+| **Linux** (Ubuntu 26.04) | everything but `gpu` | LQIDE Web, from `lqc serve --web` on that machine |
+| **Windows 11** | everything but `gpu` | LQIDE Web, likewise |
 
 A diagram means the same on each, and a window draws the same picture with
 the same graphics library.  Text is drawn in
@@ -554,7 +557,7 @@ builds the same program as WebAssembly.
 | **CLI** | a command-line program, `.build/app` | under the IDE's Run or `lqc run`, in its project directory, reading the console as standard input; a program that opens a window opens it on that machine |
 | **Web** | a library, `.build/app.dylib` | behind a page on the Mac, in the LQWeb host — the project's `page.html` if it has one (Chapter 66) |
 | WebAssembly (*Open in Browser*, ⇧⌘R; `lqc build --target wasm`) | a WebAssembly program and ONE page, `.build/wasm/index.html` | in a browser, which *Open in Browser* opens; the page carries the program, so it can be sent on its own |
-| iPad | a library, `.build/app.ios.dylib` (`lqc build --target ios`) | inside LiquidPad, which loads it — Run on the iPad |
+| iPad | a library, `.build/app.ios.dylib` (`lqc build --target ios`) | inside LQPad, which loads it — Run on the iPad |
 
 A WebAssembly program's pointers are four bytes where the Mac's are
 eight, which a diagram never sees; HTTP and generators run there by

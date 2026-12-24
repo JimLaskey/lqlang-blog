@@ -168,6 +168,151 @@ empty label and 0 for its key and modifiers:
 [Close] key=26 mods=8
 ```
 
+### Rows that are not items: `-` and `>`
+
+`addPlain(title: String, item: MenuItem)`
+
+`addSubmenu(title: String, item: MenuItem)`
+
+`windowMenuAddSubmenu(menuTitle: String, label: String) -> String`
+
+A row's **label** says what kind of row it is, so a table of `MenuItem`s
+reads the way the menu looks:
+
+| The label | The row |
+|-----------|---------|
+| `-` alone | a separator; the rest of the row is not read |
+| ends in `>` | opens a **submenu**, named by what comes before the `>` |
+| anything else | an item |
+
+`addItem` reads the label and calls one of three: `windowMenuAddSeparator`
+for `-`, `addSubmenu` for `>`, and `addPlain` — the item, as `addItem` was
+before there were kinds — for the rest.
+
+The **action** of a `>` row does not run when the row is chosen.  It
+ANSWERS the submenu's items, a `[MenuItem]`, and `addSubmenu` calls it
+once, as the menu is applied.  Those items are rows like any other, so a
+submenu may hold a separator or a submenu of its own.  A `>` row whose
+action answers nothing opens an empty submenu.  To change what a submenu
+holds, build the menus again (`windowMenuClear`, then `applyMenu`), as for
+any other change.
+
+`MenuItem("Recent >", 0, 0, {recentItems()})` is such a row, and
+`recentItems` a method that answers its items.  From
+`tests/projects/MenuSubmenu`, a File menu of New, a separator, Recent and
+Quit, where Recent holds two files, a separator and More:
+
+```
+0 File | New key=17 mods=8
+1 File |  key=0 mods=0
+2 File | Recent key=0 mods=0
+0 File›Recent | notes.lqs key=0 mods=0
+0 File›Recent | draft.lqs key=0 mods=0
+1 File›Recent |  key=0 mods=0
+2 File›Recent | More key=0 mods=0
+0 File›Recent›More | Clear Menu key=14 mods=9
+0 File | Quit key=20 mods=8
+```
+
+Each line is an entry's kind, the menu it is in, and its label, key and
+modifiers (`windowMenuEntryKind` and `windowMenuEntryMenu`, under *The
+registry* below).  A submenu's rows are registered right after the row
+that opens it.
+
+`windowMenuAddSubmenu` is what `addSubmenu` calls: it registers the row
+that opens a submenu and answers the submenu's **key**, which is what its
+rows are added under, where a top-level menu's are added under its title.
+The key is the parent's key and the submenu's name with `›` between them
+— `File›Recent` — so a Recent in File and a Recent in Window are two
+submenus.  An item in a submenu keeps its key equivalent.
+
+A label that IS `-`, or that ends in `>`, cannot be an item.
+
+### A menu as a table: `menuView`, `shortcutText`, `keyName`, `keyCode` and `modifierMarks`
+
+`menuView(items: [MenuItem]) -> Background`
+
+`shortcutText(key: i64, mods: i64) -> String`
+
+`keyName(key: i64) -> String`
+
+`keyCode(name: String) -> i64`
+
+`modifierMarks(mods: i64) -> String`
+
+A menu is most easily written as ONE table node of `MenuItem` rows, a row
+an item, in the order the menu shows them — each cell an argument of
+`MenuItem`, a call (`KEY_N()`, `CMD() + SHIFT()`) or a closure, `_` the
+cell above, and `enabled` left out:
+
+```
+word = "saved"
+items = table(word <- word) -> (items: [MenuItem])
+  label: String, key: i64, mods: i64, action: Callback
+  - "New", KEY_N(), CMD(), {say("new")}
+  - "Save", KEY_S(), CMD(), {say(word)}
+  - "Save As…", _, CMD() + SHIFT(), {say("save as")}
+  - "-", 0, 0, noClosure()
+  - "Recent >", 0, 0, {recent()}
+applyMenu(title, items)
+```
+
+A closure in a cell may capture a value wired into the table (`word`
+here).  `tests/projects/TableCellCalls` is this menu, applied and read
+back.
+
+A key may be written as the menu shows it instead — the letter, either
+case, a digit, a symbol, `Space`, `F1` to `F12` — when the table's key
+column is declared `String`:
+
+```
+items = table -> (items: [MenuItem])
+  label: String, key: String, mods: i64, action: Callback
+  - "Find…", "F", CMD(), {find()}
+  - "Find Next", "G", CMD(), {next()}
+  - "Find Previous", "G", CMD() + SHIFT(), {previous()}
+```
+
+`MenuItem` has a form for each, and the header's column types say which
+the rows call.  `keyCode(name: String) -> i64` is what the `String` form
+does with it, the other way from `keyName`; a key it has no name for is
+`0`, no key, and the menu then shows none.
+`tests/projects/MenuCharKeys` has both forms in one program.
+
+`typedKeys() -> [String]`
+
+`movingKeys() -> [String]`
+
+are the names `keyName` and `keyCode` read, in scancode order:
+`typedKeys` from `A` (4) to
+`/` (56), `movingKeys` from `Ins` (73) to `↑` (82).
+
+`menuView` draws such rows as the menu looks: each item's label with its
+key on the right, a line for a `-` row and ▸ for a `>` row.  It is what
+the IDEs draw a table of `MenuItem` rows as (View ▸ Nodes as Pictures;
+`lqc picture`, which says the node's picture as a `view`).  Like any view
+it can be painted by a program too.  To edit the rows on the canvas,
+double-click the table: it shows its rows until you select something else.
+
+`shortcutText` is the key as the menu shows it, `""` for an item with no
+key: `⇧⌘S` on the Mac and the iPad, `Ctrl+Shift+S` elsewhere — where
+`CMD` is the Ctrl key (`CMD`, above).  `keyName` is the key alone — the
+letter or digit on it, a symbol for a key that has one (`↩`, `⎋`, `⌫`,
+`⇥`, the arrows), `F1` to `F12`, and `""` for `0` or a key it has no name
+for — and `modifierMarks` the modifiers alone, `⌃⌥⇧⌘` in that order on the
+Mac.
+
+```
+⌘N
+⇧⌘S
+⌃⌥⌘W
+F1
+```
+
+are `shortcutText` of `KEY_N()` with `CMD()`, `KEY_S()` with
+`CMD() + SHIFT()`, `KEY_W()` with all of `CMD()`, `OPT()` and `CTRL()`,
+and key 58 with none.
+
 ---
 
 ## Tagged items
@@ -259,6 +404,17 @@ itself cannot be read back.
 ![entry: the label, key and mods of entry i, printed](diagrams/74-entry.svg)
 
 The output is shown with the two examples above that call it.
+
+### `windowMenuEntryKind` and `windowMenuEntryMenu`
+
+`windowMenuEntryKind(index: i64) -> i64`
+
+`windowMenuEntryMenu(index: i64) -> String`
+
+What an entry is — 0 an item, 1 a separator, 2 a row that opens a
+submenu — and the menu it is in: a top-level menu's title, or a submenu's
+key (`File›Recent`).  Out of range they answer -1 and the empty string.
+The listing under *Rows that are not items* above is made with them.
 
 ### `windowMenuTopLevelCount` and `windowMenuTopLevelTitle`
 
@@ -388,3 +544,22 @@ The examples are the methods of `tests/projects/LibMenus`, run in order;
 `tests/projects/MenuRegistry` pins the four modifier bits and what
 `applyMenu` registers, and `tests/projects/Menu` the tagged-item
 registry.
+`tests/projects/MenuSubmenu` pins the `-` and `>` rows, and on the Mac
+`tests/check_menu_native.sh` reads back the menu the bar is given.
+
+## Machinery
+
+- `submenuItems(answers: Closure, none: [Any] = []) -> [MenuItem]` — the
+  items a `>` row's action answers, called through `invoke` since one
+  field holds closures of both shapes: an item's, which answers nothing,
+  and a submenu's.  No answer is no items.
+- `itemsIn(box: Any) -> [MenuItem]` — one answer of that closure read as
+  the items it must be; an answer that is some other array throws `type`.
+- `modifierMark(mods: i64, bit: i64, mark: String) -> String` — one
+  modifier's mark for `modifierMarks`, or `""` when `mods` does not hold
+  `bit`.
+- `menuSeparatorView() -> HList`, `menuItemView(label: String, side: String)
+  -> HList` and `menuRowView(item: MenuItem) -> HList` — a row of
+  `menuView`: a separator's line, an item's label with its key or a
+  submenu's arrow on the right, and the one of them a row's label asks for.
+  Every row is an `HList`, so a menu's rows are one type.
