@@ -966,7 +966,7 @@ test last ended — a green check or a red cross — and every node whose
 The Test switch in the Details panel makes a method a test, or a test a
 method.  A program is built without its tests.
 
-*Try it as a lesson: open [lessons/Testing](../../lessons/Testing/Testing.lesson) in the IDE.*
+*Try it as a lesson: choose **Testing** under Lessons on the IDE's start screen.*
 
 ### The console
 

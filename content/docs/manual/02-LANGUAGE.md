@@ -70,7 +70,7 @@ returns one `i64`:
 Two methods may share a name when their signatures differ; the compiler
 picks the one whose inputs match the call (Chapter 19).
 
-*Try it as a lesson: open [lessons/Methods](../../lessons/Methods/Methods.lesson) in the IDE.*
+*Try it as a lesson: choose **Methods** under Lessons on the IDE's start screen.*
 
 ### Parameter nodes
 
@@ -796,7 +796,7 @@ field of a struct:
 `÷` for `/`, `≤` `≥` `≠` `≡` for `<=` `>=` `!=` `==`, `∧` `∨` `⊕` for `&&`
 `||` `^^`, `¬` for `~` and `←` for `=`.
 
-*Try it as a lesson: open [lessons/Calls](../../lessons/Calls/Calls.lesson) in the IDE.*
+*Try it as a lesson: choose **Calls** under Lessons on the IDE's start screen.*
 
 ### A lone name is a call
 
@@ -1054,7 +1054,7 @@ The same arrangement gives `if`, `case`, `guard` and `try` their arms
 (Chapters 13 and 18), and gives a method with a closure parameter — a
 window's frame callback, a button's action — its handler.
 
-*Try it as a lesson: open [lessons/Closures](../../lessons/Closures/Closures.lesson) in the IDE.*
+*Try it as a lesson: choose **Closures** under Lessons on the IDE's start screen.*
 
 ### A closure as a value
 
@@ -1255,7 +1255,7 @@ B
 runs the arm of the first condition that is true, or the last arm if none
 is.  It is the `else if` chain.
 
-*Try it as a lesson: open [lessons/Choices](../../lessons/Choices/Choices.lesson) in the IDE.*
+*Try it as a lesson: choose **Choices** under Lessons on the IDE's start screen.*
 
 ### Arm types
 
@@ -1379,7 +1379,7 @@ An input **without** the each mark is the same on every run.  That is how a
 loop uses a value from outside it — the second input of `tableRow` in
 Chapter 45's nested loops is an example.
 
-*Try it as a lesson: open [lessons/Loops](../../lessons/Loops/Loops.lesson) in the IDE.*
+*Try it as a lesson: choose **Loops** under Lessons on the IDE's start screen.*
 
 ### Zip: several each inputs
 
