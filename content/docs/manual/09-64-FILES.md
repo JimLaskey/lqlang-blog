@@ -541,6 +541,32 @@ true
 false
 ```
 
+### `moveToTrash`
+
+`moveToTrash(path: String) -> boolean`
+
+Moves the file or folder at `path` to the system's Trash, where its owner
+can put it back from — what a program does when a PERSON asks for
+something to be removed.  It never deletes: when there is nothing at
+`path`, when it cannot be moved, or on a system that offers no Trash, it
+answers `false` and what was there is still there.
+
+On the Mac it is the Finder's Trash.  On Linux it is the desktop's
+(`$XDG_DATA_HOME/Trash`, as freedesktop.org lays it out: the file under
+`files/` and a record of where it was under `info/`), for a file on the
+same volume as the home directory.  On Windows it is the Recycle Bin: a
+drive, a share, and anything the bin cannot take — more than it holds, a
+place with no bin, a bin turned off — is `false` and stays, where Explorer
+would ask whether to delete it for good.  An iPad and a page offer none.
+From `tests/trash/Trashed`:
+
+```
+there to begin with: true
+moved to the Trash: true
+still where it was: false
+a file that is not there: false
+```
+
 ### `makeExecutable`
 
 `makeExecutable(path: String) -> boolean`

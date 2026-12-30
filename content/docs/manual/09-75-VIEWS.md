@@ -71,7 +71,7 @@ described with its view below; in summary:
 | `RectV` | 1 × 1 |
 | `TextV` | (characters × size ÷ 2) × size — an estimate, not the font's metrics |
 | `Padded` | the child's size plus the insets |
-| `Background`, `Keyed`, `Tappable`, `Hoverable`, `Draggable`, `Focusable`, `Scrollable` | the child's size |
+| `Background`, `Keyed`, `Tappable`, `RightTappable`, `Hoverable`, `Draggable`, `Focusable`, `Scrollable`, `ScrollView` | the child's size |
 | `VStack`, `VList`, `VFit` | widest child × (heights added, plus the spacing between) |
 | `HStack`, `HList`, `HFit` | (widths added, plus the spacing between) × tallest child |
 | `ZStack` | the larger width × the larger height |
@@ -85,6 +85,7 @@ described with its view below; in summary:
 | `ClipV` | width × height |
 | `TextField`, `CommandLine` | 240 × (size + 20), 320 × (size + 20) |
 | `SelectList` | 200 × (rows × rowH) |
+| `RowList` | 200 × (rows × rowH) |
 | `Table` | (columns × 120) × 200 |
 | `Form` | 400 × (labels × rowH) |
 | `Palette` | (items × 96) × 32 |
@@ -633,6 +634,175 @@ each key pressed.  The closure reads the key itself — `windowKeyDown`, or
 
 ![scrolling: a Scrollable whose onScroll is {scrolled()}](diagrams/75-scrolling.svg)
 
+### `ScrollView`
+
+`ScrollView(child: Any, scroll: i64) -> ScrollView`
+
+A window onto a child taller than the bounds.  The child is drawn at its
+own height — its `measure`, or the bounds' height if that is more — moved
+up by the number of points in the cell `scroll`, and clipped to the
+bounds: nothing of it is drawn outside them, and its regions are cut to
+them too, so a button scrolled out of sight is not clicked where something
+else is drawn.
+
+The wheel over the view moves the offset 40 points a notch, and a
+trackpad's fractions move it by the point (`windowScrollPoints`).  It
+stops at the child's top and at its bottom.  A child no taller than the
+bounds does not scroll and takes no wheel.  `scroll` is a cell's key, as a
+`SelectList`'s is: `cellGet(scroll)` is where the view is and `cellSet`
+moves it.  It measures as its child.
+
+A `RowList` with no scroll cell inside a `ScrollView` is a list that
+scrolls by the point.
+
+### `overlay`
+
+`overlay(view: Any, at: Point)`
+
+`overlay(view: Any, at: Point, onDismiss: Callback)`
+
+`view` over everything else in the window, its top left corner at `at`
+and at its own size as drawn (`drawnSize`) — moved left and up, when it
+must be, to lie inside the window.  It is painted after the rest of the
+frame, whatever is painted after the call, and its regions are over every
+other.  `overlay` is a call, not a view: it draws nothing where it is
+called, and a view's paint calls it for as long as the overlay should
+show, as a cell says:
+
+```
+up: boolean = cellGet(1) > 0
+`menuUp`(when <- up)
+```
+
+The first form is a tip or a list of completions: what is under it still
+answers wherever the overlay registers nothing.  The second is a menu or a
+sheet: while it is up nothing under it answers — no click of either
+button, drag, wheel or hover (`windowRegionsSeal`, Chapter 73) — a click
+outside it, of either button, runs `onDismiss`, where the program stops
+asking for it, and a click on the overlay where it registers nothing
+does nothing.  A context menu is the second form asked for where the
+right button went down (`rightClickPoint`), by a `RightTappable` (below)
+or by a view that asks `windowMouseRightClicked`.
+
+Under the runtime's loops nothing more is needed; a program painting into
+a surface or keeping its own loop calls `windowOverlaysRun()` after its
+last draw.
+
+### `RightTappable` and `rightClickPoint`
+
+`RightTappable(child: Any, handler: Callback) -> RightTappable`
+
+`rightClickPoint() -> Point`
+
+A view that answers the RIGHT button, as a `Tappable` answers the left:
+where the button goes down on it, `handler` runs.  It measures and paints
+as its child.  One inside another is over it, and the left button passes
+through to whatever is under — a row wrapped in one is still picked by a
+click.
+
+It is how each row of a list has a context menu of its own.  The row's
+view is wrapped with a handler that holds the row, the handler says in a
+cell whose menu is up, and the paint asks for that menu as an `overlay`
+at `rightClickPoint()` — where the right button last went down in the
+window:
+
+```
+method row(k: i64) -> (view: RightTappable) {
+  view: RightTappable = RightTappable(face(k), {opened(k)})
+}
+
+method opened(k: i64) {
+  cellSet(1, k + 1)
+}
+```
+
+and in the paint, after the list:
+
+```
+up: i64 = cellGet(1)
+shown: boolean = up > 0
+`menuUp`(up <- up, when <- shown)
+```
+
+where `menuUp` ends `overlay(list, rightClickPoint(), {closed()})`.  With
+a menu up the right button beside it dismisses it, as a click does, and
+reaches no other row.
+
+### `ColorWell`
+
+`ColorWell(key: i64, onPick: Callback) -> ColorWell`
+
+`ColorWell(key: i64) -> ColorWell`
+
+A colour to click on.  The colour is the packed one (`colorRGBA`,
+Chapter 72) in the cell under `key`, drawn inside a dark edge; a click
+opens the system's colour panel on it (`colorPanelShow`, Chapter 73), and
+each colour chosen there is written to the cell before `onPick` runs — a
+`Palette`'s pick, with a colour for the index.  It measures 44 by 24.
+
+Where the system has no colour panel — Linux, Windows, an iPad, a page —
+the click puts a `ColorPicker` under the well instead, over everything else
+in the window, and a click beside it puts it away.  One is up at a time: a
+click on another well puts this one's away, and the next click opens that
+one's.  The key is the well, so two wells need two cells, and a well that is
+not drawn for a while has its picker again when it is, until it is put away.
+
+A cell never set is a colour too, a clear black: `cellSet` the colour to
+begin with, or what is chosen in the square stays clear.
+
+From `tests/native_bridge/ColorPick`, where the well's `onPick` prints the
+cell and two colours are chosen in the panel:
+
+```
+after the click: the panel is open on 51 102 153 204, the cell holds 51 102 153 204
+  told: the cell is 10 20 30 255
+  told: the cell is 0 255 128 64
+```
+
+### `ColorPicker`
+
+`ColorPicker(key: i64, onPick: Callback) -> ColorPicker`
+
+`ColorPicker(key: i64) -> ColorPicker`
+
+A colour to drag, drawn as a view and so the same on every system: a square
+of saturation across and brightness up, a strip of hue, a strip of alpha
+over a checkerboard, and the colour they make.  The packed colour is in the
+cell under `key`, and each press or movement writes it before `onPick`
+runs.  A drag goes on past the edge of its part and stops at the edge's
+colour.  It measures 176 by 208, and is that size whatever its bounds.
+
+It is what a `ColorWell` puts up where the system has no colour panel; in a
+panel of a program's own it stands by itself.  The window remembers the hue
+and saturation last dragged to, which a grey or a black has none of, so a
+drag into the grey and out again comes back to the same hue; and a drag
+that returns to where it began gives back the very colour it began with.
+From `tests/projects/ColorPickerDrag`, a blue dragged to a grey, back to
+full colour, to black and back:
+
+```
+through grey and black
+  told: cell 7 is 186 186 186 255
+  told: cell 7 is 186 186 186 255
+  told: cell 7 is 0 51 255 255
+  told: cell 7 is 0 51 255 255
+  told: cell 7 is 0 0 0 255
+  told: cell 7 is 0 0 0 255
+  told: cell 7 is 0 51 255 255
+  told: cell 7 is 0 51 255 255
+```
+
+### `WebView`
+
+`WebView(web: i64) -> WebView`
+
+A page in the view tree: `web` is the number `webViewOpen` (Chapter 69)
+answered, and each paint puts that web view over this view's bounds, so
+it follows a split that moves and a window that grows.  It paints nothing
+of its own, and what it shows is the system's view, over everything drawn
+in its bounds.  It measures 400 by 300.  With 0 for `web` it shows
+nothing.
+
 ### `Draggable`
 
 `Draggable(child: Any, start: Callback, move: Callback, end: Callback) -> Draggable`
@@ -719,7 +889,7 @@ text is still in its buffer when `onSubmit` or `onRun` runs.
 
 ### `TextField`
 
-`TextField(key: i64, size: i64, onSubmit: Callback) -> TextField`
+`TextField(key: i64, size: i64, onSubmit: Callback, hint: String = "") -> TextField`
 
 `TextField(key: i64, size: i64) -> TextField`
 
@@ -730,8 +900,10 @@ Delete, Home and End (with Shift, selecting), Command-A, the clipboard
 keys and Command-Z work as in Chapter 57.  Return runs `onSubmit` and
 leaves the text in place.  The second form has no `onSubmit`.  Typing
 while no field has the focus is discarded, not saved for the next field
-to be clicked.  The caret is drawn whether or not the field has the
-focus.  It measures 240 × (size + 20).
+to be clicked.  The caret is drawn only while the field has the focus —
+in an empty field too, a line of its size high.  An empty field says its
+`hint`, in grey, whether it has the focus or not.  It measures
+240 × (size + 20).
 
 ![field: TextField with key 13, size 18 and onSubmit {said(13)}](diagrams/75-field.svg)
 
@@ -831,6 +1003,25 @@ picks the row drawn under it.  Without the `scroll` argument, or with
 and no `onPick`.  It measures 200 × (rows × rowH).
 
 ![picker: a SelectList of twelve names, rowH 24, cells 8 and 9, onPick {picked(names)}](diagrams/75-picker.svg)
+
+### `RowList`
+
+`RowList(rows: [Any], rowH: i64, sel: i64, scroll: i64, onPick: Callback) -> RowList`
+
+`RowList(rows: [Any], rowH: i64, sel: i64, onPick: Callback) -> RowList`
+
+A `SelectList` whose rows are views: a picture beside a name, a name and a
+button.  Each element of `rows` is any view, drawn in a row `rowH` high
+over the row's background, the selected row's in the accent.  `sel`,
+`scroll` and `onPick` are `SelectList`'s: a click on a row writes its
+index to the cell `sel` and runs `onPick`, and the wheel moves the first
+row shown.  A region the row's own view registers — a `Tappable`, a button
+— is over the row's, so a click on it is the view's and picks nothing.
+
+The rows are clipped to the list's bounds, drawing and regions, so a row's
+view that needs more room than its row — text that wraps — is not seen or
+clicked outside the list.  The second form does not scroll.  It measures
+200 × (rows × rowH).
 
 ### `Table`
 
@@ -1304,7 +1495,17 @@ What the widgets and the frame loop use inside.  These have no examples.
   `SelectList` or `Table`, or a segment of a `Palette` or a `Tabs` bar:
   writes the index to the cell, then runs `onPick`.
 - `listScroll(scroll: i64, n: i64, vis: i64)` — the wheel handler of a
-  scrolling `SelectList` or `Table`.
+  scrolling `SelectList`, `RowList` or `Table`.
+- `scrollWheel(scroll: i64, limit: i64)` — the wheel handler of a
+  `ScrollView`: moves the offset cell by the wheel's points, kept between
+  0 and `limit`.
+- `drawnSize(view: Any) -> Size` — a view's size with its text as wide as
+  it is drawn (`sizesAsDrawn`, Chapter 68), the setting put back as it
+  was; `overlayBox(view: Any, at: Point, w: i64) -> Rect` — where an
+  overlay goes, kept inside the window; and
+  `overlayOver(view: Any, w: i64, box: Rect, onDismiss: Callback)` — the
+  paint of a menu's overlay: the seal, the whole window's click for
+  `onDismiss`, the overlay's own ground, then the view.
 - `tableHeader(c, headers, size, colW, w, x0, y0)` and
   `tableCell(c, cells, row, cols, size, colW, w, x0, y)` — draw one
   header and one cell of a `Table`.
@@ -1312,7 +1513,11 @@ What the widgets and the frame loop use inside.  These have no examples.
   `viewDiffText(…)`, `viewDiffRectKeyed(…)`, `viewDiffTextKeyed(…)` — the
   frame loop's record of what each leaf drew where, compared with the
   frame before so that only what changed is repainted; `RectV`, `TextV`
-  and `Background` report to it as they paint.
+  and `Background` report to it as they paint.  A graphic view reports its
+  whole value, `viewDiffValue(value: Any, rect: Rect)`, and one that is
+  new, gone, moved or changed asks for the whole window, since a graphic may
+  mark outside its bounds; `viewDiffChanged()` and `viewDiffWhole()` say
+  whether the frame so far asks for any repaint, and for all of it.
 - `viewKeyPush(key: i64, x: f64, y: f64, w: f64, h: f64)`, `viewKeyPop()`,
   `viewKeyDrawX()`, `viewKeyDrawY()`, `viewKeyDrawW()`, `viewKeyDrawH()` —
   `Keyed`'s paint: push the key with its bounds, read the bounds to draw

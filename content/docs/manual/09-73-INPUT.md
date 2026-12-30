@@ -131,6 +131,28 @@ press at 340,40 buttons 1
 release at 420,80 buttons 0
 ```
 
+### `windowMouseRightClicked`, `windowMouseRightClickX` and `windowMouseRightClickY`
+
+`windowMouseRightClicked(window: Window) -> boolean`
+
+`windowMouseRightClickX(window: Window) -> i64`
+
+`windowMouseRightClickY(window: Window) -> i64`
+
+Each also takes a `handle: i64`.
+
+The right button's edge: `true` on the pass where the right button is
+first seen down — the click a context menu opens on.  It is looked at with
+the left button, once per pass, so every call in that pass gets the same
+answer.  A right click is not a left one: `windowMouseClicked` stays
+`false`, no click region runs and no drag begins; a right-click region
+(`windowRightTestRegister`, below) is what it runs.  `windowMouseButton`
+has 4 set while the right button is held.
+
+`windowMouseRightClickX` and `windowMouseRightClickY` answer where the
+pointer was on that pass, and keep it until the next right click.  Before
+the first both are 0.
+
 ---
 
 ## The keyboard
@@ -223,9 +245,59 @@ answers the total since it was last called and starts again from 0, so a
 second call in the same pass answers 0.  The signs are the system's:
 positive is up for the vertical wheel and right for the horizontal one.
 
+A trackpad sends the wheel in fractions of a notch.  They are kept: a call
+takes the whole notches there are and leaves the rest for the next, so four
+quarters are one notch, on the fourth.
+
+### `windowScrollPoints` and `windowScrollPointsX`
+
+`windowScrollPoints(window: Window, perNotch: i64) -> i64`
+
+`windowScrollPointsX(window: Window, perNotch: i64) -> i64`
+
+Each also takes a `handle: i64`.
+
+The same movement in finer steps, `perNotch` of them to a notch: what a
+view that scrolls by the point reads.  At 40 to the notch a mouse wheel's
+notch is 40 and a quarter of a notch from a trackpad is 10; a sixteenth is
+2, and the half step it leaves is kept, so the next sixteenth is 3.  Like
+`windowScrollDelta` each answers what has arrived since the wheel was last
+read and takes it, with the same signs.  The two read the same wheel:
+whichever is called takes what it can, so a handler reads the wheel one
+way.  `ScrollView` (Chapter 75) reads it this way.
+
 Read them from a scroll region's closure (below), which runs when the
 wheel turns over the region; `wheel` is that closure in this chapter's
 program.
+
+---
+
+## A pinch
+
+### `windowPinchScale` and `windowFirePinch`
+
+`windowPinchScale(handle: i64) -> f64`
+
+`windowFirePinch(scale: f64)`
+
+How much a pinch on a trackpad has scaled since `windowPinchScale` was last
+called: above 1 the fingers moved apart, below 1 they moved together, and
+exactly 1 is no pinch.  The system reports a pinch as a run of small
+changes; they are multiplied, so a change of 2 and one of 1.25 read as 2.5,
+and the call leaves 1 behind — a second call in the same pass answers 1.
+A canvas that zooms multiplies its zoom by what it reads.  A pinch
+repaints the window, as a move of the pointer does.  Each window keeps its
+own.
+
+`windowFirePinch` is a pinch of `scale` in the current window, for a test;
+a scale of 0 or less is no pinch.  An input script's `pinch 1.5` is the
+same thing.  From `tests/projects/PinchScale`:
+
+```
+before any: 1
+two changes: 2.5
+read again: 1
+```
 
 ---
 
@@ -271,7 +343,8 @@ starts a drag in a drag region (below) is not a click.
 `windowHitTestFindClick` answers the handler that a click at (`mx`, `my`)
 would run, without running it, or the empty closure when no region is
 there; invoking the empty closure does nothing.  `windowHitTestClear`
-empties the list, which the loop does before every redraw.
+empties the list, and the right-click regions with it, which the loop
+does before every redraw.
 
 `clicking` registers the teal box; its handler, `clicked`, prints where
 the click was:
@@ -285,6 +358,30 @@ A click at (85, 55):
 ```
 clicked at 85,55
 ```
+
+### `windowRightTestRegister` and `windowRightTestFindAt`
+
+`windowRightTestRegister(x: f64, y: f64, w: f64, h: f64, handler: Callback)`
+
+`windowRightTestRegister(x: i64, y: i64, w: i64, h: i64, handler: Callback)`
+
+`windowRightTestFindAt(mx: i64, my: i64) -> Callback`
+
+A right-click region: `handler` runs on the pass the RIGHT button goes
+down inside it — once, for the region on top at that point.  It is the
+click region's twin for the other button, and it is kept with the click
+regions: `windowHitTestClear` empties both lists, a region clip cuts both
+and `windowRegionsSeal` empties both.  The two buttons do not meet: a
+right-click region takes no left click and a click region no right one.
+The handler takes nothing; `windowMouseRightClickX` and
+`windowMouseRightClickY` say where the button went down.
+
+`windowRightTestFindAt` answers the handler the right button at (`mx`,
+`my`) would run, without running it, or the empty closure.  Under the
+runtime's loops the right button is dispatched for the program; one that
+keeps its own loop asks `windowMouseRightClicked` and invokes what
+`windowRightTestFindAt` answers.  `RightTappable` (Chapter 75) is the view
+layer's use of these.
 
 ### `windowHitTestFireBubble` and `windowHitTestFireCapture`
 
@@ -438,6 +535,90 @@ Two notches down and one to the right, over the box:
 scroll -2 1
 ```
 
+### `windowRegionClipPush` and `windowRegionClipPop`
+
+`windowRegionClipPush(x: f64, y: f64, w: f64, h: f64)`
+
+`windowRegionClipPush(x: i64, y: i64, w: i64, h: i64)`
+
+`windowRegionClipPop()`
+
+Between a push and its pop, every region registered — click, hover, drag,
+scroll and focus — is cut to the rectangle: one partly outside it answers
+only inside it, and one wholly outside is not registered.  A second push
+inside the first cuts to both.  It is the regions' half of a drawing clip
+(`windowPushClipRect`, Chapter 70): a view that draws its child through a
+window onto it pushes both, so the child is clicked only where it is seen.
+`ScrollView` and `RowList` (Chapter 75) do.  Sixteen may be open at once,
+and a redraw starts with none.
+
+### `windowOverlayAdd`, `windowOverlaysRun` and `windowOverlayCount`
+
+`windowOverlayAdd(paint: Closure())`
+
+`windowOverlaysRun()`
+
+`windowOverlayCount() -> i64`
+
+An overlay is something over everything else in the window: a menu at the
+pointer, a list of completions under a caret, a tip, a sheet.  It has to be
+painted last, whatever is painted after it is asked for, and its regions
+registered last, since of two regions over a point the one registered
+later answers.  So the frame does not paint it where it is asked for:
+`windowOverlayAdd` keeps a closure, and `windowOverlaysRun` runs the
+closures kept, first asked first, and forgets them.  An overlay asked for
+while they run is run after the rest.
+
+The runtime's loops — `runReactiveApp`, `runWindow` and both `runApp`s —
+call `windowOverlaysRun` when the view has painted, in the frame they
+record and before a click is looked up, so a program under them only asks.
+A program that keeps its own loop calls it after its last draw and before
+`windowPresent`.  An overlay lasts one frame, as everything painted does: a
+view shows one for as long as it asks for it.  Thirty-two may wait at once.
+`windowOverlayCount` is how many are waiting.  `overlay` (Chapter 75) is
+the view layer's use of these, and what most programs call.
+
+### `windowRegionsSeal`
+
+`windowRegionsSeal()`
+
+Every region registered so far in the frame stops answering — click,
+right-click, hover, drag, scroll and focus — so that what is registered
+after it is a layer over all of them.  A menu calls it before it
+registers its own regions: a press beside the menu then starts no drag in
+what is under it, the wheel does not scroll the list behind, and nothing
+under it is hovered.  Regions registered after the call are untouched.
+
+### `windowFirePointer`
+
+`windowFirePointer(x: i64, y: i64, down: boolean)`
+
+The pointer at (`x`, `y`) in the current window with the left button down
+or up, for a test, as a loop would have found it.  A press starts the drag
+registered there, or clicks if there is none; a move while the button is
+down runs the drag's `move`; letting go runs `move` and then `end`.
+`windowMouseX` and `windowMouseY` answer the point.  It works in a surface
+(`surfaceOpen`), where no window opens, and paints nothing: a test paints
+again when it wants the next frame.  `tests/projects/ColorPickerDrag` drags
+a `ColorPicker` with it.
+
+### `windowColorPicker`, `windowSetColorPicker`, `windowColorHeld` and `windowSetColorHeld`
+
+`windowColorPicker() -> i64`
+
+`windowSetColorPicker(key: i64)`
+
+`windowColorHeld() -> i64`
+
+`windowSetColorHeld(hsv: i64)`
+
+What a window keeps for its colour picker.  `windowColorPicker` is the cell
+of the `ColorWell` (Chapter 75) whose picker is up, 0 for none, and
+`windowSetColorPicker` puts one up or, with 0, away — a program can close
+the picker so, when it closes the sheet the well is in.  `windowColorHeld`
+is the hue, saturation and brightness last dragged to, packed as `colorHSV`
+(Chapter 68) packs them; `ColorPicker` reads and sets it.
+
 ---
 
 ## Shortcuts
@@ -556,6 +737,27 @@ The orange box is a click region whose handler is `copy`:
 clipboard 1: copied from LQ
 ```
 
+### `windowClipboardSetPng`, `windowClipboardHasPng` and `windowClipboardSavePng`
+
+`windowClipboardSetPng(path: String) -> boolean`
+
+`windowClipboardHasPng() -> boolean`
+
+`windowClipboardSavePng(path: String) -> boolean`
+
+A PICTURE on the clipboard, as a PNG file's bytes.  `windowClipboardSetPng`
+puts the picture in the file at `path` there, replacing what the clipboard
+held, and answers `false` — the clipboard as it was — for a file that is
+not there or is not a PNG.  `windowClipboardHasPng` says whether the
+clipboard holds one, and `windowClipboardSavePng` writes the one it holds
+to `path`, the same bytes; `false` when it holds none.  Text put on the
+clipboard takes the picture's place, and a picture the text's.
+
+A picture is made with `windowSavePng` or `viewSavePng` (Chapter 75) and
+then copied.  On the Mac it is handed to the system at once and is still
+there after the program ends; elsewhere it is offered for as long as the
+program runs.
+
 ---
 
 ## Dropped files
@@ -648,6 +850,75 @@ the view, watches the status and calls `chosen` when there is an answer:
 ![dialogs: windowDialogStatus == 2 decides whether chosen runs](diagrams/73-dialogs.svg)
 
 ![chosen: windowDialogKind and windowDialogResult, printed as "dialog kind: path"](diagrams/73-chosen.svg)
+
+---
+
+## Questions
+
+### `windowAsk` and `windowFireAnswer`
+
+`windowAsk(handle: i64, title: String, message: String, buttons: [String], kind: i64 = 0) -> i64`
+
+`windowFireAnswer(button: i64)`
+
+The system's message box over a window, and the program waits for it:
+`title`, `message`, and a button for each name in `buttons`, the first the
+one Return chooses and the last (of two or more) the one Escape does.  It
+answers the index of the button chosen, and -1 for a box put away without
+one.  With no names there is one button, OK.  `kind` is the box's picture:
+0 for a notice, 1 for a warning, 2 for an error.
+
+```
+buttons = ["Save", "Don't Save", "Cancel"]
+answer: i64 = windowAsk(handle, "Save changes?", "The method has changes.", buttons, 1)
+```
+
+Nothing that runs unwatched may wait for a person.  In a window that is
+hidden or driven by an input script, and for a handle that is no window,
+no box is shown and the answer is -1 — or the answer given beforehand:
+`windowFireAnswer(n)`, or the script's `answer n`, is what the next
+question gets.  Answers are taken oldest first, each once, and one that is
+not a button of the question it meets is -1.  From
+`tests/projects/AskAnswered`, which asks five questions of three buttons
+after answering 1, 0 and 7:
+
+```
+nobody to ask: -1
+the oldest answer: 1
+then the next: 0
+an answer that is no button: -1
+answers are used once: -1
+```
+
+## The colour panel
+
+### `colorPanelShow`, `colorPanelColor`, `colorPanelClose`, `colorPanelIsOpen` and `colorPanelFire`
+
+`colorPanelShow(color: i64, onPick: Callback) -> boolean`
+
+`colorPanelColor() -> i64`
+
+`colorPanelClose()`
+
+`colorPanelIsOpen() -> boolean`
+
+`colorPanelFire(color: i64)`
+
+The system's colour panel — on the Mac, the one every application shares.
+`colorPanelShow` opens it on `color`, a packed colour (`colorRGBA`,
+Chapter 72), and from then on runs `onPick` for each colour chosen in it;
+the closure takes nothing and reads `colorPanelColor()`, the colour chosen
+last.  The panel stays up beside the program's windows, so a choice
+arrives like a click does, between frames, and repaints the window the
+panel was shown from.  Showing it again gives it another colour and
+another closure; `colorPanelClose` puts it away.
+
+It answers `false` where the system has no colour panel — Linux, Windows,
+an iPad, a page — and `onPick` is never run there.  In a hidden or
+scripted run the panel is opened and not put on the screen;
+`colorPanelFire(color)` is a colour chosen in it, for a test, and does
+nothing when no panel is open.  `ColorWell` (Chapter 75) is the view that
+uses it, and shows a picker of its own where there is no panel.
 
 ---
 

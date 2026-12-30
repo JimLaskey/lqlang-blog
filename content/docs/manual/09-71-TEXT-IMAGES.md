@@ -175,7 +175,7 @@ characters.
 
 ### `paragraphBuild`
 
-`paragraphBuild(text: String, family: String, size_pts: i64, r: i64, g: i64, b: i64, alignment: i64, max_width: i64) -> Paragraph`
+`paragraphBuild(text: String, family: String, size_pts: i64, r: i64, g: i64, b: i64, alignment: i64, max_width: i64, weight: i64 = 400, italic: boolean = false) -> Paragraph`
 
 Lays `text` out in lines no wider than `max_width` points, breaking
 between words; a `max_width` of 0 or less never wraps.  A newline in the
@@ -192,6 +192,12 @@ a name that is not installed falls back to an available face.  A
 | 2 | centred |
 | 3 | justified: stretched to the full width, except the last |
 | 4, 5 | aligned to the start or the end of the line's direction — left or right for left-to-right text |
+
+`weight` is how heavy the face is, from 100 to 900: 400 is the regular face
+and 700 the bold one, and 0 or less is 400.  `italic` slants it.  The
+family's nearest face is the one used, for measuring and drawing alike, so
+a bold paragraph is as wide as it is drawn; a family with no bold face is
+drawn in the one it has.  Both may be left out.
 
 An empty `text` makes no paragraph: everything asked of it answers 0.
 
@@ -216,7 +222,8 @@ fixes everything but the text and the width:
 
 The number of lines, the width of the **longest line** — not the
 `max_width` it was given — and the height of all the lines, in whole
-points.  The same sentence on one line, then wrapped at 120 points:
+points, the width rounded up, so a box that wide holds the line.  The same
+sentence on one line, then wrapped at 120 points:
 
 ![wrapping: one sentence at max_width 0 and 120; the line count of the first; the second has more lines, fits in 120, and is taller](diagrams/71-wrapping.svg)
 
@@ -237,6 +244,17 @@ An empty text gives no paragraph, which has no lines and a key of 0
 0
 ```
 
+### `paragraphBaseline`
+
+`paragraphBaseline(key: Paragraph) -> f64`
+
+How far below the paragraph's top its first line's baseline is, in points.
+A line holding a character its face lacks — `⌘`, `→` — is drawn partly in
+another face and is taller above the baseline, so lines placed by their
+tops do not sit on one rule.  Placed by this they do: draw a line at
+`y - paragraphBaseline(p)` and its baseline is at `y`, whatever it holds.
+No paragraph, or no Skia, gives 0.
+
 ### `windowParagraphDraw`
 
 `windowParagraphDraw(window: Window, key: Paragraph, at: Point)`
@@ -247,7 +265,15 @@ An empty text gives no paragraph, which has no lines and a key of 0
 
 `windowParagraphDraw(handle: i64, key: Paragraph, x: i64, y: i64)`
 
-Draws the paragraph with its top-left corner at the point.  An aligned
+`windowParagraphDraw(window: Window, key: Paragraph, x: f64, y: f64)`
+
+`windowParagraphDraw(handle: i64, key: Paragraph, x: f64, y: f64)`
+
+Draws the paragraph with its top-left corner at the point.  With `x` and
+`y` as `f64` the corner may be a fraction of a point — on a dense display
+half a point is one pixel, which is where a line centred on a whole point
+starts; the `i64` forms and the `Point` forms draw at whole points (a
+`Point` is rounded).  An aligned
 paragraph lines up within its `max_width` from that corner.  Here one
 method draws three paragraphs, through two each inputs, with the
 alignments 0, 2 and 1, each in a grey frame 180 points wide and as tall as
@@ -378,7 +404,7 @@ true
 
 ### `cachedParagraph`
 
-`cachedParagraph(text: String, family: String, size_pts: i64, r: i64, g: i64, b: i64, alignment: i64, max_width: i64) -> Paragraph`
+`cachedParagraph(text: String, family: String, size_pts: i64, r: i64, g: i64, b: i64, alignment: i64, max_width: i64, weight: i64 = 400, italic: boolean = false) -> Paragraph`
 
 `paragraphBuild`, remembered: in a window's view, a call with the same
 arguments as one made in the previous frame returns the same paragraph

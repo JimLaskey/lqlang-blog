@@ -775,6 +775,6 @@ two
 
 The examples are the methods of `tests/projects/LibTextBuffers`, run in
 order.  The undo, selection, word, line and vertical-motion rules are also
-pinned by `tests/projects/TextBufUndo`, `TextBufSelect`, `TextBufWord` and
+pinned by `tests/projects/TextBuffers`, `textBufUndoCase`, `TextBuffers.textBufSelect`, `TextBuffers.textBufWord` and
 `TextBufMultiline`, and the view behaviour of `textBufValue` by
 `TextBufAlias`.

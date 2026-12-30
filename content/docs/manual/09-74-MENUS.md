@@ -465,7 +465,9 @@ section's gate does.)
 
 - **The application menu comes first.**  macOS shows a menu named after
   the program, holding Quit (⌘Q); the registry's menus follow it in the
-  order they were added, each with its entries in order.  A top-level
+  order they were added, each with its entries in order.  Above Quit is About,
+  with the "Powered by LQLANG" stamp, unless the project turns that off (File ▸
+  Powered by LQLANG Stamp).  A top-level
   menu with an empty title is left out.
 - **The program's own ⌘Q wins.**  When one of the program's items is on
   exactly ⌘Q — Editor's File ▸ Quit is — the application menu's Quit keeps

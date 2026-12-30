@@ -402,7 +402,8 @@ and follow the window when the user resizes it, so a picture laid out
 from them fits the window on every frame.  `windowSetSize` resizes the
 window; a width or height of 0 or less is taken as 1.  `windowGetX` and
 `windowGetY` are the window's position on the screen, and
-`windowSetPosition` moves it there.  For the handle 0 the size reads -1,
+`windowSetPosition` moves it there.  A surface (`surfaceOpen`, Chapter 71)
+answers the size it was opened with.  For the handle 0 the size reads -1,
 the position 0 and the title `""`.
 
 A new title or position reads back at once.  A new size reaches
@@ -711,6 +712,115 @@ status to 0.  It exists because an LQ project is a folder, which a file
 dialog cannot choose.  A call while a dialog is already showing, or for
 the handle 0, does nothing.  Only a person can answer a dialog, so this
 is described from the runtime source.
+
+### `windowTabInto` and `windowTabCount`
+
+`windowTabInto(handle: i64, other: i64) -> boolean`
+
+`windowTabCount(handle: i64) -> i64`
+
+On the Mac a window may be a TAB of another: the two share one frame and a
+tab bar, as the windows of one application do under Window ▸ Merge All
+Windows.  `windowTabInto` makes the window `handle` a tab of `other`'s
+window; `windowTabCount` says how many tabs a window's window has — 1 for a
+window that is nobody's tab.  A window is not made a tab of itself.
+
+Where windows have no tabs — every other system — `windowTabInto` answers
+`false` and the windows stay apart; a handle that is no window is `false`
+and counts 0.
+
+### `windowSetGlass` and `windowIsGlass`
+
+`windowSetGlass(handle: i64, on: boolean) -> boolean`
+
+`windowIsGlass(handle: i64) -> boolean`
+
+A glass window (the Mac): what is behind the window shows through it,
+blurred, wherever the window's picture is transparent.  The program
+decides where that is — `windowClearRect` (Chapter 70) clears to nothing,
+and a colour with an alpha lets some through — so a glass window whose
+frame is filled edge to edge with a solid colour looks as it did.  Off
+puts the window back.  It answers `false`, and changes nothing, where a
+window cannot be glass.
+
+---
+
+## Web views
+
+A web view shows a page — HTML the program made, a file, an address — over
+a rectangle of a window.  It is the system's own view laid over the
+program's picture and not part of it: it is above everything the program
+draws in that rectangle (an `overlay` included), it takes its own clicks
+and keys, and it is in no saved picture of the window.  The Mac has one
+(WebKit, loaded when the first web view is opened); elsewhere
+`webViewOpen` answers 0, and every other call here answers `false` or
+nothing for 0.
+
+### `webViewOpen`, `webViewPlace` and `webViewClose`
+
+`webViewOpen(handle: i64, x: i64, y: i64, w: i64, h: i64) -> i64`
+
+`webViewPlace(view: i64, x: i64, y: i64, w: i64, h: i64)`
+
+`webViewClose(view: i64)`
+
+`webViewOpen` makes a web view over the rectangle of the window `handle`,
+in the window's points from its top left, and answers the number that
+names it: 0 when there is none to be had.  `webViewPlace` moves it to
+another rectangle — `WebView` (Chapter 75) does so on every paint — and
+`webViewClose` takes it away.  A window's web views are closed with the
+window.
+
+### `webViewLoadHTML`, `webViewLoadFile` and `webViewLoadURL`
+
+`webViewLoadHTML(view: i64, html: String, baseDirectory: String = "") -> boolean`
+
+`webViewLoadFile(view: i64, path: String) -> boolean`
+
+`webViewLoadURL(view: i64, url: String) -> boolean`
+
+What the page is.  `webViewLoadHTML` shows text; a relative address in it
+— a picture, a style sheet, a link — is read from `baseDirectory`, and
+with none there is nowhere to read it from.  `webViewLoadFile` shows the
+page in a file, which may read its own folder and nothing above it;
+`false` when the file is not there.  `webViewLoadURL` shows the page at an
+address, `https://…` or `file://…`; `false` for text that is no address.
+Each answers once the page has been ASKED for: it arrives later, and the
+window is repainted when it has, or has failed.
+
+### `webViewTitle`, `webViewURL` and `webViewLoading`
+
+`webViewTitle(view: i64) -> String`
+
+`webViewURL(view: i64) -> String`
+
+`webViewLoading(view: i64) -> boolean`
+
+The page's title and its address, each empty until the page has one, and
+whether a page is still arriving.  From `tests/native_bridge/Windowed`,
+which gives a hidden window's web view a page and takes the system's
+events until the title is there:
+
+```
+a web view: true
+a page asked for: true
+its title: 'written in LQ', still loading: false
+```
+
+### `webViewBack`, `webViewForward`, `webViewCanGoBack` and `webViewCanGoForward`
+
+`webViewBack(view: i64) -> boolean`
+
+`webViewForward(view: i64) -> boolean`
+
+`webViewCanGoBack(view: i64) -> boolean`
+
+`webViewCanGoForward(view: i64) -> boolean`
+
+The pages the view has shown, in order: back to the one before, forward
+again.  `webViewBack` and `webViewForward` answer `false` when there is no
+such page, which the other two say beforehand — what a Back button's
+enabled state is.
 
 ---
 

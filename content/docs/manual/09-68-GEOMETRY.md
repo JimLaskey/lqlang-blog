@@ -316,6 +316,24 @@ Color(r: 0, g: 0, b: 255, a: 63.75)
 true
 ```
 
+### `colorHSV` and `hsvColor`
+
+`colorHSV(color: i64, held: i64) -> i64`
+
+`hsvColor(hsv: i64, alpha: i64) -> i64`
+
+A packed colour in whole steps of hue, saturation and brightness, and back.
+`hsbC` is the one to make a colour with; these are for something that drags
+one of the three over and over, as `ColorPicker` (Chapter 75) does, and must
+not lose the colour on the way: for every one of the 16,777,216 colours,
+`hsvColor` of its steps is the colour itself.  The hue has 6144 steps, the
+saturation 4096 and the brightness 256, in one number:
+`(hue << 20) | (saturation << 8) | brightness`.  The alpha is not in it.
+
+`held` is the steps the program had before, or 0.  Several steps make one
+colour, so they are kept as long as they still make `color`; and a grey,
+which has no hue, takes theirs, as black takes their hue and saturation.
+
 ### `hue`, `saturation`, `lightness` and `brightness`
 
 `hue(color: Color) -> f64`
@@ -689,11 +707,25 @@ as what it makes.
   last drawn.  Used by `paintView` for `Keyed` (Chapter 75).
 - The widget painters, each the drawing half of one widget's `paintView`
   (Chapter 75), taking the widget's fields as typed parameters with the
-  window `w` and bounds `b`: `fieldPaint` (`TextField`), `listPaint` with
+  window `w` and bounds `b`: `fieldPaint` with `fieldCaret` (`TextField`),
+  `listPaint` with
   `listRowIf` and `listRow` (`SelectList`: every visible row, then one
-  row), `tablePaint` with `tableRowIf` and `tableRow` (`Table`),
+  row), `viewRowsPaint` with `viewRowIf` and `viewRow` (`RowList`),
+  `scrolledPaint` (`ScrollView`), `tablePaint` with `tableRowIf` and
+  `tableRow` (`Table`),
   `formPaint` with `formRow` (`Form`), `palettePaint` with `paletteSeg`
   (`Palette`), `tabsPaint` (`Tabs`), `splitPaint` (`HSplit`),
+  `colorWellPaint` with `colorWellOpen`, `colorWellPicked`,
+  `colorWellOffer` and `colorWellPicker` (`ColorWell`: the swatch, the click
+  that opens the panel, a colour chosen in it, the picker where there is no
+  panel, and that picker over the frame), `colorPickerPaint` with
+  `pickerSquare`, `pickerSquareShade`, `pickerHue`, `pickerAlpha` and
+  `pickerSwatch` (`ColorPicker`: its four parts), `pickerShade`,
+  `pickerChecked`, `pickerCheck`, `pickerPatch`, `pickerOver`, `pickerKnob`
+  and `pickerBar` (what they are drawn with), `pickerParts`, `pickerSpot`
+  and `pickerStep` (a point for a step and a step for a point), and
+  `pickerSquareDrag`, `pickerHueDrag`, `pickerAlphaDrag` and `pickerChose`
+  (the drags, and the colour chosen),
   `editorPaint` with `editorSelPaint` and `editorSelLine` (`TextEditor`:
   the selection band, one per line), and `cmdPaint` (`CommandLine`).
 - `pointDot(point: Point, point1: Point) -> i64`, `rectArea(rect: Rect)

@@ -498,7 +498,7 @@ A typed Map `{K, V}` has its own of these, made by the compiler for each `{K, V}
 - **`currentDirectory() -> String`** — The process's current working directory.
 - **`exists(String) -> boolean`** — True when a file or directory exists at the path.
 - **`fileSize(String) -> i64`** — Size of the file in bytes.
-- **`glob(String, String) -> [String]`** — Filenames in a directory matching a glob pattern.
+- **`glob(String, String) -> [String]`** — Paths of the entries in a directory that match a glob pattern, the directory in front of each.
 - **`isAbsolutePath(String) -> boolean`** — True when the path is absolute.
 - **`isDirectory(String) -> boolean`** — True when the path is a directory.
 - **`isFile(String) -> boolean`** — True when the path is a regular file.
@@ -506,6 +506,7 @@ A typed Map `{K, V}` has its own of these, made by the compiler for each `{K, V}
 - **`makeExecutable(String) -> boolean`** — Let a file be run as a program, as chmod +x does.
 - **`modifiedAt(String) -> i64`** — When the file or directory at path was last written, in seconds since 1970 UTC; 0 when it does not exist.
 - **`moveFile(String, String) -> boolean`** — Move or rename a file.
+- **`moveToTrash(String) -> boolean`** — Move a file or folder to the system's Trash, where it can be put back from; false, and nothing deleted, when it cannot be moved or the system offers no Trash.
 - **`normalizePath(String) -> String`** — The one absolute path that names the same file: every . and .. step taken and every symbolic link followed.
 - **`pathComponents(String) -> [String]`** — Split a path into its individual segments.
 - **`pathExtension(String) -> String`** — The file extension (without the dot).
@@ -854,6 +855,7 @@ A typed Map `{K, V}` has its own of these, made by the compiler for each `{K, V}
 - `min` — Numbers, math & ranges
 - `modifiedAt` — Files & filesystem
 - `moveFile` — Files & filesystem
+- `moveToTrash` — Files & filesystem
 - `multiply` — Arrays — whole-array & matrix operations
 - `name` — Strings & text
 - `negate` — Arrays — whole-array & matrix operations

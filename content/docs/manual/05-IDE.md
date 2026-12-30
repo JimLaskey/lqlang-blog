@@ -81,6 +81,10 @@ spaces are then part of this program, listed under its name after your own,
 and edited where they are.  A space of it that holds `main` or a test is left
 behind.  Right-click its row for Remove Import, which leaves its files alone.
 
+A program with a window shows a small **Powered by LQLANG** stamp in its corner
+for three seconds as it starts, and a web page shows one at its foot.  File ▸
+Powered by LQLANG Stamp turns it off, or on again, for the open project.
+
 The **Methods** list shows each method with the number of nodes in it.
 Clicking a method puts its diagram on the canvas.  The list starts in
 document order, the order the methods are written in the file; the sort
@@ -624,8 +628,22 @@ decides what is made:
   connected.  This is how a closure takes a value from outside it: drop
   the wire on the closure's edge;
 - on empty canvas, the typing palette opens there, and the node typed is
-  wired to the terminal the drag began at;
-- on a node itself, nothing changes.
+  wired to the terminal the drag began at — given an input to take the wire
+  when its text names none, as `println` does not;
+- on the body of a node, the node chooses: an input that has no wire yet —
+  the one named for the value if there is one — or, for a wire from an
+  input, its output.  A node with no input, like a bare `println`, is given
+  one.  An input that already has a wire is never replaced this way (let go
+  on the terminal itself to replace it), and nothing happens where the wire
+  would run in a loop or carry a value out of a closure.
+
+While you drag, whatever letting go would connect to is lit: the terminal, or
+the halo of the edge.  Over a node with nothing lit, letting go connects
+nothing.
+
+There is a way without dragging: **select** a terminal, then double-click
+empty canvas.  The node typed there is wired to it, whether or not the
+terminal has a connection already.
 
 (A drag along the edge still reorders; a terminal alone on its side has
 nothing to reorder, so any drag from it draws a wire.)  The web IDE does
@@ -693,7 +711,7 @@ IDE, or by hand in the `.lqs` file.
 | To | Do |
 |---|---|
 | select a node, terminal or connection | click it; Shift-click adds, Command-click toggles |
-| select an area | drag across empty canvas (Shift keeps the existing selection) |
+| select an area | drag across empty canvas (Shift keeps the existing selection); a group the area reaches is selected too |
 | clear the selection | click empty canvas |
 | select everything | Edit ▸ Select All (⌘A) |
 | select the next node, or the one before | Tab (⇥), Shift-Tab (⇧⇥) |
@@ -764,6 +782,10 @@ Select some nodes and choose Align Vertically (⌘=): each moves sideways
 onto the x of the top-left one.  Align Horizontally (⌥⌘=) puts them on its
 y.  "Vertically" names the line the nodes form, not the direction they
 move.
+
+A closure or a group moves with everything it holds.  Selected together
+with nodes inside it, it is the closure or the group that is lined up, and
+those nodes go with it; the same holds for Space.
 
 ![Before: two literals each feeding a println, set at ragged positions](diagrams/38-align-before.svg)
 
@@ -849,7 +871,8 @@ would be a default nobody could see once the call was gone.
 ### Justify, Tidy and Reset Layout
 
 **Justify** (⌘J) moves the whole diagram so its top-left corner is at the
-canvas's margin, without changing the arrangement.
+canvas's margin, without changing the arrangement.  Where you have placed
+nodes yourself, the places recorded for them move with them.
 
 **Tidy** (⌘L) tightens the arrangement you have made: nodes that are nearly
 lined up are snapped into line.  Nodes stay roughly where they were.
